@@ -102,6 +102,11 @@ else:
         dirs[:] = sorted(d for d in dirs if d not in ignored_dirs)
         files.extend((Path(base) / n).relative_to(root) for n in names)
 
+# Only these visually reviewed screenshot bytes may ship as binary assets.
+reviewed_images = {
+    "docs/images/directory-map.png": "0b3469af3dc11479b1888462dd9e1e6ecb7ff36675bfe795e4b0273ca89e355e",
+    "docs/images/mobile-comparison.png": "72a7aa4da71371b32f70c2e8348e98974d695d7ff8d51d4fc82a2eb512680f47",
+}
 failures = set()
 # Check environment files even if untracked or ignored, and do not follow symlinks.
 for base, dirs, names in os.walk(root, followlinks=False):
@@ -123,6 +128,8 @@ for relative in files:
     if target.stat().st_size > 5 * 1024 * 1024:
         failures.add((path, 1, 'oversized-file'))
     data = target.read_bytes()
+    if path in reviewed_images and hashlib.sha256(data).hexdigest() == reviewed_images[path]:
+        continue
     if b'\0' in data:
         failures.add((path, 1, 'binary-file'))
         continue

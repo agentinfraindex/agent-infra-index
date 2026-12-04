@@ -4,11 +4,11 @@ This harness reproduces browser and sandbox workloads and evaluates synthetic me
 
 ## Offline checks
 
-From the repository root, using Node.js 22 or newer and Python 3:
+From the repository root, using Bun 1.4.5, Node.js 22 or newer and Python 3:
 
 ```sh
 cd harness
-npm ci
+bun install --frozen-lockfile
 cd ..
 node --test harness/tests/*.test.mjs scripts/tests/*.test.mjs
 python3 -m unittest discover -s harness/tests -p 'test_*.py'

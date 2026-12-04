@@ -14,7 +14,7 @@ Follow [the harness instructions](harness/README.md). Include the methodology ve
 
 ## Code changes
 
-Match the existing style and formatting. Keep dependencies minimal. Run `npm ci && npm run build` in `site/` and `bash scripts/check-public.sh` at the repository root. For harness changes, run the offline checks documented in `harness/README.md`. Add focused tests when behavior changes. Do not run live benchmarks as part of a pull request check.
+Match the existing style and formatting. Keep dependencies minimal. Run `bun install --frozen-lockfile && bun run build` in `site/` and `bash scripts/check-public.sh` at the repository root. For harness changes, run the offline checks documented in `harness/README.md`. Add focused tests when behavior changes. Do not run live benchmarks as part of a pull request check.
 
 ## Review and independence
 

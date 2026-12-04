@@ -1,59 +1,65 @@
 # Agent Infra Index
 
-Agent Infra Index (AII) is an independent directory of developer tools and infrastructure for AI agents. It combines dated, source-linked listings with reproducible browser and sandbox measurements. Visit https://agentinfraindex.com.
+**Find the infrastructure your agent needs. See the evidence behind each choice.**
 
-## Build and run
+Where can an agent run Python without a credit card? Which hosted browsers work with Playwright? Agent Infra Index helps builders and their agents turn a task into a shortlist, check dated sources, and get to the provider’s setup guide.
 
-Use Node.js 22 or newer, npm and Python 3. From the repository root:
+[Explore the index](https://agentinfraindex.com/) · [Compare providers](https://agentinfraindex.com/compare/) · [Use it with an agent](https://agentinfraindex.com/docs/) · [Contribute a correction](https://github.com/agentinfraindex/agent-infra-index/issues/new/choose)
+
+[![Directory map showing how one agent can use infrastructure for code execution, browsers, memory, web data, voice, and other jobs.](docs/images/directory-map.png)](https://agentinfraindex.com/jobs/)
+
+## Try it on a real decision
+
+| What are you building? | Where to start |
+| --- | --- |
+| An agent that runs customer code | [Filter sandboxes by free access, persistence, GPU support, and measured startup](https://agentinfraindex.com/sandboxes/picker/) |
+| An agent that needs a browser | [Compare saved browser measurements and inspect the samples](https://agentinfraindex.com/benchmarks/) |
+| An agent that chooses its own tools | [Read the agent guide](https://agentinfraindex.com/llms.txt) or [connect via MCP](https://agentinfraindex.com/mcp/) |
+
+Saved comparisons show the workload, date, sample size, and limits. A provider can be listed before it has a published measurement. Listings and benchmark results are independent of sponsorship.
+
+<details>
+<summary>See a provider comparison on mobile</summary>
+<p><a href="https://agentinfraindex.com/compare/daytona-vs-e2b/"><img src="docs/images/mobile-comparison.png" width="320" alt="Daytona and E2B on a phone, showing each sandbox’s sample count, timing, measurement date, and caveats."></a></p>
+</details>
+
+## Make your first contribution
+
+A corrected price or a clearer setup link is a good first contribution. Include the provider’s official source and the date you checked it. If the documentation leaves a detail unclear, say so.
+
+- **Suggest a tool or fix a listing.** [Open a listing or correction form](https://github.com/agentinfraindex/agent-infra-index/issues/new/choose). A code change is optional.
+- **Improve the directory.** Edit the root [provider catalog](providers.json) and its [category memberships](data/coverage/registry.json). The build updates the site’s catalog copy.
+- **Reproduce a measurement.** Start with the [methodology](docs/METHODOLOGY.md) and [offline harness](harness/README.md). Include failed samples and the conditions of the run.
+
+[Contribution guide](CONTRIBUTING.md) · [Community guidelines](CODE_OF_CONDUCT.md) · [Report a security issue](SECURITY.md)
+
+## Run the site locally
+
+Use Bun 1.4.5, Node.js 22 or newer, and Python 3. From the repository root:
 
 ```sh
 cd site
-npm ci
-npm run build
-npm run dev
+bun install --frozen-lockfile
+bun run build
+bun run dev
 ```
 
-The build validates and exports data before generating the Astro site, then checks rendered pages and produces Markdown, CSV and JSON downloads. Run the build before the development server so its generated exports exist. `npm run preview` previews the static output. No provider credentials are required to build or test offline.
+Open the local address printed by Astro. The build generates the Markdown, JSON, and CSV downloads and checks the rendered comparisons. You can build the site and run the offline tests without provider accounts.
 
-## Repository layout
+## Inside the repository
 
-- `site/`: Astro pages, components, public guides and optional read-only Pages Functions.
-- `providers.json`: canonical public directory; the build synchronizes `site/src/data/providers.json`.
-- `data/coverage/`: public category taxonomy and provider category memberships.
-- `data/published-benchmarks/`: dated, content-addressed public measurement snapshots.
-- `data/runs/`: public result records derived from those snapshots for site rendering.
-- `harness/`: browser and sandbox workloads, synthetic memory and inbox evaluators, and tests.
-- `scripts/`: public data exports, page validation and release checks.
-- `docs/METHODOLOGY.md`: measurement interpretation and reproduction limits.
+| Path | What you’ll find |
+| --- | --- |
+| [providers.json](providers.json) | Directory listings with independently dated pricing, free access, descriptions, and setup guidance |
+| [data/published-benchmarks](data/published-benchmarks/) | Content-addressed, dated measurement snapshots |
+| [harness](harness/) | Browser and sandbox workloads, synthetic fixtures, and reproduction instructions |
+| [site](site/) | Astro pages, reader-facing guides, and read-only Pages Functions |
+| [scripts](scripts/) | Data exports, page verification, and release checks |
 
-## Data format
+### Hosting your own copy
 
-`providers.json` is an array. Each listing has a unique `id`, `name`, `category`, `homepage`, `pricing_url`, and `claims`. Each claim records `value`, `status`, `verified_at`, `review_after` and `evidence` with a dated public source URL. Required claims are `pricing`, `free_access`, `agent_instructions` and `description`. Inspect an existing listing and the validator in `site/src/lib/claims.mjs` before editing. Unknowns must remain unknown.
+Serve the generated `site/dist/` on a static host. On Cloudflare Pages, the included Functions also handle MCP, Markdown negotiation, and query-driven search. For your own project, run `npx wrangler pages deploy dist --project-name YOUR_PROJECT --branch main` from `site/` after building. The public configuration serves read-only requests without KV or D1. Hosted newsletter signup, inquiry collection, and analytics are specific to the official site.
 
-`data/coverage/categories.json` defines category IDs, display labels, workload scopes and aliases. `data/coverage/registry.json` maps each `provider_id` to its categories and public status. Add both a listing and its registry entry. `site/src/data/jobs.json`, `capabilities.json`, `category-introductions.json`, `changes.json` and the `*-claims.json` files supply public guides and dated changes. `featured.json` is empty in this release.
+### Reuse and attribution
 
-A benchmark snapshot contains `schema_version`, `week`, `provider`, `result` and `method`. Results contain measurement date, workload kind, methodology version, requested sample count, individual samples and summaries. Content hashes identify snapshots; do not edit historical measurements in place. A corrected reproduction should be a new dated record with its method and limitations. `data/runs/` contains only the published result projection, without account or execution identifiers.
-
-## Benchmarks and reproduction
-
-See [harness/README.md](harness/README.md) for commands and [methodology](docs/METHODOLOGY.md) for interpretation. Browser workloads create a session, load the fixture and a reference page, extract titles, take a screenshot and release the session. Sandbox workloads create a sandbox, install a package, perform CPU and file I/O work, then destroy it. Memory and inbox replay commands use synthetic fixtures entirely offline.
-
-Live reproduction uses your own credentials, can incur provider charges, and requires an explicit provider selection and `BENCH_ALLOW_PAID=1`. Live runs are never part of CI. Keep new raw output in an ignored directory and review it before proposing public data. No unattended benchmark scheduling is included.
-
-## Optional hosting
-
-The generated `site/dist/` can be served by a static host. Read-only functions in `site/functions/` additionally support Cloudflare Pages API, MCP, filtered search and Markdown negotiation. Their data is generated during the build. Static development and preview do not execute these functions; query-driven task search and recommendation filters need the Pages Functions runtime. Inquiry collection, signup embeds and analytics are disabled in this release.
-
-`site/wrangler.toml` keeps the project name and has commented example bindings with placeholders. If extending the site to use KV or D1, create your own resources and replace `YOUR_KV_NAMESPACE_ID` and `YOUR_D1_DATABASE_ID` before enabling those sections. The included read-only functions do not require either binding. Configure credentials through your hosting environment; never commit them.
-
-## Contributing and governance
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md). We welcome developer infrastructure listings, dated source corrections, benchmark reproductions and bug fixes. Listings cannot be bought. All merges to `main` require maintainer approval through code owner review and passing CI.
-
-Repository administrators must create the CODEOWNERS team with visible membership and write access, then configure a branch protection rule or ruleset requiring code owner approval and the `build` and `secret-scan` checks. These settings cannot be enforced by files alone.
-
-## Licenses and contact
-
-Code: [Apache License 2.0](LICENSE). Data in `data/`, `site/src/data/` and the canonical `providers.json`: [CC BY 4.0](LICENSE-DATA.md), with attribution **Agent Infra Index, agentinfraindex.com**.
-
-Agent Infra Index — hello@agentinfraindex.com
+Code is available under [Apache 2.0](LICENSE). The catalog and published datasets are available under [CC BY 4.0](LICENSE-DATA.md). When reusing a result, credit **Agent Infra Index**, link to the dated batch, and keep the workload and sample size with the number.
