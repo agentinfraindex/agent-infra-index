@@ -1,0 +1,79 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { listed } from '../../../lib/data';
+import { sharedAgentMemoryDataset } from '../../../lib/shared-agent-memory.mjs';
+import { jobArticleSchema } from '../../../lib/seo.mjs';
+const guide = sharedAgentMemoryDataset(listed);
+const examples = [['cognee', 'sharing'], ['letta', 'sharing'], ['zep', 'permissions']].map(([id, field]) => {
+  const row = guide.rows.find(row => row.id === id);
+  return {row, fact: row?.facts[field]};
+}).filter(item => item.fact?.state !== 'unknown');
+---
+<Base title={`${guide.title} | Agent Infra Index`} description={guide.description} structuredData={jobArticleSchema(guide)}>
+  <div class="page-heading">
+    <a class="breadcrumb" href="/c/memory/">← Memory directory</a>
+    <p class="eyebrow">SHARED CONTEXT · DATED CLAIMS · UNMEASURED QUALITY</p>
+    <h1>{guide.title}</h1>
+    <p class="lead">Several listed providers document ways for agents or apps to use a common memory store. The unit they share differs: a repository, a knowledge graph, a bank or a namespace. Read/write access and the required plan need a separate check.</p>
+    <p>Guide updated <time datetime={guide.updated}>{guide.updated} UTC</time>. Each fact keeps its own review date; December 1 documentation reviews do not refresh older pricing.</p>
+  </div>
+  <section class="content-card answer" aria-labelledby="answer-title">
+    <h2 id="answer-title">Choose the shared scope, then check permissions</h2>
+    <ul>{examples.map(({row, fact}) => <li><a href={`#${row.id}`}>{row.name}</a>: {fact.display} <strong>Plan:</strong> {fact.plan}</li>)}</ul>
+    <p>A store that several clients can reach does not tell you which agent may change which facts. A vector database also leaves memory selection and revision logic to your application. The table separates those questions and keeps missing evidence explicit.</p>
+    <p class="limits"><strong>Limits:</strong> {guide.limits}</p>
+    <p><a href={guide.source_url}>Download the same facts as JSON</a> · <a href="/jobs/give-your-agent-memory/">Memory setup and operating dependencies</a> · <a href="/c/memory/">Memory directory</a></p>
+  </section>
+  <section class="matrix" aria-labelledby="matrix-title">
+    <h2 id="matrix-title">Saved claims across all {guide.rows.length} listed memory providers</h2>
+    <p>Alphabetical, with no ranking. Each stated cell is partial evidence for the broader question. A general provider offer does not grant every feature below. Recheck overdue terms before choosing a plan; unknown sharing or permissions must be resolved separately.</p>
+    <div class="table-scroll" tabindex="0" aria-label="Scrollable shared memory scope and permission matrix">
+      <table>
+        <thead><tr><th scope="col">Provider / saved offer</th>{Object.values(guide.fields).map(label => <th scope="col">{label}</th>)}</tr></thead>
+        <tbody>{guide.rows.map(row => <tr id={row.id}>
+          <th scope="row"><a href={row.url}>{row.name}</a>
+            <p class="offer">{row.offer.display}</p>
+            {row.offer.evidence.map(evidence => <p class="evidence"><a href={evidence.source_url}>Offer source</a> · checked {evidence.verified_at} · review by {evidence.review_after ?? 'unknown'} · {evidence.review_label}</p>)}
+          </th>
+          {Object.values(row.facts).map(fact => <td class:list={{unknown: fact.state === 'unknown'}}>
+            <p>{fact.display}</p>
+            <p class="plan"><strong>Plan:</strong> {fact.plan}</p>
+            {fact.evidence.map(evidence => <div class="evidence">
+              <p><a href={evidence.source_url}>Source</a> · checked <time datetime={evidence.verified_at}>{evidence.verified_at}</time>{evidence.review_after && <> · review by <time datetime={evidence.review_after}>{evidence.review_after}</time></>}</p>
+              <p>{evidence.review_label}</p>
+              {evidence.sources.filter(source => source.url !== evidence.source_url).map(source => <p><a href={source.url}>{source.label}</a></p>)}
+            </div>)}
+          </td>)}
+        </tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+  <section class="content-card answer">
+    <h2>What still needs a workload test</h2>
+    <p>With separately authorized access, test two agents reading and updating a small synthetic dataset. Check scope boundaries, conflicting edits, stale reads and deletion. No such workload was run for this guide; source claims do not establish recall quality or successful coordination.</p>
+    <p>The <a href="https://api.github.com/repositories/1479608943/zipball/main">companion starter kit (ZIP)</a> runs a local two-agent workload against a SQLite store. It checks that a second scripted agent can continue the first agent's work, that a conflicting write is recorded, and that a deleted fact stays gone. It does not measure recall quality, latency, cost, or hosted provider behavior, and a passing local run does not establish that a listed memory product will behave the same way.</p>
+    <p><a href="/jobs/give-your-agent-memory/">Give your agent memory</a> · <a href="/free-tier/memory/">Memory free-tier terms</a> · <a href="/docs/">Developer resources</a> · <a href="/mcp/">Query the index through MCP</a></p>
+  </section>
+</Base>
+<style>
+  .page-heading > p { max-width: 900px; }
+  .answer { display: grid; gap: 14px; }
+  .answer a, .matrix a { text-decoration: underline; text-underline-offset: 3px; }
+  .answer ul { padding-left: 22px; }
+  .answer li { margin: 8px 0; }
+  .limits { padding-left: 14px; border-left: 3px solid var(--accent); }
+  .matrix { margin: 34px 0; }
+  .matrix > p { max-width: 920px; margin: 10px 0 18px; }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  table { min-width: 1500px; width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 14px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+  thead th { background: var(--paper); }
+  tbody th { min-width: 200px; font-size: 15px; }
+  .offer { margin-top: 12px; font-size: 12px; font-weight: 400; }
+  td { min-width: 250px; }
+  td p + p { margin-top: 8px; }
+  .plan { margin-top: 12px; }
+  .evidence { margin-top: 12px; font-size: 11px; line-height: 1.5; color: var(--muted); }
+  .unknown { color: var(--muted); }
+  @media (max-width: 600px) { .answer { padding: 20px; } }
+</style>

@@ -1,0 +1,15 @@
+---
+import { loadSnapshots } from '../lib/benchmark-snapshots.mjs';
+import { categoryResultsBoards } from '../lib/category-results.mjs';
+const { category, kind } = Astro.props;
+const boards = categoryResultsBoards(loadSnapshots()).filter(board => (!category || board.category === category) && (!kind || board.kind === kind));
+---
+{boards.length > 0 && <nav class="board-links" aria-label="Category benchmark results">
+  <span>Latest saved batches together:</span>
+  {boards.map(board => <a href={board.path}>{board.title} →</a>)}
+</nav>}
+<style>
+  .board-links { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 24px; margin:20px 0 28px; line-height:1.6; }
+  span { color:var(--muted); font-size:14px; }
+  a { text-decoration:underline; text-underline-offset:3px; padding:8px 0; }
+</style>

@@ -1,0 +1,60 @@
+---
+import { reusePermission, chartWidth, chartHeight } from '../lib/benchmark-reuse.mjs';
+const { reuse } = Astro.props;
+---
+{reuse && <section class="benchmark-reuse content-card" aria-labelledby="cite-or-reuse">
+  <p class="eyebrow">SAVED EVIDENCE · {reuse.week}</p>
+  <h2 id="cite-or-reuse">Cite or reuse</h2>
+  <div class="reuse-grid">
+    <figure>
+      <a href={reuse.chartUrl} download aria-label={`Download ${reuse.week} chart PNG`}>
+        <img src={reuse.chartUrl} width={chartWidth} height={chartHeight} alt={reuse.card.alt} loading="lazy" />
+      </a>
+      <figcaption>
+        {reuse.card.groups.map(group => <p><strong>{group.kind === 'sandbox' ? 'Sandbox' : 'Browser'} workflow.</strong> {group.batches ? `${group.completed} of ${group.recorded} samples completed across ${group.batches} saved ${group.batches === 1 ? 'batch' : 'batches'}.` : 'No saved batch for this week.'}</p>)}
+        {reuse.limits.map(limit => <p>{limit}</p>)}</figcaption>
+    </figure>
+    <div class="reuse-copy">
+      <p class="citation" data-benchmark-citation>{reuse.citation}</p>
+      <div class="copy-action"><button type="button" data-copy-citation hidden>Copy citation</button><span role="status" aria-live="polite"></span></div>
+      <p>{reuse.batchNote}</p>
+      <ul class="reuse-downloads">
+        <li><a href={reuse.chartUrl} download>Chart PNG · 1200 × 675</a></li>
+        <li><a href={reuse.jsonUrl} download>Raw JSON · all saved batches</a></li>
+        <li><a href={reuse.csvUrl} download>Summary CSV · one row per batch</a></li>
+      </ul>
+      <p id="reuse-permission"><strong>{reusePermission}</strong>.</p>
+      <p class="reuse-credit">Credit <a href={reuse.url}>Agent Infra Index · {reuse.week}</a>. Keep the measurement dates and limits with the chart or data.</p>
+    </div>
+  </div>
+</section>}
+<style>
+  .benchmark-reuse { margin-block:32px; }
+  h2 { margin:8px 0 24px; }
+  .reuse-grid { display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); gap:28px; }
+  figure { margin:0; min-width:0; }
+  img { display:block; width:100%; height:auto; border:1px solid var(--line, #d8d8d2); border-radius:8px; }
+  figcaption, .reuse-copy { font-size:14px; line-height:1.6; }
+  figcaption, .reuse-credit { color:var(--muted); }
+  figcaption p { margin:12px 0 0; }
+  .reuse-copy { min-width:0; }
+  .citation { margin:0; padding:16px; background:var(--paper, #faf9f6); border:1px solid var(--line, #d8d8d2); border-radius:8px; overflow-wrap:anywhere; user-select:all; }
+  .copy-action { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-block:12px; }
+  button { font:inherit; color:inherit; background:#fff; border:1px solid #d5dce2; border-radius:7px; padding:9px 12px; cursor:pointer; }
+  .reuse-downloads { padding-left:20px; }
+  .reuse-downloads li { margin:8px 0; }
+  a { text-underline-offset:3px; overflow-wrap:anywhere; }
+  @media (max-width:760px) { .reuse-grid { grid-template-columns:1fr; gap:20px; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-citation]').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const section = button.closest('.benchmark-reuse');
+      const citation = section?.querySelector('[data-benchmark-citation]')?.textContent ?? '';
+      const status = section?.querySelector('[role="status"]');
+      try { await navigator.clipboard.writeText(citation); if (status) status.textContent = 'Citation copied.'; }
+      catch { if (status) status.textContent = 'Select and copy the citation text above.'; }
+    });
+  });
+</script>

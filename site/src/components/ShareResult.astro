@@ -1,0 +1,29 @@
+---
+const { href, image = null } = Astro.props;
+const absolute = new URL(href, 'https://agentinfraindex.com').href;
+---
+<div class="share-result">
+  {image && <strong>Share this result</strong>}
+  <a href={href}>Dated result &amp; permanent link</a>
+  <button type="button" data-copy-result={absolute} hidden>Copy link</button>
+  {image && <a href={image} download>Download PNG</a>}
+  <span role="status" aria-live="polite"></span>
+</div>
+<style>
+  .share-result { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:16px 0; font-size:13px; }
+  a { text-decoration:underline; text-underline-offset:3px; }
+  button { font:inherit; color:inherit; background:#fff; border:1px solid #d5dce2; border-radius:7px; padding:9px 12px; cursor:pointer; }
+  strong { flex-basis:100%; }
+  a { overflow-wrap:anywhere; }
+</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-result]').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const url = button.dataset.copyResult!;
+      const status = button.parentElement?.querySelector('[role="status"]');
+      try { await navigator.clipboard.writeText(url); if(status) status.textContent='Link copied.'; }
+      catch { if(status) { status.textContent='Copy the dated result link above.'; } }
+    });
+  });
+</script>

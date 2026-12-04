@@ -1,0 +1,179 @@
+---
+import { listed } from '../lib/data';
+import { cadenceText, testSchedule } from '../lib/test-schedule.mjs';
+import TestDates from '../components/TestDates.astro';
+import { coverageLabels } from "../../../harness/coverage.mjs";
+import { benchmarkFaq, benchmarkFaqSchema } from "../lib/seo.mjs";
+import { benchmarkReuse } from "../lib/benchmark-reuse.mjs";
+import BenchmarkReuse from "../components/BenchmarkReuse.astro";
+import CategoryResultsLinks from '../components/CategoryResultsLinks.astro';
+import Downloads from "../components/Downloads.astro";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import Newsletter from "../components/Newsletter.astro";
+import BenchmarkMovement from "../components/BenchmarkMovement.astro";
+import BenchmarkErrors from "../components/BenchmarkErrors.astro";
+import { loadSnapshots, resultPermalink, makeSnapshot } from "../lib/benchmark-snapshots.mjs";
+import ShareResult from "../components/ShareResult.astro";
+import BenchmarkPipeline from "../components/BenchmarkPipeline.astro";
+import WorkloadPath from "../components/WorkloadPath.astro";
+import { loadBenchmarks, seconds, singleProviderNote, savedCoverageNote } from "../lib/benchmarks.mjs";
+import "../styles/benchmarks.css";
+import "../styles/diagrams.css";
+const latest = loadBenchmarks();
+const snapshots = loadSnapshots();
+const reuse = latest && benchmarkReuse(latest.week, snapshots);
+const savedWeeks = [...new Set(snapshots.map(snapshot => snapshot.week))].sort().reverse();
+const stopLabels = { cleanup_failed: "resource cleanup failed", quota_reached: "the account returned a quota or rate limit", credentials_rejected: "the account rejected authentication", three_consecutive_failures: "three consecutive samples failed", batch_runtime_limit: "the next sample exceeded the batch admission window" };
+---
+
+<Base newsletterInPage title="Benchmark results & methodology | Agent Infra Index" description="Dated sandbox and cloud-browser measurements, raw samples and test limits. Separate workflows, alphabetical results, and saved weekly evidence." structuredData={[reuse?.dataset, benchmarkFaqSchema].filter(Boolean)}>
+  <div class="page-heading">
+    <p class="eyebrow">MEASURE WHAT MATTERS</p>
+    <h1>
+      A fair test.
+      <br />
+      An open notebook.
+    </h1>
+    <p class="lead">
+      A fixed workload per category, and results you can inspect. Here's
+      what we measured, and the limits of the comparison.
+    </p>
+    <p><a class="text-link" href="/compare/">Compare providers side by side <Icon name="arrow" size={15} /></a></p>
+  </div>
+  <CategoryResultsLinks />
+  <Newsletter freeTier />
+  <section class="content-card first-looks" aria-labelledby="first-looks-title">
+    <p class="eyebrow">FIRST LOOKS · SEPARATE FROM RANKINGS</p>
+    <h2 id="first-looks-title">Small, scoped measurements</h2>
+    <p>First looks record a bounded local check that does not fit the comparable weekly workloads. They do not enter benchmark boards, provider comparisons, rankings, badges or saved benchmark summaries.</p>
+  </section>
+  <section id="results" class="bench-results" aria-labelledby="results-title">
+    <div class="bench-summary">
+      <div>
+        <p class="eyebrow">THE WEEKLY NOTEBOOK</p>
+        <h2 id="results-title">{latest ? `Results · ${latest.week}` : "The first results are on their way."}</h2>
+        <p>{latest ? `${latest.results.length} of ${latest.expected} configured providers recorded. Alphabetical results, with every failure visible.` : "Our test method is below. We’ll publish the first raw samples here once a run completes."}</p>
+      </div>
+      {latest && <time datetime={latest.date}>Updated {new Date(latest.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })} UTC</time>}
+    </div>
+    {savedWeeks.length > 0 && <nav class="saved-weeks" aria-label="Saved benchmark weeks"><span>Looking up a dated result?</span>{savedWeeks.map(week => <a href={`/benchmarks/weeks/${week}/`}>Saved {week} results</a>)}</nav>}
+    {latest && <>
+      {(savedCoverageNote(latest.week) || singleProviderNote(latest)) && <p class="bench-caveat">{savedCoverageNote(latest.week) || singleProviderNote(latest)}</p>}
+      {latest.coverage_week > latest.week && <p class="bench-caveat"><strong>Coverage update · {latest.coverage_week}.</strong> No new measurements are available for this attempt. Results below were measured in {latest.week}; their measurement dates have not changed.</p>}
+      {latest.unmeasured.length > 0 && <details class="bench-caveat"><summary>{latest.unmeasured.length} {latest.unmeasured.length === 1 ? "provider" : "providers"} not measured in {latest.coverage_week}</summary><p>Pauses below concern our testing coverage. They are not provider outage reports and do not count as failed samples.</p><ul>{latest.unmeasured.map(item => <li><a href={`/p/${item.slug}/`}>{item.name}</a> — {coverageLabels[item.reason]}</li>)}</ul></details>}
+
+      {new Set(latest.results.map(r => r.date.slice(0, 10))).size > 1 && <p class="bench-caveat">These providers were tested on different UTC dates.</p>}
+      <div class="bench-caveat"><strong>Successful samples only.</strong> A fast timing can be misleading when few runs finish. These results are not a ranked leaderboard.<details><summary>Test limitations and version changes</summary><p>Ten runs are a small sample. “Review needed” does not establish whose fault an error was. Quotas, authentication, the reference page, and our own harness can all affect outcomes. {latest.results.some(r => r.methodology_version === 1) && "This week includes the initial v1 harness; its cleanup and median calculation differed from v2. Don’t compare the two versions as a performance trend."}</p></details></div>
+      {[["sandbox", "Sandboxes"], ["browser", "Browsers"]].filter(([kind]) => latest.results.some(r => r.kind === kind)).map(([kind, title]) => <section class="bench-group" aria-label={title}>
+        <h3>{title}</h3>
+        <p class="bench-key">p50 is the median; p90 is the 90th percentile. Total covers creation and the workload, excluding teardown in v2. Different provider regions and default resources can affect timings.</p>
+        <div class="bench-list">
+          {latest.results.filter(r => r.kind === kind).map(result => <article class="bench-result">
+            <div class="bench-result-top"><h4><a href={`/p/${result.slug}/`}>{result.name}</a></h4><span class:list={["bench-state", { complete: result.qualified }]}>{result.qualified ? "Run complete" : result.methodology_version === 1 ? "Initial run · review" : "Review needed"}</span></div>
+            <TestDates id={result.provider} />
+            <dl class="bench-metrics"><div><dt>Completed / recorded</dt><dd>{result.passed}<span aria-hidden="true"> / </span><span class="sr-only"> of </span>{result.recorded}</dd></div><div><dt>Create · p50</dt><dd>{seconds(result.summary.create_ms_p50)}</dd></div><div><dt>Total · p50</dt><dd>{seconds(result.summary.total_ms_p50)}</dd></div></dl>
+            <div class="bench-detail">
+              <p>Create p90: <strong>{seconds(result.summary.create_ms_p90)}</strong> · Total p90: <strong>{seconds(result.summary.total_ms_p90)}</strong></p>
+              {result.stop_reason && <p><strong>Batch paused:</strong> {stopLabels[result.stop_reason]}. No automatic retry or paid upgrade.</p>}
+              {!result.complete && <p><strong>Short batch:</strong> {result.recorded} samples recorded. Weekly comparisons use 10.</p>}
+              {result.failures && <p><strong>Failures:</strong> {result.failures}. Failed samples are excluded from timings.</p>}
+              <p>{result.methodology_version === 1 ? "Initial harness: session cleanup was not verified. Timing methods differ from v2." : result.caveat}</p>
+              <BenchmarkMovement snapshot={makeSnapshot(latest.week, result)} snapshots={snapshots} />
+              <ShareResult href={resultPermalink(latest.week, result)} />
+              <p>Method v{result.methodology_version} · <time datetime={result.date}>{new Date(result.date).toLocaleString("en-US", { timeZone: "UTC", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })} UTC</time> · <a href={result.rawUrl}>Raw JSON</a></p>
+              <BenchmarkErrors result={result} providerName={result.name} />
+            </div>
+          </article>)}
+        </div>
+      </section>)}
+      <p class="benchmark-downloads"><a class="text-link" href="/data/benchmarks/latest.csv" download>Download CSV <Icon name="arrow" size={15} /></a> <a class="text-link" href="/data/benchmarks/latest.json">Download JSON <Icon name="arrow" size={15} /></a></p>
+    </>}
+  </section>
+  <BenchmarkReuse reuse={reuse} />
+  <section id="methodology" class="content-section">
+    <div class="content-card">
+      <p class="eyebrow">THE TEST CONDITIONS · V2</p>
+      <h2>A fixed workload per category.</h2><p>{cadenceText} Each batch checks the available allowance before starting. <a href="/data/benchmarks/schedule.json">Download all provider test dates and enrollment states</a>.</p>
+      <p>
+        The job uses GitHub-hosted Linux runners (their precise location is not fixed). Each eligible provider is scheduled for up to 10 runs on its default or cheapest
+        tier. Unknown or insufficient allowances pause testing; quotas, rejected authentication, cleanup failures, repeated failures and runtime limits can end a batch early. We publish p50 and p90 timings, failures, and raw JSON.
+      </p>
+      <a
+        class="button button-secondary"
+        href="#results"
+      >
+        Inspect the results and raw samples <Icon name="external" size={14} />
+      </a>
+    </div>
+    <details class="content-card"><summary>Test dates for every provider</summary>
+      <table><thead><tr><th>Provider</th><th>Last tested (UTC)</th><th>Next re-test</th></tr></thead>
+        <tbody>{[...listed].sort((a,b) => a.name.localeCompare(b.name)).map(p => <tr>
+          <th scope="row"><a href={`/p/${p.id}/`}>{p.name}</a></th><td>{testSchedule[p.id].last_tested ?? 'Never benchmarked'}</td>
+          <td>{testSchedule[p.id].next_retest ?? 'Pending first test'}</td></tr>)}</tbody></table>
+    </details>
+    <BenchmarkPipeline />
+    <article class="content-card"><h2>Planned real-time messaging test</h2>
+      <p>On one runner, a second client will echo a 256-byte message back to its sender. A separate fan-out test will time delivery of the same size message to the last of three subscribers. Timing starts after all clients subscribe. Each trial has a ten-second deadline. We will report successful timings and the number of completed trials out of all attempts.</p>
+      <p>The Ably adapter is disabled. <a href="/c/real-time-messaging/">Browse the messaging providers</a>.</p>
+    </article>
+    <div class="content-grid">
+      <article class="content-card method-card">
+        <span class="category-icon">
+          <Icon name="sandboxes" size={30} />
+        </span>
+        <p class="eyebrow">01 / SANDBOXES</p>
+        <h2>Cold start. Run. Teardown.</h2>
+        <WorkloadPath kind="sandbox" />
+        <ol>
+          <li>Create a fresh sandbox through the official SDK.</li>
+          <li>
+            Install <code>requests</code>, compute a SHA-256 hash over 50 MB of
+            generated bytes, then write and read a 100 MB file.
+          </li>
+          <li>Destroy the sandbox.</li>
+        </ol>
+        <p class="metric-note">
+          <strong>WHAT WE MEASURE</strong>Create-to-ready time, package install,
+          CPU and IO time, total workload time, and success rate. Costs are not measured yet.
+        </p>
+      </article>
+      <article class="content-card method-card">
+        <span class="category-icon">
+          <Icon name="browser" size={30} />
+        </span>
+        <p class="eyebrow">02 / BROWSERS</p>
+        <h2>Open. Navigate. Extract.</h2>
+        <WorkloadPath kind="browser" />
+        <ol>
+          <li>Connect over CDP using Playwright.</li>
+          <li>Load our static fixture, then Hacker News.</li>
+          <li>
+            Extract 30 titles, take a full-page screenshot, and close the
+            session.
+          </li>
+        </ol>
+        <p class="metric-note">
+          <strong>WHAT WE MEASURE</strong>Session creation, navigation time,
+          extraction correctness, total workload time, and success rate. Costs are not measured yet.
+        </p>
+      </article>
+    </div>
+    <div class="method-footer">
+      <Icon name="shield" size={24} />
+      <div>
+        <strong>Independent by design.</strong>Sponsors cannot change the test
+        conditions, methodology, or results. Raw output belongs alongside every
+        published comparison.
+      </div>
+    </div>
+  </section>
+  <section class="content-card benchmark-faq" aria-labelledby="benchmark-faq-title"><h2 id="benchmark-faq-title">Before you compare.</h2>{benchmarkFaq.map(faq => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</section>
+  <Downloads />
+</Base>
+
+<style>
+  .first-looks { margin: 28px 0; }
+  .first-looks article { margin-top: 16px; padding-left: 16px; border-left: 3px solid var(--accent); }
+  .first-looks article p { margin-top: 6px; }
+</style>

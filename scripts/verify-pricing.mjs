@@ -1,0 +1,81 @@
+import { pageTitle } from '../site/src/lib/seo.mjs';
+import { relatedLink } from '../site/src/lib/alternatives.mjs';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { readCatalog } from '../site/src/lib/catalog.mjs';
+import { loadSnapshots } from '../site/src/lib/benchmark-snapshots.mjs';
+import { pricingPages, pricingGroups, PRICING_NOTICE, PRICING_HUB_TITLE, PRICING_HUB_DESCRIPTION } from '../site/src/lib/pricing.mjs';
+import { ACCESS, claimPresentation, sourceContext } from '../site/src/lib/claims.mjs';
+import { socialPreview } from '../site/src/lib/social-cards.mjs';
+import { SITE } from '../site/src/lib/seo.mjs';
+
+const text = html => html.replace(/<[^>]*>/g, '').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+  .replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&').trim();
+const dist = process.argv[2] ?? 'site/dist';
+const catalog = readCatalog(JSON.parse(fs.readFileSync(new URL('../providers.json', import.meta.url))));
+const queue = { items: [] };
+const pages = pricingPages(catalog.providers, loadSnapshots());
+const read = route => fs.readFileSync(path.join(dist, route, 'index.html'), 'utf8');
+const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
+const llms = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
+const generated = fs.readdirSync(path.join(dist, 'p')).filter(id => fs.existsSync(path.join(dist, 'p', id, 'pricing/index.html')));
+assert.deepEqual(generated.sort(), pages.map(p => p.provider.id).sort());
+const titles = new Set(), descriptions = new Set();
+for (const page of [{ url: '/pricing/', title: PRICING_HUB_TITLE, description: PRICING_HUB_DESCRIPTION }, ...pages]) {
+  const html = read(page.url), main = html.match(/<main\b[^>]*>(.*?)<\/main>/s)[1];
+  const md = fs.readFileSync(path.join(dist, page.url, 'index.md'), 'utf8');
+  assert.equal(text(html.match(/<title>(.*?)<\/title>/s)[1]), pageTitle(`${page.title} | Agent Infra Index`));
+  assert.equal(text(html.match(/name="description" content="([^"]*)"/)[1]), page.description);
+  assert.ok(!titles.has(page.title) && !descriptions.has(page.description));
+  titles.add(page.title); descriptions.add(page.description);
+  assert.ok(html.includes(`rel="canonical" href="${SITE}${page.url}"`));
+  assert.ok(html.includes(`property="og:image" content="${socialPreview(page.url).url}"`));
+  assert.equal(sitemap.split(`<loc>${SITE}${page.url}</loc>`).length, 2);
+  assert.ok(llms.includes(`${SITE}${page.url}index.md`));
+  assert.doesNotMatch(text(main), /\b(best|cheapest|fastest|winner|ranked)\b/i);
+  assert.ok(text(main).includes(PRICING_NOTICE));
+  assert.ok(html.includes('data-public-subscribe-link') && html.includes('href="/subscribe/"'));
+  assert.ok(html.match(/<footer\b.*?<\/footer>/s)[0].includes('href="/pricing/"'));
+  if (!page.provider) continue;
+  const p = page.provider;
+  assert.ok(read(`/p/${p.id}/`).match(new RegExp(`href="${page.url}"[^>]*>Pricing</a>`)));
+  const claims = [...main.matchAll(/<section\b[^>]*data-pricing-claim="([^"]+)"[^>]*>(.*?)<\/section>/gs)];
+  assert.deepEqual(claims.map(c => c[1]), ['pricing', 'free_access']);
+  for (const [ , field, section] of claims) {
+    const claim = p.claims[field], value = field === 'pricing' ? claim.value ?? 'Not yet confirmed' : ACCESS[claim.value].label;
+    assert.equal(text(section.match(/<p\b[^>]*data-saved-value[^>]*>(.*?)<\/p>/s)[1]), value);
+    assert.ok(text(section).includes(claim.evidence.note));
+    assert.ok(section.includes(`href="${claim.evidence.url}"`) && section.includes(`href="${p.pricing_url}"`));
+    for (const source of claim.evidence.sources ?? []) assert.ok(section.includes(`href="${source.url}"`));
+    if (claim.verified_at) assert.ok(section.includes(`datetime="${claim.verified_at}"`));
+    if (claim.review_after) assert.ok(section.includes(`datetime="${claim.review_after}"`));
+    const view = claimPresentation(claim, sourceContext(p, queue)[field]);
+    assert.ok(section.includes(`data-state="${view.state}"`) && text(section).includes(view.label));
+    assert.ok(text(section).includes(`Saved status: ${claim.status}`));
+    for (const value of Object.values(claim.scope)) assert.ok(text(section).includes(String(value)));
+    if (claim.review_note) assert.ok(text(section).includes(claim.review_note));
+    assert.ok(md.includes(value) && md.includes(claim.evidence.url));
+  }
+  assert.equal(text(main.match(/<p\b[^>]*data-result[^>]*>(.*?)<\/p>/s)[1]), page.current.result);
+  if (page.current.status) assert.ok(text(main).includes(page.current.status));
+  assert.ok(text(main).includes(page.limits));
+  assert.ok(main.includes(`href="/p/${p.id}/"`) && main.includes(`href="${relatedLink(p, catalog.providers).href}"`));
+  assert.deepEqual([...main.matchAll(/href="(\/compare\/[^"/]+\/)"/g)].map(m => m[1]), page.comparisons.map(p => p.url));
+  if (page.current.batch) for (const url of [page.current.batch.resultUrl, page.current.batch.weekUrl]) {
+    assert.ok(main.includes(`href="${url}"`) && fs.existsSync(path.join(dist, url, 'index.html')));
+  }
+}
+const hub = read('/pricing/');
+for (const group of pricingGroups(catalog.providers, catalog.categories)) {
+  const section = hub.match(new RegExp(`<section\\b[^>]*id="${group.id}"[^>]*>(.*?)</section>`, 's'))[1];
+  assert.deepEqual([...section.matchAll(/data-pricing-provider="([^"]+)"/g)].map(m => m[1]), group.providers.map(p => p.id));
+  const rows = [...section.matchAll(/<li\b[^>]*data-pricing-provider="([^"]+)"[^>]*>(.*?)<\/li>/gs)];
+  for (const [, id, html] of rows) {
+    const claim = group.providers.find(p => p.id === id).claims.free_access;
+    assert.ok(text(html).includes(ACCESS[claim.value].label) && text(html).includes(`(${claim.value})`));
+    if (claim.verified_at) assert.ok(html.includes(`datetime="${claim.verified_at}"`));
+    else assert.ok(text(html).includes('no confirmed verification date'));
+  }
+}
+console.log(`Verified ${pages.length} provider pricing pages + category hub: exact claims/dates/scopes, freshness, saved results/status, order, metadata, discovery and signup`);

@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a reproducible public-code bug.
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include secrets, tokens or personal information. Report security issues privately using SECURITY.md. Listings cannot be bought."
+  - type: textarea
+    id: problem
+    attributes:
+      label: Expected and actual behavior
+      description: Describe the problem without private logs or personal information.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Provide minimal steps and relevant software versions. Do not include machine identifiers or credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Validation
+      description: List any tests run and their results.
+    validations:
+      required: true

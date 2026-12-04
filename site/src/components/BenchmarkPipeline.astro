@@ -1,0 +1,54 @@
+---
+import { weeklyBatchTime } from '../lib/test-schedule.mjs';
+const steps = [
+  { title: "Check eligibility", note: ["allowance + credentials", "before dispatch"] },
+  { title: "Schedule batch", note: [`Monday · ${weeklyBatchTime}`, "up to 10 runs"] },
+  { title: "Run fixed workload", note: ["same category method", "for each provider"], focal: true },
+  { title: "Keep every sample", note: ["successes + failures", "with stop reason"] },
+  { title: "Publish evidence", note: ["p50 + p90", "dated page + raw JSON"] },
+];
+---
+
+<section class="editorial-diagram" aria-labelledby="pipeline-heading">
+  <div class="diagram-heading">
+    <h2 id="pipeline-heading">From scheduled run to dated evidence.</h2>
+    <p>The publication path keeps coverage decisions, failed samples, summaries, and raw output attached to the batch.</p>
+  </div>
+  <figure>
+    <div class="diagram-canvas">
+      <svg class="diagram-svg diagram-desktop" data-editorial-diagram data-diagram="benchmark-pipeline" viewBox="0 0 1000 300" role="img" aria-labelledby="pipeline-title pipeline-desc">
+        <title id="pipeline-title">Weekly benchmark publication pipeline</title>
+        <desc id="pipeline-desc">Five ordered stages: check account eligibility, schedule up to ten runs, execute the fixed category workload, retain every success and failure, then publish p50 and p90 summaries with dated pages and raw JSON.</desc>
+        <rect class="d-paper" width="1000" height="300" />
+        {steps.map((step, index) => {
+          const x = 50 + index * 180;
+          const cx = x + 90;
+          return <g data-step={index + 1}>
+            <rect class={step.focal ? "d-node-focal" : index % 2 ? "d-paper-2" : "d-track"} x={x} y="112" width="180" height="40" stroke={step.focal ? "var(--diagram-accent)" : "none"} stroke-width="1" />
+            <circle class={step.focal ? "d-node-focal" : "d-node"} cx={cx} cy="132" r="30" stroke-width={step.focal ? "1.5" : "1"} />
+            <text class={step.focal ? "d-accent" : "d-ink"} x={cx} y="138" text-anchor="middle" font-size="15" font-weight="650">{index + 1}</text>
+            <text class={step.focal ? "d-accent" : "d-ink"} x={cx} y="204" text-anchor="middle" font-size="14" font-weight="600">{step.title}</text>
+            {step.note.map((line, lineIndex) => <text class="d-mono d-muted" x={cx} y={230 + lineIndex * 17} text-anchor="middle" font-size="10">{line}</text>)}
+          </g>;
+        })}
+      </svg>
+
+      <svg class="diagram-svg diagram-mobile" data-editorial-diagram data-diagram="benchmark-pipeline" viewBox="0 0 300 650" role="img" aria-labelledby="pipeline-mobile-title pipeline-mobile-desc">
+        <title id="pipeline-mobile-title">Weekly benchmark publication pipeline</title>
+        <desc id="pipeline-mobile-desc">Five ordered stages: check account eligibility, schedule up to ten runs, execute the fixed category workload, retain every success and failure, then publish p50 and p90 summaries with dated pages and raw JSON.</desc>
+        <rect class="d-paper" width="300" height="650" />
+        <line class="d-rule" x1="52" y1="60" x2="52" y2="580" stroke-width="8" />
+        {steps.map((step, index) => {
+          const cy = 64 + index * 126;
+          return <g data-step={index + 1}>
+            <circle class={step.focal ? "d-node-focal" : "d-node"} cx="52" cy={cy} r="28" stroke-width={step.focal ? "1.5" : "1"} />
+            <text class={`d-mono ${step.focal ? "d-accent" : "d-muted"}`} x="52" y={cy + 4} text-anchor="middle" font-size="13" font-weight="600">{String(index + 1).padStart(2, "0")}</text>
+            <text class={step.focal ? "d-accent" : "d-ink"} x="92" y={cy - 10} font-size="15" font-weight="600">{step.title}</text>
+            {step.note.map((line, lineIndex) => <text class="d-mono d-muted" x="92" y={cy + 15 + lineIndex * 18} font-size="13">{line}</text>)}
+          </g>;
+        })}
+      </svg>
+    </div>
+    <figcaption class="diagram-caption">Eligibility pauses are testing coverage decisions, not provider failures. Only successful samples enter timing summaries; failed samples remain visible in the batch.</figcaption>
+  </figure>
+</section>

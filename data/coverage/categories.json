@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "categories": [
+    {
+      "id": "sandboxes",
+      "title": "Sandboxes",
+      "short": "Sandboxes",
+      "blurb": "A safe place to run code.",
+      "state": "active",
+      "workload_scopes": [
+        "sandbox_execution"
+      ]
+    },
+    {
+      "id": "browser",
+      "title": "Browser infrastructure",
+      "short": "Browsers",
+      "blurb": "Give your agents the web.",
+      "state": "active",
+      "workload_scopes": [
+        "browser_automation"
+      ]
+    },
+    {
+      "id": "inbox",
+      "title": "Agent inboxes & email",
+      "short": "Inboxes & email",
+      "blurb": "An inbox of their own.",
+      "state": "active",
+      "workload_scopes": [
+        "inbox_workflow"
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "Memory",
+      "short": "Memory",
+      "blurb": "Store context and search vector databases.",
+      "state": "active",
+      "workload_scopes": [
+        "retrieval_update_delete"
+      ]
+    },
+    {
+      "id": "a2a_hosting_payments",
+      "title": "A2A, hosting & payments",
+      "short": "Agent services",
+      "blurb": "Connect, deploy, and transact.",
+      "state": "active",
+      "workload_scopes": [
+        "a2a",
+        "hosting",
+        "payments"
+      ]
+    },
+    {
+      "id": "agent-ops",
+      "title": "Agent ops",
+      "short": "Agent ops",
+      "blurb": "Coordinate tasks, approvals and agent teams.",
+      "state": "active",
+      "workload_scopes": [
+        "task_coordination",
+        "human_approvals"
+      ]
+    },
+    {
+      "id": "web-data",
+      "title": "Web search, crawling & extraction",
+      "short": "Web data",
+      "blurb": "Find web pages and extract their content.",
+      "state": "active",
+      "workload_scopes": [
+        "web_data"
+      ]
+    },
+    {
+      "id": "tools-mcp",
+      "title": "Tools & MCP integrations",
+      "short": "Tools & MCP",
+      "blurb": "Connect an agent to authenticated tools.",
+      "state": "active",
+      "workload_scopes": [
+        "tools_mcp"
+      ]
+    },
+    {
+      "id": "observability-evals",
+      "title": "Observability & evaluations",
+      "short": "Observability & evals",
+      "blurb": "Trace requests and evaluate agent responses.",
+      "state": "active",
+      "workload_scopes": [
+        "observability_evals"
+      ]
+    },
+    {
+      "id": "durable-workflows",
+      "title": "Durable workflows",
+      "short": "Durable workflows",
+      "blurb": "Run jobs that can wait, retry and resume.",
+      "state": "active",
+      "workload_scopes": [
+        "durable_workflows"
+      ]
+    },
+    {
+      "id": "llm-gateways",
+      "title": "LLM gateways",
+      "short": "LLM gateways",
+      "blurb": "Route model requests through one interface.",
+      "state": "active",
+      "workload_scopes": [
+        "llm_gateways"
+      ]
+    },
+    {
+      "id": "voice-agents",
+      "title": "Voice agents",
+      "short": "Voice agents",
+      "blurb": "Build agents that listen and speak.",
+      "state": "active",
+      "workload_scopes": [
+        "voice_agents"
+      ]
+    },
+    {
+      "id": "real-time-messaging",
+      "title": "Real-time messaging",
+      "short": "Real-time messaging",
+      "blurb": "Deliver progress updates, messages and shared state to connected clients.",
+      "state": "active",
+      "workload_scopes": [
+        "realtime_messaging"
+      ]
+    }
+  ],
+  "aliases": []
+}

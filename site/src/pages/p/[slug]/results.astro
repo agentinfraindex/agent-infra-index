@@ -1,0 +1,107 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BatchTiming from '../../../components/BatchTiming.astro';
+import BenchmarkErrors from '../../../components/BenchmarkErrors.astro';
+import EmbedBadge from '../../../components/EmbedBadge.astro';
+import EmbedBoard from '../../../components/EmbedBoard.astro';
+import Newsletter from '../../../components/Newsletter.astro';
+import CategoryResultsLinks from '../../../components/CategoryResultsLinks.astro';
+import { loadSnapshots } from '../../../lib/benchmark-snapshots.mjs';
+import { providerResultsPages, independence } from '../../../lib/provider-results.mjs';
+import { categoryResultsBoards } from '../../../lib/category-results.mjs';
+export function getStaticPaths() {
+  const snapshots = loadSnapshots(), boards = categoryResultsBoards(snapshots);
+  return providerResultsPages(snapshots).map(page => ({ params: { slug: page.slug }, props: { page, board: boards.find(board => board.kind === page.snapshot.result.kind) } }));
+}
+const { page, board } = Astro.props;
+const { snapshot, schedule } = page;
+const { provider, result, method, week } = snapshot;
+---
+<Base newsletterInPage title={`${provider.name} benchmark results & share kit | Agent Infra Index`}
+  description={`${provider.name}: ${page.completed} of ${page.recorded} samples completed, measured ${result.date.slice(0, 10)} UTC. Saved ${result.kind} timings, method, limits, raw data and a vendor share kit.`}
+  socialImage={page.preview}>
+  <div class="page-heading">
+    <a class="breadcrumb" href={`/p/${page.slug}/`}>← {provider.name} pricing &amp; documentation</a>
+    <p class="eyebrow">INDEPENDENT BENCHMARK · {result.kind} workflow</p>
+    <h1>{provider.name} results.</h1>
+    <p class="lead">The latest saved measurement, with its method and evidence. This link updates when a new public batch is saved.</p>
+    <p class="independence">{independence}</p>
+  </div>
+  <CategoryResultsLinks kind={result.kind} />
+  <section class="content-card" aria-labelledby="latest-batch">
+    <h2 id="latest-batch">Latest measured batch</h2>
+    <p class="schedule">Next re-test due <time datetime={schedule.next_due}>{schedule.next_due}</time> ({schedule.next_retest}). Due dates are review targets; a run still requires enrollment and verified allowance.</p>
+    <BatchTiming snapshot={snapshot} />
+    <BenchmarkErrors result={result} providerName={provider.name} />
+    <p>{method.limits}</p>
+    <p>Failed samples remain in the raw data and are excluded from timing percentiles. These measurements do not establish uptime, current pricing or account allowance.</p>
+    <p><a href={page.batchPath}>Permanent link to this batch</a> · <a href={`/benchmarks/weeks/${week}/`}>Full {week} results</a></p>
+  </section>
+  <section class="content-card" aria-labelledby="saved-method">
+    <h2 id="saved-method">Method v{method.version}</h2>
+    <ol>{method.steps.map(step => <li>{step}</li>)}</ol>
+    <p><a href="/benchmarks/#methodology">Full methodology</a>. Compare only matching workflows and methods; results are not a provider ranking.</p>
+  </section>
+  <section class="content-card share-kit" aria-labelledby="share-kit">
+    <p class="eyebrow">VENDOR SHARE KIT</p>
+    <h2 id="share-kit">Cite or share this result</h2>
+    <div class="share-grid">
+      <figure>
+        <a href={page.chartUrl} download><img src={page.chartUrl} width="1200" height="675" alt={page.card.alt} loading="lazy" /></a>
+        <figcaption>{method.limits} Reference-page errors are not provider reliability failures.</figcaption>
+      </figure>
+      <div>
+        <p class="citation" data-benchmark-citation>{page.citation}</p>
+        <div class="copy-action"><button type="button" data-copy-citation hidden>Copy citation</button><span role="status" aria-live="polite"></span></div>
+        <p>The citation points to the fixed batch. The <a href={page.path}>provider results link</a> and badge follow the latest published measurement.</p>
+        <ul>
+          <li><a href={page.chartUrl} download>Chart PNG · 1200 × 675</a></li>
+          <li><a href={page.jsonUrl} download>Raw JSON · this saved batch</a></li>
+          <li><a href={page.csvUrl} download>Summary CSV · latest batch</a></li>
+          <li><a href={`/data/benchmarks/weeks/${week}.csv`} download>Saved {week} CSV · all providers and batches</a></li>
+        </ul>
+        <p id="reuse-permission">Free to use with credit and a link to the <a href={`/benchmarks/weeks/${week}/`}>week page</a>. Keep measurement dates, sample counts and limits with the chart or data.</p>
+      </div>
+    </div>
+    <EmbedBadge slug={page.slug} badges={[page.badge]} />
+    {board && <EmbedBoard board={board} heading="Show the whole field" />}
+  </section>
+  <section class="content-card" aria-labelledby="saved-weeks">
+    <h2 id="saved-weeks">Every measured week</h2>
+    <p>Weeks without a saved public batch are omitted. Each week retains its original batches and dates; timings are not pooled across weeks.</p>
+    <ul>{page.weeks.map(savedWeek => <li><a href={`/benchmarks/weeks/${savedWeek}/`}>{savedWeek} · saved results</a></li>)}</ul>
+  </section>
+  <Newsletter heading="Follow new benchmark results" campaign="benchmarks" />
+</Base>
+<style>
+  .content-card { margin-bottom:24px; min-width:0; }
+  h2 { margin-bottom:16px; }
+  p, li, figcaption { line-height:1.65; }
+  .content-card > p { margin:16px 0; }
+  .independence, .schedule, figcaption { font-size:14px; color:var(--muted); }
+  .independence { margin-top:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin:8px 0; }
+  .share-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:28px; }
+  .share-grid > div, figure { min-width:0; }
+  figure { margin:0; }
+  img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:8px; }
+  figcaption { margin-top:12px; }
+  a { overflow-wrap:anywhere; text-underline-offset:3px; }
+  .citation { padding:16px; background:var(--paper); border:1px solid var(--line); border-radius:8px; overflow-wrap:anywhere; user-select:all; }
+  .copy-action { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:12px 0; }
+  button { font:inherit; color:inherit; background:#fff; border:1px solid var(--line); border-radius:7px; padding:9px 12px; cursor:pointer; }
+  @media(max-width:760px) { .share-grid { grid-template-columns:minmax(0,1fr); } }
+</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-citation]').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const section = button.closest('.share-kit');
+      const citation = section?.querySelector('[data-benchmark-citation]')?.textContent ?? '';
+      const status = section?.querySelector('.copy-action [role="status"]');
+      try { await navigator.clipboard.writeText(citation); if (status) status.textContent = 'Citation copied.'; }
+      catch { if (status) status.textContent = 'Select and copy the citation text above.'; }
+    });
+  });
+</script>

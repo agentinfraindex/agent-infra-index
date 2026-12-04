@@ -1,0 +1,35 @@
+---
+const { sheet } = Astro.props;
+---
+<div class="table-scroll" role="region" aria-label={sheet.category + ' free access'}>
+  <table>
+    <caption>{sheet.category}</caption>
+    <thead><tr><th>Provider</th><th>Offer</th><th>Card required?</th><th>What’s included</th><th>Source and last check</th></tr></thead>
+    <tbody>{sheet.offers.map(row => <tr>
+      <th scope="row"><a href={`/p/${row.id}/pricing/`}>{row.name}</a></th>
+      <td data-label="Offer">{row.access}</td><td data-label="Card required?">{row.card_required}</td><td class="included">{row.included}</td>
+      <td class="source"><a href={row.source}>Official source</a><br/><time>{row.checked}</time><small>{row.review_state}</small></td>
+    </tr>)}</tbody>
+  </table>
+</div>
+<style>
+  .table-scroll { overflow-x: auto; margin: 1.25rem 0 2rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .94rem; line-height: 1.55; }
+  caption { text-align: left; font-size: 1.25rem; font-weight: 650; margin-bottom: .6rem; }
+  th, td { text-align: left; vertical-align: top; padding: .85rem; border-bottom: 1px solid var(--line); }
+  thead { background: var(--surface-warm); }
+  th { font-weight: 600; } time { white-space: nowrap; } small { display: block; color: var(--muted); }
+  a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 680px) {
+    table, caption, tbody, tr, td, th { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody tr { padding: 1rem 0; border-top: 1px solid var(--line); }
+    tbody th, tbody td { padding: 0; border: 0; }
+    tbody th { font-size: 1.1rem; margin-bottom: .45rem; }
+    td[data-label] { display: grid; grid-template-columns: 7rem 1fr; }
+    td[data-label]::before { content: attr(data-label); color: var(--muted); }
+    .included { margin: .55rem 0; }
+    .source { display: flex; flex-wrap: wrap; gap: .2rem .6rem; align-items: baseline; }
+    .source br { display: none; }
+  }
+</style>

@@ -1,0 +1,93 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { readCatalog } from '../../site/src/lib/catalog.mjs';
+import { loadSnapshots, makeSnapshot } from '../../site/src/lib/benchmark-snapshots.mjs';
+import { pricingPages, pricingGroups, pricingTitle, accessDefinitions } from '../../site/src/lib/pricing.mjs';
+import { alternativesPages } from '../../site/src/lib/alternatives.mjs';
+import { providerCard, pricingCard, socialPreview, cardSlug } from '../../site/src/lib/social-cards.mjs';
+import { providerClaims } from '../../site/src/lib/claims.mjs';
+
+const { providers, categories } = readCatalog(JSON.parse(fs.readFileSync(new URL('../../providers.json', import.meta.url))));
+// Frozen W46 fixture keeps historical expectations and synthetic W47 independent of later runs.
+const snapshots = loadSnapshots().filter(s => s.week <= '2026-W46');
+const pages = pricingPages(providers, snapshots);
+
+test('pricing covers every listed provider; category membership and alphabetical order ignore sponsorship', () => {
+  assert.equal(pages.length, providers.filter(p => !p.coverage.archived).length);
+  assert.equal(new Set(pages.map(p => p.url)).size, pages.length);
+  const groups = pricingGroups(providers, categories);
+  for (const group of groups) {
+    const expected = providers.filter(p => !p.coverage.archived && p.coverage.categories.includes(group.id))
+      .sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+    assert.deepEqual(group.providers.map(p => p.id), expected.map(p => p.id));
+  }
+  assert.deepEqual(pricingGroups([...providers].reverse().map(p => ({ ...p, sponsor: true })), categories).map(g => g.providers.map(p => p.id)), groups.map(g => g.providers.map(p => p.id)));
+  const multi = providers.map(p => p.id === 'sandbase' ? { ...p, coverage: { ...p.coverage, categories: ['sandboxes', 'browser'] } } : p);
+  assert.equal(pricingGroups(multi, categories).filter(g => g.providers.some(p => p.id === 'sandbase')).length, 2);
+  const archived = providers.map(p => p.id === 'e2b' ? { ...p, coverage: { ...p.coverage, archived: true } } : p);
+  assert.equal(pricingPages(archived, snapshots).length, pages.length - 1);
+  assert.ok(pricingGroups(archived, categories).every(g => g.providers.every(p => p.id !== 'e2b')));
+});
+
+test('claims retain exact saved values, dates, scopes and unresolved freshness; definitions are dated scope examples', () => {
+  for (const page of pages) {
+    assert.equal(page.provider.claims, providers.find(p => p.id === page.provider.id).claims);
+    assert.equal(page.url, `/p/${page.provider.id}/pricing/`);
+    assert.doesNotMatch(`${page.title} ${page.description} ${page.current.result}`, /\b(best|cheapest|fastest|winner|top|ranked)\b/i);
+  }
+  for (const definition of accessDefinitions(providers)) if (definition.example) {
+    const claim = providers.find(p => `/p/${p.id}/pricing/` === definition.example.url).claims.free_access;
+    assert.equal(definition.example.text, claim.scope.included);
+    assert.equal(definition.example.renewal, claim.scope.renewal ?? null);
+  }
+  const p = structuredClone(providers[0]);
+  p.claims.pricing.verified_at = '2026-11-09';
+  p.claims.free_access.verified_at = '2026-10-18';
+  assert.equal(pricingTitle(p), `${p.name} pricing and free tier`);
+  p.claims.free_access.verified_at = null;
+  assert.equal(pricingTitle(p), `${p.name} pricing and free tier`);
+  const historicalCloudbrowser = structuredClone(providers.find(p => p.id === 'cloudbrowser'));
+  historicalCloudbrowser.claims.pricing.verified_at = '2026-11-04';
+  historicalCloudbrowser.claims.pricing.review_after = '2026-11-11';
+  assert.equal(providerClaims(historicalCloudbrowser, { items: [] }, '2026-11-13').pricing.state, 'overdue');
+  const unresolved = providers.find(p => p.id === 'hyperbrowser');
+  assert.equal(providerClaims(unresolved, { items: [] }, '2026-11-13').free.state, 'unverified');
+});
+
+test('saved results match alternatives/cards; pauses/hold and existing comparisons stay separate', () => {
+  const alternatives = alternativesPages(providers, snapshots, categories);
+  for (const page of pages) {
+    const other = alternatives.find(p => p.provider.id === page.provider.id);
+    assert.deepEqual(page.current, other.current);
+    if (page.current.batch) assert.deepEqual(page.current.batch.data, providerCard(page.provider.id, snapshots).data);
+    for (const pair of page.comparisons) assert.ok(pair.batches.some(b => b.provider.id === page.provider.id));
+  }
+  assert.match(pages.find(p => p.provider.id === 'browserless').current.result, /10 of 10.*2026-W46.*3.49 s.*3.79 s/);
+  assert.match(pages.find(p => p.provider.id === 'e2b').current.status, /paused.*2026-W46/);
+  assert.equal(pages.find(p => p.provider.id === 'cloudbrowser').current.status, 'Testing held for review.');
+  assert.equal(pages.find(p => p.provider.id === 'sandbase').current.result, 'Listed, not yet benchmarked.');
+});
+
+test('new listings, changed claims and later measurements regenerate; unique previews carry no renewed verification', () => {
+  const provider = structuredClone(providers.find(p => p.id === 'browserless'));
+  provider.id = 'new-browser'; provider.name = 'A new browser'; provider.claims.pricing.value = 'Saved synthetic plan';
+  const future = makeSnapshot('2026-W47', { kind: 'browser', provider: 'browserless', slug: 'browserless', name: 'Browserless', methodology_version: 2, date: '2026-11-16T06:00:00Z',
+    samples: [{ ok: true, total_ms: 100 }, { ok: false, total_ms: 99999, error_kind: 'reference' }] });
+  const next = pricingPages([...providers, provider], [...snapshots, future], { coverageForWeek: () => null });
+  assert.equal(next.length, pages.length + 1);
+  assert.equal(next.find(p => p.provider.id === provider.id).provider.claims.pricing.value, 'Saved synthetic plan');
+  assert.equal(pricingGroups([...providers, provider], categories).find(g => g.id === 'browser').providers[0].id, provider.id);
+  const batch = next.find(p => p.provider.id === 'browserless').current.batch;
+  assert.equal(batch.data.week, '2026-W47');
+  assert.equal(batch.data.median, 100); assert.equal(batch.data.referenceErrors, 1);
+  assert.equal(batch.data.successful, 1); assert.equal(batch.data.recorded, 2);
+  assert.equal(pricingPages([provider], [])[0].current.batch, null);
+  const previews = pages.map(p => socialPreview(p.url));
+  assert.equal(new Set(previews.map(p => p.url)).size, pages.length);
+  assert.equal(socialPreview('/pricing/').url, `https://agentinfraindex.com/images/social/${cardSlug(pricingCard())}.png`);
+  for (const page of pages) {
+    assert.equal(socialPreview(page.url).alt, pricingCard(page.provider).alt);
+    assert.doesNotMatch(pricingCard(page.provider).alt, /\b(best|cheapest|fastest|winner|ranked|verified)\b/i);
+  }
+});

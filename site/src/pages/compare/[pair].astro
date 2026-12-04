@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import JobLinks from '../../components/JobLinks.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import ClaimStatus from '../../components/ClaimStatus.astro';
+import { CATS, listed } from '../../lib/data';
+import { ACCESS, formatDay } from '../../lib/claims.mjs';
+import { seconds } from '../../lib/benchmarks.mjs';
+import { loadSnapshots } from '../../lib/benchmark-snapshots.mjs';
+import { comparisonSchema } from '../../lib/seo.mjs';
+import { comparisonPairs } from '../../lib/comparisons.mjs';
+
+export function getStaticPaths() {
+  return comparisonPairs(listed, loadSnapshots()).map(pair => ({ params: { pair: pair.slug }, props: { pair } }));
+}
+const { pair } = Astro.props;
+const { batches } = pair;
+const rows = [
+  ['Measured week', b => b.data.week],
+  ['Measured date (UTC)', b => b.data.date.slice(0, 10)],
+  ['Method version', b => `v${b.data.version}`],
+  ['Successful runs / recorded samples', b => `${b.data.successful}/${b.data.recorded}`],
+  ['Reference-page errors', b => String(b.data.referenceErrors)],
+  ['Successful samples with total timing', b => String(b.timingSamples)],
+  ['p50 total · successful runs', b => seconds(b.data.median)],
+  ['p95 total · successful runs', b => seconds(b.p95)],
+  ['p90 total · share-card metric', b => seconds(b.data.p90)],
+];
+---
+<Base newsletterInPage title={pair.title} description={pair.description} structuredData={comparisonSchema(pair)}>
+  <div class="page-heading">
+    <a class="breadcrumb" href={`/c/${pair.category}/`}>{CATS[pair.category].title}</a>
+    <p class="eyebrow">SAVED BENCHMARK COMPARISON</p>
+    <h1>{pair.name}</h1>
+    <p class="lead">{pair.summary}</p>
+    <JobLinks providers={batches.map(batch => batch.provider.id)} />
+  </div>
+  <section class="content-card comparison-results" aria-labelledby="results-heading">
+    <h2 id="results-heading">The measured workflow</h2>
+    <p>{batches[0].snapshot.method.steps.join(' ')}</p>
+    <p class="scroll-hint muted">On a narrow screen, scroll the table sideways to see both providers.</p>
+    <div class="table-scroll" role="region" aria-label="Side-by-side benchmark results" tabindex="0">
+      <table>
+        <caption>{batches[0].data.date.slice(0, 10) !== batches[1].data.date.slice(0, 10) ? 'Different test dates. Each column shows its own measurement date.' : 'Both providers were measured on the same UTC date.'}</caption>
+        <thead><tr><th scope="col">Measurement</th>{batches.map(b => <th scope="col"><a href={`/p/${b.provider.id}/`}>{b.provider.name}</a></th>)}</tr></thead>
+        <tbody>{rows.map(([label, value]) => <tr><th scope="row">{label}</th>{batches.map(b => <td>{value(b)}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    <p class="muted">p50 is the median; p95 uses the nearest rank (round 0.95 × timing sample count up). With ten or fewer timings, p95 is the largest successful-run total, not a reliable estimate of a population tail. The p90 row matches the share card; p50 and counts match the embed badge. “—” means no successful timing is available.</p>
+    <p class="muted">Reference-page errors remain in recorded sample counts but are excluded from timings and are not provider reliability failures. Other failed samples are also excluded from timings. Missing weeks are not zero-success results. No samples are pooled across weeks or revisions.</p>
+    {batches.map(b => <section class="batch-evidence">
+      <h3>{b.provider.name} · {b.data.week}</h3>
+      <p>{b.snapshot.method.limits}</p>
+      <p>{b.snapshot.provider.caveat}</p>
+      <p><a href={b.resultUrl}>Saved batch & raw evidence</a> · <a href={b.weekUrl}>{b.data.week} week page</a> · <a href={`/p/${b.provider.id}/#across-weeks`}>Provider history</a></p>
+    </section>)}
+    <p><a href="/benchmarks/#methodology">Full methodology & limits</a></p>
+  </section>
+  <section class="pricing-section" aria-labelledby="pricing-heading">
+    <h2 id="pricing-heading">Dated pricing & free access</h2>
+    <p>These source reviews are separate from the benchmark dates. Confirm current plans, eligibility and account allowances before running a workload.</p>
+    <div class="pricing-grid">{batches.map(({ provider: p }) => <article class="content-card">
+      <h3><a href={`/p/${p.id}/`}>{p.name}</a></h3>
+      {['pricing', 'free_access'].map(field => {
+        const claim = p.claims[field];
+        return <section class="pricing-claim">
+          <h4>{field === 'pricing' ? 'Starting plan' : 'Free access & caveats'}</h4>
+          <p>{field === 'pricing' ? claim.value ?? 'Not yet confirmed' : ACCESS[claim.value].label}</p>
+          <ClaimStatus claim={claim} context={p.freshness.contexts[field]} />
+          <p class="muted">{claim.verified_at ? `Last confirmed ${formatDay(claim.verified_at)}. Recheck due ${formatDay(claim.review_after)}.` : 'No confirmed verification date; eligibility remains unresolved.'}</p>
+          <p>{claim.evidence.note}</p>
+          <dl>{Object.entries(claim.scope).map(([key, value]) => <div><dt>{key.replaceAll('_', ' ')}</dt><dd>{String(value)}</dd></div>)}</dl>
+          {claim.review_note && <p>{claim.review_note}</p>}
+          <p><a href={claim.evidence.url} rel="nofollow">Vendor source</a></p>
+          {claim.evidence.sources?.filter(s => s.url !== claim.evidence.url).map(s => <p><a href={s.url} rel="nofollow">{s.label}</a></p>)}
+        </section>;
+      })}
+      <a href={`/p/${p.id}/`}>{p.name} details & setup guide</a>
+    </article>)}</div>
+  </section>
+  <Newsletter campaign={`compare_${pair.slug}`} />
+</Base>
+<style>
+  .comparison-results > p, .batch-evidence p { margin: 14px 0; line-height: 1.65; }
+  .table-scroll { overflow-x: auto; margin: 24px 0; }
+  .scroll-hint { display: none; }
+  table { width: 100%; border-collapse: collapse; min-width: 520px; text-align: left; font-size: 14px; }
+  caption { text-align: left; color: var(--muted); margin-bottom: 14px; }
+  th, td { padding: 14px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: var(--surface-warm); }
+  tbody th { font-weight: 500; width: 44%; }
+  .batch-evidence { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 24px; }
+  .pricing-section { margin: 36px 0; }
+  .pricing-section > p { margin: 14px 0 24px; color: var(--muted); }
+  .pricing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .pricing-claim { margin: 24px 0; }
+  .pricing-claim p { margin: 12px 0; line-height: 1.65; }
+  h4 { font-size: 16px; }
+  dt { font-size: 12px; text-transform: capitalize; color: var(--muted); margin-top: 14px; }
+  dd { margin: 4px 0 0; font-size: 14px; line-height: 1.65; }
+  a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 700px) { .scroll-hint { display: block; } .pricing-grid { grid-template-columns: 1fr; } th, td { padding: 12px 8px; } }
+</style>

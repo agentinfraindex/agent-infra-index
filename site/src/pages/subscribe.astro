@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import BeehiivForm from '../components/BeehiivForm.astro';
+import { loadSnapshots } from '../lib/benchmark-snapshots.mjs';
+import { latestNewsletterWeek } from '../lib/newsletter.mjs';
+const latest = latestNewsletterWeek(loadSnapshots());
+---
+<Base newsletterInPage title="Subscribe to Agent Infra Weekly | Free benchmark results" description="Get saved agent-infrastructure benchmark results with their limits, new provider listings and source-reviewed pricing changes. Free weekly email; unsubscribe anytime.">
+  <div class="page-heading">
+    <p class="eyebrow">AGENT INFRA WEEKLY</p>
+    <h1>A useful brief for choosing agent infrastructure.</h1>
+    <p class="lead">Each week: saved benchmark results with dates, sample sizes and limits, new provider listings, and source-reviewed pricing changes. Free, delivered on Tuesdays. Unsubscribe anytime.</p>
+    <p>Read the October 29 issue · <a href="https://agentinfraweekly.beehiiv.com/p/we-timed-8-agent-infrastructure-providers-here-s-the-first-baseline">We timed 8 agent infrastructure providers. Here’s the first baseline.</a></p>
+    <div class="subscribe-form"><BeehiivForm campaign="subscribe_page" /></div>
+  </div>
+  <section class="content-card" aria-label="Latest published benchmark week">
+    <p class="eyebrow">READ THE SAVED RESULTS</p>
+    {latest ? <>
+      <h2><a href={latest.url}>{latest.title}</a></h2>
+      <p>These are recorded measurements for this week’s tested workflow. Small samples do not establish a general provider ranking or uptime guarantee.</p>
+      <details><summary>Saved measurements and coverage limits</summary><p>{latest.summary}</p></details>
+      <p><a href={latest.url}>Read the latest published week →</a></p>
+    </> : <p>Browse the <a href="/benchmarks/">benchmark method and available results</a>.</p>}
+  </section>
+</Base>
+<style>
+  .page-heading, .content-card { max-width: 760px; }
+  .subscribe-form { margin-top: 26px; }
+  .content-card { margin-bottom: 48px; }
+  details { margin-top: 18px; }
+  summary { cursor: pointer; line-height: 1.6; }
+  details p { overflow-wrap: anywhere; }
+</style>

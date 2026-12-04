@@ -1,0 +1,77 @@
+---
+import ClaimStatus from './ClaimStatus.astro';
+import { agentInstructions } from '../lib/agent-instructions.mjs';
+const { provider } = Astro.props;
+const claim = provider.claims.agent_instructions;
+const context = provider.freshness.contexts.agent_instructions;
+const text = agentInstructions(provider, context);
+---
+<section id="agent-instructions" class="content-card agent-instructions" aria-labelledby="agent-instructions-heading" tabindex="-1" data-agent-guide data-provider-name={provider.name} data-provider-id={provider.id} data-claim={JSON.stringify({ ...claim, ...context })}>
+  <div class="agent-guide-heading">
+    <div>
+      <p class="eyebrow">READY FOR YOUR AGENT</p>
+      <h2 id="agent-instructions-heading">Agent instructions.</h2>
+    </div>
+    <button type="button" class="button button-secondary" data-copy-guide>Copy agent instructions</button>
+  </div>
+  <p>Official documentation and a focused path to your first working example.</p>
+  <ClaimStatus claim={claim} context={context} />
+  <details class="agent-guide-disclosure">
+    <summary>Read instructions</summary>
+    <pre data-guide-text tabindex="0">{text}</pre>
+    <ul class="agent-guide-sources">
+      {claim.evidence.sources.map(source => <li><a href={source.url} rel="nofollow">{source.label}</a></li>)}
+    </ul>
+  </details>
+  <noscript><p>Open the instructions to select and copy them. The copy button requires JavaScript.</p></noscript>
+  <p class="agent-copy-feedback" data-copy-feedback role="status" aria-live="polite"></p>
+</section>
+<script>
+  import { browserEvent } from '../lib/analytics-browser.mjs';
+  import { agentInstructions } from '../lib/agent-instructions.mjs';
+  document.querySelectorAll<HTMLElement>('[data-agent-guide]').forEach(section => {
+    const { pending, unavailable, ...claim } = JSON.parse(section.dataset.claim!);
+    const provider = { name: section.dataset.providerName, claims: { agent_instructions: claim } };
+    const text = section.querySelector<HTMLElement>('[data-guide-text]')!;
+    const button = section.querySelector<HTMLButtonElement>('[data-copy-guide]')!;
+    const feedback = section.querySelector<HTMLElement>('[data-copy-feedback]')!;
+    const refresh = () => { text.textContent = agentInstructions(provider, { pending, unavailable }); };
+    refresh();
+    document.addEventListener('claims:refreshed', refresh);
+    button.addEventListener('click', async () => {
+      refresh();
+      try {
+        if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(text.textContent!);
+        browserEvent('aii_instructions_copied', { provider: section.dataset.providerId });
+        feedback.textContent = 'Instructions copied. Paste them into your agent.';
+      } catch {
+        section.querySelector<HTMLDetailsElement>('details')!.open = true;
+        text.focus();
+        const selection = window.getSelection();
+        const range = document.createRange(); range.selectNodeContents(text);
+        selection?.removeAllRanges(); selection?.addRange(range);
+        feedback.textContent = 'Clipboard access is unavailable. The instructions are selected so you can copy them.';
+      }
+    });
+  });
+</script>
+<style>
+  .agent-instructions { margin-bottom: 45px; }
+  .agent-guide-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+  .agent-guide-heading h2 { margin-top: 8px; }
+  .agent-instructions > .claim-status { margin-top: 14px; }
+  .agent-guide-disclosure { border-top: 1px solid var(--line); margin-top: 23px; padding-top: 17px; }
+  .agent-guide-disclosure summary { cursor: pointer; font-size: 14px; font-weight: 550; min-height: 28px; }
+  .agent-guide-disclosure summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.8; padding: 22px; border-radius: 12px; background: #f6f7f8; color: var(--ink); margin-top: 17px; }
+  .agent-guide-sources { display: flex; flex-wrap: wrap; gap: 12px 24px; list-style: none; padding: 0; }
+  .agent-guide-sources a { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+  .agent-copy-feedback:empty { display: none; }
+  .agent-instructions .agent-copy-feedback { font-size: 13px; color: #426353; margin-top: 14px; }
+  @media (max-width: 600px) {
+    .agent-guide-heading { display: block; }
+    .agent-guide-heading button { width: 100%; justify-content: center; margin-top: 20px; padding-inline: 10px; }
+    pre { padding: 15px; font-size: 12px; }
+  }
+</style>

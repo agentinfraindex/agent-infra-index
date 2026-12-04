@@ -1,0 +1,381 @@
+[
+  {
+    "id": "managed-playwright",
+    "updated": "2026-11-30",
+    "title": "Run Playwright in a managed browser",
+    "description": "Choose a hosted Chromium session for an existing Playwright workflow.",
+    "kind": "browser",
+    "requirements": "A managed Chromium session that can be driven by Playwright and released after use.",
+    "disqualifiers": "If your workflow requires Firefox or WebKit, use a guide that verifies those engines. This shortlist covers Chromium.",
+    "limits": "This shortlist covers ordinary navigation and screenshots. Verify plan limits, region, persistent profiles and any special network requirements separately.",
+    "options": [
+      {
+        "id": "browserless",
+        "when": "Choose Browserless when you already have a Playwright script and want to connect directly over CDP.",
+        "source": "https://docs.browserless.io/baas/quick-start"
+      },
+      {
+        "id": "solari",
+        "when": "Choose Solari when you want its SDK to launch a browser and handle the Playwright connection and close lifecycle.",
+        "source": "https://docs.getsolari.com/sessions"
+      }
+    ]
+  },
+  {
+    "id": "short-python-sandbox",
+    "updated": "2026-11-29",
+    "title": "Run short Python tasks in a hosted sandbox",
+    "description": "Compare hosted sandboxes for short Python tasks and estimate resource charges before committing to a plan.",
+    "kind": "sandbox",
+    "requirements": "A hosted environment that runs Python and can be explicitly shut down when the task ends.",
+    "disqualifiers": "If you need a guaranteed price ceiling or must retain the filesystem between runs, confirm those requirements separately before choosing from this shortlist.",
+    "limits": "The saved workload installs a package, hashes bytes and reads and writes a file. It does not measure the cost or latency of your specific script. Check billing increments, resource sizes, idle time and teardown before estimating cost.",
+    "options": [
+      {
+        "id": "e2b",
+        "when": "Choose E2B when your application needs a Python code interpreter API for snippets.",
+        "source": "https://docs.e2b.dev/quickstart"
+      },
+      {
+        "id": "daytona",
+        "when": "Choose Daytona when your Python task also needs process and filesystem operations through a sandbox SDK.",
+        "source": "https://www.daytona.io/docs/en/"
+      },
+      {
+        "id": "modal",
+        "when": "Choose Modal when your Python application already uses Modal images or wants to define the sandbox environment with them.",
+        "source": "https://modal.com/docs/guide"
+      }
+    ],
+    "cost_example": {
+      "provider": "daytona",
+      "reviewed": "2026-11-14",
+      "review_after": "2026-11-21",
+      "vcpus": 1,
+      "memory_gib": 2,
+      "billed_seconds": 60,
+      "usd_per_vcpu_hour": 0.0504,
+      "usd_per_gib_hour": 0.0162,
+      "billing_source": "https://www.daytona.io/docs/en/billing/"
+    },
+    "additional_cost_examples": [
+      {
+        "provider": "e2b",
+        "reviewed": "2026-11-14",
+        "review_after": "2026-11-21",
+        "vcpus": 1,
+        "memory_gib": 2,
+        "billed_seconds": 60,
+        "usd_per_vcpu_hour": 0.0504,
+        "usd_per_gib_hour": 0.0162,
+        "billing_source": "https://e2b.dev/pricing",
+        "billing_note": "Uses the listed rates for 60 seconds of running time. This configuration is illustrative. Use your actual template size and check plan limits."
+      },
+      {
+        "provider": "modal",
+        "reviewed": "2026-11-14",
+        "review_after": "2026-11-21",
+        "vcpus": 1,
+        "memory_gib": 2,
+        "billed_seconds": 60,
+        "usd_per_vcpu_hour": 0.070956,
+        "usd_per_gib_hour": 0.024012,
+        "billing_source": "https://modal.com/pricing",
+        "billing_note": "Uses Modal’s sandbox rates and converts half a physical core to one vCPU equivalent. Billing uses the higher of requested and actual resources, so bursting or regional rates can raise the charge."
+      }
+    ]
+  },
+  {
+    "id": "persistent-agent-memory",
+    "updated": "2026-11-14",
+    "title": "Give an agent memory across conversations",
+    "description": "Choose between a separate memory API, a bank-backed memory service, and an agent runtime with built-in memory.",
+    "kind": "memory",
+    "requirements": "The application needs durable context that can be retrieved in a later conversation.",
+    "disqualifiers": "If you need verified storage-level erasure or isolation between separate customer projects, require evidence for those controls before using real data.",
+    "limits": "These options are based on official documentation. AIF has no live memory benchmark. Before using real data, test recall, corrections, wrong facts, deletion and isolation with synthetic records. Check pricing and model dependencies for the exact deployment you would use.",
+    "options": [
+      {
+        "id": "mem0",
+        "when": "Choose Mem0 Platform when you want to add a separate store-and-search API to an agent you already run.",
+        "source": "https://docs.mem0.ai/platform/quickstart",
+        "reviewed": "2026-11-14",
+        "review_after": "2026-11-28"
+      },
+      {
+        "id": "hindsight",
+        "when": "Choose Hindsight when you want an explicit memory bank with retain and recall operations. Check the model dependencies of the deployment you intend to use.",
+        "source": "https://hindsight.vectorize.io/developer/api/quickstart",
+        "reviewed": "2026-11-14",
+        "review_after": "2026-11-28"
+      },
+      {
+        "id": "letta",
+        "when": "Choose Letta when you want to adopt an agent runtime and use its built-in durable memory to carry context between conversations.",
+        "source": "https://docs.letta.com/agent-sdk/quickstart",
+        "reviewed": "2026-11-14",
+        "review_after": "2026-11-28"
+      }
+    ]
+  },
+  {
+    "id": "no-card-browser-prototype",
+    "updated": "2026-11-14",
+    "title": "Prototype browser automation without a card",
+    "description": "Choose a browser prototype from saved no-card offers, with recurring allowances separated from starting credits.",
+    "kind": "browser",
+    "evidence_requirements": [
+      "freeAccess",
+      "pricing"
+    ],
+    "requirements": "A short browser-automation prototype whose published signup offer does not require a payment card.",
+    "disqualifiers": "Do not choose these offers for unlimited free usage, paid-only stealth or proxy features, or a guaranteed remaining account balance. A standing free plan and a one-time credit are different offers.",
+    "limits": "Documented access terms below were reviewed November 9 or 13, 2026; no signup or payment flow was tested for this guide. Saved browser measurements cover ordinary navigation, extraction and screenshots, not every automation feature. Verify eligibility and stop within the actual account allowance.",
+    "options": [
+      {
+        "id": "browserless",
+        "when": "Choose Browserless when a two-minute session and 1,000 units/month fit your prototype and you want its documented no-card Free offer.",
+        "source": "https://docs.browserless.io/baas/quick-start"
+      },
+      {
+        "id": "solari",
+        "when": "Choose Solari when its no-card Free plan, $3 monthly credits and default browser lifecycle fit your prototype. The separate $30 work-email offer is not the monthly allowance.",
+        "source": "https://docs.getsolari.com/quickstart"
+      },
+      {
+        "id": "steel",
+        "when": "Choose Steel when one-time $30 Launch credits are sufficient for your no-card prototype; do not budget them as a recurring allowance.",
+        "source": "https://docs.steel.dev"
+      }
+    ]
+  },
+  {
+    "id": "interactive-sandbox-startup",
+    "updated": "2026-11-14",
+    "title": "Start sandboxes for interactive agents",
+    "description": "Choose a sandbox interface and inspect saved create and execution latency separately before testing your interactive workflow.",
+    "kind": "sandbox",
+    "evidence_requirements": [
+      "measurement",
+      "sandboxStages"
+    ],
+    "requirements": "An interactive agent needs a hosted sandbox that can be created, execute work and be explicitly destroyed.",
+    "disqualifiers": "If you require a startup SLA, a specific region or hardware size, a warm-session comparison, or model-response latency, these saved batches cannot establish a fit.",
+    "limits": "Measured evidence uses saved method-v2 batches; dates and completion counts are shown for each option. Create measures the harness create stage; exec includes package installation, hashing 50 MB and writing/reading 100 MB, not time to a first trivial command. Providers used different defaults and regions. This is not a cold-versus-warm experiment or a current availability guarantee; testing pauses are separate from historical measurements.",
+    "options": [
+      {
+        "id": "modal",
+        "when": "Choose Modal when its image-defined environment fits your agent and you want to examine sandbox creation separately from the execution workload.",
+        "source": "https://modal.com/docs/guide"
+      },
+      {
+        "id": "daytona",
+        "when": "Choose Daytona when your interactive agent needs process and filesystem SDK operations; inspect the saved create tail as well as its median.",
+        "source": "https://www.daytona.io/docs/en/"
+      },
+      {
+        "id": "e2b",
+        "when": "Choose E2B when a code-interpreter API fits your agent; compare its saved create and execution stages against your own interaction budget.",
+        "source": "https://docs.e2b.dev/quickstart"
+      }
+    ]
+  },
+  {
+    "id": "short-sandbox-compute-cost",
+    "updated": "2026-11-14",
+    "title": "Estimate the lowest sandbox compute cost for a short task",
+    "description": "Compare three sourced compute estimates for 60 billed seconds at 1 vCPU and 2 GiB RAM, with ties and exclusions explicit.",
+    "kind": "sandbox",
+    "compare_costs": true,
+    "requirements": "Estimate USD list-rate compute for one illustrative sandbox held for 60 billed seconds at 1 vCPU and 2 GiB RAM.",
+    "disqualifiers": "If your actual template cannot use these resources, billing lasts longer, or you need the lowest invoice after plan fees, credits, storage or taxes, this calculation cannot answer that question.",
+    "limits": "Calculated from saved rates reviewed November 14, 2026, not measured cost per benchmark run. E2B and Daytona use the same saved rates. Modal converts half a physical core to one vCPU equivalent and bills the higher of requested and actual resources; bursting or regional rates may increase charges. This compares only these three estimates, not every listed sandbox. No account balance, free access or current resource availability is implied. Recalculate for your actual resources and billed lifetime through teardown.",
+    "options": [
+      {
+        "id": "e2b",
+        "when": "Choose E2B when its code-interpreter API fits and the stated compute estimate matches your actual template and billed lifetime.",
+        "source": "https://docs.e2b.dev/quickstart"
+      },
+      {
+        "id": "daytona",
+        "when": "Choose Daytona when its process and filesystem SDK fits and the stated compute estimate matches your actual resources and billed lifetime.",
+        "source": "https://www.daytona.io/docs/en/"
+      },
+      {
+        "id": "modal",
+        "when": "Choose Modal as an alternative when its image-defined environment fits; compare the stated estimate and check bursting and region before budgeting.",
+        "source": "https://modal.com/docs/guide"
+      }
+    ],
+    "cost_example": {
+      "provider": "daytona",
+      "reviewed": "2026-11-14",
+      "review_after": "2026-11-21",
+      "vcpus": 1,
+      "memory_gib": 2,
+      "billed_seconds": 60,
+      "usd_per_vcpu_hour": 0.0504,
+      "usd_per_gib_hour": 0.0162,
+      "billing_source": "https://www.daytona.io/docs/en/billing/"
+    },
+    "additional_cost_examples": [
+      {
+        "provider": "e2b",
+        "reviewed": "2026-11-14",
+        "review_after": "2026-11-21",
+        "vcpus": 1,
+        "memory_gib": 2,
+        "billed_seconds": 60,
+        "usd_per_vcpu_hour": 0.0504,
+        "usd_per_gib_hour": 0.0162,
+        "billing_source": "https://e2b.dev/pricing",
+        "billing_note": "Uses the listed rates for 60 seconds of running time. This configuration is illustrative. Use your actual template size and check plan limits."
+      },
+      {
+        "provider": "modal",
+        "reviewed": "2026-11-14",
+        "review_after": "2026-11-21",
+        "vcpus": 1,
+        "memory_gib": 2,
+        "billed_seconds": 60,
+        "usd_per_vcpu_hour": 0.070956,
+        "usd_per_gib_hour": 0.024012,
+        "billing_source": "https://modal.com/pricing",
+        "billing_note": "Uses Modal’s sandbox rates and converts half a physical core to one vCPU equivalent. Billing uses the higher of requested and actual resources, so bursting or regional rates can raise the charge."
+      }
+    ]
+  },
+  {
+    "id": "agent-email-inbox",
+    "updated": "2026-11-18",
+    "title": "Give an agent its own email inbox",
+    "description": "Choose an agent mailbox or inbound email workflow from dated public documentation and plan claims.",
+    "kind": "inbox",
+    "evidence_requirements": [
+      "freeAccess",
+      "pricing"
+    ],
+    "requirements": "Claims-based guide: the agent needs its own email address, incoming-message events, message and attachment access, and a documented path to replies. We have no published inbox benchmark.",
+    "disqualifiers": "If you need a stored mailbox, distinguish Nylas Agent Accounts from inbound-to-webhook processing. Domain ownership, webhook protection, reply/thread handling and deletion must be verified for your setup. Cloudflare routing alone does not supply mailbox storage.",
+    "limits": "Setup and plan claims reviewed November 18, 2026; no live mail was sent. Nylas bills Agent Accounts with email, storage and bandwidth limits; Resend shares its sent/received transactional quota; Postmark bills sent/received volume and excludes inbound on paid Basic. Free allowances are documented terms, not observed balances. Read the linked pricing and copied provider instructions before setup. Use synthetic mail only between explicitly authorized controlled accounts, handle duplicate events idempotently, bound attachment retrieval/retries, and verify cleanup. Inbox speed and reliability have not been measured.",
+    "options": [
+      {
+        "id": "nylas",
+        "when": "Choose Nylas Agent Accounts when the agent needs a hosted mailbox and calendar identity rather than access to a human’s existing inbox.",
+        "source": "https://developer.nylas.com/docs/v3/getting-started/agent-accounts/"
+      },
+      {
+        "id": "resend-inbound",
+        "when": "Choose Resend when the agent can use a managed receiving subdomain or owned domain, with webhooks and API retrieval of content and attachments.",
+        "source": "https://www.resend.com/docs/dashboard/receiving/introduction"
+      },
+      {
+        "id": "postmark-inbound",
+        "when": "Choose Postmark when your application can process inbound email as webhook JSON instead of relying on a conventional mailbox.",
+        "source": "https://postmarkapp.com/developer/user-guide/inbound"
+      }
+    ]
+  },
+  {
+    "id": "agent-payments",
+    "updated": "2026-11-19",
+    "title": "Let an agent pay for API calls or services",
+    "description": "Choose between HTTP-native API payments, identity-and-payment tokens, and Stripe account integrations from dated official documentation.",
+    "kind": "payments",
+    "include_pricing": true,
+    "requirements": "Claims-based guide: the agent needs a documented way to pay for a participating API or service, or work with an existing Stripe payment integration. These are different workflows, not interchangeable payment rails. We have no published payments benchmark.",
+    "disqualifiers": "Start with what the seller accepts. x402 requires a compatible paid endpoint; Skyfire requires a participating seller and the right token; Stripe agent tooling provides account and integration access, not a universal wallet for arbitrary APIs. Payman API setup remains unverified and is excluded. Bitpont is listed for discovery and wallet-reviewed preparation, not as a payments processor or custodian.",
+    "limits": "Setup fit checked November 19, 2026 against public official pages; saved plan claims were reviewed November 18. No payment, wallet, account or live integration was tested. x402 protocol licensing, CDP facilitator transaction fees, seller resource prices and network/wallet costs are separate. Skyfire pricing and free eligibility remain unverified; a documented pre-funded signup wallet is not a confirmed grant amount or recurring allowance. Stripe software licensing does not waive processing or other service fees; legacy Agent Toolkit and MCP packages are deprecated without future security updates. Use current Stripe integration docs. Require an approved seller, exact amount/currency/network and spending limit before any signing or payment. Bound retries and reconcile an uncertain settlement before retrying. Payment completion, speed and reliability have not been measured.",
+    "options": [
+      {
+        "id": "coinbase-x402",
+        "when": "Choose Coinbase x402 when the API you want to buy supports HTTP 402 payments and you need a buyer-side integration for that protocol. Check network, wallet and facilitator requirements before signing.",
+        "source": "https://docs.x402.org/getting-started/quickstart-for-buyers",
+        "reviewed": "2026-11-19",
+        "review_after": "2026-12-02"
+      },
+      {
+        "id": "skyfire",
+        "when": "Choose Skyfire when a participating service accepts its identity or payment tokens. KYA proves identity only; PAY and KYA-PAY can authorize charges. Pricing and free eligibility still need verification.",
+        "source": "https://docs.skyfire.xyz/docs/introduction-to-skyfire",
+        "reviewed": "2026-11-19",
+        "review_after": "2026-12-02"
+      },
+      {
+        "id": "stripe-agent-toolkit",
+        "when": "Choose the current Stripe agent integration when you already need Stripe account tools or are building a service that accepts agent payments. Follow current MCP and agent docs, not the deprecated Agent Toolkit packages.",
+        "source": "https://docs.stripe.com/agents",
+        "reviewed": "2026-11-19",
+        "review_after": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "managed-agent-runtime",
+    "updated": "2026-11-21",
+    "title": "Host a managed agent runtime",
+    "description": "Choose between AWS AgentCore, Google’s managed agent runtime and Letta Cloud based on your application and state-management needs.",
+    "kind": "runtime",
+    "include_pricing": true,
+    "requirements": "Claims-based guide: deploy an agent to a managed runtime rather than operating the runtime infrastructure yourself. AWS and Google offer cloud deployment services; Letta Cloud provides its own stateful-agent runtime. We have no published runtime benchmark.",
+    "disqualifiers": "If you only need an isolated code-execution sandbox, start with the sandbox guides. Letta is a choice to adopt its stateful-agent runtime, not a drop-in host for every existing agent framework. Confirm supported framework, region, identity, data controls, model access and deletion for your actual application. A documented feature is not a tested security guarantee.",
+    "limits": "Runtime fit checked November 19, 2026 against public official pages. Each claim below has its own review date. Google’s current documentation uses Gemini Enterprise Agent Platform naming; the directory retains its Google Vertex AI Agent Engine identifier. Google offers eligible new users an express-mode trial for up to 90 days. Standard Google runtime pricing and an ongoing AWS Runtime allowance remain unknown. AWS Runtime version, CPU/memory billing and separate services matter. Letta Free has no included model usage; external models and server-side tools may add charges. No deployment, invocation, model call, account or live integration was tested. Review authorization, complete billing scope and cleanup of agents, sessions, memory, identities and dependencies before deploying. Runtime latency, reliability, isolation and cost per task have not been measured.",
+    "options": [
+      {
+        "id": "aws-bedrock-agentcore",
+        "when": "Choose AWS Bedrock AgentCore when you want a managed runtime for an agent on AWS with separately configurable memory, tool access and observability. Check IAM, runtime version, region and all resources created by the CLI.",
+        "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-cli.html",
+        "reviewed": "2026-11-19",
+        "review_after": "2026-12-02"
+      },
+      {
+        "id": "google-vertex-ai-agent-engine",
+        "when": "Choose Google Vertex AI Agent Engine when you want Google Cloud’s managed agent deployment and its session, memory and monitoring services. Follow the Gemini Enterprise Agent Platform docs. Eligible new users can try express mode for up to 90 days. Check pricing for a standard billed project.",
+        "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale",
+        "reviewed": "2026-11-19",
+        "review_after": "2026-12-02"
+      },
+      {
+        "id": "letta",
+        "when": "Choose Letta Cloud when you want to adopt Letta’s stateful agents and managed cloud backend through its Agent SDK. Distinguish the cloud backend from a local or self-managed App Server; model usage is separate.",
+        "source": "https://docs.letta.com/agent-sdk/quickstart",
+        "reviewed": "2026-11-19",
+        "review_after": "2026-11-24"
+      }
+    ]
+  },
+  {
+    "id": "browser-bot-detection",
+    "updated": "2026-11-30",
+    "title": "Run an agent’s browser on sites with bot detection",
+    "description": "Compare documented stealth, proxy and CAPTCHA options in Browser Use Cloud, Browserbase and Steel, with plan limits and separate charges.",
+    "kind": "browser-access",
+    "include_pricing": true,
+    "requirements": "Claims-based guide: choose documented browser-access options for an authorized agent workflow. Our browser benchmark disables proxies and CAPTCHA solving where possible, so it does not measure these features or success against bot detection.",
+    "disqualifiers": "No provider here is confirmed to get past a particular site’s detection or CAPTCHA. A Free browser plan does not establish access to every feature: Browserbase Verified needs Scale; Steel managed proxies and CAPTCHA solving on Launch require at least $10 of paid credits. If you need a guaranteed target-site result, a CAPTCHA success rate or a measured comparison, this evidence is insufficient.",
+    "limits": "Feature fit reviewed November 20, 2026 from official public documentation only. No live browser session, CAPTCHA test or target-site evaluation was run. The saved fixture/Hacker News/screenshot benchmark has a different workload and supplies no measurement for this guide. Browser Use documents built-in stealth, default residential proxies and automatic supported CAPTCHA handling; custom proxies need enterprise enablement. Browserbase documents CAPTCHA events, opt-in proxies with possible bandwidth overage, and separate Scale-only Verified access. Steel’s standard fingerprinting is distinct from its Enterprise-only Stealth Browser; managed proxy bandwidth and CAPTCHA solves have separate meters, and its Launch credit expires after 90 days. Introductory or private vendor testing credits are not recurring free usage. Check the current feature entitlement and full billing scope for your account, use only authorized sites/workflows, bound retries and waiting, and stop or hand off when access remains blocked. Documentation confirms offered settings, not their effectiveness.",
+    "options": [
+      {
+        "id": "browser-use-cloud",
+        "when": "Choose Browser Use Cloud when you want a managed CDP browser with built-in stealth and default residential proxy/CAPTCHA handling. Proxy traffic is separately metered; custom proxies require enterprise enablement, and the public $1 signup credit is one-time.",
+        "source": "https://docs.browser-use.com/cloud/browser/stealth.md",
+        "reviewed": "2026-11-20",
+        "review_after": "2026-11-27"
+      },
+      {
+        "id": "browserbase",
+        "when": "Choose Browserbase when you want standard-session CAPTCHA events and configurable proxy routing, with a separate Verified option on Scale. Its Free browser allowance is not a Verified or proxy allowance; confirm feature eligibility and bandwidth charges.",
+        "source": "https://docs.browserbase.com/platform/identity/overview.md",
+        "reviewed": "2026-11-20",
+        "review_after": "2026-11-27"
+      },
+      {
+        "id": "steel",
+        "when": "Choose Steel when you want separate controls for fingerprints, proxies and CAPTCHA solving. On Launch, managed proxies and CAPTCHA solving require at least $10 of paid credits plus usage charges; the distinct Stealth Browser requires Enterprise enablement.",
+        "source": "https://steel.dev/docs/stealth/get-past-bot-detection.md",
+        "reviewed": "2026-11-20",
+        "review_after": "2026-11-27"
+      }
+    ]
+  }
+]

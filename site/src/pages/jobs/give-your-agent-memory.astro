@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import { listed } from '../../lib/data';
+import { memoryGuideDataset } from '../../lib/memory-guide.mjs';
+import { jobArticleSchema } from '../../lib/seo.mjs';
+const guide = memoryGuideDataset(listed);
+const labels = { pricing: 'Pricing', free_access: 'Free access', agent_instructions: 'Setup' };
+---
+<Base title={`${guide.title} | Agent Infra Index`} description={guide.description} structuredData={jobArticleSchema(guide)}>
+  <div class="page-heading">
+    <a class="breadcrumb" href="/jobs/">← All tasks</a>
+    <p class="eyebrow">MEMORY · CLAIMS ONLY</p>
+    <h1>{guide.title}</h1>
+    <p class="lead">{guide.description}</p>
+    <p>Start with a memory service if you want a store-and-recall interface for an existing agent. Choose a stateful runtime if you also want it to manage the agent. A vector store supplies retrieval; your application still decides what to save, update and forget.</p>
+    <p class="muted">Guide updated <time datetime={guide.updated}>{guide.updated} UTC</time>. Provider review dates below are independent. A new guide does not renew old claims.</p>
+  </div>
+  <section class="content-card memory-intro" aria-labelledby="run-it">
+    <h2 id="run-it">What does it take to run?</h2>
+    <p><strong>Hosted:</strong> connect an authorized account or key, check the plan’s write/search/storage limits, and determine whether model calls are included or billed to your own key.</p>
+    <p><strong>Self-hosted:</strong> plan for model inference, embedding and optional reranking resources, persistent storage, hosting and cleanup. An open-source license is not an operating allowance. An in-memory quickstart does not establish persistence across restarts.</p>
+    <p><strong>Hindsight example:</strong> its self-hosted quickstart requires a structured-output-capable LLM, plus storage and embedding/reranking resources. Cloud includes its model stack and bills operations and retained storage. The MIT code is not free operation. <a href="/p/hindsight/#agent-instructions">See the dated Hindsight setup review</a>.</p>
+    <p>{guide.limits}</p>
+    <p><a href="/guides/shared-agent-memory/">Sharing memory between agents: scopes, permissions and plan limits</a></p>
+    <p><a href="/free-tier/">Free-tier limits across the index</a> · <a href="/c/memory/">Memory directory</a> · <a href={guide.source_url}>This guide’s saved inputs as JSON</a></p>
+  </section>
+  <section aria-labelledby="memory-options" class="memory-options">
+    <h2 id="memory-options">Listed options and their dependencies</h2>
+    <p>Alphabetical, with the scope of each product kept separate. “Recheck due” and “Update to review” mean the saved terms below need verification; they are shown for context, not as current offers.</p>
+    {guide.rows.map(row => <article class="content-card memory-option" id={row.id}>
+      <h3><a href={row.url}>{row.name}</a></h3>
+      <p class="deployment">{row.deployment}</p>
+      <p>{row.requirements}</p>
+      <div class="saved-access">
+        <h4>Saved free-access terms</h4>
+        <p>{Object.values(row.claims.free_access.scope).join(' ')}</p>
+        <p class="review-state">{row.claims.free_access.label} · checked {row.claims.free_access.verified_at ?? 'unknown'} · review by {row.claims.free_access.review_after ?? 'unknown'} UTC</p>
+      </div>
+      <details>
+        <summary>Pricing, source links and independent review dates</summary>
+        {Object.entries(row.claims).map(([field, claim]) => <div class="claim-source">
+          <h4>{labels[field]} · {claim.label}</h4>
+          {field === 'pricing' && <><p>{claim.value}</p><p>{Object.values(claim.scope).join(' ')}</p></>}
+          <p>Checked {claim.verified_at ?? 'unknown'} · review by {claim.review_after ?? 'unknown'} UTC</p>
+          <p><a href={claim.source_url}>Official {labels[field].toLowerCase()} source</a>{claim.sources.filter(s => s.url !== claim.source_url).map(s => <> · <a href={s.url}>{s.label}</a></>)}</p>
+        </div>)}
+      </details>
+      <p><a href={`${row.url}#agent-instructions`}>Agent setup instructions</a> · <a href={`${row.url}pricing/`}>Provider pricing and limits</a></p>
+    </article>)}
+  </section>
+  <section class="content-card memory-intro">
+    <h2>Before storing real conversations</h2>
+    <p>Define which facts the agent may retain, isolate users or tenants, and use a small synthetic dataset to check recall, corrections, false memories and deletion. Bound model calls and storage before execution. These are checks to perform with authorization, not tests this guide has run.</p>
+    <p>{guide.limits}</p>
+    <p><a href="/jobs/persistent-agent-memory/">Existing memory API and runtime fit guide</a> · <a href="/free-tier/memory/">Memory free-tier sheet</a></p>
+  </section>
+</Base>
+<style>
+  .page-heading > p { max-width: 850px; }
+  .memory-intro, .memory-options, .memory-option { display: grid; gap: 14px; }
+  .memory-options { margin: 32px 0; }
+  .memory-option { scroll-margin-top: 24px; overflow-wrap: anywhere; }
+  .memory-option h3 { font-size: 23px; }
+  .memory-option h3 a, .memory-option a, .memory-intro a { text-decoration: underline; text-underline-offset: 3px; }
+  .memory-option h4 { font-size: 15px; }
+  p { line-height: 1.65; }
+  .deployment { color: var(--muted); font-size: 14px; }
+  .saved-access { border-left: 3px solid #4e726b; padding-left: 16px; display: grid; gap: 8px; }
+  .review-state { font-size: 13px; font-weight: 600; }
+  summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-weight: 600; }
+  .claim-source { display: grid; gap: 7px; margin: 16px 0; }
+</style>

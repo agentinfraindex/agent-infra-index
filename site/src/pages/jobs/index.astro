@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { jobs } from '../../lib/decision-data.mjs';
+import { jobListSchema } from '../../lib/seo.mjs';
+import { memoryGuide } from '../../lib/memory-guide.mjs';
+const guides = [...jobs, memoryGuide];
+---
+<Base title="Choose infrastructure by task | Agent Infra Index"
+  description="Find a browser, sandbox, memory service, inbox, payment integration or managed agent runtime using dated evidence and saved benchmarks."
+  structuredData={jobListSchema(guides)}>
+  <div class="page-heading">
+    <h1>Find infrastructure for your task</h1>
+    <p><a href="/find/">Search for a solution</a></p>
+    <p><a href="/discover/">See new releases</a></p>
+    <p class="lead">Start with what you need to do. Each guide explains when a provider fits and links to the evidence.</p>
+    <p><a href="/sandboxes/picker/">Choosing a code-execution sandbox? Filter saved terms, stated capabilities and dated measurements.</a></p>
+  </div>
+  <div class="job-list">
+    {guides.map(job => <article class="content-card">
+      <h2><a href={`/jobs/${job.id}/`}>{job.title}</a></h2>
+      <p>{job.description}</p>
+    </article>)}
+  </div>
+</Base>
+<style>
+  .job-list { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  article p { margin-top: 12px; }
+  @media (max-width: 700px) { .job-list { grid-template-columns: 1fr; } }
+</style>

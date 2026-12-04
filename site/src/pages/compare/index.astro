@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import JobLinks from '../../components/JobLinks.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import CategoryResultsLinks from '../../components/CategoryResultsLinks.astro';
+import { CATS, listed } from '../../lib/data';
+import { loadSnapshots } from '../../lib/benchmark-snapshots.mjs';
+import { comparisonPairs } from '../../lib/comparisons.mjs';
+
+const pairs = comparisonPairs(listed, loadSnapshots());
+const groups = Object.entries(CATS).map(([category, info]) => ({
+  category, title: info.title, pairs: pairs.filter(pair => pair.category === category),
+})).filter(group => group.pairs.length > 0);
+---
+
+<Base newsletterInPage title="Compare AI agent sandboxes and browsers | Agent Infra Index" description="Choosing infrastructure for an AI agent? Browse same-workflow provider comparisons with saved benchmark weeks, dated pricing, free-access caveats and test limits.">
+  <div class="page-heading">
+    <p class="eyebrow">HEAD-TO-HEAD COMPARISONS</p>
+    <h1>Choose infrastructure<br />for your agent.</h1>
+    <p class="lead">Choosing where your agent runs code or browses the web? Compare measured providers within the same workflow, with saved benchmark results, dated pricing sources and free-access caveats.</p>
+  </div>
+  <p><a href="/jobs/">Start with a task and see which options fit</a></p>
+  <JobLinks />
+  <CategoryResultsLinks />
+  <p class="comparison-limits">Small samples, different default resources and regions, and unmeasured costs limit these comparisons. Each provider uses its latest saved published batch; weeks can differ. Timings include successful runs only, and reference-page errors are not provider reliability failures.</p>
+  {groups.map(group => <section class="comparison-group" aria-labelledby={`compare-${group.category}`}>
+    <div class="group-heading">
+      <h2 id={`compare-${group.category}`}>{group.title}</h2>
+      <a href={`/c/${group.category}/`}>Explore {group.title.toLowerCase()}</a>
+    </div>
+    <ul class="comparison-list">
+      {group.pairs.map(pair => <li data-comparison={pair.slug}>
+        <a class="pair-link" href={pair.url}>{pair.name}<span aria-hidden="true">→</span></a>
+        <p class="measured-weeks">Latest measured batches: {pair.batches.map((batch, index) => <>{index > 0 && '; '}{batch.provider.name} · {batch.data.week} ({batch.data.date.slice(0, 10)})</>)} {pair.batches[0].data.date.slice(0, 10) !== pair.batches[1].data.date.slice(0, 10) && 'Different test dates.'}</p>
+      </li>)}
+    </ul>
+  </section>)}
+  {pairs.length === 0 && <p>No saved same-workflow comparisons are available yet.</p>}
+  <p class="method-link"><a href="/benchmarks/">All benchmark results</a> · <a href="/benchmarks/#methodology">Methodology & limits</a></p>
+  <Newsletter campaign="compare" />
+</Base>
+
+<style>
+  .comparison-limits { max-width: 850px; color: var(--muted); line-height: 1.7; margin-bottom: 36px; }
+  .comparison-group { margin: 36px 0; }
+  .group-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 14px; }
+  h2 { font-size: 26px; letter-spacing: -.5px; }
+  a { text-decoration: underline; text-underline-offset: 3px; }
+  .group-heading > a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+  .comparison-list { list-style: none; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+  li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 8px 32px; padding: 16px 24px; }
+  li + li { border-top: 1px solid var(--line); }
+  .pair-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; font-weight: 500; }
+  .measured-weeks { color: var(--muted); font-size: 13px; line-height: 1.7; }
+  .method-link { margin: 28px 0; line-height: 1.7; }
+  @media (max-width: 700px) {
+    li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 14px 18px; }
+  }
+</style>

@@ -1,0 +1,109 @@
+---
+import SolutionSearch from '../components/SolutionSearch.astro';
+import { providerCount } from "../lib/counts.mjs";
+import Downloads from "../components/Downloads.astro";
+import Base from "../layouts/Base.astro";
+import "../styles/home.css";
+import "../styles/diagrams.css";
+import Icon from "../components/Icon.astro";
+import InfrastructureMap from "../components/InfrastructureMap.astro";
+import ProviderDirectory from "../components/ProviderDirectory.astro";
+import Newsletter from "../components/Newsletter.astro";
+import LatestMeasuredField from "../components/LatestMeasuredField.astro";
+import McpEntry from "../components/McpEntry.astro";
+import ReviewedNotes from "../components/ReviewedNotes.astro";
+import { ACTIVE_CATS as CATS, listed as all } from "../lib/data";
+import changes from "../data/changes.json";
+import { reviewedChanges } from "../lib/reviewed-changes.mjs";
+import { loadBenchmarks } from "../lib/benchmarks.mjs";
+import { loadSnapshots } from "../lib/benchmark-snapshots.mjs";
+import { categoryResultsBoards } from "../lib/category-results.mjs";
+const boards = categoryResultsBoards(loadSnapshots());
+const latestBenchmarks = loadBenchmarks();
+const indexUpdates = reviewedChanges(changes).index;
+const measuredCount = latestBenchmarks?.coverage_measured ?? latestBenchmarks?.results.length ?? 0;
+const pausedCount = latestBenchmarks?.unmeasured?.length ?? 0;
+---
+
+<Base newsletterInPage>
+  <div class="home-page">
+    <section class="home-hero" aria-labelledby="home-heading">
+      <div class="home-intro">
+        <h1 id="home-heading">Find the tools<br /><span>for your agent.</span></h1>
+        <p class="home-description">Turn a task into a shortlist, with sources, tradeoffs and a path to get started.</p>
+        <SolutionSearch hero />
+        <div class="home-task-examples"><a href="/find/?q=run+Python+without+a+credit+card">Run Python</a><a href="/find/?q=Playwright+browser">Browse the web</a><a href="/find/?q=remember+customers+across+conversations">Remember context</a></div>
+        {boards.length ? <a class="home-free-tier" href="/free-tier/"><strong>Agent Infra Free-Tier Cheat Sheet</strong><span>Free allowances, card requirements and trial limits →</span></a> : <div id="newsletter" class="home-signup"><Newsletter freeTier variant="hero" /></div>}
+        <a href="/jobs/" class="home-explore">Find tools by task <Icon name="arrow" size={17} /></a>
+        <a href="#directory" class="home-explore">Explore all {providerCount(all.length)} <Icon name="arrow" size={17} /></a>
+      </div>
+
+    </section>
+    <p class="home-principle">Independent research. Source-linked pricing. Listings cannot be bought. <a href="/about/">How we work <Icon name="arrow" size={15} /></a></p>
+    <McpEntry />
+    {boards.length > 0 && <LatestMeasuredField boards={boards} />}
+    <section class="home-evidence" aria-labelledby="evidence-heading">
+      <div class="evidence-copy"><h2 id="evidence-heading">Published benchmarks</h2><p>See the workloads, dates, raw results, and limits of each comparison.</p></div>
+      {latestBenchmarks && <div class="evidence-coverage"><span>{latestBenchmarks.coverage_week ?? latestBenchmarks.week} coverage</span><strong>{measuredCount} measured <i>·</i> {pausedCount} not measured</strong><small>Measurement dates stay with each result.</small></div>}
+      <a href="/benchmarks/" class="evidence-link" aria-label="Explore benchmark results and methodology"><span>Explore results</span><Icon name="arrow" size={20} /></a>
+    </section>
+    <section class="home-discovery" aria-labelledby="discovery-heading">
+      <div class="evidence-copy"><h2 id="discovery-heading">What’s new</h2><p>Follow official releases and see what’s gaining attention. <a href="/discover/weeks/">Browse saved weeks</a>.</p></div>
+      <a href="/discover/" class="evidence-link"><span>Explore Discovery</span><Icon name="arrow" size={20} /></a>
+    </section>
+    <InfrastructureMap categories={CATS} providers={all} />
+    <section class="categories-section" aria-labelledby="category-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="category-heading">Browse by task</h2>
+        </div>
+        <p>Choose a building block.</p>
+      </div>
+      <div class="category-grid">
+        {Object.entries(CATS).map(([key, cat]) => (
+          <a class={`category-card category-${key}`} href={`/c/${key}/`}>
+            <div class="category-card-top">
+              <span class="category-icon">
+                <Icon name={key} size={25} />
+              </span>
+              <Icon name="arrow" size={17} />
+            </div>
+            <h3>{cat.short}</h3>
+            <p>{cat.blurb}</p>
+            <span class="category-count">
+              {providerCount(all.filter((p) => p.coverage.categories.includes(key)).length)}
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+    <section
+      id="directory"
+      class="directory-section"
+      aria-labelledby="directory-heading"
+    >
+      <div class="section-heading">
+        <div>
+          <h2 id="directory-heading">Compare providers</h2>
+        </div>
+        <a class="text-link" href="/submit/">
+          Suggest a provider <Icon name="plus" size={16} />
+        </a>
+      </div>
+      <ProviderDirectory compact />
+    </section>
+    <ReviewedNotes />
+    <Downloads />
+    <section class="home-updates" aria-labelledby="updates-heading">
+      <div class="section-heading"><h2 id="updates-heading">Index updates</h2><a class="text-link" href="/changes/">View changelog <Icon name="arrow" size={16} /></a></div>
+      <ol>
+        {indexUpdates.slice(0, 2).map((change) => (
+          <li>
+            <time datetime={change.date}>{new Date(change.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}</time>
+            <div><h3><a href={change.url}>{change.title}</a></h3><p>{change.change}</p></div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</Base>

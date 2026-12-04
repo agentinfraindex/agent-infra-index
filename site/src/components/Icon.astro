@@ -1,0 +1,43 @@
+---
+const { name = "arrow", size = 20, ...attrs } = Astro.props;
+const paths: Record<string, string> = {
+  arrow: "M5 12h14m-6-6 6 6-6 6",
+  external: "M14 5h5v5m0-5-9 9M10 5H5v14h14v-5",
+  search: "m21 21-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0",
+  sandboxes: "m12 3 9 5-9 5-9-5 9-5ZM3 8v9l9 5 9-5V8M12 13v9",
+  browser: "M3 8h18M7 5h.01M10 5h.01M3 3h18v18H3V3Zm5 10 3 3-3 3m6 0h3",
+  inbox: "M3 5h18v14H3V5Zm0 0 9 8 9-8",
+  memory:
+    "M8 3H6a2 2 0 0 0-2 2v4m4 12H6a2 2 0 0 1-2-2v-4M16 3h2a2 2 0 0 1 2 2v4m-4 12h2a2 2 0 0 0 2-2v-4M8 8h8v8H8V8ZM1 12h5m12 0h5M12 1v5m0 12v5",
+  a2a_hosting_payments:
+    "M9 5h6M5 9v6m4 4h6m4-4V9M2 2h6v6H2V2Zm14 0h6v6h-6V2ZM2 16h6v6H2v-6Zm14 0h6v6h-6v-6Z",
+  "web-data": "M3 5h18v14H3zM3 9h18m-14 5h6",
+  "tools-mcp": "M5 3v6m6-6v6M3 9h10v3a5 5 0 0 1-10 0V9Zm5 8v4h9v-5",
+  "observability-evals": "M2 12h4l3-7 5 14 3-7h5",
+  "durable-workflows": "M3 4h6v6H3zM15 14h6v6h-6zM6 10v7h9",
+  "llm-gateways": "M3 12h7l7-7m-7 7 7 7m-3-14h4v4m-4 10h4v-4",
+  "real-time-messaging": "M3 4h18v12H9l-6 5V4Zm4 5h10",
+  "voice-agents": "M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4",
+  check: "m5 12 4 4L19 6",
+  "agent-ops": "M3 3h18v18H3V3Zm6 0v18m6-18v18M5 7h2m4 4h2m4-4h2m-2 8h2",
+  shield: "M12 3 3 7v5c0 5 9 9 9 9s9-4 9-9V7l-9-4Zm-4 9 3 3 5-6",
+  chart: "M4 3v18h17M8 16v-5m5 5V7m5 9V4",
+  clock: "M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0",
+  plus: "M12 5v14M5 12h14",
+};
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  {...attrs}
+>
+  <path d={paths[name] || paths.arrow} />
+</svg>

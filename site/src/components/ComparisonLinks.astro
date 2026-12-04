@@ -1,0 +1,19 @@
+---
+import { listed } from '../lib/data';
+import { loadSnapshots } from '../lib/benchmark-snapshots.mjs';
+import { comparisonPairs } from '../lib/comparisons.mjs';
+const { provider, category } = Astro.props;
+const pairs = comparisonPairs(listed, loadSnapshots()).filter(pair => provider ? pair.batches.some(b => b.provider.id === provider.id) : pair.category === category);
+---
+{pairs.length > 0 && <section class="comparison-links" aria-label={provider ? `Compare ${provider.name}` : 'Provider comparisons'}>
+  <h2>{provider ? `Compare ${provider.name}` : 'Head-to-head comparisons'}</h2>
+  <p>Dated measurements within the same workflow, with pricing sources and limits. <a href="/compare/">Browse all comparisons</a>.</p>
+  <ul>{pairs.map(pair => <li><a href={pair.url}>{provider ? `Compare with ${pair.batches.find(b => b.provider.id !== provider.id).provider.name}` : pair.name}</a></li>)}</ul>
+</section>}
+<style>
+  .comparison-links { margin: 32px 0; }
+  h2 { font-size: 22px; letter-spacing: -.4px; }
+  p { color: var(--muted); margin: 10px 0; }
+  ul { display: flex; flex-wrap: wrap; gap: 8px 24px; list-style: none; padding: 0; }
+  a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+</style>

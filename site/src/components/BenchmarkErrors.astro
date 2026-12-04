@@ -1,0 +1,9 @@
+---
+import { referenceFailureNote } from '../lib/benchmarks.mjs';
+const { result, providerName } = Astro.props;
+const referenceNote = referenceFailureNote(result, providerName);
+const labels = { harness: 'Harness error', auth: 'Authentication', quota: 'Quota or concurrency limit', vendor_5xx: 'Provider server error', timeout: 'Timeout', reference: 'Reference page error', validation: 'Extraction validation', other: 'Unclassified' };
+const errors = result.samples.filter(sample => !sample.ok);
+---
+{referenceNote && <p class="reference-error-note"><strong>Reference page errors.</strong>{' '}{referenceNote}</p>}
+{errors.length > 0 && <details><summary>Inspect recorded errors</summary><ul>{errors.map(sample => <li>{labels[sample.error_kind ?? 'other']}: {sample.error ?? 'Sample did not complete.'}{sample.cleanup_error && ` Cleanup: ${sample.cleanup_error}`}</li>)}</ul></details>}

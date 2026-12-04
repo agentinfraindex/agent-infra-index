@@ -1,0 +1,20 @@
+---
+import BeehiivForm from './BeehiivForm.astro';
+const { linkOnly = false } = Astro.props;
+---
+<aside class="footer-signup" aria-label="Newsletter signup">
+  <div>
+    <h2>Weekly agent-infra benchmark results, free</h2>
+    <p>Saved results with limits, new listings and pricing changes. <a href="/subscribe/">Read about the weekly brief</a>.</p>
+  </div>
+  {linkOnly ? <a class="footer-signup-link signup-fallback" data-signup-campaign="footer" href="https://agentinfraweekly.beehiiv.com/subscribe?utm_source=site&utm_medium=footer&utm_campaign=footer">Subscribe on Beehiiv <span aria-hidden="true">↗</span></a> : <BeehiivForm campaign="footer" source="site" medium="footer" />}
+</aside>
+<style>
+  .footer-signup { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 28px 0; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+  h2 { font-size: 19px; line-height: 1.4; color: var(--navy); margin: 0; }
+  p { max-width: 520px; font-size: 14px; line-height: 1.6; color: var(--muted); margin-top: 7px; }
+  p a { text-decoration: underline; text-underline-offset: 3px; }
+  .footer-signup-link, .footer-signup :global(.placement-fallback) { display: inline-block; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; line-height: 1.5; margin-top: 5px; }
+  .footer-signup-link { flex-shrink: 0; }
+  @media (max-width: 760px) { .footer-signup { flex-direction: column; align-items: flex-start; gap: 12px; } }
+</style>

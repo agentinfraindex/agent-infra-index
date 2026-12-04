@@ -1,0 +1,16 @@
+---
+import McpConfig from './McpConfig.astro';
+import { cursorConfig } from '../lib/mcp-discovery.mjs';
+---
+<section class="mcp-entry" aria-labelledby="mcp-entry-heading">
+  <div><p class="eyebrow">READ-ONLY MCP</p><h2 id="mcp-entry-heading">Use it from your agent</h2><p>Look up providers, free tiers and saved benchmark results with their sources, dates and limits. No account or API key.</p><a href="/mcp/">Connect your agent →</a></div>
+  <McpConfig id="entry-cursor-config" title="Cursor" value={cursorConfig} compact />
+</section>
+<style>
+  .mcp-entry { display:grid; grid-template-columns:minmax(0, 1fr) minmax(220px, .65fr); gap:24px; align-items:center; padding:28px; margin:24px 0; border:1px solid var(--line); border-radius:16px; background:#faf9f6; }
+  h2 { font-size:26px; line-height:1.2; letter-spacing:-.02em; }
+  p { margin:12px 0; line-height:1.65; }
+  .eyebrow { margin:0 0 10px; }
+  a { text-decoration:underline; text-underline-offset:3px; font-weight:600; }
+  @media (max-width:700px) { .mcp-entry { grid-template-columns:minmax(0, 1fr); padding:20px; gap:6px; } h2 { font-size:24px; } }
+</style>

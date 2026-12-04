@@ -1,0 +1,61 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            site/package-lock.json
+            harness/package-lock.json
+      - run: npm ci
+        working-directory: site
+      - run: npm run build
+        working-directory: site
+      - run: scripts/check-public.sh
+      - run: npm ci
+        working-directory: harness
+      - name: Offline tests
+        run: |
+          node --test harness/tests/*.test.mjs scripts/tests/*.test.mjs
+          python3 -m unittest discover -s harness/tests -p 'test_*.py'
+          node harness/memory/replay.mjs
+          node harness/inbox/replay.mjs
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # The CLI needs no action license or account secrets, including for organizations.
+      - name: Install Gitleaks CLI
+        env:
+          GITLEAKS_VERSION: '8.30.1'
+        run: |
+          set -euo pipefail
+          mkdir -p .scan-tools
+          cd .scan-tools
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl --fail --silent --show-error --location "$base/$archive" --output "$archive"
+          curl --fail --silent --show-error --location "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt" --output checksums.txt
+          grep "  $archive$" checksums.txt | sha256sum --check --strict -
+          tar -xzf "$archive" gitleaks
+          echo "$PWD" >> "$GITHUB_PATH"
+      - name: Scan complete history and release tree
+        run: |
+          set -euo pipefail
+          gitleaks git --redact
+          rm -f .scan-tools/*.tar.gz .scan-tools/checksums.txt
+          gitleaks dir --redact

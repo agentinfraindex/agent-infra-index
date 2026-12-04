@@ -1,0 +1,28 @@
+---
+import ClaimStatus from './ClaimStatus.astro';
+import { ACCESS, formatDay } from '../lib/claims.mjs';
+const { provider, field } = Astro.props;
+const claim = provider.claims[field];
+---
+<section class="content-card pricing-claim" data-pricing-claim={field}>
+  <h2>{field === 'pricing' ? 'Saved pricing' : 'Saved free access'}</h2>
+  <p class="claim-value" data-saved-value>{field === 'free_access' ? ACCESS[claim.value].label : claim.value ?? 'Not yet confirmed'}</p>
+  {field === 'free_access' && <p class="muted">Saved access type: <code>{claim.value}</code></p>}
+  <ClaimStatus claim={claim} context={provider.freshness.contexts[field]} />
+  <p class="dates">{claim.verified_at ? <>Verified <time datetime={claim.verified_at}>{formatDay(claim.verified_at)}</time>. Recheck due <time datetime={claim.review_after}>{formatDay(claim.review_after)}</time>.</> : 'No confirmed verification date; this claim remains unresolved.'}</p>
+  <p class="muted">Saved status: <code>{claim.status}</code>. Dates and recheck deadlines use UTC.</p>
+  <p>{claim.evidence.note}</p>
+  {claim.review_note && <p>{claim.review_note}</p>}
+  {Object.keys(claim.scope).length > 0 && <dl>{Object.entries(claim.scope).map(([key, value]) => <div><dt>{key.replaceAll('_', ' ')}</dt><dd>{String(value)}</dd></div>)}</dl>}
+  {claim.origin === 'legacy_snapshot' && <p class="muted">Carried forward from our dated directory snapshot; not a new vendor check.</p>}
+  <p><a href={claim.evidence.url} rel="nofollow">Vendor evidence</a> · <a href={provider.pricing_url} rel="nofollow">Vendor pricing page</a></p>
+  {claim.evidence.sources?.filter(s => s.url !== claim.evidence.url).map(s => <p><a href={s.url} rel="nofollow">{s.label}</a></p>)}
+</section>
+<style>
+  .pricing-claim { min-width: 0; overflow-wrap: anywhere; }
+  p { margin: 14px 0; line-height: 1.7; }
+  .claim-value { font-size: 22px; font-weight: 550; }
+  dt { color: var(--muted); text-transform: capitalize; margin-top: 18px; font-size: 14px; }
+  dd { margin: 5px 0 0; line-height: 1.7; }
+  a { text-decoration: underline; text-underline-offset: 3px; }
+</style>

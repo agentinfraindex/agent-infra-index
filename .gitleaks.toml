@@ -1,0 +1,20 @@
+title = "Agent Infra Index public release"
+
+[extend]
+useDefault = true
+
+# Historical source identifiers are content labels, never credentials.
+# These private datasets are excluded from this release; both conditions must match.
+[[allowlists]]
+description = "Research source identifier fields"
+condition = "AND"
+paths = ['''(^|/)data/research/[0-9]{4}-W[0-9]{2}/sources\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"source_key"\s*:\s*"[a-z0-9][a-z0-9:_./-]{1,200}"[,]?\s*$''']
+
+[[allowlists]]
+description = "Triage content hash key fields"
+condition = "AND"
+paths = ['''(^|/)data/triage/latest\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"key"\s*:\s*"[a-f0-9]{64}"[,]?\s*$''']

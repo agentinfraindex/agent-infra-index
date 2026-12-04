@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import changes from '../data/changes.json';
+import { readDiscovery, reviewedDiscovery } from '../lib/discovery.mjs';
+const { collected_at, releases, attention, discussions, unavailable } = readDiscovery();
+const reviewed = reviewedDiscovery(changes);
+---
+<Base title="New releases and GitHub activity | Agent Infra Index"
+  description="Follow recent official infrastructure releases and observed GitHub star gains.">
+  <div class="page-heading">
+    <h1>Discover what’s new</h1>
+    <p class="lead">Official releases and observed GitHub activity for a small set of agent infrastructure projects.</p>
+    {collected_at && <p>Last collection attempt <time datetime={collected_at}>{collected_at.slice(0, 10)} UTC</time>.</p>}
+    <p><a href="/discover/weeks/">Browse saved weeks</a> · <a href="/feed.xml">Follow in your feed reader</a> · <a href="/jobs/">Find tools by task</a></p>
+  </div>
+  <section class="discovery-section">
+    <h2>New releases</h2>
+    <p>Stable releases and updates from official repositories and changelogs over the past 14 days.</p>
+    {releases.length ? <ul>{releases.map(item => <li id={item.id}>
+      <h3><a href={item.url}>{item.name} · {item.headline ?? item.tag}</a></h3>
+      <p><time datetime={item.published_at}>{item.published_at.slice(0, 10)} UTC</time> · {item.review?.audience ?? item.audience}</p>
+      {item.review ? <><p>{item.review.change}</p><p>{item.review.impact}</p></>
+        : <p>Recommendation impact has yet to be reviewed.</p>}
+    </li>)}</ul> : <p>No eligible releases in the latest collection.</p>}
+  </section>
+  {reviewed.length > 0 && <section class="discovery-section">
+    <h2>Reviewed provider changes</h2>
+    <ul>{reviewed.map(note => <li>
+      <h3><a href={note.url}>{note.provider} · {note.title}</a></h3>
+      <p>{note.change}</p>
+      <p>{note.date} UTC · {note.review.sources.map(source => <a href={source.url}>{source.label} </a>)}</p>
+    </li>)}</ul>
+  </section>}
+  <section class="discovery-section">
+    <h2>Gaining attention</h2>
+    <p>Net GitHub star gains between saved observations. Star counts measure attention and can miss activity elsewhere.</p>
+    {attention.length ? <ul>{attention.map(item => <li><a href={item.url}>{item.name}</a>
+      gained {item.gained} stars from {item.since} through {item.through} UTC.</li>)}</ul>
+      : <p>No positive change supported by two current observations.</p>}
+    <h3>On Hacker News</h3>
+    <p>Relevant matches from the first 20 stories in the Hacker News top list at collection time.</p>
+    {discussions.length ? <ul>{discussions.map(item => <li><a href={item.url}>{item.title}</a>
+      · {item.score} points at collection</li>)}</ul> : <p>No matching stories were observed.</p>}
+    {unavailable.length > 0 && <p>Unavailable in the last collection: {unavailable.join(', ')}. Earlier release observations may still appear above.</p>}
+  </section>
+</Base>
+<style>
+  .discovery-section { display: grid; gap: 12px; margin-top: 32px; max-width: 800px; }
+  ul { list-style: none; padding: 0; }
+  li { border-bottom: 1px solid var(--line, #ddd); padding: 14px 0; overflow-wrap: anywhere; }
+  li p { margin-top: 6px; }
+</style>

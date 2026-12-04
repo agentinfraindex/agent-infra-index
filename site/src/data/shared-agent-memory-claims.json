@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "provider": "mem0",
+      "field": "scopes",
+      "display": "Platform writes and searches use user_id, agent_id, app_id and run_id. Default extraction attributes facts to user OR agent; app and run can accompany either.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://docs.mem0.ai/platform/features/entity-scoped-memory",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "mem0",
+      "field": "sharing",
+      "display": "Shared app/run filters can retrieve records from different speakers. A user AND agent filter can miss default-extracted records; this is documented scope behavior, not a tested multi-agent workflow.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://docs.mem0.ai/platform/features/entity-scoped-memory",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "mem0",
+      "field": "access",
+      "display": "Framework integration guides and Python/JavaScript access are documented. MCP memory-server availability is unknown in these reviewed sources.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://docs.mem0.ai/introduction",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "mem0",
+      "field": "deployment",
+      "display": "Platform service and self-hosted open-source library or Docker stack are documented. Shared-feature parity is unknown.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://docs.mem0.ai/introduction",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "zep",
+      "field": "scopes",
+      "display": "v4 uses project-scoped user identities and user graphs spanning multiple threads. UserGroups are security groups, distinct from user graphs.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://help.getzep.com/users-and-user-graphs",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "zep",
+      "field": "sharing",
+      "display": "Context written in one thread becomes available to other threads for the same user. Independent multi-agent write/conflict behavior is unknown.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://help.getzep.com/users-and-user-graphs",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "zep",
+      "field": "permissions",
+      "display": "Policies attached to agent API keys or UserGroups restrict actions and context inside a project. Project isolation is a separate boundary.",
+      "plan": "Policy-based access control is Enterprise only.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://help.getzep.com/policy-based-access-control",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "zep",
+      "field": "access",
+      "display": "Context MCP Server access is listed. Cross-framework write access and per-agent tool scope are unknown.",
+      "plan": "Free includes 1 Context MCP Server seat and 2 projects; a seat does not establish multi-agent entitlement.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.limits",
+          "quote": "2 projects, 1 Context MCP Server seat and 5 custom entity/edge types; variable rate limits."
+        }
+      ]
+    },
+    {
+      "provider": "letta",
+      "field": "scopes",
+      "display": "Agent SDK shared repositories attach for a session or persist until detached. Legacy V1 shared blocks are a separate memory model.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://docs.letta.com/agent-sdk/repositories",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "letta",
+      "field": "sharing",
+      "display": "Cloud agents can attach a shared repository and manage its files. File updates support a content-hash precondition; concurrent conflict handling has not been tested.",
+      "plan": "Agent SDK repository APIs require the Cloud backend; specific plan entitlement is unknown.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://docs.letta.com/agent-sdk/repositories",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "letta",
+      "field": "permissions",
+      "display": "Legacy V1 shared blocks can be read-only for all attached agents. They cannot be read-only for some agents and writable for others. Current repository per-agent permissions are unknown.",
+      "plan": "Legacy V1 documentation; plan entitlement and parity with Agent SDK repositories are unknown.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://docs.letta.com/v1-sdk/memory/shared-memory",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "letta",
+      "field": "access",
+      "display": "Agent SDK exposes repository and attachment APIs for Cloud agents. This does not establish an MCP server exposing memory to other frameworks.",
+      "plan": "Cloud backend required for these repository APIs; specific plan entitlement is unknown.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://docs.letta.com/agent-sdk/repositories",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "letta",
+      "field": "deployment",
+      "display": "The reviewed shared-repository API requires Cloud execution. Self-hosted repository parity is unknown.",
+      "plan": "Cloud backend; saved Free storage limits are listed separately, not proof of every shared feature.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://docs.letta.com/agent-sdk/repositories",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "supermemory",
+      "field": "scopes",
+      "display": "Organization-scoped namespaces partition users, projects, agents or workspaces. In v3/v4 these were called container tags.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://supermemory.ai/docs/concepts/container-tags.md",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "supermemory",
+      "field": "sharing",
+      "display": "Writes and reads target a namespace; later writes reuse it. This describes shared data scope, not measured synchronization or conflict resolution.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://supermemory.ai/docs/concepts/container-tags.md",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "supermemory",
+      "field": "permissions",
+      "display": "Keys can be restricted to one or several namespaces, subject to read/write permissions and member restrictions. Namespace scoping alone does not make a key read-only.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://supermemory.ai/docs/authentication.md",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "supermemory",
+      "field": "deployment",
+      "display": "Self-hosted Local uses one machine and one API key. Enterprise is managed, with organization controls and dedicated deployment options.",
+      "plan": "Local lite license: up to 10,000 stored documents; bring models. Enterprise adds team controls. Other hosted feature entitlements remain unknown.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://supermemory.ai/docs/self-hosting/local-vs-enterprise.md",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "langmem-langgraph-platform",
+      "field": "scopes",
+      "display": "Tools use configurable tuple namespaces in a LangGraph BaseStore, with per-user and team-wide examples.",
+      "plan": "Library API; hosted plan entitlement is unknown.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://langchain-ai.github.io/langmem/reference/tools/",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "langmem-langgraph-platform",
+      "field": "sharing",
+      "display": "Memory management and search tools can target a team namespace in the configured store. Persistent storage and concurrent behavior depend on the chosen backend.",
+      "plan": "Library API; no hosted service allowance established.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://langchain-ai.github.io/langmem/reference/tools/",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "langmem-langgraph-platform",
+      "field": "permissions",
+      "display": "The management tool accepts an actions_permitted create/update/delete setting. Backend authorization and per-agent isolation are unknown; a tool setting is not proof of datastore access control.",
+      "plan": "Library configuration; no hosted permission tier established.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://langchain-ai.github.io/langmem/reference/tools/",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "langmem-langgraph-platform",
+      "field": "access",
+      "display": "Tools can receive an explicit BaseStore outside the LangGraph context. MCP server availability is unknown.",
+      "plan": "Library API; no hosted service allowance established.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://langchain-ai.github.io/langmem/reference/tools/",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "langmem-langgraph-platform",
+      "field": "deployment",
+      "display": "MIT software with a separately configured store, models and hosting. The saved quickstart uses an in-memory store.",
+      "plan": "MIT license does not include hosted compute, durable storage, models or embeddings.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.exclusions",
+          "quote": "No hosted compute, persistent storage, model or embedding allowance included. The quickstart uses an external model key and an in-memory store; configure persistent storage separately."
+        }
+      ]
+    },
+    {
+      "provider": "cognee",
+      "field": "scopes",
+      "display": "Standalone MCP instances keep separate data. API Mode connects instances to a centralized backend; writes belong to the user represented by the instance token.",
+      "plan": "MCP deployment modes; Cloud has separate APIs and authentication. Cloud-plan parity is unknown.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://docs.cognee.ai/cognee-mcp/mcp-overview.md",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "cognee",
+      "field": "sharing",
+      "display": "API Mode explicitly lets multiple MCP clients share one knowledge graph. Standalone instances each keep their own data.",
+      "plan": "Self-managed MCP/API Mode; hosted Cloud entitlement is unknown.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://docs.cognee.ai/cognee-mcp/mcp-overview.md",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "cognee",
+      "field": "permissions",
+      "display": "Each API Mode MCP instance authenticates with one token and writes as one Cognee user. Per-agent read/write permissions are unknown.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://docs.cognee.ai/cognee-mcp/mcp-overview.md",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "cognee",
+      "field": "access",
+      "display": "MCP clients use remember, recall and forget. Cognee MCP and Cognee Cloud have different APIs and authentication.",
+      "plan": "MCP deployment reviewed; Cloud MCP parity is unknown.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://docs.cognee.ai/cognee-mcp/mcp-overview.md",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "cognee",
+      "field": "deployment",
+      "display": "Managed Cloud and self-hosted memory graphs are stated. Their APIs and included resources are separate.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "saved_refs": [
+        {
+          "field": "description",
+          "path": "value",
+          "quote": "Turn documents and conversations into searchable memory graphs, using self-hosted software or a managed service."
+        }
+      ]
+    },
+    {
+      "provider": "hindsight",
+      "field": "scopes",
+      "display": "Memory banks can represent a project, shared team context or an individual agent. Single-bank and multi-bank MCP connections have different scope.",
+      "plan": "Cloud MCP operations are metered like SDK/API operations; no free MCP allowance established.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://docs.hindsight.vectorize.io/cloud/mcp/",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "hindsight",
+      "field": "sharing",
+      "display": "Clients can retain and recall shared team information in the same bank. Single-bank connections select one bank; multi-bank tools can name another bank.",
+      "plan": "Cloud MCP usage consumes credits; no concurrent-write guarantee established.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://docs.hindsight.vectorize.io/cloud/mcp/",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "hindsight",
+      "field": "access",
+      "display": "Cloud MCP exposes retain, recall and reflect to compatible clients, using single-bank or multi-bank connections.",
+      "plan": "Cloud usage metered like SDK/API calls; client-side plan requirements are separate.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://docs.hindsight.vectorize.io/cloud/mcp/",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "hindsight",
+      "field": "permissions",
+      "display": "Cloud keys default to all organization banks; restricted keys can access selected banks only. Per-agent MCP connections can use bank-scoped keys. Read-only versus write permissions are unknown in this review.",
+      "plan": "Cloud key controls documented; feature-specific price tier is unknown.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://docs.hindsight.vectorize.io/cloud/api-keys/",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "hindsight",
+      "field": "deployment",
+      "display": "Self-hosted software and Hindsight Cloud are stated; model, storage and operating costs are separate.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "saved_refs": [
+        {
+          "field": "description",
+          "path": "value",
+          "quote": "Retain, recall and reflect on agent memories using self-hosted software or Hindsight Cloud."
+        }
+      ]
+    },
+    {
+      "provider": "pinecone",
+      "field": "scopes",
+      "display": "Indexes contain namespaces to separate tenant data; metadata provides additional query filtering.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://docs.pinecone.io/guides/get-started/overview",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "pinecone",
+      "field": "access",
+      "display": "An HTTP API and MCP access for search and index management are documented. Shared agent-memory semantics remain application-defined.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://docs.pinecone.io/guides/get-started/overview",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "upstash-vector",
+      "field": "scopes",
+      "display": "Free includes 100 namespaces. User/agent/session mapping and access boundaries are unknown.",
+      "plan": "Free: 100 namespaces; this capacity limit does not establish per-agent authorization.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "Free Vector: 10K daily query/update operations, 1 GB data, 200M vectors-times-dimensions capacity, 1,536 dimensions and 100 namespaces."
+        }
+      ]
+    },
+    {
+      "provider": "upstash-vector",
+      "field": "deployment",
+      "display": "Managed index with HTTP API; self-hosting is unknown in saved claims.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "saved_refs": [
+        {
+          "field": "description",
+          "path": "value",
+          "quote": "Add vector, keyword, or hybrid search to applications through a managed index and HTTP API."
+        }
+      ]
+    },
+    {
+      "provider": "upstash-vector",
+      "field": "access",
+      "display": "HTTP API access is stated. MCP and cross-framework memory behavior are unknown.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "saved_refs": [
+        {
+          "field": "description",
+          "path": "value",
+          "quote": "Add vector, keyword, or hybrid search to applications through a managed index and HTTP API."
+        }
+      ]
+    },
+    {
+      "provider": "qdrant",
+      "field": "deployment",
+      "display": "Managed or self-hosted vector database; memory selection and update logic belong to the application.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "saved_refs": [
+        {
+          "field": "description",
+          "path": "value",
+          "quote": "Store vectors and query similar records in a managed or self-hosted database."
+        }
+      ]
+    },
+    {
+      "provider": "weaviate",
+      "field": "deployment",
+      "display": "Managed or self-hosted vector database; memory selection and update logic belong to the application.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "saved_refs": [
+        {
+          "field": "description",
+          "path": "value",
+          "quote": "Store and search vector representations in a managed or self-hosted database."
+        }
+      ]
+    },
+    {
+      "provider": "chroma",
+      "field": "scopes",
+      "display": "Local vector collections are stated. User, agent, session and organization scoping are unknown.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "saved_refs": [
+        {
+          "field": "description",
+          "path": "value",
+          "quote": "Store embeddings and retrieve related records in local vector collections."
+        }
+      ]
+    },
+    {
+      "provider": "chroma",
+      "field": "deployment",
+      "display": "Self-hosted open-source database. Cloud service terms are separate.",
+      "plan": "Free software; Cloud entitlement and operating costs are not established.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "Run the open-source database locally. Cloud service terms are separate."
+        }
+      ]
+    },
+    {
+      "provider": "vaas-x",
+      "field": "scopes",
+      "display": "Hosted plan limits count memories; the saved review does not define user/agent/session mapping or sharing permissions.",
+      "plan": "Free: 1 memory; Personal: 3 memories. Memory counts do not establish sharing rights.",
+      "saved_refs": [
+        {
+          "field": "pricing",
+          "path": "scope.agent_memory",
+          "quote": "Free is \u00a30/month with 10,000 notes, 100 searches a day and 1 memory. Personal is \u00a39.99/month with unlimited searches, 50,000 notes and 3 memories."
+        }
+      ]
+    },
+    {
+      "provider": "vaas-x",
+      "field": "access",
+      "display": "Authenticated remote MCP connector plus SDK and app are documented. The connector includes recall and remember; per-agent tool permissions are unknown.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "saved_refs": [
+        {
+          "field": "agent_instructions",
+          "path": "value",
+          "quote": "Help me review VAAS-X's documented persistent-memory connection for an agent.\n\n## Start with the vendor sources\n- VAAS-X homepage: https://vaasx.com/\n- Memory connector overview: https://vaasx.com/memory.html\n- Documentation: https://vaasx.com/docs/index.html\n- MCP connector reference: https://vaasx.com/docs/mcp.html\n\nVAAS-X documents a remote MCP server at `https://mcp.vaasx.com/mcp`, its app at `https://app.vaasx.com`, and an SDK. The connector reference documents recall, remember, record_outcome, get_memory, await_pending and assess. Treat the MCP server as authenticated: unauthenticated requests return a bearer-authentication challenge, so do not assume tools/list succeeds without authorization.\n\nUse only an already authorized account and credentials. Do not sign in, create an account or key, add memories, query memory or run an evaluation without separate authorization. Keep OAuth tokens and any credentials out of source, logs and prompts. Re-read the current official MCP reference before implementation and limit data to the user's approved scope.\n\nThis is a documentation review, not a live integration or benchmark. Report the official sources, access gaps and untested behavior."
+        }
+      ]
+    },
+    {
+      "provider": "vaas-x",
+      "field": "deployment",
+      "display": "Remote memory connector and separate SDK/app are stated. Self-hosted deployment is unknown.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "saved_refs": [
+        {
+          "field": "description",
+          "path": "value",
+          "quote": "Persistent, outcome-aware agent memory through a remote MCP server, SDK and companion app."
+        }
+      ]
+    },
+    {
+      "provider": "supermemory",
+      "field": "access",
+      "display": "Remote MCP lets compatible assistants search and save in authorized spaces. OAuth selects accessible spaces; read/write permissions still apply.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://supermemory.ai/docs/supermemory-mcp/mcp.md",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "pinecone",
+      "field": "deployment",
+      "display": "Managed serverless database on AWS, GCP and Azure. Self-hosted software is not established by this review.",
+      "plan": "Unknown \u2014 feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://docs.pinecone.io/guides/get-started/architecture",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    },
+    {
+      "provider": "zep",
+      "field": "deployment",
+      "display": "Managed Zep service; Graphiti is a separate self-hosted open-source framework. Its permissions and operating requirements are not interchangeable with Zep.",
+      "plan": "Cloud and BYOC are documented deployment choices; feature-specific plan entitlement is unknown.",
+      "status": "confirmed",
+      "verified_at": "2026-12-01",
+      "review_after": "2026-12-29",
+      "source_url": "https://help.getzep.com/zep-vs-graphiti",
+      "review_method": "Official public documentation only; no installation, account or vendor API execution."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { readDiscoveryWeeks } from '../../../lib/discovery-archive.mjs';
+export function getStaticPaths() {
+  return readDiscoveryWeeks().map(page => ({ params: { week: page.week }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+<Base title={`What’s new in agent infra — ${page.week} | Agent Infra Index`} description={page.summary}>
+  <div class="page-heading">
+    <a class="breadcrumb" href="/discover/weeks/">← All Discovery weeks</a>
+    <p class="eyebrow">SAVED DISCOVERY · {page.week}</p>
+    <h1>What’s new in agent infra · {page.week}</h1>
+    <p class="lead">{page.summary}</p>
+    <p>{page.limits}</p>
+    <p><a href="/data/discover/weeks.json">Archive JSON</a> · <a href="/pricing/">Pricing and free tiers</a> · <a href="/compare/">Compare saved benchmarks</a> · <a href="/jobs/">Find tools by task</a></p>
+  </div>
+  {page.groups.map(group => <section aria-label={group.label}>
+    <h2>{group.label}</h2>
+    {group.releases.map(item => <article id={item.id}>
+      <h3><a href={item.url}>{item.name} · {item.headline ?? item.tag}</a></h3>
+      <p>Source published <time datetime={item.published_at}>{item.published_at} UTC</time> · First collected <time datetime={item.collected_at}>{item.collected_at} UTC</time>.</p>
+      <p>Published observation <time datetime={item.observation_at}>{item.observation_at} UTC</time>.</p>
+      <p>{item.review?.audience ?? item.audience}</p>
+      {item.review ? <><p>{item.review.change}</p><p>{item.review.impact}</p><p>Reviewed {item.review.reviewed_at} UTC.</p></> : <p>Recommendation impact has yet to be reviewed.</p>}
+      {item.research_links.length > 0 && <p>{item.research_links.map((link, i) => <>{i > 0 && ' · '}<a href={link.url}>{link.label}</a></>)}</p>}
+    </article>)}
+    {group.attention.length > 0 && <><h3>Observed GitHub attention</h3><ul>{group.attention.map(item => <li><a href={item.url}>{item.name}</a>: {item.gained} net stars from {item.since} through {item.through} UTC. Observation {item.observation_at}. {item.research_links.map(link => <><a href={link.url}>{link.label}</a>{' '}</>)}</li>)}</ul></>}
+  </section>)}
+  <section aria-label="Hacker News observations"><h2>Hacker News observations</h2>
+    <p>Relevant matches in the first 20 top stories at collection time; points are a dated signal.</p>
+    {page.discussions.length ? <ul>{page.discussions.map(item => <li><a href={item.url}>{item.title}</a> · {item.score} points at {item.observation_at}. Source published {item.published_at}.</li>)}</ul> : <p>No matching stories in the saved publications.</p>}
+  </section>
+  <section aria-label="Publication evidence"><h2>Saved publication evidence</h2><ul>{page.observations.map(o => <li>Collection {o.collected_at} · Production verified {o.verified_at}. Unavailable sources: {o.unavailable.length ? o.unavailable.join(', ') : 'none recorded'}.</li>)}</ul></section>
+  <nav aria-label="Adjacent Discovery weeks">{page.previous && <a href={page.previous}>← Previous saved week</a>}{page.next && <a href={page.next}>Next saved week →</a>}</nav>
+</Base>
+<style>section{max-width:800px;margin-top:32px}article{border-bottom:1px solid var(--line);padding:20px 0;overflow-wrap:anywhere}article p{margin-top:10px}li{margin-top:12px;overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;gap:24px;margin-top:32px}</style>

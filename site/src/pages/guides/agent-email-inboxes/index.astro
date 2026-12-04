@@ -1,0 +1,87 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { listed } from '../../../lib/data';
+import { agentEmailInboxesDataset } from '../../../lib/agent-email-inboxes.mjs';
+import { jobArticleSchema } from '../../../lib/seo.mjs';
+const guide = agentEmailInboxesDataset(listed);
+const groups = [
+  {id: 'plans', title: 'Plans, mail flow and domains', fields: ['pricing', 'free', 'receive', 'send', 'domains']},
+  {id: 'integration', title: 'Agent integration, limits and authentication', fields: ['mcp', 'events', 'threads', 'limits', 'authentication']},
+];
+const examples = [['postmark-inbound', 'receive'], ['cloudflare-email-routing-workers', 'send'], ['nylas', 'domains']].map(([id, field]) => {
+  const row = guide.rows.find(row => row.id === id);
+  return {row, fact: row?.facts[field]};
+}).filter(item => item.fact?.state !== 'unknown');
+---
+<Base title={`${guide.title} | Agent Infra Index`} description={guide.description} structuredData={jobArticleSchema(guide)}>
+  <div class="page-heading">
+    <a class="breadcrumb" href="/c/inbox/">← Inbox directory</a>
+    <p class="eyebrow">AGENT EMAIL · DATED CLAIMS · DELIVERY UNMEASURED</p>
+    <h1>{guide.title}</h1>
+    <p class="lead">An agent inbox can mean a hosted mailbox, access to an existing account, or inbound messages routed to your application. The listed offers meter inboxes, messages, storage or Worker execution differently. Check receiving and sending separately: a sending plan can exclude inbound mail, and free routing does not establish mailbox storage.</p>
+    <p>Guide updated <time datetime={guide.updated}>{guide.updated} UTC</time>. Each fact keeps its own date. December 3 documentation reviews do not refresh older pricing.</p>
+  </div>
+  <section class="content-card answer" aria-labelledby="answer-title">
+    <h2 id="answer-title">Start with the mailbox model and plan limits</h2>
+    <ul>{examples.map(({row, fact}) => <li><a href={`#${row.id}`}>{row.name}</a>: {fact.display} <strong>Plan:</strong> {fact.plan}</li>)}</ul>
+    <p class="limits"><strong>Limits:</strong> {guide.limits}</p>
+    <p>{guide.workspace_context.display} <a href={guide.workspace_context.source_url}>Official Google release notes</a> · checked {guide.workspace_context.reviewed_at}.</p>
+    <p><a href={guide.source_url}>Download the same facts as JSON</a> · <a href="#plans">Plans and mail flow</a> · <a href="#integration">Integrations and setup</a></p>
+  </section>
+  {groups.map(group => <section class="matrix" aria-labelledby={group.id}>
+    <h2 id={group.id}>{group.title}</h2>
+    <p>All {guide.rows.length} listed inbox providers, alphabetically. Each stated cell is partial evidence for its question; unknown plan entitlements remain unknown. Recheck overdue terms before choosing. Scroll horizontally to compare fields.</p>
+    <div class="table-scroll" tabindex="0" aria-label={`Scrollable ${group.title.toLowerCase()} comparison`}>
+      <table>
+        <thead><tr><th scope="col">Provider</th>{group.fields.map(field => <th scope="col">{guide.fields[field]}</th>)}</tr></thead>
+        <tbody>{guide.rows.map(row => <tr id={group.id === 'plans' ? row.id : `${row.id}-integration`}>
+          <th scope="row"><a href={row.url}>{row.name}</a><p><a href={group.id === 'plans' ? `#${row.id}-integration` : `#${row.id}`}>{group.id === 'plans' ? 'Integration and setup ↓' : 'Plans and mail flow ↑'}</a></p></th>
+          {group.fields.map(field => {const fact = row.facts[field]; return <td class:list={{unknown: fact.state === 'unknown'}}>
+            <p>{fact.display}</p>
+            <p class="plan"><strong>Plan:</strong> {fact.plan}</p>
+            {fact.evidence.map(evidence => <div class="evidence">
+              <p><a href={evidence.source_url}>Source</a> · checked <time datetime={evidence.verified_at}>{evidence.verified_at}</time>{evidence.review_after && <> · review by <time datetime={evidence.review_after}>{evidence.review_after}</time></>}</p>
+              <p>{evidence.review_label}</p>
+              {evidence.sources.filter(source => source.url !== evidence.source_url).map(source => <p><a href={source.url}>{source.label}</a></p>)}
+            </div>)}
+          </td>;})}
+        </tr>)}</tbody>
+      </table>
+    </div>
+  </section>)}
+  <section class="content-card answer">
+    <h2>What to check before giving an agent its own inbox</h2>
+    <ul>
+      <li>Mailbox model: does it retain messages, connect an existing account, or forward inbound events to storage you operate?</li>
+      <li>Price and limits: do sent and received messages share a quota? Which inbox, domain, daily, monthly, storage and bandwidth limits apply?</li>
+      <li>Domains: who owns the address, where must MX records point, and is the custom domain included on your plan?</li>
+      <li>MCP and events: which tools can read or send mail, which credentials scope access, and how will your application verify notifications and handle retries or duplicates?</li>
+      <li>Threads and attachments: how are replies linked to a message, and how long can attachment content be retrieved?</li>
+      <li>Authentication: who publishes and maintains SPF, DKIM and DMARC? Documented DNS setup is not a measured deliverability result.</li>
+    </ul>
+    <p>The table records public documentation, not a tested integration or a reason to leave Gmail. Resolve unknowns in current official documentation and separately authorized testing before relying on a workflow.</p>
+    <p><a href="/c/inbox/">Inbox directory</a> · <a href="/jobs/agent-email-inbox/">Agent email workflow guide</a> · <a href="/docs/">Developer resources</a> · <a href="/mcp/">Query the index through MCP</a></p>
+  </section>
+</Base>
+<style>
+  .page-heading > p { max-width: 900px; }
+  .answer { display: grid; gap: 14px; }
+  .answer a, .matrix a { text-decoration: underline; text-underline-offset: 3px; }
+  .answer ul { padding-left: 22px; }
+  .answer li { margin: 8px 0; }
+  .limits { padding-left: 14px; border-left: 3px solid var(--accent); }
+  .matrix { margin: 34px 0; }
+  .matrix > p { max-width: 920px; margin: 10px 0 18px; }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  table { min-width: 1400px; width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 14px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+  thead th { background: var(--paper); }
+  tbody th { min-width: 180px; font-size: 15px; }
+  tbody th p { margin-top: 12px; font-size: 12px; font-weight: 400; }
+  td { min-width: 250px; }
+  td p + p { margin-top: 8px; }
+  .plan { margin-top: 12px; }
+  .evidence { margin-top: 12px; font-size: 11px; line-height: 1.5; color: var(--muted); }
+  .unknown { color: var(--muted); }
+  @media (max-width: 600px) { .answer { padding: 20px; } }
+</style>

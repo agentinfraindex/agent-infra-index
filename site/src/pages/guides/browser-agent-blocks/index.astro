@@ -1,0 +1,74 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { listed } from '../../../lib/data';
+import { browserAgentBlocksDataset } from '../../../lib/browser-agent-blocks.mjs';
+import { jobArticleSchema } from '../../../lib/seo.mjs';
+const guide = browserAgentBlocksDataset(listed);
+const examples = [['browserbase', 'stealth'], ['steel', 'captcha'], ['solari', 'proxies']].map(([id, field]) => {
+  const row = guide.rows.find(row => row.id === id);
+  return {row, fact: row?.facts[field]};
+}).filter(item => item.fact?.state !== 'unknown');
+---
+<Base title={`${guide.title} | Agent Infra Index`} description={guide.description} structuredData={jobArticleSchema(guide)}>
+  <div class="page-heading">
+    <a class="breadcrumb" href="/c/browser/">← Browser directory</a>
+    <p class="eyebrow">SAVED CLAIMS · PLAN LIMITS · UNMEASURED EFFECTIVENESS</p>
+    <h1>{guide.title}</h1>
+    <p class="lead">A cloud browser’s feature list cannot tell you whether your agent will get past a particular site’s blocks. The saved claims differ in default settings, paid access and which state or controls they preserve.</p>
+    <p>Guide updated <time datetime={guide.updated}>{guide.updated} UTC</time>. Each fact below keeps its own original date and review deadline.</p>
+  </div>
+  <section class="content-card answer" aria-labelledby="answer-title">
+    <h2 id="answer-title">Check the feature and its plan together</h2>
+    <p>Stealth, residential proxies and CAPTCHA handling are separate capabilities. Profile persistence and live view answer different questions again; live view alone does not establish human takeover. No setting here establishes a measured block rate.</p>
+    <ul>{examples.map(({row, fact}) => <li><a href={`#${row.id}`}>{row.name}</a>: {fact.plan}</li>)}</ul>
+    <p class="limits"><strong>Limits:</strong> {guide.limits}</p>
+    <p><a href={guide.source_url}>Download the same facts as JSON</a> · <a href="/benchmarks/browsers/">Saved browser board: session-create timings only for this question</a></p>
+  </section>
+  <section class="matrix" aria-labelledby="matrix-title">
+    <h2 id="matrix-title">Saved claims across all {guide.rows.length} listed browsers</h2>
+    <p>Alphabetical, with no ranking. Each stated cell is partial evidence for the broader question. Unknowns include missing plan, proxy rotation, retained state and takeover details. Past review deadlines remain visible; recheck terms before relying on them.</p>
+    <div class="table-scroll" tabindex="0" aria-label="Scrollable browser feature and plan matrix">
+      <table>
+        <thead><tr><th scope="col">Provider</th>{Object.values(guide.fields).map(label => <th scope="col">{label}</th>)}</tr></thead>
+        <tbody>{guide.rows.map(row => <tr id={row.id}>
+          <th scope="row"><a href={row.url}>{row.name}</a></th>
+          {Object.values(row.facts).map(fact => <td class:list={{unknown: fact.state === 'unknown'}}>
+            <p>{fact.display}</p>
+            <p class="plan"><strong>Plan:</strong> {fact.plan}</p>
+            {fact.evidence.map(evidence => <div class="evidence">
+              <p><a href={evidence.source_url}>Source</a> · checked <time datetime={evidence.verified_at}>{evidence.verified_at}</time>{evidence.review_after && <> · review by <time datetime={evidence.review_after}>{evidence.review_after}</time></>}</p>
+              <p>{evidence.review_label}</p>
+              {evidence.sources.filter(source => source.url !== evidence.source_url).map(source => <p><a href={source.url}>{source.label}</a></p>)}
+            </div>)}
+          </td>)}
+        </tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+  <section class="content-card answer">
+    <h2>When access stays blocked</h2>
+    <p>For an authorized workflow, inspect the specific documented feature, plan and billing scope before choosing a setup. Keep retries and waiting bounded; stop or hand control to a person if access remains blocked. The claims above do not establish permission from a target site or guarantee access.</p>
+    <p><a href="/jobs/browser-bot-detection/">Read the browser-access setup guide</a> · <a href="/jobs/managed-playwright/">Ordinary Playwright navigation and screenshots</a> · <a href="/docs/">Developer resources</a> · <a href="/mcp/">Query the index through MCP</a></p>
+  </section>
+</Base>
+<style>
+  .page-heading > p { max-width: 900px; }
+  .answer { display: grid; gap: 14px; }
+  .answer a, .matrix a { text-decoration: underline; text-underline-offset: 3px; }
+  .answer ul { padding-left: 22px; }
+  .answer li { margin: 8px 0; }
+  .limits { padding-left: 14px; border-left: 3px solid var(--accent); }
+  .matrix { margin: 34px 0; }
+  .matrix > p { max-width: 920px; margin: 10px 0 18px; }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  table { min-width: 1500px; width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 14px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+  thead th { background: var(--paper); }
+  tbody th { min-width: 140px; font-size: 15px; }
+  td { min-width: 250px; }
+  td p + p { margin-top: 8px; }
+  .plan { margin-top: 12px; }
+  .evidence { margin-top: 12px; font-size: 11px; line-height: 1.5; color: var(--muted); }
+  .unknown { color: var(--muted); }
+  @media (max-width: 600px) { .answer { padding: 20px; } }
+</style>

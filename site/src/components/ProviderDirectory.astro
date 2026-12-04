@@ -1,0 +1,257 @@
+---
+import { providerCount } from "../lib/counts.mjs";
+import { accessGroup } from "../lib/claims.mjs";
+import { CATS, ACTIVE_CATS, listed as all } from "../lib/data";
+import Icon from "./Icon.astro";
+import FeaturedBadge from "./FeaturedBadge.astro";
+import ClaimStatus from "./ClaimStatus.astro";
+const { category = "", compact = false } = Astro.props;
+const providers = category ? all.filter((p) => p.coverage.categories.includes(category)) : all;
+---
+
+<section
+  class="provider-directory"
+  data-directory
+  data-compact={String(compact)}
+  aria-label="Provider directory"
+>
+  <form class="directory-controls" role="search" onsubmit="return false">
+    <label class="search-field">
+      <Icon name="search" size={19} />
+      <span class="sr-only">Search providers and what they do</span>
+      <input
+        type="search"
+        name="q"
+        data-search
+        placeholder="Search providers or what you need to do…"
+        autocomplete="off"
+      />
+    </label>
+    <div class="directory-options">
+      <label class="select-field">
+        <span class="sr-only">Filter by free access</span>
+        <select data-free>
+          <option value="">Any pricing</option>
+          <option value="ongoing">Ongoing free access</option>
+          <option value="trial_credit">Trials & starter credits</option>
+          <option value="paid">Paid access</option>
+          <option value="software_listing">Free software & listings</option>
+          <option value="unverified">Eligibility unconfirmed</option>
+        </select>
+      </label>
+      <label class="verified-filter">
+        <input type="checkbox" data-verified /> Pricing checked
+      </label>
+    </div>
+  </form>
+  {!category && (
+    <div class="filter-tabs" role="group" aria-label="Filter by category">
+      <button type="button" class="active" data-category="" aria-pressed="true">
+        All providers <span>{all.length}</span>
+      </button>
+      {Object.entries(ACTIVE_CATS).map(([key, cat]) => (
+        <button type="button" data-category={key} aria-pressed="false">
+          {cat.short}
+        </button>
+      ))}
+    </div>
+  )}
+  <div class="directory-summary">
+    <p data-count role="status" aria-live="polite">
+      {providerCount(providers.length)}
+    </p>
+    <span>Source dates shown per provider</span>
+  </div>
+  <div class="provider-table-wrap">
+    <table class="provider-table">
+      <caption class="sr-only">
+        Infrastructure providers with pricing, source dates, and free access
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Provider</th>
+          <th scope="col" class="category-col">
+            Category
+          </th>
+          <th scope="col">Starting price / plan</th>
+          <th scope="col">Free access</th>
+          <th scope="col">
+            <span class="sr-only">Details</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {providers.map((p, index) => (
+          <tr
+            data-provider
+            data-name={`${p.name} ${p.claims.description.value}`.toLowerCase()}
+            data-category={p.category}
+            data-categories={p.coverage.categories.join(" ")}
+            data-access={JSON.stringify({ claim: p.claims.free_access, context: p.freshness.contexts.free_access })}
+            data-free={accessGroup(p.claims.free_access.value, p.freshness.access.known)}
+            data-verified={String(p.freshness.pricing.current)}
+          >
+            <td>
+              <a class="provider-identity" href={`/p/${p.slug}/`}>
+                <span
+                  class={`provider-monogram tone-${index % 5}`}
+                  aria-hidden="true"
+                >
+                  {p.name === "Vercel Sandbox"
+                    ? "▲"
+                    : p.name === "E2B"
+                      ? "e2b"
+                      : p.name.slice(0, 2)}
+                </span>
+                <span class="provider-name">
+                  {p.name}
+                  {category && <FeaturedBadge provider={p} category={category} />}
+                </span>
+              </a>
+              <p class="provider-description">{p.claims.description.value}</p>
+            </td>
+            <td class="category-col">
+              <span class="category-label">{CATS[p.category].short}</span>
+            </td>
+            <td class="price-cell"><span>{p.claims.pricing.value ?? "Not yet confirmed"}</span><ClaimStatus claim={p.claims.pricing} context={p.freshness.contexts.pricing} compact /></td>
+            <td>
+              <span
+                class={`pill ${p.freshness.access.known ? "yes" : "unknown"}`}
+                data-access-label
+              >
+                {p.freshness.access.known ? p.freshness.access.label : "Check eligibility"}
+              </span>
+            </td>
+            <td class="row-arrow">
+              <a href={`/p/${p.slug}/`} aria-label={`View ${p.name}`}>
+                <Icon size={18} />
+              </a>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div class="empty-state" data-empty hidden>
+    <Icon name="search" size={30} />
+    <h3>No providers found.</h3>
+    <p>Try a provider name, a task, or another filter.</p>
+    <button class="button button-secondary" type="button" data-reset>
+      Clear filters
+    </button>
+  </div>
+  {compact && (
+    <div class="directory-more">
+      <button type="button" class="text-link" data-show-all hidden>
+        Show all {providerCount(providers.length)} <Icon name="plus" size={16} />
+      </button>
+    </div>
+  )}
+  <p class="directory-export"><a href="/data/providers.csv" download>Download the full directory · CSV</a></p>
+  <noscript>
+    <p class="muted">
+      All providers are listed here. Enable JavaScript to use search and
+      filters.
+    </p>
+  </noscript>
+</section>
+<script>
+  import { claimPresentation, ACCESS, accessGroup } from "../lib/claims.mjs";
+  document
+    .querySelectorAll<HTMLElement>("[data-directory]")
+    .forEach((directory) => {
+      const search =
+        directory.querySelector<HTMLInputElement>("[data-search]")!;
+      const free = directory.querySelector<HTMLSelectElement>("[data-free]")!;
+      const verified =
+        directory.querySelector<HTMLInputElement>("[data-verified]")!;
+      const rows = [
+        ...directory.querySelectorAll<HTMLElement>("[data-provider]"),
+      ];
+      const tabs = [
+        ...directory.querySelectorAll<HTMLButtonElement>(
+          "button[data-category]",
+        ),
+      ];
+      const showAll =
+        directory.querySelector<HTMLButtonElement>("[data-show-all]");
+      let category = "";
+      let expanded = directory.dataset.compact !== "true";
+      function filter() {
+        const query = search.value.trim().toLowerCase();
+        const matches = rows.filter(
+          (row) =>
+            row.dataset.name?.includes(query) &&
+            (!category || row.dataset.categories?.split(" ").includes(category)) &&
+            (!free.value || row.dataset.free === free.value) &&
+            (!verified.checked || row.dataset.verified === "true"),
+        );
+        const filtered = Boolean(
+          query || category || free.value || verified.checked,
+        );
+        const visible = expanded || filtered ? matches : matches.slice(0, 6);
+        const visibleSet = new Set(visible);
+        rows.forEach((row) => (row.hidden = !visibleSet.has(row)));
+        directory.querySelector<HTMLElement>("[data-empty]")!.hidden =
+          matches.length > 0;
+        directory.querySelector<HTMLElement>("[data-count]")!.textContent =
+          `${matches.length} provider${matches.length === 1 ? "" : "s"}${visible.length < matches.length ? ` · showing ${visible.length}` : ""}`;
+        if (showAll) {
+          showAll.hidden = filtered || matches.length <= 6;
+          showAll.innerHTML = expanded
+            ? 'Show fewer providers <span aria-hidden="true">−</span>'
+            : `Show all ${matches.length} providers <span aria-hidden="true">+</span>`;
+        }
+      }
+      function refresh() {
+        rows.forEach(row => {
+          row.dataset.verified = String(row.querySelector('.price-cell [data-claim-status]')?.getAttribute('data-state') === 'confirmed');
+          const { claim, context } = JSON.parse(row.dataset.access!);
+          const access = ACCESS[claim.value];
+          const current = claimPresentation(claim, context).current;
+          row.dataset.free = accessGroup(claim.value, current);
+          const label = row.querySelector('[data-access-label]')!;
+          label.textContent = current ? access.label : 'Check eligibility';
+          label.classList.toggle('yes', current);
+          label.classList.toggle('unknown', !current);
+        });
+        filter();
+      }
+      document.addEventListener('claims:refreshed', refresh);
+      setInterval(refresh, 60_000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+      [search, free, verified].forEach((input) =>
+        input.addEventListener("input", filter),
+      );
+      tabs.forEach((tab) =>
+        tab.addEventListener("click", () => {
+          category = tab.dataset.category || "";
+          tabs.forEach((button) => {
+            const active = button === tab;
+            button.classList.toggle("active", active);
+            button.setAttribute("aria-pressed", String(active));
+          });
+          filter();
+        }),
+      );
+      directory.querySelector("[data-reset]")?.addEventListener("click", () => {
+        search.value = "";
+        free.value = "";
+        verified.checked = false;
+        category = "";
+        tabs.forEach((tab) => {
+          const active = tab.dataset.category === "";
+          tab.classList.toggle("active", active);
+          tab.setAttribute("aria-pressed", String(active));
+        });
+        filter();
+        search.focus();
+      });
+      showAll?.addEventListener("click", () => {
+        expanded = !expanded;
+        filter();
+        if (!expanded) directory.scrollIntoView({ block: "start" });
+      });
+      refresh();
+    });
+</script>

@@ -1,0 +1,64 @@
+<section class="editorial-diagram" aria-labelledby="evidence-tracks-heading">
+  <div class="diagram-heading">
+    <h2 id="evidence-tracks-heading">Two evidence tracks, kept separate.</h2>
+    <p>Directory research answers what a provider offers. Benchmark evidence records what happened in one dated workload.</p>
+  </div>
+  <figure>
+    <div class="diagram-canvas">
+      <svg class="diagram-svg diagram-desktop" data-editorial-diagram data-diagram="evidence-tracks" viewBox="0 0 820 330" role="img" aria-labelledby="evidence-tracks-title evidence-tracks-desc">
+        <title id="evidence-tracks-title">Directory and benchmark evidence paths</title>
+        <desc id="evidence-tracks-desc">The directory path runs from a category to a provider page, independent pricing and access claims, and vendor sources. The benchmark path runs from a fixed workload to a saved batch, a dated result, and raw JSON. The tracks answer different questions.</desc>
+        <defs><marker id="evidence-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#9ca49f" /></marker></defs>
+        <rect class="d-paper" width="820" height="330" />
+        <rect class="d-paper-2" x="8" y="32" width="804" height="112" rx="8" />
+        <rect class="d-paper-2" x="8" y="186" width="804" height="112" rx="8" />
+        <text class="d-mono d-muted" x="28" y="58" font-size="13" font-weight="600" letter-spacing="1.2">DIRECTORY RESEARCH</text>
+        <text class="d-mono d-muted" x="28" y="212" font-size="13" font-weight="600" letter-spacing="1.2">BENCHMARK EVIDENCE</text>
+        {[210, 400, 590].map((x) => <line class="d-line" x1={x} y1="98" x2={x + 28} y2="98" stroke-width="1.2" marker-end="url(#evidence-arrow)" />)}
+        {[210, 400, 590].map((x) => <line class="d-line" x1={x} y1="252" x2={x + 28} y2="252" stroke-width="1.2" marker-end="url(#evidence-arrow)" />)}
+        {[
+          [60, "Category", "task + scope"], [250, "Provider page", "dated snapshot"], [440, "Independent claims", "price · access · setup"], [630, "Vendor sources", "current evidence", true],
+        ].map(([x, title, note, focal]) => <g>
+          <rect class={focal ? "d-node-focal" : "d-node"} x={x} y="72" width="150" height="54" rx="6" stroke-width={focal ? "1.5" : "1"} />
+          <text class={focal ? "d-accent" : "d-ink"} x={Number(x) + 75} y="95" text-anchor="middle" font-size="14" font-weight="600">{title}</text>
+          <text class="d-mono d-muted" x={Number(x) + 75} y="115" text-anchor="middle" font-size="13">{note}</text>
+        </g>)}
+        {[
+          [60, "Fixed workload", "category method"], [250, "Saved batch", "samples + failures"], [440, "Dated result", "method + limits"], [630, "Raw JSON", "content-addressed", true],
+        ].map(([x, title, note, focal]) => <g>
+          <rect class={focal ? "d-node-focal" : "d-node"} x={x} y="226" width="150" height="54" rx="6" stroke-width={focal ? "1.5" : "1"} />
+          <text class={focal ? "d-accent" : "d-ink"} x={Number(x) + 75} y="249" text-anchor="middle" font-size="14" font-weight="600">{title}</text>
+          <text class="d-mono d-muted" x={Number(x) + 75} y="269" text-anchor="middle" font-size="13">{note}</text>
+        </g>)}
+      </svg>
+
+      <svg class="diagram-svg diagram-mobile" data-editorial-diagram data-diagram="evidence-tracks" viewBox="0 0 300 760" role="img" aria-labelledby="evidence-tracks-mobile-title evidence-tracks-mobile-desc">
+        <title id="evidence-tracks-mobile-title">Directory and benchmark evidence paths</title>
+        <desc id="evidence-tracks-mobile-desc">The directory path runs from a category to a provider page, independent pricing and access claims, and vendor sources. The benchmark path runs from a fixed workload to a saved batch, a dated result, and raw JSON. The tracks answer different questions.</desc>
+        <defs><marker id="evidence-arrow-mobile" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#9ca49f" /></marker></defs>
+        <rect class="d-paper" width="300" height="760" />
+        <rect class="d-paper-2" x="10" y="12" width="280" height="356" rx="8" />
+        <rect class="d-paper-2" x="10" y="392" width="280" height="356" rx="8" />
+        <text class="d-mono d-muted" x="26" y="42" font-size="13" font-weight="600" letter-spacing="1.1">DIRECTORY RESEARCH</text>
+        <text class="d-mono d-muted" x="26" y="422" font-size="13" font-weight="600" letter-spacing="1.1">BENCHMARK EVIDENCE</text>
+        {[112, 192, 272].map((y) => <line class="d-line" x1="150" y1={y} x2="150" y2={y + 22} stroke-width="1.2" marker-end="url(#evidence-arrow-mobile)" />)}
+        {[492, 572, 652].map((y) => <line class="d-line" x1="150" y1={y} x2="150" y2={y + 22} stroke-width="1.2" marker-end="url(#evidence-arrow-mobile)" />)}
+        {[
+          [58, "Category", "task + scope"], [138, "Provider page", "dated snapshot"], [218, "Independent claims", "price · access · setup"], [298, "Vendor sources", "current evidence", true],
+        ].map(([y, title, note, focal]) => <g>
+          <rect class={focal ? "d-node-focal" : "d-node"} x="36" y={y} width="228" height="54" rx="6" stroke-width={focal ? "1.5" : "1"} />
+          <text class={focal ? "d-accent" : "d-ink"} x="150" y={Number(y) + 23} text-anchor="middle" font-size="15" font-weight="600">{title}</text>
+          <text class="d-mono d-muted" x="150" y={Number(y) + 43} text-anchor="middle" font-size="13">{note}</text>
+        </g>)}
+        {[
+          [438, "Fixed workload", "category method"], [518, "Saved batch", "samples + failures"], [598, "Dated result", "method + limits"], [678, "Raw JSON", "content-addressed", true],
+        ].map(([y, title, note, focal]) => <g>
+          <rect class={focal ? "d-node-focal" : "d-node"} x="36" y={y} width="228" height="54" rx="6" stroke-width={focal ? "1.5" : "1"} />
+          <text class={focal ? "d-accent" : "d-ink"} x="150" y={Number(y) + 23} text-anchor="middle" font-size="15" font-weight="600">{title}</text>
+          <text class="d-mono d-muted" x="150" y={Number(y) + 43} text-anchor="middle" font-size="13">{note}</text>
+        </g>)}
+      </svg>
+    </div>
+    <figcaption class="diagram-caption">Source checks do not verify benchmark performance. A saved measurement does not verify current pricing, free access, or setup instructions.</figcaption>
+  </figure>
+</section>

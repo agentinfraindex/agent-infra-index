@@ -1,0 +1,19 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { readDiscoveryWeeks, archiveLimits } from '../../../lib/discovery-archive.mjs';
+const weeks = readDiscoveryWeeks();
+---
+<Base title="What’s new in agent infra — weekly archive | Agent Infra Index" description="Dated weekly Discovery observations, official releases and recorded attention signals with original sources and limits.">
+  <div class="page-heading">
+    <a class="breadcrumb" href="/discover/">← Latest Discovery</a>
+    <p class="eyebrow">DISCOVERY ARCHIVE</p>
+    <h1>What’s new in agent infra</h1>
+    <p class="lead">{weeks.length} saved {weeks.length === 1 ? 'week' : 'weeks'} of published Discovery observations.</p>
+    <p>{archiveLimits}</p>
+    <p><a href="/data/discover/weeks.json">Archive JSON</a> · <a href="/feed.xml">Atom feed</a></p>
+  </div>
+  <section aria-label="Saved Discovery weeks">
+    {weeks.length ? <ul>{weeks.map(page => <li><h2><a href={page.url}>{page.week} · Week of {page.start}</a></h2><p>{page.summary}</p><p>{page.observations.length} saved publication {page.observations.length === 1 ? 'observation' : 'observations'}.</p></li>)}</ul> : <p>No published observations are archived yet.</p>}
+  </section>
+</Base>
+<style>section{max-width:800px;margin-top:32px}ul{list-style:none;padding:0}li{padding:20px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}li p{margin-top:10px}</style>

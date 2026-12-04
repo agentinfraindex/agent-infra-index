@@ -1,0 +1,37 @@
+---
+const { id, title, value, compact = false } = Astro.props;
+---
+<div class="mcp-config">
+  {compact ? <details><summary>View MCP client config</summary><pre id={id} tabindex="0" aria-label={`${title} MCP configuration`}><code>{value}</code></pre><p>Use your client’s documented server configuration format.</p></details> : <pre id={id} tabindex="0" aria-label={`${title} MCP configuration`}><code>{value}</code></pre>}
+  <div class="copy-action"><button type="button" data-copy-mcp={id} hidden>Copy {title} config</button><span role="status" aria-live="polite"></span></div>
+</div>
+<style>
+  .mcp-config { min-width:0; }
+  details { margin:14px 0; }
+  summary { client:pointer; text-decoration:underline; text-underline-offset:3px; }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; user-select:all; font:13px/1.7 monospace; padding:18px; margin:16px 0; border:1px solid var(--line); border-radius:10px; background:#faf9f6; }
+  p { font-size:14px; line-height:1.6; margin:12px 0; }
+  code { overflow-wrap:anywhere; }
+  .copy-action { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  button { font:inherit; padding:10px 14px; border:1px solid var(--line); border-radius:8px; background:white; color:var(--ink); client:pointer; }
+  [role=status] { font-size:14px; }
+</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-mcp]').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const field = document.getElementById(button.dataset.copyMcp!);
+      if (!field) return;
+      const status = button.parentElement?.querySelector('[role="status"]');
+      try { await navigator.clipboard.writeText(field.textContent ?? ''); if (status) status.textContent = 'Configuration copied.'; }
+      catch {
+        const details = field.closest('details');
+        if (details) details.open = true;
+        field.focus();
+        const range = document.createRange(); range.selectNodeContents(field);
+        const selection = window.getSelection(); selection?.removeAllRanges(); selection?.addRange(range);
+        if (status) status.textContent = 'Select and copy the configuration above.';
+      }
+    });
+  });
+</script>

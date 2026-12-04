@@ -1,0 +1,106 @@
+---
+import TestDates from '../../../components/TestDates.astro';
+import Newsletter from "../../../components/Newsletter.astro";
+import Base from '../../../layouts/Base.astro';
+import ClaimStatus from '../../../components/ClaimStatus.astro';
+import { listed, CATS } from '../../../lib/data';
+import { ACCESS, formatDay } from '../../../lib/claims.mjs';
+import { loadSnapshots } from '../../../lib/benchmark-snapshots.mjs';
+import { alternativesPages } from '../../../lib/alternatives.mjs';
+import { alternativesSchema } from '../../../lib/seo.mjs';
+import { singleProviderNote } from '../../../lib/benchmarks.mjs';
+
+export function getStaticPaths() {
+  return alternativesPages(listed, loadSnapshots(), CATS).filter(page => page.alternatives.length).map(page => ({ params: { slug: page.provider.id }, props: { page } }));
+}
+const { page } = Astro.props;
+const { provider, coverage } = page;
+---
+<Base newsletterInPage title={`${provider.name} alternatives | Agent Infra Index`} description={page.description} structuredData={alternativesSchema(page)}>
+  <div class="page-heading">
+    <a class="breadcrumb" href={`/p/${provider.id}/`}>← {provider.name} details</a>
+    <p class="eyebrow">PROVIDER ALTERNATIVES</p>
+    <h1>{page.title}</h1>
+    <TestDates id={provider.id} />
+    <p class="lead">{provider.claims.description.value}</p>
+    <ClaimStatus claim={provider.claims.description} context={provider.freshness.contexts.description} />
+    <p class="intro">Other listings in {page.categories.map((id, i) => <>{i > 0 && ', '}<a href={`/c/${id}/`}>{CATS[id].short}</a></>)} appear alphabetically. Shared categories describe a task area; capabilities, plans and measured workflows can differ. Sponsorship does not affect inclusion or order.</p>
+    {page.current.status && <p class="muted">{provider.name}: {page.current.status} <a href={`/p/${provider.id}/#benchmark-history`}>Saved measurement history</a>.</p>}
+  </div>
+  <Newsletter freeTier />
+  <aside class="content-card coverage" aria-label="Benchmark coverage and limits">
+    <h2>Dates & coverage limits</h2>
+    {coverage && <>
+      <p><strong>Testing coverage · {coverage.week}.</strong> {coverage.results.length} of {coverage.expected} configured providers recorded measurements in this week. <a href={`/benchmarks/weeks/${coverage.week}/`}>Saved week & coverage gaps</a>.</p>
+      {singleProviderNote(coverage) && <p>{singleProviderNote(coverage)}</p>}
+    </>}
+    <p>{page.limits}</p>
+    <p>Each listing below shows its latest saved published batch, when available. Weeks can differ. Reference-page errors are not provider reliability failures; failed and reference-error samples are excluded from timings. A testing pause is separate from an older measurement.</p>
+    <a href="/benchmarks/#methodology">Full methodology & limits</a>
+  </aside>
+  <section class="alternatives" aria-labelledby="alternatives-heading">
+    <h2 id="alternatives-heading">Other providers in these categories</h2>
+    {!page.alternatives.length && <p class="empty">No other providers are currently listed in this category. <a href="/#directory">Explore the directory</a>.</p>}
+    {page.alternatives.map(({ provider: p, batch, result, status, categories, comparison }) => <article class="content-card alternative" data-alternative={p.id}>
+      <header>
+        <p class="eyebrow">{categories.map(id => CATS[id].short).join(' · ')}</p>
+        <h3><a href={`/p/${p.id}/`}>{p.name}</a></h3>
+        <p class="purpose">{p.claims.description.value}</p>
+        <ClaimStatus claim={p.claims.description} context={p.freshness.contexts.description} />
+      </header>
+      <section class="measurement" aria-label={`${p.name} saved benchmark`}>
+        <h4>Saved benchmark</h4>
+        <p data-result>{result}</p>
+        {status && <p class="testing-status">{status}</p>}
+        {batch && <>
+          <p>Measured <time datetime={batch.data.date}>{formatDay(batch.data.date.slice(0, 10))}</time> UTC · {batch.data.workflow} workflow · Method v{batch.data.version} · {batch.data.referenceErrors} reference-page errors.</p>
+          <details><summary>Batch limits & evidence</summary><p>{batch.snapshot.method.limits}</p><p>{batch.snapshot.provider.caveat}</p></details>
+          <p><a href={batch.resultUrl}>Saved batch & raw evidence</a> · <a href={batch.weekUrl}>{batch.data.week} week page</a></p>
+        </>}
+      </section>
+      <div class="claim-grid">{['pricing', 'free_access'].map(field => {
+        const claim = p.claims[field];
+        return <section class="dated-claim" data-field={field}>
+          <h4>{field === 'pricing' ? 'Starting plan' : 'Free access'}</h4>
+          <p>{field === 'pricing' ? claim.value ?? 'Not yet confirmed' : ACCESS[claim.value].label}</p>
+          <ClaimStatus claim={claim} context={p.freshness.contexts[field]} />
+          <details>
+            <summary>Source, dates & caveats</summary>
+            <p>{claim.verified_at ? `Last confirmed ${formatDay(claim.verified_at)}. Recheck due ${formatDay(claim.review_after)}.` : 'No confirmed verification date; eligibility remains unresolved.'}</p>
+            <p>{claim.evidence.note}</p>
+            <dl>{Object.entries(claim.scope).map(([key, value]) => <div><dt>{key.replaceAll('_', ' ')}</dt><dd>{String(value)}</dd></div>)}</dl>
+            {claim.review_note && <p>{claim.review_note}</p>}
+            <p><a href={claim.evidence.url} rel="nofollow">Vendor source</a></p>
+            {claim.evidence.sources?.filter(s => s.url !== claim.evidence.url).map(s => <p><a href={s.url} rel="nofollow">{s.label}</a></p>)}
+          </details>
+        </section>;
+      })}</div>
+      <nav class="alternative-links" aria-label={`${p.name} research links`}>
+        <a href={`/p/${p.id}/`}>{p.name} details & setup</a>
+        {comparison && <a href={comparison.url}>Compare {provider.name} with {p.name}</a>}
+      </nav>
+    </article>)}
+  </section>
+  <p class="subscribe-link">Follow new listings and saved results in the <a href="/subscribe/">free weekly brief</a>.</p>
+</Base>
+<style>
+  .intro { margin-top: 22px; max-width: 800px; line-height: 1.7; }
+  .coverage p, .alternative p { margin: 12px 0; line-height: 1.7; }
+  .coverage { margin-bottom: 36px; }
+  .alternatives > h2 { margin-bottom: 24px; }
+  .alternative { margin: 20px 0; overflow-wrap: anywhere; }
+  .alternative h3 { font-size: 26px; }
+  .purpose { font-size: 18px; max-width: 800px; }
+  h4 { font-size: 16px; }
+  .measurement { margin: 24px 0; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .testing-status { color: var(--muted); }
+  .claim-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  details { margin-top: 14px; }
+  summary { cursor: pointer; font-size: 14px; }
+  dt { color: var(--muted); text-transform: capitalize; margin-top: 12px; font-size: 13px; }
+  dd { margin: 4px 0 0; line-height: 1.65; }
+  .alternative-links { display: flex; flex-wrap: wrap; gap: 16px 28px; margin-top: 28px; }
+  a { text-decoration: underline; text-underline-offset: 3px; }
+  .subscribe-link, .empty { margin: 24px 0; line-height: 1.7; }
+  @media (max-width: 650px) { .claim-grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "week": "2026-W45",
+  "provider": {
+    "id": "browserless",
+    "name": "Browserless",
+    "slug": "browserless",
+    "caveat": "San Francisco CDP endpoint; 120-second session timeout for this account’s plan. Session ends on disconnect. Regions differ between providers."
+  },
+  "result": {
+    "schema_version": 2,
+    "methodology_version": 2,
+    "kind": "browser",
+    "provider": "browserless",
+    "date": "2026-11-02T06:09:46.468Z",
+    "requested_runs": 10,
+    "run_policy_version": "allowances-v1",
+    "min_create_interval_ms": 0,
+    "summary": {
+      "runs": 10,
+      "success_rate": 0.7,
+      "error_counts": {
+        "reference": 3
+      },
+      "create_ms_p50": 845.3226450000002,
+      "create_ms_p90": 928.3767489999991,
+      "total_ms_p50": 2908.202953,
+      "total_ms_p90": 3258.278853,
+      "fixture_ms_p50": 328.33871100000033,
+      "fixture_ms_p90": 652.6001739999999,
+      "real_ms_p50": 622.4839790000005,
+      "real_ms_p90": 655.2544500000004,
+      "extract_shot_ms_p50": 1139.9722629999997,
+      "extract_shot_ms_p90": 1188.635459000001
+    },
+    "samples": [
+      {
+        "ok": true,
+        "create_ms": 920.270062,
+        "total_ms": 3258.278853,
+        "fixture_ms": 652.6001739999999,
+        "real_ms": 621.7512260000001,
+        "extract_shot_ms": 1063.6573909999997,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": false,
+        "error": "Reference page returned HTTP 503",
+        "error_kind": "reference",
+        "stage": "workload"
+      },
+      {
+        "ok": true,
+        "create_ms": 845.3226450000002,
+        "total_ms": 2894.3090159999992,
+        "fixture_ms": 286.53012899999885,
+        "real_ms": 622.4839790000005,
+        "extract_shot_ms": 1139.9722629999997,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": true,
+        "create_ms": 748.928183,
+        "total_ms": 2805.884107,
+        "fixture_ms": 310.85140599999977,
+        "real_ms": 591.4967359999991,
+        "extract_shot_ms": 1154.607782000001,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": false,
+        "error": "Reference page returned HTTP 503",
+        "error_kind": "reference",
+        "stage": "workload"
+      },
+      {
+        "ok": false,
+        "error": "Reference page returned HTTP 503",
+        "error_kind": "reference",
+        "stage": "workload"
+      },
+      {
+        "ok": true,
+        "create_ms": 865.9346499999992,
+        "total_ms": 2917.044138999998,
+        "fixture_ms": 342.64697499999966,
+        "real_ms": 621.3369930000008,
+        "extract_shot_ms": 1087.1255209999981,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": true,
+        "create_ms": 724.1056349999999,
+        "total_ms": 2850.134932000001,
+        "fixture_ms": 372.7897239999984,
+        "real_ms": 655.2544500000004,
+        "extract_shot_ms": 1097.9851230000022,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": true,
+        "create_ms": 754.8167539999995,
+        "total_ms": 2908.202953,
+        "fixture_ms": 328.33871100000033,
+        "real_ms": 636.4120289999992,
+        "extract_shot_ms": 1188.635459000001,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": true,
+        "create_ms": 928.3767489999991,
+        "total_ms": 3015.752714000002,
+        "fixture_ms": 280.77810500000123,
+        "real_ms": 645.2075629999999,
+        "extract_shot_ms": 1161.3902970000017,
+        "fixture_titles": 30,
+        "real_titles": 30
+      }
+    ]
+  },
+  "method": {
+    "version": 2,
+    "steps": [
+      "Create a browser session and connect over CDP using Playwright.",
+      "Load our static fixture, then Hacker News.",
+      "Extract 30 titles, take a full-page screenshot, and release the session."
+    ],
+    "limits": "Ten runs are a small sample. Default resources and regions differ. Median timings use successful samples only; total excludes teardown. Compare only within the same workflow. Costs are not measured."
+  }
+}

@@ -1,0 +1,4 @@
+# path:regex — exceptions apply only to the covered match, never an entire file.
+# Package integrity digests can contain short policy substrings by coincidence.
+site/package-lock.json:^\s*"integrity": "sha512-[A-Za-z0-9+/]{86}==",?\s*$
+harness/package-lock.json:^\s*"integrity": "sha512-[A-Za-z0-9+/]{86}==",?\s*$

@@ -1,0 +1,101 @@
+---
+import { providerCount } from "../../lib/counts.mjs";
+import Downloads from "../../components/Downloads.astro";
+import JobLinks from '../../components/JobLinks.astro';
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import FeaturedListings from "../../components/FeaturedListings.astro";
+import ProviderDirectory from "../../components/ProviderDirectory.astro";
+import Newsletter from "../../components/Newsletter.astro";
+import ComparisonLinks from "../../components/ComparisonLinks.astro";
+import CategoryResultsLinks from '../../components/CategoryResultsLinks.astro';
+import { collectionSchema } from "../../lib/seo.mjs";
+import { CATS, ACTIVE_CATS, listed as all } from "../../lib/data";
+import introductions from "../../data/category-introductions.json";
+export function getStaticPaths() {
+  return Object.keys(CATS).map((cat) => ({ params: { cat } }));
+}
+const { cat } = Astro.params;
+const category = CATS[cat!];
+const count = all.filter((p) => p.coverage.categories.includes(cat)).length;
+const introduction = introductions.categories[cat as keyof typeof introductions.categories];
+const examples = introduction?.examples.map(example => {
+  const provider = all.find(p => p.id === example.provider_id && p.coverage.categories.includes(cat));
+  if (!provider) throw new Error(`Category example references an unlisted provider: ${example.provider_id}`);
+  return { ...example, provider, docs: provider.claims.description.evidence.url };
+});
+const reviewedAt = introduction && "reviewed_at" in introduction ? introduction.reviewed_at : introductions.reviewed_at;
+const reviewedDate = new Date(`${reviewedAt}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+---
+
+<Base newsletterInPage title={`${category.title} compared | Agent Infra Index`} description={introduction?.purpose ?? category.blurb} structuredData={collectionSchema(cat, category.title, all.filter(p => p.coverage.categories.includes(cat)))}>
+  <div class="page-heading">
+    <a href="/#directory" class="breadcrumb">
+      <Icon size={14} /> Back to the index
+    </a>
+    <p class="eyebrow">THE BUILDING BLOCKS · {providerCount(count).toUpperCase()}</p>
+    <h1>{category.title}.</h1>
+    <JobLinks category={cat} />
+    {cat === 'inbox' && <p><a href="/guides/agent-email-inboxes/">Email inboxes for agents: plans, mail flow, MCP and setup unknowns</a></p>}
+    {cat === 'memory' && <p><a href="/guides/shared-agent-memory/">Shared memory for multi-agent teams: scopes, permissions, plans and unknowns</a></p>}
+    {cat === 'browser' && <p><a href="/guides/browser-agent-blocks/">Browser agents and site blocks: saved feature claims, plan limits and unknowns</a></p>}
+    {cat === 'memory' && <p><a href="/jobs/give-your-agent-memory/">Give your agent memory: hosted and self-hosted requirements, saved free-tier limits and review dates</a></p>}
+    {cat === 'sandboxes' && <p><a href="/guides/sandbox-secrets/">API keys in agent sandboxes: documented controls, plan limits and unknowns</a></p>}
+    {cat === 'sandboxes' && <p><a href="/sandboxes/picker/">Use the sandbox picker: filter saved terms, stated capabilities and dated measurements without ranking</a> · <a href="/guides/sandbox-router/">See what a sandbox router has to normalize</a></p>}
+    {category.archived && <p class="muted">Coverage for this category is archived. Historical provider pages remain available; explore the current categories below.</p>}
+    <p class="lead">
+      {introduction?.purpose ?? category.blurb}
+    </p>
+  </div>
+  <nav class="category-subnav" aria-label="Infrastructure categories">
+    {Object.entries(ACTIVE_CATS).map(([key, c]) => (
+      <a href={`/c/${key}/`} aria-current={key === cat ? "page" : undefined}>
+        {c.short}
+      </a>
+    ))}
+  </nav>
+  {!category.archived && introduction && <section class="category-introduction" aria-labelledby="example-tasks">
+    <div class="example-heading">
+      <h2 id="example-tasks">Example tasks</h2>
+      <p>Illustrative workflows · documentation reviewed <time datetime={reviewedAt}>{reviewedDate}</time></p>
+    </div>
+    <div class="example-grid">
+      {examples.map(example => <article>
+        <h3>{example.title}</h3>
+        <p>{example.task}</p>
+        <div class="example-links">
+          <a href={example.docs}>{example.provider.name} docs <Icon size={14} name="external" /></a>
+          <a href={`/p/${example.provider_id}/#agent-instructions`}>Setup guide <span aria-hidden="true">→</span></a>
+        </div>
+      </article>)}
+    </div>
+    <p class="example-scope">{introduction.scope} These examples are not benchmark results. Check current setup requirements, permissions, and pricing in the linked documentation.</p>
+  </section>}
+  <section class="content-section">
+    {!category.archived && <FeaturedListings category={cat} />}
+    <ProviderDirectory category={cat} />
+  </section>
+  <CategoryResultsLinks category={cat} />
+  <Downloads />
+  <ComparisonLinks category={cat} />
+  <Newsletter />
+</Base>
+
+<style>
+  .category-introduction { margin: 8px 0 34px; }
+  .example-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 16px; }
+  .example-heading h2 { font-size: 20px; letter-spacing: -.4px; }
+  .example-heading p { color: var(--muted); font-size: 12px; }
+  .example-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .example-grid article { padding: 23px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+  .example-grid h3 { font-size: 16px; line-height: 1.5; }
+  .example-grid article > p { color: var(--muted); font-size: 14px; margin-top: 9px; }
+  .example-links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 12px; }
+  .example-links a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+  .example-links a:hover { color: var(--accent); }
+  .example-scope { max-width: 880px; color: var(--muted); font-size: 13px; margin-top: 15px; }
+  @media (max-width: 600px) {
+    .example-grid { grid-template-columns: 1fr; gap: 12px; }
+    .example-grid article { padding: 20px; }
+  }
+</style>

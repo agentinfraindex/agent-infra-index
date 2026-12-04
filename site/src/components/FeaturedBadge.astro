@@ -1,0 +1,21 @@
+---
+import placements from '../data/featured.json';
+import { all } from '../lib/data';
+import { validatePlacements, providerPlacements, placementActive } from '../lib/featured.mjs';
+const { provider, category = provider.category } = Astro.props;
+const matching = provider.coverage?.archived ? [] : providerPlacements(validatePlacements(placements, all), provider.id, category);
+---
+{matching.map(placement => <span class="featured-badge" data-paid-placement data-start={placement.starts_at} data-end={placement.ends_at} hidden={!placementActive(placement)}>Featured <span>· Paid</span></span>)}
+<script>
+  import { placementActive } from '../lib/featured.mjs';
+  const refresh = () => {
+    document.querySelectorAll<HTMLElement>('[data-paid-placement]').forEach(element => {
+      element.hidden = !placementActive({ payment_confirmed: true, starts_at: element.dataset.start, ends_at: element.dataset.end });
+    });
+    document.querySelectorAll<HTMLElement>('[data-featured-section]').forEach(section => {
+      section.hidden = !Array.from(section.querySelectorAll<HTMLElement>('[data-paid-placement]')).some(card => !card.hidden);
+    });
+  };
+  refresh(); setInterval(refresh, 30_000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+</script>

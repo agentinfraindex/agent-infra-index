@@ -1,0 +1,86 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { listed } from '../../../lib/data';
+import { sandboxSecretsDataset } from '../../../lib/sandbox-secrets.mjs';
+import { jobArticleSchema } from '../../../lib/seo.mjs';
+const guide = sandboxSecretsDataset(listed);
+const examples = [['e2b', 'outside'], ['modal', 'audit'], ['sandscale', 'injection']].map(([id, field]) => {
+  const row = guide.rows.find(row => row.id === id);
+  return {row, fact: row?.facts[field]};
+}).filter(item => item.fact?.state !== 'unknown');
+---
+<Base title={`${guide.title} | Agent Infra Index`} description={guide.description} structuredData={jobArticleSchema(guide)}>
+  <div class="page-heading">
+    <a class="breadcrumb" href="/c/sandboxes/">← Sandbox directory</a>
+    <p class="eyebrow">SANDBOX CREDENTIALS · DATED CLAIMS · UNTESTED CONTROLS</p>
+    <h1>{guide.title}</h1>
+    <p class="lead">The reviewed claims distinguish credentials placed inside a sandbox from credentials added to requests outside it. A vault does not by itself establish which pattern is used. Egress rules, image choices and audit coverage need separate checks, including their plan limits.</p>
+    <p>Guide updated <time datetime={guide.updated}>{guide.updated} UTC</time>. Each fact keeps its own review date; December 2 documentation reviews do not refresh older pricing.</p>
+  </div>
+  <section class="content-card answer" aria-labelledby="answer-title">
+    <h2 id="answer-title">Check where the credential is available</h2>
+    <ul>{examples.map(({row, fact}) => <li><a href={`#${row.id}`}>{row.name}</a>: {fact.display} <strong>Plan:</strong> {fact.plan}</li>)}</ul>
+    <p>A broker can let sandbox code use a credential without receiving its value. That is still authority to act: verify allowed destinations and operations. The table records documented mechanisms and limits, not a tested protection guarantee.</p>
+    <p class="limits"><strong>Limits:</strong> {guide.limits}</p>
+    <p><a href={guide.source_url}>Download the same facts as JSON</a> · <a href="/guides/sandbox-router/">Sandbox router matrix</a> · <a href="/c/sandboxes/">Sandbox directory</a></p>
+  </section>
+  <section class="matrix" aria-labelledby="matrix-title">
+    <h2 id="matrix-title">Saved claims across all {guide.rows.length} listed sandbox providers</h2>
+    <p>Alphabetical, with no ranking. Each stated cell is partial evidence for the broader question. A general provider offer does not grant every feature below. Recheck overdue terms before choosing a plan; unknown credential or network behavior must be resolved separately.</p>
+    <div class="table-scroll" tabindex="0" aria-label="Scrollable sandbox secrets and control matrix">
+      <table>
+        <thead><tr><th scope="col">Provider / saved offer</th>{Object.values(guide.fields).map(label => <th scope="col">{label}</th>)}</tr></thead>
+        <tbody>{guide.rows.map(row => <tr id={row.id}>
+          <th scope="row"><a href={row.url}>{row.name}</a>
+            <p class="offer">{row.offer.display}</p>
+            {row.offer.evidence.map(evidence => <p class="evidence"><a href={evidence.source_url}>Offer source</a> · checked {evidence.verified_at} · review by {evidence.review_after ?? 'unknown'} · {evidence.review_label}</p>)}
+          </th>
+          {Object.values(row.facts).map(fact => <td class:list={{unknown: fact.state === 'unknown'}}>
+            <p>{fact.display}</p>
+            <p class="plan"><strong>Plan:</strong> {fact.plan}</p>
+            {fact.evidence.map(evidence => <div class="evidence">
+              <p><a href={evidence.source_url}>Source</a> · checked <time datetime={evidence.verified_at}>{evidence.verified_at}</time>{evidence.review_after && <> · review by <time datetime={evidence.review_after}>{evidence.review_after}</time></>}</p>
+              <p>{evidence.review_label}</p>
+              {evidence.sources.filter(source => source.url !== evidence.source_url).map(source => <p><a href={source.url}>{source.label}</a></p>)}
+            </div>)}
+          </td>)}
+        </tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+  <section class="content-card answer">
+    <h2>What to check before giving an agent a key</h2>
+    <ul>
+      <li>Secret delivery: will the actual value enter environment variables, files, arguments, logs or a saved snapshot?</li>
+      <li>External brokering: which destinations and operations receive credentials, who can change the rules, and can an upstream response return a secret?</li>
+      <li>Egress: what is the default, what traffic bypasses a hostname rule, and how are DNS and unmatched requests handled?</li>
+      <li>Isolation: which runtime is selected, and what is shared by processes inside the same sandbox?</li>
+      <li>Images: can you select an exact digest, identify its source and deliberately update it? What does a restored snapshot retain?</li>
+      <li>Audit: which credential and policy actions are recorded, who can read them, how long are they retained, and which plan includes them?</li>
+    </ul>
+    <p>These are verification questions from the table, not a tested configuration. Resolve unknowns in current official documentation and separately authorized testing before relying on a control.</p>
+    <p><a href="/guides/sandbox-router/">Sandbox router matrix</a> · <a href="/c/sandboxes/">Sandbox directory</a> · <a href="/docs/">Developer resources</a> · <a href="/mcp/">Query the index through MCP</a></p>
+  </section>
+</Base>
+<style>
+  .page-heading > p { max-width: 900px; }
+  .answer { display: grid; gap: 14px; }
+  .answer a, .matrix a { text-decoration: underline; text-underline-offset: 3px; }
+  .answer ul { padding-left: 22px; }
+  .answer li { margin: 8px 0; }
+  .limits { padding-left: 14px; border-left: 3px solid var(--accent); }
+  .matrix { margin: 34px 0; }
+  .matrix > p { max-width: 920px; margin: 10px 0 18px; }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  table { min-width: 1500px; width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 14px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+  thead th { background: var(--paper); }
+  tbody th { min-width: 200px; font-size: 15px; }
+  .offer { margin-top: 12px; font-size: 12px; font-weight: 400; }
+  td { min-width: 250px; }
+  td p + p { margin-top: 8px; }
+  .plan { margin-top: 12px; }
+  .evidence { margin-top: 12px; font-size: 11px; line-height: 1.5; color: var(--muted); }
+  .unknown { color: var(--muted); }
+  @media (max-width: 600px) { .answer { padding: 20px; } }
+</style>

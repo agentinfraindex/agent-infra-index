@@ -1,0 +1,67 @@
+---
+import BenchmarkMovement from './BenchmarkMovement.astro';
+import { loadSnapshots, latestProviderSnapshot } from '../lib/benchmark-snapshots.mjs';
+import { providerHistory } from '../lib/provider-history.mjs';
+import { seconds } from '../lib/benchmarks.mjs';
+import { formatDay } from '../lib/claims.mjs';
+const { slug, name } = Astro.props;
+const snapshots = loadSnapshots();
+const history = providerHistory(slug, snapshots);
+const latest = latestProviderSnapshot(slug, snapshots);
+---
+{history.weeks > 0 && <section id="across-weeks" class="provider-history" aria-labelledby="across-weeks-heading" tabindex="-1">
+  <p class="eyebrow">SAVED MEASUREMENTS</p>
+  <h2 id="across-weeks-heading">Across weeks</h2>
+  <p>Published results for {name}, in measurement order. Each row is one saved batch; weeks without a measurement are omitted.</p>
+  {history.weeks === 1 && <p class="muted">One published week so far. More weeks are coming, subject to verified account allowances.</p>}
+  {history.groups.length > 1 && <p class="muted">Workflows and methodology versions are shown separately. Do not compare different methods as a performance trend.</p>}
+  {history.groups.map(group => <div class="history-group">
+    <h3>{group.kind === 'browser' ? 'Browser' : 'Sandbox'} workflow · method v{group.version}</h3>
+    <p class="muted">Total time, excluding teardown. Median and p90 use successful runs only. A dash means no saved timing.</p>
+    <table>
+      <caption class="sr-only">{name}: {group.kind} workflow, method v{group.version}, saved results across weeks</caption>
+      <thead><tr><th scope="col">Week & date (UTC)</th><th scope="col">Samples</th><th scope="col">Successful runs</th><th scope="col">Reference errors</th><th scope="col">Median total</th><th scope="col">p90 total</th></tr></thead>
+      <tbody>{group.rows.map(row => <tr data-week={row.week}>
+        <th scope="row"><a href={row.weekUrl}>{row.week}</a><time datetime={row.date}>{formatDay(row.date.slice(0, 10))}</time><a class="batch-link" href={row.resultUrl}>Inspect saved batch</a></th>
+        <td><span class="mobile-label" aria-hidden="true">Samples</span>{row.recorded}</td>
+        <td><span class="mobile-label" aria-hidden="true">Successful runs</span>{row.successful}{row.otherErrors > 0 && <small>{row.otherErrors} other recorded {row.otherErrors === 1 ? 'error' : 'errors'}; inspect batch</small>}</td>
+        <td><span class="mobile-label" aria-hidden="true">Reference errors</span>{row.referenceErrors}</td>
+        <td><span class="mobile-label" aria-hidden="true">Median total</span>{seconds(row.median)}</td>
+        <td><span class="mobile-label" aria-hidden="true">p90 total</span>{seconds(row.p90)}</td>
+      </tr>)}</tbody>
+    </table>
+    {latest.result.kind === group.kind && latest.method.version === group.version && <BenchmarkMovement snapshot={latest} snapshots={snapshots} />}
+    {group.rows.some(row => row.referenceErrors > 0) && <p class="history-reference-note"><strong>Reference page errors.</strong> These interrupted the workflow and are not recorded {name} errors. They are excluded from timing summaries; these batches do not establish {name} reliability. Successful runs describe workflow completions, not an adjusted provider success rate. Inspect each saved batch for the recorded errors.</p>}
+    <p class="muted history-limits">Measurements apply to the dates shown. {group.limits} Week-to-week differences alone do not establish a performance or reliability trend.</p>
+  </div>)}
+</section>}
+<style>
+  .provider-history { margin: 0 0 64px; scroll-margin-top: 110px; }
+  h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.035em; margin: 0 0 14px; }
+  h3 { font-size: 20px; margin: 0 0 10px; }
+  p { line-height: 1.7; max-width: 900px; }
+  .history-group { margin-top: 28px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 18px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  thead th { font-size: 13px; color: var(--muted); font-weight: 550; }
+  tbody th { font-weight: 550; }
+  th:first-child { padding-left: 0; }
+  time, small, .batch-link { display: block; font-size: 13px; font-weight: 400; margin-top: 7px; }
+  time, small { color: var(--muted); }
+  a { text-underline-offset: 3px; }
+  .batch-link { min-height: 28px; }
+  .mobile-label { display: none; }
+  .history-reference-note { padding: 18px 20px; background: #f6f0e3; border-radius: 12px; }
+  .history-limits { font-size: 14px; margin-top: 20px; }
+  @media (max-width: 740px) {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    table, tbody { display: block; }
+    tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 22px 0; border-top: 1px solid var(--line); }
+    th, td { border: 0; padding: 0; min-width: 0; }
+    tbody th { grid-column: 1 / -1; }
+    tbody th > a:first-child { display: inline-flex; align-items: center; min-height: 44px; }
+    .mobile-label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .batch-link { display: inline-flex; align-items: center; min-height: 44px; margin: 0; }
+    time { margin: 0; }
+  }
+</style>

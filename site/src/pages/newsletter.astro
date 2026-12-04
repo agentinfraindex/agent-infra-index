@@ -1,0 +1,77 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import BeehiivForm from "../components/BeehiivForm.astro";
+---
+
+<Base newsletterInPage title="Agent Infra Weekly | The weekly brief" description="Sample the October 29 issue of Agent Infra Weekly and subscribe for dated benchmark results and pricing changes.">
+  <section class="newsletter-page">
+    <div class="page-heading">
+      <p class="eyebrow">AGENT INFRA WEEKLY</p>
+      <h1>
+        A little signal
+        <br />
+        for your Tuesday.
+      </h1>
+      <p class="lead">
+        Benchmarks, pricing changes, new providers, and one short take on the
+        tools agents run on. Delivered once a week.
+      </p>
+      <div class="newsletter-page-form">
+        <BeehiivForm />
+      </div>
+    </div>
+    <div class="newsletter-art">
+      <span aria-hidden="true">AII</span>
+    </div>
+  </section>
+  <div class="narrow-content">
+    <section class="content-card">
+      <p class="eyebrow">INSIDE EACH ISSUE</p>
+      <h2>Built for a useful five minutes.</h2>
+      <p>
+        A number of the week. Benchmark moves once results are available.
+        Changes to pricing and plans. Providers worth knowing. A brief editorial
+        take, and one clearly labeled sponsor when an issue has one.
+      </p>
+      <p>
+        You can also read and subscribe at{" "}
+        <a href="https://agentinfraweekly.beehiiv.com">
+          Agent Infra Weekly on Beehiiv <Icon name="external" size={12} />
+        </a>
+        .
+      </p>
+    </section>
+    <section class="content-card">
+      <p class="eyebrow">THE ARCHIVE</p>
+      <h2>October 29, 2026</h2>
+      <p><a href="https://agentinfraweekly.beehiiv.com/p/we-timed-8-agent-infrastructure-providers-here-s-the-first-baseline">We timed 8 agent infrastructure providers. Here’s the first baseline.</a></p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .newsletter-page-form {
+    max-width: 430px;
+    margin-top: 26px;
+    padding: 20px;
+    background: #f2ebde;
+    border: 1px solid #dfd4c1;
+    border-radius: 13px;
+  }
+  @media (max-width: 600px) {
+    .newsletter-page {
+      margin-top: 30px;
+    }
+    .newsletter-page h1 {
+      font-size: 43px;
+    }
+    .newsletter-art {
+      display: none;
+    }
+    .newsletter-page-form {
+      margin-top: 22px;
+      padding: 18px;
+    }
+  }
+</style>

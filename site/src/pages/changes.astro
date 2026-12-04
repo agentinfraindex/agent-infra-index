@@ -1,0 +1,93 @@
+---
+import Base from "../layouts/Base.astro";
+import Newsletter from "../components/Newsletter.astro";
+import changes from "../data/changes.json";
+import { reviewedChanges, changeLabel, formatDate } from "../lib/reviewed-changes.mjs";
+const { weeks, index } = reviewedChanges(changes);
+---
+
+<Base newsletterInPage title="Pricing & index changelog | Agent Infra Index" description="Read dated updates to provider pricing, free access, and the directory, with links to the evidence.">
+  <div class="page-heading">
+    <p class="eyebrow">FIELD NOTES</p>
+    <h1>
+      Keep up with
+      <br />
+      the building blocks.
+    </h1>
+    <p class="lead">
+      Provider pricing clarifications and improvements to the index. Dates show
+      when we published each note; a clarification does not mean a provider
+      changed its price.
+    </p>
+  </div>
+  <section id="provider-notes" aria-labelledby="provider-notes-heading">
+    <h2 id="provider-notes-heading" tabindex="-1">Reviewed provider notes</h2>
+    <p class="section-intro">Grouped by publication week. Source-review dates are shown separately; these historical notes do not renew a provider’s verification date. Follow the provider link for current status and caveats.</p>
+    {weeks.length ? weeks.map(week => (
+      <section aria-label={`Week of ${formatDate(week.start)}`}>
+        <h3 class="week-heading">Week of <time datetime={week.start}>{formatDate(week.start)}</time></h3>
+        <ol class="timeline">
+          {week.notes.map(note => (
+            <li>
+              <time datetime={note.date}>{formatDate(note.date)}</time>
+              <article class="content-card">
+                <p class="eyebrow">{changeLabel(note.kind)}</p>
+                <h3><a href={note.url}>{note.provider}: {note.title}</a></h3>
+                <p>{note.change}</p>
+                <p class="review-date">Source reviewed <time datetime={note.review.reviewed_at}>{formatDate(note.review.reviewed_at)}</time></p>
+                <ul class="sources" aria-label={`${note.provider} official sources`}>
+                  {note.review.sources.map(source => <li><a href={source.url}>{source.label} ↗</a></li>)}
+                </ul>
+              </article>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )) : <p class="section-intro">No reviewed provider notes published yet.</p>}
+  </section>
+  <section id="index-improvements" aria-labelledby="index-improvements-heading">
+    <h2 id="index-improvements-heading" tabindex="-1">Index improvements</h2>
+    <p class="section-intro">Changes to this site and its research tools.</p>
+    <ol class="timeline">
+    {index.map((c) => (
+      <li>
+        <time datetime={c.date}>
+          {new Date(c.date + "T12:00:00Z").toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+            timeZone: "UTC",
+          })}
+        </time>
+        <article class="content-card">
+          <p class="eyebrow">
+            INDEX UPDATE
+          </p>
+          <h3>
+            {c.url ? (
+              <a href={c.url}>{c.title}</a>
+            ) : (
+              c.title ?? "The index starts here."
+            )}
+          </h3>
+          <p>{c.change}</p>
+        </article>
+      </li>
+    ))}
+    </ol>
+  </section>
+  <Newsletter />
+</Base>
+<style>
+  section[id] { scroll-margin-top:100px; }
+  section[id] > h2 { font-size:28px; letter-spacing:-.7px; margin:30px 0 12px; }
+  .section-intro { color:var(--muted); max-width:760px; font-size:15px; margin-bottom:24px; }
+  .week-heading { font-size:18px; margin:24px 0 18px; }
+  .content-card h3 { font-size:22px; line-height:1.35; margin:8px 0 12px; }
+  .content-card h3 a:hover { text-decoration:underline; text-underline-offset:4px; }
+  .review-date { font-size:13px; margin-top:16px; color:var(--muted); }
+  .review-date time { font-size:inherit; color:inherit; }
+  .sources { display:flex; flex-wrap:wrap; gap:0 20px; list-style:none; padding:0; margin:8px 0 0; }
+  .sources li { display:block; margin:0; padding:0; }
+  .sources a { display:inline-block; min-height:44px; padding:10px 0; font-size:14px; text-decoration:underline; text-underline-offset:4px; }
+</style>

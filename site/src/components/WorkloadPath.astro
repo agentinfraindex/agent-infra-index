@@ -1,0 +1,49 @@
+---
+const { kind } = Astro.props;
+const isSandbox = kind === "sandbox";
+const steps = isSandbox ? [
+  { title: "Create", detail: "fresh sandbox", measure: "create-to-ready" },
+  { title: "Exercise", detail: "install · CPU · I/O", measure: "workload timings", focal: true },
+  { title: "Destroy", detail: "release resource", measure: "outside v2 total" },
+] : [
+  { title: "Connect", detail: "session + CDP", measure: "creation timing" },
+  { title: "Navigate", detail: "fixture + HN", measure: "page timings", focal: true },
+  { title: "Extract + release", detail: "30 titles + screenshot", measure: "correctness + total" },
+];
+const prefix = isSandbox ? "sandbox-workload" : "browser-workload";
+---
+
+<figure class="workload-diagram">
+  <svg class="diagram-svg diagram-desktop" data-editorial-diagram data-diagram={prefix} viewBox="0 0 360 190" role="img" aria-labelledby={`${prefix}-title ${prefix}-desc`}>
+    <title id={`${prefix}-title`}>{isSandbox ? "Sandbox benchmark workload" : "Cloud browser benchmark workload"}</title>
+    <desc id={`${prefix}-desc`}>{isSandbox ? "Create a fresh sandbox, run fixed package, CPU and disk tasks, then destroy the resource. Creation and workload timings are recorded; teardown is outside the version two total." : "Create and connect to a browser session, navigate a fixed fixture and Hacker News, then extract thirty titles, take a screenshot, and release the session."}</desc>
+    <rect class="d-paper" width="360" height="190" />
+    <line class="d-rule" x1="60" y1="66" x2="300" y2="66" stroke-width="12" />
+    {steps.map((step, index) => {
+      const cx = 60 + index * 120;
+      return <g data-step={index + 1}>
+        <circle class={step.focal ? "d-node-focal" : "d-node"} cx={cx} cy="66" r="25" stroke-width={step.focal ? "1.5" : "1"} />
+        <text class={`d-mono ${step.focal ? "d-accent" : "d-muted"}`} x={cx} y="70" text-anchor="middle" font-size="9" font-weight="600">{String(index + 1).padStart(2, "0")}</text>
+        <text class={step.focal ? "d-accent" : "d-ink"} x={cx} y="116" text-anchor="middle" font-size={step.title.length > 12 ? "11" : "13"} font-weight="600">{step.title}</text>
+        <text class="d-mono d-muted" x={cx} y="139" text-anchor="middle" font-size="8.5">{step.detail}</text>
+        <text class="d-mono d-muted" x={cx} y="157" text-anchor="middle" font-size="8.5">{step.measure}</text>
+      </g>;
+    })}
+  </svg>
+  <svg class="diagram-svg diagram-mobile" data-editorial-diagram data-diagram={prefix} viewBox="0 0 300 330" role="img" aria-labelledby={`${prefix}-mobile-title ${prefix}-mobile-desc`}>
+    <title id={`${prefix}-mobile-title`}>{isSandbox ? "Sandbox benchmark workload" : "Cloud browser benchmark workload"}</title>
+    <desc id={`${prefix}-mobile-desc`}>{isSandbox ? "Create a fresh sandbox, run fixed package, CPU and disk tasks, then destroy the resource. Creation and workload timings are recorded; teardown is outside the version two total." : "Create and connect to a browser session, navigate a fixed fixture and Hacker News, then extract thirty titles, take a screenshot, and release the session."}</desc>
+    <rect class="d-paper" width="300" height="330" />
+    <line class="d-rule" x1="44" y1="52" x2="44" y2="270" stroke-width="8" />
+    {steps.map((step, index) => {
+      const cy = 54 + index * 106;
+      return <g data-step={index + 1}>
+        <circle class={step.focal ? "d-node-focal" : "d-node"} cx="44" cy={cy} r="25" stroke-width={step.focal ? "1.5" : "1"} />
+        <text class={`d-mono ${step.focal ? "d-accent" : "d-muted"}`} x="44" y={cy + 5} text-anchor="middle" font-size="15" font-weight="600">{String(index + 1).padStart(2, "0")}</text>
+        <text class={step.focal ? "d-accent" : "d-ink"} x="82" y={cy - 11} font-size="16" font-weight="600">{step.title}</text>
+        <text class="d-mono d-muted" x="82" y={cy + 15} font-size="15">{step.detail}</text>
+        <text class="d-mono d-muted" x="82" y={cy + 38} font-size="15">{step.measure}</text>
+      </g>;
+    })}
+  </svg>
+</figure>

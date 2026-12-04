@@ -1,0 +1,10 @@
+---
+const { hero = false } = Astro.props;
+---
+<form action="/find/" method="get" class:list={['solution-search', { 'solution-search-hero':hero }]} role="search">
+  <label for={hero ? 'home-task' : 'find-task'}>What do you want your agent to do?</label>
+  <div class="solution-input"><input id={hero ? 'home-task' : 'find-task'} name="q" type="search" maxlength="160" placeholder="Run Python without a credit card" autocomplete="off" /><button type="submit">Find solutions <span aria-hidden="true">→</span></button></div>
+</form>
+<style>
+.solution-search{margin:22px 0}.solution-search label{display:block;font-size:17px;font-weight:600;margin-bottom:10px}.solution-input{display:flex;border:1px solid #b8b5aa;border-radius:16px;background:#fff;box-shadow:0 5px 22px #252b2410;padding:6px;gap:6px}.solution-input:focus-within{outline:3px solid #526b5555}.solution-input input{width:100%;min-width:0;padding:13px;border:0;background:transparent;font:inherit;color:#252d28}.solution-input input:focus{outline:0}.solution-input button{flex-shrink:0;background:#2b4938;color:white;border:0;border-radius:11px;padding:12px 17px;font:inherit;font-weight:600;cursor:pointer}.solution-input button:hover{background:#1e382a}@media(max-width:520px){.solution-input{flex-wrap:wrap}.solution-input input{flex-basis:100%;font-size:16px}.solution-input button{width:100%;min-height:46px}}
+</style>

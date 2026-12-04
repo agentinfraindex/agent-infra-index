@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import SolutionSearch from '../components/SolutionSearch.astro';
+---
+<Base title="Find solutions for your AI agent | Agent Infra Index" description="Describe a task and find source-linked infrastructure, access terms, open questions and agent setup instructions.">
+  <div class="find-page">
+  <div class="page-heading"><h1>Find the tools<br />to get it done.</h1><p class="lead">Start with one task. Follow the evidence to your first working setup.</p></div>
+  <SolutionSearch />
+  <div class="find-examples" aria-label="Example tasks"><a href="/find/?q=run+Python+without+a+credit+card">Run Python without a card</a><a href="/find/?q=Playwright+browser+with+measured+timing">Connect a measured browser</a><a href="/find/?q=give+my+agent+an+inbox">Give an agent an inbox</a><a href="/find/?q=remember+customers+across+conversations">Remember customers</a><a href="/find/?q=free+sandbox+10+concurrent+sandboxes">10 concurrent free sandboxes</a><a href="/find/?q=sandbox+persistent+disk">Keep sandbox files</a></div>
+  <details class="find-filters"><summary>Refine the requirements</summary><form action="/find/" method="get"><label>Task<input name="q" type="search" maxlength="160" /></label><label>Building block<select name="category"><option value="any">Any</option><option value="sandboxes">Sandboxes</option><option value="browser">Browsers</option><option value="inbox">Inboxes</option><option value="memory">Memory</option><option value="web-data">Web data</option></select></label><label>Card<select name="card"><option value="any">Any</option><option value="no">No card required</option></select></label><label>Free access<select name="access"><option value="any">Any</option><option value="ongoing">Ongoing allowance</option></select></label><label>Measurements<select name="measured"><option value="any">Any evidence</option><option value="yes">Saved measurement required</option></select></label><label>GPU<select name="gpu"><option value="any">Any</option><option value="yes">Stated GPU capability</option></select></label><button class="button" type="submit">Apply requirements</button></form></details>
+  <section id="solution-results" aria-live="polite"><p>Describe a task above to find matching providers and setup instructions.</p></section>
+  <div class="find-footer"><a href="/sandboxes/picker/">Explore the sandbox picker</a><a href="/jobs/">Browse task guides</a><a href="/#directory">Browse all providers</a><a href="/submit/">Suggest a provider</a></div>
+  <section class="find-followup"><h2>Keep this research handy</h2><button type="button" data-save-search hidden>Save this search on this device</button><ul data-saved-searches></ul><p data-save-status role="status"></p><p>Did this help you choose? <a href="mailto:hello@agentinfraindex.com?subject=Research%20feedback&amp;body=My%20task%3A%0AProvider%20I%20chose%3A%0AWhat%20helped%20or%20was%20missing%3A">Tell us what worked or was missing</a>.</p><p><a href="/feed.xml">Follow published updates by RSS</a> or <a href="/newsletter/">get the weekly brief</a>.</p></section>
+  </div>
+</Base>
+<script>
+  import { browserEvent } from '../lib/analytics-browser.mjs';
+  const params = new URLSearchParams(location.search);
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-setup]').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click',async () => {
+      const card = button.closest('article')!;
+      const status = card.querySelector<HTMLElement>('[data-copy-status]')!;
+      button.disabled = true;
+      try {
+        const response = await fetch('/api/setup?provider='+encodeURIComponent(button.dataset.copySetup!));
+        if (!response.ok) throw new Error();
+        const data = await response.json();
+        const fallback = card.querySelector<HTMLElement>('[data-copy-fallback]')!;
+        fallback.textContent = data.instructions;
+        try { await navigator.clipboard.writeText(data.instructions); status.textContent='Instructions copied, including source review status.'; browserEvent('aii_instructions_copied', { provider: button.dataset.copySetup }); }
+        catch { fallback.hidden=false; fallback.focus(); status.textContent='Select and copy the instructions below.'; }
+      } catch { status.textContent='Instructions could not be loaded. Open Get started to read the provider guide.'; }
+      finally { button.disabled=false; }
+    });
+  });
+  const save = document.querySelector<HTMLButtonElement>('[data-save-search]')!;
+  const list = document.querySelector<HTMLUListElement>('[data-saved-searches]')!;
+  const storageKey = 'aif-saved-research-v1';
+  function readSaved() {
+    const items = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+    return Array.isArray(items) ? items.filter(item => typeof item.query==='string' && item.query.length<=160 && typeof item.url==='string' && item.url.startsWith('/find/?') && !item.url.includes('#')).slice(0,5) : [];
+  }
+  function renderSaved() {
+    list.replaceChildren();
+    for (const item of readSaved()) {
+      const li = document.createElement('li'), link = document.createElement('a'), remove = document.createElement('button');
+      link.href=item.url; link.textContent=item.query; remove.textContent='Remove'; remove.type='button';
+      remove.addEventListener('click',() => { localStorage.setItem(storageKey,JSON.stringify(readSaved().filter(saved=>saved.url!==item.url))); renderSaved(); });
+      li.append(link,' ',remove); list.append(li);
+    }
+  }
+  try {
+    renderSaved(); save.hidden = !params.get('q');
+    save.addEventListener('click',() => {
+      try {
+        const item = {query:(params.get('q') ?? '').slice(0,160),url:location.pathname+location.search};
+        localStorage.setItem(storageKey,JSON.stringify([item,...readSaved().filter(saved=>saved.url!==item.url)].slice(0,5)));
+        renderSaved(); document.querySelector('[data-save-status]')!.textContent='Saved on this device.';
+      } catch { document.querySelector('[data-save-status]')!.textContent='Device storage is unavailable. Bookmark or copy this page’s URL.'; }
+    });
+  } catch { save.hidden=true; }
+</script>
+<style is:global>
+.find-page .page-heading{margin-bottom:18px;padding-top:28px;padding-bottom:0}.find-page .page-heading h1{font-size:clamp(34px,5vw,58px);line-height:1.06}.find-page .page-heading .lead{font-size:17px}.find-examples{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:8px}.find-examples a{white-space:nowrap}.find-examples,.find-footer{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 28px}.find-examples a{padding:10px 15px;background:#e9ede5;border-radius:20px;text-decoration:none;font-size:14px}.find-filters{border-block:1px solid #d8d8cf;padding:18px 0;margin:25px 0}.find-filters summary{cursor:pointer;font-weight:600}.find-filters form{display:flex;gap:14px;flex-wrap:wrap;padding-top:20px;align-items:end}.find-filters label{min-width:0;display:grid;gap:6px;font-size:14px}.find-filters input,.find-filters select{width:100%;min-width:0;box-sizing:border-box;padding:10px;border:1px solid #b8b5aa;border-radius:8px;background:white;max-width:100%;font:inherit}.find-summary{margin:35px 0 20px}.find-summary h2{font-size:27px}.find-summary p{margin-top:8px;color:#515a52;font-size:14px}.solution-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.solution-card{padding:26px;border:1px solid #d8d8cf;border-radius:20px;background:#fff}.solution-card h3{font-size:25px;margin:7px 0 12px}.solution-status{font-size:12px;color:#48674f;font-weight:600}.solution-purpose{font-size:17px;line-height:1.6}.solution-card ul{padding-left:20px;margin:16px 0}.solution-card li{margin:7px 0}.solution-card details{margin:16px 0;font-size:14px}.solution-card summary{cursor:pointer;font-weight:600}.solution-card details p{margin:12px 0}.solution-price{padding-top:15px;font-size:14px;color:#515a52}.solution-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:22px}.solution-actions a{font-weight:600}.solution-actions button,.find-followup button{padding:10px 14px;border:1px solid #c6cec1;border-radius:9px;background:#eef2ea;color:#263e2e;font:inherit;cursor:pointer}.solution-card pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.solution-card [data-copy-status]{font-size:13px;margin-top:10px}.find-guides,.find-followup{padding:26px 0;border-top:1px solid #d8d8cf;margin-top:30px}.find-guides p,.find-followup p{margin-top:12px}.find-limits{font-size:13px;line-height:1.6;color:#576057;margin-top:28px}.find-followup li{margin:12px 0}@media(max-width:650px){.solution-grid{grid-template-columns:1fr}.solution-card{padding:22px}.find-filters label{width:100%}.find-filters form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.find-filters label:first-child,.find-filters .button{grid-column:1/-1}}
+</style>

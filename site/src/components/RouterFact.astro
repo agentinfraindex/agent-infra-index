@@ -1,0 +1,24 @@
+---
+const { fact, label } = Astro.props;
+const evidence = fact.evidence ?? fact.review ?? null;
+const sourceUrl = fact.source_url ?? evidence?.source_url ?? null;
+const checked = fact.measured_at?.slice(0, 10) ?? evidence?.verified_at ?? null;
+const reviewAfter = evidence?.review_after ?? null;
+---
+<div class:list={['router-fact', fact.state]}>
+  {label && <strong>{label}</strong>}
+  <p>{fact.display}</p>
+  {fact.state !== 'unknown' && <span class="fact-state">{fact.state === 'known' ? 'Stated' : 'Partial'}</span>}
+  {sourceUrl && <small><a href={sourceUrl}>Source</a>{checked && <> · {fact.measured_at ? 'measured' : 'checked'} <time datetime={fact.measured_at ?? checked}>{checked}</time></>}{fact.week && <> · {fact.week} · {fact.completed}/{fact.recorded} samples</>}{reviewAfter && <> · review by <time datetime={reviewAfter}>{reviewAfter}</time></>}</small>}
+</div>
+<style>
+  .router-fact { display: grid; gap: 5px; min-width: 150px; }
+  .router-fact + .router-fact { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  strong { font-size: 12px; }
+  p { line-height: 1.45; }
+  small { color: var(--muted); font-size: 11px; line-height: 1.45; }
+  a { text-decoration: underline; text-underline-offset: 2px; }
+  .fact-state { width: fit-content; padding: 2px 7px; border-radius: 999px; background: #dfece8; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .partial .fact-state { background: #f4e8d2; }
+  .unknown p { color: var(--muted); font-style: italic; }
+</style>

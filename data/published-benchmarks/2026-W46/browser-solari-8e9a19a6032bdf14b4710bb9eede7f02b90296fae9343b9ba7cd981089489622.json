@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "week": "2026-W46",
+  "provider": {
+    "id": "solari",
+    "name": "Solari",
+    "slug": "solari",
+    "caveat": "Free-plan standard browser over Playwright CDP; 120-second requested session limit, sequential creates and explicit DELETE with terminal-state confirmation. No recording, stealth, proxy or CAPTCHA options. Provider regions differ; ten samples describe this batch only."
+  },
+  "result": {
+    "schema_version": 2,
+    "methodology_version": 2,
+    "kind": "browser",
+    "provider": "solari",
+    "date": "2026-11-14T01:05:26.645Z",
+    "requested_runs": 10,
+    "run_policy_version": "allowances-v1",
+    "min_create_interval_ms": 0,
+    "summary": {
+      "runs": 10,
+      "success_rate": 0.9,
+      "error_counts": {
+        "reference": 1
+      },
+      "create_ms_p50": 386.3990420000009,
+      "create_ms_p90": 981.187625,
+      "total_ms_p50": 2196.502708,
+      "total_ms_p90": 3595.2117500000004,
+      "fixture_ms_p50": 235.8889999999992,
+      "fixture_ms_p90": 461.73912500000006,
+      "real_ms_p50": 489.47129199999836,
+      "real_ms_p90": 708.1880409999994,
+      "extract_shot_ms_p50": 1066.4691249999996,
+      "extract_shot_ms_p90": 1445.217333
+    },
+    "samples": [
+      {
+        "ok": true,
+        "create_ms": 981.187625,
+        "total_ms": 3595.2117500000004,
+        "fixture_ms": 461.73912500000006,
+        "real_ms": 707.067667,
+        "extract_shot_ms": 1445.217333,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": true,
+        "create_ms": 380.001041,
+        "total_ms": 2770.1384160000002,
+        "fixture_ms": 449.0588340000004,
+        "real_ms": 708.1880409999994,
+        "extract_shot_ms": 1232.8905000000004,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": false,
+        "error": "Solari workload failed",
+        "error_kind": "reference",
+        "stage": "workload"
+      },
+      {
+        "ok": true,
+        "create_ms": 298.5286670000005,
+        "total_ms": 2047.76375,
+        "fixture_ms": 234.35770799999955,
+        "real_ms": 473.04954200000066,
+        "extract_shot_ms": 1041.8278329999994,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": true,
+        "create_ms": 391.37075000000004,
+        "total_ms": 2060.327208999999,
+        "fixture_ms": 202.59079200000087,
+        "real_ms": 489.47129199999836,
+        "extract_shot_ms": 976.8943749999999,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": true,
+        "create_ms": 397.77145799999926,
+        "total_ms": 2141.072666,
+        "fixture_ms": 235.8889999999992,
+        "real_ms": 442.4341250000016,
+        "extract_shot_ms": 1064.978083,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": true,
+        "create_ms": 325.8261249999996,
+        "total_ms": 2257.5073749999992,
+        "fixture_ms": 400.1681669999998,
+        "real_ms": 446.8429580000011,
+        "extract_shot_ms": 1084.6701249999987,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": true,
+        "create_ms": 352.2869589999973,
+        "total_ms": 2022.2821669999976,
+        "fixture_ms": 215.70808300000135,
+        "real_ms": 479.2506250000006,
+        "extract_shot_ms": 975.0364999999983,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": true,
+        "create_ms": 386.3990420000009,
+        "total_ms": 2196.502708,
+        "fixture_ms": 231.6584159999984,
+        "real_ms": 501.2651670000014,
+        "extract_shot_ms": 1077.1800829999993,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": true,
+        "create_ms": 523.1160830000008,
+        "total_ms": 2477.3904169999987,
+        "fixture_ms": 318.14370899999994,
+        "real_ms": 569.6614999999983,
+        "extract_shot_ms": 1066.4691249999996,
+        "fixture_titles": 30,
+        "real_titles": 30
+      }
+    ]
+  },
+  "method": {
+    "version": 2,
+    "steps": [
+      "Create a browser session and connect over CDP using Playwright.",
+      "Load our static fixture, then Hacker News.",
+      "Extract 30 titles, take a full-page screenshot, and release the session."
+    ],
+    "limits": "Ten runs are a small sample. Default resources and regions differ. Median timings use successful samples only; total excludes teardown. Compare only within the same workflow. Costs are not measured."
+  }
+}

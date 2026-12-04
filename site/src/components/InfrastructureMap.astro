@@ -1,0 +1,64 @@
+---
+const { categories, providers } = Astro.props;
+const rows = Object.entries(categories).map(([id, category]) => ({
+  id,
+  label: category.short,
+  count: providers.filter((provider) => provider.coverage.categories.includes(id)).length,
+}));
+const categoryList = rows.map((row) => row.label.toLowerCase()).join(", ");
+const pairs = Math.ceil(rows.length / 2);
+const desktopHeight = 144 + pairs * 58;
+const mobileHeight = 122 + rows.length * 88;
+---
+
+<section class="editorial-diagram" aria-labelledby="infra-map-heading">
+  <div class="diagram-heading">
+    <h2 id="infra-map-heading">One agent, {rows.length} infrastructure jobs.</h2>
+    <p>The index separates capabilities that are often bundled together in an “agent stack.”</p>
+  </div>
+  <figure>
+    <div class="diagram-canvas">
+      <svg class="diagram-svg diagram-desktop" data-editorial-diagram data-diagram="infrastructure-map" viewBox={`0 0 1000 ${desktopHeight}`} role="img" aria-labelledby="infra-map-title infra-map-desc">
+        <title id="infra-map-title">Agent infrastructure category map</title>
+        <desc id="infra-map-desc">An AI agent connects to {rows.length} parallel infrastructure categories: {categoryList}. Each category shows its current provider count.</desc>
+        <rect class="d-paper" width="1000" height={desktopHeight} />
+        <line class="d-line-accent" x1="500" y1="104" x2="500" y2={140 + (pairs - 1) * 58} />
+        {rows.map((row, index) => {
+          const left = index % 2 === 0;
+          const x = left ? 110 : 580;
+          const y = 118 + Math.floor(index / 2) * 58;
+          return <g data-category={row.id}>
+            <line class="d-line" x1={left ? x + 310 : 500} y1={y + 22} x2={left ? 500 : x} y2={y + 22} />
+            <rect class="d-node" x={x} y={y} width="310" height="44" rx="5" />
+            <text class="d-ink" x={x + 14} y={y + 27} font-size="15" font-weight="600">{row.label}</text>
+            <text class="d-mono d-muted" x={x + 296} y={y + 26} text-anchor="end" font-size="10">{row.count} {row.count === 1 ? "PROVIDER" : "PROVIDERS"}</text>
+          </g>;
+        })}
+        <rect class="d-node-focal" x="330" y="28" width="340" height="76" rx="6" stroke-width="1.5" />
+        <text class="d-mono d-accent" x="500" y="55" text-anchor="middle" font-size="10" font-weight="600" letter-spacing="1.2">THE WORKING AGENT</text>
+        <text class="d-ink" x="500" y="81" text-anchor="middle" font-size="18" font-weight="600">Chooses the capability it needs</text>
+      </svg>
+
+      <svg class="diagram-svg diagram-mobile" data-editorial-diagram data-diagram="infrastructure-map" viewBox={`0 0 300 ${mobileHeight}`} role="img" aria-labelledby="infra-map-mobile-title infra-map-mobile-desc">
+        <title id="infra-map-mobile-title">Agent infrastructure category map</title>
+        <desc id="infra-map-mobile-desc">An AI agent connects to {rows.length} parallel infrastructure categories: {categoryList}. Each category shows its current provider count.</desc>
+        <rect class="d-paper" width="300" height={mobileHeight} />
+        <rect class="d-node-focal" x="60" y="20" width="220" height="72" rx="6" stroke-width="1.5" />
+        <text class="d-mono d-accent" x="170" y="47" text-anchor="middle" font-size="13" font-weight="600" letter-spacing="1">THE WORKING AGENT</text>
+        <text class="d-ink" x="170" y="72" text-anchor="middle" font-size="16" font-weight="600">Chooses what it needs</text>
+        <path class="d-line-accent" d="M60 56 H28 V126" stroke-width="1.5" />
+        <line class="d-line" x1="28" y1="126" x2="28" y2={146 + (rows.length - 1) * 88} stroke-width="1" />
+        {rows.map((row, index) => {
+          const y = 112 + index * 88;
+          return <g data-category={row.id}>
+            <line class="d-line" x1="28" y1={y + 34} x2="60" y2={y + 34} stroke-width="1" />
+            <rect class="d-node" x="60" y={y} width="220" height="68" rx="6" stroke-width="1" />
+            <text class="d-ink" x="78" y={y + 29} font-size="15" font-weight="600">{row.label}</text>
+            <text class="d-mono d-muted" x="78" y={y + 50} font-size="13">{row.count} {row.count === 1 ? "PROVIDER" : "PROVIDERS"}</text>
+          </g>;
+        })}
+      </svg>
+    </div>
+    <figcaption class="diagram-caption">Categories are parallel building blocks, not a required sequence. Counts come from the current directory; a provider can appear in more than one category.</figcaption>
+  </figure>
+</section>

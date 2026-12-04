@@ -1,0 +1,972 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "provider": "agentmail",
+      "field": "pricing",
+      "display": "Free $0 (3 inboxes); Developer $20/mo. Monthly base prices: Free $0 for three inboxes; Developer $20. Capacity and add-ons are plan-specific; no account allowance inferred.",
+      "plan": "Published plans named in this cell; account entitlement and all-in cost unverified.",
+      "saved_refs": [
+        {
+          "field": "pricing",
+          "path": "value",
+          "quote": "Free $0 (3 inboxes); Developer $20/mo"
+        },
+        {
+          "field": "pricing",
+          "path": "scope.plans",
+          "quote": "Monthly base prices: Free $0 for three inboxes; Developer $20."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.limits",
+          "quote": "Capacity and add-ons are plan-specific; no account allowance inferred."
+        }
+      ]
+    },
+    {
+      "provider": "agentmail",
+      "field": "free",
+      "display": "Free plan: three inboxes, 3,000 emails/month on pricing; welcome docs additionally state 100 emails/day. No credit card required. Daily and monthly statements must not be converted into a larger entitlement; actual remaining allowance and enforcement are not measured.",
+      "plan": "Published free access only; actual remaining account allowance unmeasured.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "Free plan: three inboxes, 3,000 emails/month on pricing; welcome docs additionally state 100 emails/day."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.eligibility",
+          "quote": "No credit card required."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.account",
+          "quote": "Daily and monthly statements must not be converted into a larger entitlement; actual remaining allowance and enforcement are not measured."
+        }
+      ]
+    },
+    {
+      "provider": "resend-inbound",
+      "field": "pricing",
+      "display": "Free 3,000 emails/mo; Pro $20/mo (50,000 emails). USD monthly. Scale $90/month includes 100,000 emails; Pro/Scale extra emails $0.90/1,000 with paid pay-as-you-go enabled. Sent and received emails share the transactional quota. Every plan includes 3 inboxes; paid PAYG additional inboxes cost $1/inbox/month without a separate email allowance.",
+      "plan": "Published plans named in this cell; account entitlement and all-in cost unverified.",
+      "saved_refs": [
+        {
+          "field": "pricing",
+          "path": "value",
+          "quote": "Free 3,000 emails/mo; Pro $20/mo (50,000 emails)"
+        },
+        {
+          "field": "pricing",
+          "path": "scope.currency",
+          "quote": "USD monthly. Scale $90/month includes 100,000 emails; Pro/Scale extra emails $0.90/1,000 with paid pay-as-you-go enabled."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.meter",
+          "quote": "Sent and received emails share the transactional quota. Every plan includes 3 inboxes; paid PAYG additional inboxes cost $1/inbox/month without a separate email allowance."
+        }
+      ]
+    },
+    {
+      "provider": "resend-inbound",
+      "field": "free",
+      "display": "3,000 transactional emails/month shared by sent and received mail; 100 emails/day. Includes 3 domains, 3 inboxes and 30-day data retention. Inbox mail has no separate email allowance. PAYG overages and additional paid inboxes require a paid subscription; no card or account balance verified.",
+      "plan": "Published free access only; actual remaining account allowance unmeasured.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "3,000 transactional emails/month shared by sent and received mail; 100 emails/day. Includes 3 domains, 3 inboxes and 30-day data retention."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.limits",
+          "quote": "Inbox mail has no separate email allowance. PAYG overages and additional paid inboxes require a paid subscription; no card or account balance verified."
+        }
+      ]
+    },
+    {
+      "provider": "postmark-inbound",
+      "field": "pricing",
+      "display": "Free: 100 emails/mo; inbound Pro from $16.50/mo. USD monthly at 10,000 sent/received emails: Basic $15, Pro $16.50, Platform $18. The HTML feature matrix includes Inbound Email on Free, Pro and Platform, but excludes Basic. Do not recommend Basic for inbound. At the 10K tier, Pro extra emails $1.30/1,000 and Platform $1.20/1,000; rates vary with volume. Free has no overages; unused emails do not roll over.",
+      "plan": "Published plans named in this cell; account entitlement and all-in cost unverified.",
+      "saved_refs": [
+        {
+          "field": "pricing",
+          "path": "value",
+          "quote": "Free: 100 emails/mo; inbound Pro from $16.50/mo"
+        },
+        {
+          "field": "pricing",
+          "path": "scope.currency",
+          "quote": "USD monthly at 10,000 sent/received emails: Basic $15, Pro $16.50, Platform $18."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.inbound",
+          "quote": "The HTML feature matrix includes Inbound Email on Free, Pro and Platform, but excludes Basic. Do not recommend Basic for inbound."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.overage",
+          "quote": "At the 10K tier, Pro extra emails $1.30/1,000 and Platform $1.20/1,000; rates vary with volume. Free has no overages; unused emails do not roll over."
+        }
+      ]
+    },
+    {
+      "provider": "postmark-inbound",
+      "field": "free",
+      "display": "Developer Free includes 100 emails/month, never expires, requires no credit card and allows no overages. Inbound Email is included on Free; paid Basic excludes inbound, while Pro and Platform include it. Sent and received messages share the monthly volume. Unused emails do not roll over; account approval and actual allowance were not tested.",
+      "plan": "Published free access only; actual remaining account allowance unmeasured.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "Developer Free includes 100 emails/month, never expires, requires no credit card and allows no overages."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.inbound",
+          "quote": "Inbound Email is included on Free; paid Basic excludes inbound, while Pro and Platform include it. Sent and received messages share the monthly volume."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.limits",
+          "quote": "Unused emails do not roll over; account approval and actual allowance were not tested."
+        }
+      ]
+    },
+    {
+      "provider": "mailgun-routes",
+      "field": "pricing",
+      "display": "Free: 1 inbound route; Basic $15/mo: 5 routes. USD monthly. Basic includes 10,000 emails/month; Foundation $35/month includes 50,000, and Scale $90/month includes 100,000, after their one-month trial. Free has 1 inbound route; Basic 5; Foundation/Scale full inbound routing. Sending allowances are not promises of unlimited received messages or retained storage.",
+      "plan": "Published plans named in this cell; account entitlement and all-in cost unverified.",
+      "saved_refs": [
+        {
+          "field": "pricing",
+          "path": "value",
+          "quote": "Free: 1 inbound route; Basic $15/mo: 5 routes"
+        },
+        {
+          "field": "pricing",
+          "path": "scope.currency",
+          "quote": "USD monthly. Basic includes 10,000 emails/month; Foundation $35/month includes 50,000, and Scale $90/month includes 100,000, after their one-month trial."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.inbound",
+          "quote": "Free has 1 inbound route; Basic 5; Foundation/Scale full inbound routing. Sending allowances are not promises of unlimited received messages or retained storage."
+        }
+      ]
+    },
+    {
+      "provider": "mailgun-routes",
+      "field": "free",
+      "display": "Standing Free $0/month includes 1 inbound route, 1 custom sending domain, 1 API key and 1-day logs. 100 emails/day is the stated sending cap; no separate unlimited incoming-volume or storage allowance inferred. Card requirement and actual account restrictions unverified. Foundation/Scale one-month trials are separate.",
+      "plan": "Published free access only; actual remaining account allowance unmeasured.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "Standing Free $0/month includes 1 inbound route, 1 custom sending domain, 1 API key and 1-day logs."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.meter",
+          "quote": "100 emails/day is the stated sending cap; no separate unlimited incoming-volume or storage allowance inferred."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.eligibility",
+          "quote": "Card requirement and actual account restrictions unverified. Foundation/Scale one-month trials are separate."
+        }
+      ]
+    },
+    {
+      "provider": "cloudflare-email-routing-workers",
+      "field": "pricing",
+      "display": "Routing free; arbitrary-recipient sending requires Workers Paid. Inbound routing unlimited on Workers Free and Paid; email-handler Worker execution is separately billed under Workers pricing. Workers Paid includes 3,000 outbound emails/account/month, then $0.35/1,000. Sending to verified destinations in the account is free on both plans and does not use that quota. No mailbox storage or arbitrary-recipient sending entitlement inferred from routing. Workers base pricing is separate.",
+      "plan": "Published plans named in this cell; account entitlement and all-in cost unverified.",
+      "saved_refs": [
+        {
+          "field": "pricing",
+          "path": "value",
+          "quote": "Routing free; arbitrary-recipient sending requires Workers Paid"
+        },
+        {
+          "field": "pricing",
+          "path": "scope.routing",
+          "quote": "Inbound routing unlimited on Workers Free and Paid; email-handler Worker execution is separately billed under Workers pricing."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.sending",
+          "quote": "Workers Paid includes 3,000 outbound emails/account/month, then $0.35/1,000. Sending to verified destinations in the account is free on both plans and does not use that quota."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.scope",
+          "quote": "No mailbox storage or arbitrary-recipient sending entitlement inferred from routing. Workers base pricing is separate."
+        }
+      ]
+    },
+    {
+      "provider": "cloudflare-email-routing-workers",
+      "field": "free",
+      "display": "Unlimited inbound routing on Workers Free and Paid. Sends to verified destination addresses in the account are free on either plan. Processing Workers follow Workers billing/limits. Arbitrary recipients require Workers Paid and have a separate email quota. Routing is not a persistent inbox. Domain/MX setup and destination verification are required where applicable; no DNS or account configuration performed.",
+      "plan": "Published free access only; actual remaining account allowance unmeasured.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "Unlimited inbound routing on Workers Free and Paid. Sends to verified destination addresses in the account are free on either plan."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.limits",
+          "quote": "Processing Workers follow Workers billing/limits. Arbitrary recipients require Workers Paid and have a separate email quota. Routing is not a persistent inbox."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.setup",
+          "quote": "Domain/MX setup and destination verification are required where applicable; no DNS or account configuration performed."
+        }
+      ]
+    },
+    {
+      "provider": "nylas",
+      "field": "pricing",
+      "display": "Free: 3 Agent Accounts; Essentials $15/mo; Pro $49/mo. USD. Pro Annual starts $43/month billed annually; monthly Pro $49. Enterprise custom. Free: 3 accounts, 3K emails/month, 3 GB storage and bandwidth. Essentials: 10 accounts, 10K emails/month, 10 GB storage/bandwidth and 1 custom sending domain. Connected existing email/calendar accounts have separate quotas. Paid overages depend on plan and storage/bandwidth/email usage; no all-in operating cost estimated.",
+      "plan": "Published plans named in this cell; account entitlement and all-in cost unverified.",
+      "saved_refs": [
+        {
+          "field": "pricing",
+          "path": "value",
+          "quote": "Free: 3 Agent Accounts; Essentials $15/mo; Pro $49/mo"
+        },
+        {
+          "field": "pricing",
+          "path": "scope.currency",
+          "quote": "USD. Pro Annual starts $43/month billed annually; monthly Pro $49. Enterprise custom."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.agent_accounts",
+          "quote": "Free: 3 accounts, 3K emails/month, 3 GB storage and bandwidth. Essentials: 10 accounts, 10K emails/month, 10 GB storage/bandwidth and 1 custom sending domain."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.separate",
+          "quote": "Connected existing email/calendar accounts have separate quotas. Paid overages depend on plan and storage/bandwidth/email usage; no all-in operating cost estimated."
+        }
+      ]
+    },
+    {
+      "provider": "nylas",
+      "field": "free",
+      "display": "Free forever, no credit card required: 3 Agent Accounts, 3,000 emails/month, 3 GB storage and 3 GB/month bandwidth. Also includes 5 connected email/calendar accounts and 5 Notetaker bot hours; these do not increase Agent Account limits. Agent Accounts can use a vendor-managed *.nylas.email subdomain; custom domains require owned DNS. Public terms only; actual account allowance was not observed.",
+      "plan": "Published free access only; actual remaining account allowance unmeasured.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "Free forever, no credit card required: 3 Agent Accounts, 3,000 emails/month, 3 GB storage and 3 GB/month bandwidth."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.separate",
+          "quote": "Also includes 5 connected email/calendar accounts and 5 Notetaker bot hours; these do not increase Agent Account limits."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.setup",
+          "quote": "Agent Accounts can use a vendor-managed *.nylas.email subdomain; custom domains require owned DNS. Public terms only; actual account allowance was not observed."
+        }
+      ]
+    },
+    {
+      "provider": "agentmail",
+      "field": "receive",
+      "display": "Dedicated agent inboxes receive email.",
+      "plan": "Free and Developer inbox counts are in the saved offer; other feature entitlements unknown.",
+      "saved_refs": [
+        {
+          "field": "description",
+          "path": "value",
+          "quote": "Give agents their own email inboxes to send, receive, and reply to messages through an API."
+        },
+        {
+          "field": "description",
+          "path": "evidence.note",
+          "quote": "Reviewed November 23, 2026: Welcome describes dedicated agent inboxes for sending and receiving, with message/thread and attachment documentation in the same navigation."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.plans",
+          "quote": "Monthly base prices: Free $0 for three inboxes; Developer $20."
+        }
+      ]
+    },
+    {
+      "provider": "agentmail",
+      "field": "send",
+      "display": "Dedicated agent inboxes send email.",
+      "plan": "Free and Developer inbox counts are in the saved offer; other feature entitlements unknown.",
+      "saved_refs": [
+        {
+          "field": "description",
+          "path": "evidence.note",
+          "quote": "Reviewed November 23, 2026: Welcome describes dedicated agent inboxes for sending and receiving, with message/thread and attachment documentation in the same navigation."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.plans",
+          "quote": "Monthly base prices: Free $0 for three inboxes; Developer $20."
+        }
+      ]
+    },
+    {
+      "provider": "agentmail",
+      "field": "limits",
+      "display": "Free: 100 emails/day and 3,000/month. Direction-specific counting and paid sending rates are unknown in this review.",
+      "plan": "Free; do not multiply the daily cap into a larger monthly entitlement.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "Free plan: three inboxes, 3,000 emails/month on pricing; welcome docs additionally state 100 emails/day."
+        }
+      ]
+    },
+    {
+      "provider": "resend-inbound",
+      "field": "receive",
+      "display": "Receive at an owned verified domain or a Resend-managed subdomain; retrieve full content after notification.",
+      "plan": "Saved Free offer includes inbound in its shared transactional quota.",
+      "saved_refs": [
+        {
+          "field": "agent_instructions",
+          "path": "evidence.note",
+          "quote": "Reviewed 2026-11-18 by plain public HTTP: Use the receiving flow on an owned verified domain or the account’s Resend-managed subdomain. Webhook notification, full-content retrieval, temporary attachment URLs and threaded replies are separate steps. Use a supported verification method and idempotent event handling; emails sent and received share the plan quota. Documentation review only; no setup or live integration executed."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "3,000 transactional emails/month shared by sent and received mail; 100 emails/day. Includes 3 domains, 3 inboxes and 30-day data retention."
+        }
+      ]
+    },
+    {
+      "provider": "resend-inbound",
+      "field": "send",
+      "display": "Sent and received emails use the same transactional quota.",
+      "plan": "Free, Pro and Scale quotas apply; arbitrary sending from a managed receiving subdomain is not established.",
+      "saved_refs": [
+        {
+          "field": "pricing",
+          "path": "scope.meter",
+          "quote": "Sent and received emails share the transactional quota. Every plan includes 3 inboxes; paid PAYG additional inboxes cost $1/inbox/month without a separate email allowance."
+        }
+      ]
+    },
+    {
+      "provider": "resend-inbound",
+      "field": "domains",
+      "display": "Owned verified domain or account-managed receiving subdomain.",
+      "plan": "Free includes 3 domains; other domain limits unknown here.",
+      "saved_refs": [
+        {
+          "field": "agent_instructions",
+          "path": "evidence.note",
+          "quote": "Reviewed 2026-11-18 by plain public HTTP: Use the receiving flow on an owned verified domain or the account’s Resend-managed subdomain. Webhook notification, full-content retrieval, temporary attachment URLs and threaded replies are separate steps. Use a supported verification method and idempotent event handling; emails sent and received share the plan quota. Documentation review only; no setup or live integration executed."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "3,000 transactional emails/month shared by sent and received mail; 100 emails/day. Includes 3 domains, 3 inboxes and 30-day data retention."
+        }
+      ]
+    },
+    {
+      "provider": "resend-inbound",
+      "field": "events",
+      "display": "Webhook notification is separate from retrieving full message content.",
+      "plan": "Feature-specific plan gate unknown; sent and received messages share the plan quota.",
+      "saved_refs": [
+        {
+          "field": "agent_instructions",
+          "path": "evidence.note",
+          "quote": "Reviewed 2026-11-18 by plain public HTTP: Use the receiving flow on an owned verified domain or the account’s Resend-managed subdomain. Webhook notification, full-content retrieval, temporary attachment URLs and threaded replies are separate steps. Use a supported verification method and idempotent event handling; emails sent and received share the plan quota. Documentation review only; no setup or live integration executed."
+        }
+      ]
+    },
+    {
+      "provider": "resend-inbound",
+      "field": "threads",
+      "display": "Threaded replies and attachments via temporary download URLs are documented as separate steps.",
+      "plan": "Feature-specific plan gate and attachment size limits unknown.",
+      "saved_refs": [
+        {
+          "field": "agent_instructions",
+          "path": "evidence.note",
+          "quote": "Reviewed 2026-11-18 by plain public HTTP: Use the receiving flow on an owned verified domain or the account’s Resend-managed subdomain. Webhook notification, full-content retrieval, temporary attachment URLs and threaded replies are separate steps. Use a supported verification method and idempotent event handling; emails sent and received share the plan quota. Documentation review only; no setup or live integration executed."
+        }
+      ]
+    },
+    {
+      "provider": "resend-inbound",
+      "field": "limits",
+      "display": "Free: 100 emails/day and 3,000/month shared by sent and received mail; inbox mail has no separate allowance.",
+      "plan": "Free; additional paid inboxes do not add an email allowance.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "3,000 transactional emails/month shared by sent and received mail; 100 emails/day. Includes 3 domains, 3 inboxes and 30-day data retention."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.limits",
+          "quote": "Inbox mail has no separate email allowance. PAYG overages and additional paid inboxes require a paid subscription; no card or account balance verified."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.meter",
+          "quote": "Sent and received emails share the transactional quota. Every plan includes 3 inboxes; paid PAYG additional inboxes cost $1/inbox/month without a separate email allowance."
+        }
+      ]
+    },
+    {
+      "provider": "postmark-inbound",
+      "field": "receive",
+      "display": "Parsed inbound message JSON is delivered to a webhook; this does not establish a persistent mailbox.",
+      "plan": "Inbound included on Free, Pro and Platform; excluded on Basic.",
+      "saved_refs": [
+        {
+          "field": "agent_instructions",
+          "path": "evidence.note",
+          "quote": "Reviewed 2026-11-18 by plain public HTTP: Inbound sends parsed message JSON to your webhook from an inbound server/address. Check the current plan: the feature matrix includes inbound on Free/Pro/Platform but excludes Basic. Review webhook protection and retries; preserve message identifiers for threading, and do not treat a webhook as a persistent mailbox. Documentation review only; no setup or live integration executed."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.inbound",
+          "quote": "The HTML feature matrix includes Inbound Email on Free, Pro and Platform, but excludes Basic. Do not recommend Basic for inbound."
+        }
+      ]
+    },
+    {
+      "provider": "postmark-inbound",
+      "field": "send",
+      "display": "Sending is counted together with received messages in monthly volume.",
+      "plan": "Free has no overages; paid rates and inbound eligibility differ by plan.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.inbound",
+          "quote": "Inbound Email is included on Free; paid Basic excludes inbound, while Pro and Platform include it. Sent and received messages share the monthly volume."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.overage",
+          "quote": "At the 10K tier, Pro extra emails $1.30/1,000 and Platform $1.20/1,000; rates vary with volume. Free has no overages; unused emails do not roll over."
+        }
+      ]
+    },
+    {
+      "provider": "postmark-inbound",
+      "field": "events",
+      "display": "Inbound server/address sends parsed message JSON to your webhook.",
+      "plan": "Inbound: Free, Pro and Platform; not Basic.",
+      "saved_refs": [
+        {
+          "field": "agent_instructions",
+          "path": "evidence.note",
+          "quote": "Reviewed 2026-11-18 by plain public HTTP: Inbound sends parsed message JSON to your webhook from an inbound server/address. Check the current plan: the feature matrix includes inbound on Free/Pro/Platform but excludes Basic. Review webhook protection and retries; preserve message identifiers for threading, and do not treat a webhook as a persistent mailbox. Documentation review only; no setup or live integration executed."
+        }
+      ]
+    },
+    {
+      "provider": "postmark-inbound",
+      "field": "limits",
+      "display": "Free: 100 sent/received emails per month, no overages or rollover. Paid sending rate and burst limits unknown here.",
+      "plan": "Developer Free; 10K paid volume and overage terms appear separately in pricing.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "Developer Free includes 100 emails/month, never expires, requires no credit card and allows no overages."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.inbound",
+          "quote": "Inbound Email is included on Free; paid Basic excludes inbound, while Pro and Platform include it. Sent and received messages share the monthly volume."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.limits",
+          "quote": "Unused emails do not roll over; account approval and actual allowance were not tested."
+        }
+      ]
+    },
+    {
+      "provider": "mailgun-routes",
+      "field": "receive",
+      "display": "Inbound rules run forward, store and stop actions; multiple matching routes can trigger multiple actions.",
+      "plan": "Free: 1 inbound route; Basic: 5; Foundation/Scale: full routing. Storage entitlement unknown.",
+      "saved_refs": [
+        {
+          "field": "agent_instructions",
+          "path": "evidence.note",
+          "quote": "Reviewed 2026-11-18 by plain public HTTP: Routes match filters and run forward/store/stop actions. Lower priority numbers run first, and matching multiple routes can produce multiple actions unless stop is used. Verify request signatures, regional endpoints, attachment handling and retention before enabling any route. One free inbound route is not unlimited storage. Documentation review only; no setup or live integration executed."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.inbound",
+          "quote": "Free has 1 inbound route; Basic 5; Foundation/Scale full inbound routing. Sending allowances are not promises of unlimited received messages or retained storage."
+        }
+      ]
+    },
+    {
+      "provider": "mailgun-routes",
+      "field": "send",
+      "display": "The Free offer documents a sending allowance distinct from incoming routing.",
+      "plan": "Free: 100 emails/day; incoming-volume/storage allowance not inferred.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.meter",
+          "quote": "100 emails/day is the stated sending cap; no separate unlimited incoming-volume or storage allowance inferred."
+        }
+      ]
+    },
+    {
+      "provider": "mailgun-routes",
+      "field": "domains",
+      "display": "One custom sending domain is included in the saved Free offer.",
+      "plan": "Free; receiving-domain configuration and other plan domain counts unknown here.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "Standing Free $0/month includes 1 inbound route, 1 custom sending domain, 1 API key and 1-day logs."
+        }
+      ]
+    },
+    {
+      "provider": "mailgun-routes",
+      "field": "limits",
+      "display": "Free sending cap: 100 emails/day. A route count is not a received-message or storage quota.",
+      "plan": "Free; paid burst/rate limits and received-volume caps unknown.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.meter",
+          "quote": "100 emails/day is the stated sending cap; no separate unlimited incoming-volume or storage allowance inferred."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.inbound",
+          "quote": "Free has 1 inbound route; Basic 5; Foundation/Scale full inbound routing. Sending allowances are not promises of unlimited received messages or retained storage."
+        }
+      ]
+    },
+    {
+      "provider": "cloudflare-email-routing-workers",
+      "field": "receive",
+      "display": "Incoming domain mail can be forwarded or processed in a Worker. Routing is not mailbox storage.",
+      "plan": "Unlimited inbound routing on Workers Free and Paid; Worker execution separately billed.",
+      "saved_refs": [
+        {
+          "field": "description",
+          "path": "value",
+          "quote": "Route incoming domain email to another address or process it in a Cloudflare Worker."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.routing",
+          "quote": "Inbound routing unlimited on Workers Free and Paid; email-handler Worker execution is separately billed under Workers pricing."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.scope",
+          "quote": "No mailbox storage or arbitrary-recipient sending entitlement inferred from routing. Workers base pricing is separate."
+        }
+      ]
+    },
+    {
+      "provider": "cloudflare-email-routing-workers",
+      "field": "send",
+      "display": "Sends to verified destinations in the account are free; arbitrary-recipient sending is separate.",
+      "plan": "Arbitrary recipients require Workers Paid: 3,000 outbound/account/month, then $0.35/1,000; Workers base price separate.",
+      "saved_refs": [
+        {
+          "field": "pricing",
+          "path": "scope.sending",
+          "quote": "Workers Paid includes 3,000 outbound emails/account/month, then $0.35/1,000. Sending to verified destinations in the account is free on both plans and does not use that quota."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.scope",
+          "quote": "No mailbox storage or arbitrary-recipient sending entitlement inferred from routing. Workers base pricing is separate."
+        }
+      ]
+    },
+    {
+      "provider": "cloudflare-email-routing-workers",
+      "field": "domains",
+      "display": "Owned domain/subdomain and MX setup; destination verification where applicable.",
+      "plan": "Routing on Workers Free and Paid; DNS/account setup unperformed.",
+      "saved_refs": [
+        {
+          "field": "agent_instructions",
+          "path": "evidence.note",
+          "quote": "Reviewed 2026-11-18 by plain public HTTP: Use an owned domain/subdomain and review existing MX records before routing. Distinguish forwarding to verified destinations, Worker processing and arbitrary-recipient sending. Routing is not mailbox storage. Do not modify DNS, verify a destination or send a test merely to read this guide. Documentation review only; no setup or live integration executed."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "Unlimited inbound routing on Workers Free and Paid. Sends to verified destination addresses in the account are free on either plan."
+        }
+      ]
+    },
+    {
+      "provider": "cloudflare-email-routing-workers",
+      "field": "events",
+      "display": "An email-handler Worker can process incoming mail; this is not a documented generic webhook/event-stream entitlement.",
+      "plan": "Worker execution follows Workers billing and limits.",
+      "saved_refs": [
+        {
+          "field": "description",
+          "path": "value",
+          "quote": "Route incoming domain email to another address or process it in a Cloudflare Worker."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.limits",
+          "quote": "Processing Workers follow Workers billing/limits. Arbitrary recipients require Workers Paid and have a separate email quota. Routing is not a persistent inbox."
+        }
+      ]
+    },
+    {
+      "provider": "cloudflare-email-routing-workers",
+      "field": "limits",
+      "display": "Workers Paid includes 3,000 outbound emails/account/month. Verified-destination sends do not use that quota; rate/burst limits unknown here.",
+      "plan": "Workers Paid for arbitrary recipients; verified-destination exception on Free and Paid.",
+      "saved_refs": [
+        {
+          "field": "pricing",
+          "path": "scope.sending",
+          "quote": "Workers Paid includes 3,000 outbound emails/account/month, then $0.35/1,000. Sending to verified destinations in the account is free on both plans and does not use that quota."
+        }
+      ]
+    },
+    {
+      "provider": "nylas",
+      "field": "receive",
+      "display": "Agent Accounts provision hosted mailboxes; Connect accesses existing authorized mailboxes.",
+      "plan": "Free includes 3 Agent Accounts; connected-account quotas are separate.",
+      "saved_refs": [
+        {
+          "field": "agent_instructions",
+          "path": "evidence.note",
+          "quote": "Reviewed 2026-11-18 by plain public HTTP: Choose Agent Accounts to provision a hosted mailbox, or Connect to access an existing authorized mailbox. Agent Accounts use a managed *.nylas.email subdomain or an owned verified domain; match the application region. Message polling, message.created webhooks, attachment retrieval and threaded sends use the grant ID. Do not run nylas init or create an account/key without authorization. Documentation review only; no setup or live integration executed."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "Free forever, no credit card required: 3 Agent Accounts, 3,000 emails/month, 3 GB storage and 3 GB/month bandwidth."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.separate",
+          "quote": "Also includes 5 connected email/calendar accounts and 5 Notetaker bot hours; these do not increase Agent Account limits."
+        }
+      ]
+    },
+    {
+      "provider": "nylas",
+      "field": "send",
+      "display": "Agent Accounts support sending using the grant ID, including threaded sends.",
+      "plan": "Agent Account email quotas apply; connected mailbox quotas are separate.",
+      "saved_refs": [
+        {
+          "field": "agent_instructions",
+          "path": "evidence.note",
+          "quote": "Reviewed 2026-11-18 by plain public HTTP: Choose Agent Accounts to provision a hosted mailbox, or Connect to access an existing authorized mailbox. Agent Accounts use a managed *.nylas.email subdomain or an owned verified domain; match the application region. Message polling, message.created webhooks, attachment retrieval and threaded sends use the grant ID. Do not run nylas init or create an account/key without authorization. Documentation review only; no setup or live integration executed."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.separate",
+          "quote": "Connected existing email/calendar accounts have separate quotas. Paid overages depend on plan and storage/bandwidth/email usage; no all-in operating cost estimated."
+        }
+      ]
+    },
+    {
+      "provider": "nylas",
+      "field": "domains",
+      "display": "Managed *.nylas.email subdomain or an owned verified domain; match application region.",
+      "plan": "Essentials includes 1 custom sending domain; custom-domain entitlement on Free unknown here.",
+      "saved_refs": [
+        {
+          "field": "agent_instructions",
+          "path": "evidence.note",
+          "quote": "Reviewed 2026-11-18 by plain public HTTP: Choose Agent Accounts to provision a hosted mailbox, or Connect to access an existing authorized mailbox. Agent Accounts use a managed *.nylas.email subdomain or an owned verified domain; match the application region. Message polling, message.created webhooks, attachment retrieval and threaded sends use the grant ID. Do not run nylas init or create an account/key without authorization. Documentation review only; no setup or live integration executed."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.agent_accounts",
+          "quote": "Free: 3 accounts, 3K emails/month, 3 GB storage and bandwidth. Essentials: 10 accounts, 10K emails/month, 10 GB storage/bandwidth and 1 custom sending domain."
+        }
+      ]
+    },
+    {
+      "provider": "nylas",
+      "field": "events",
+      "display": "Poll messages or subscribe to message.created webhooks using the grant ID.",
+      "plan": "Feature-specific plan entitlement and notification limits unknown.",
+      "saved_refs": [
+        {
+          "field": "agent_instructions",
+          "path": "evidence.note",
+          "quote": "Reviewed 2026-11-18 by plain public HTTP: Choose Agent Accounts to provision a hosted mailbox, or Connect to access an existing authorized mailbox. Agent Accounts use a managed *.nylas.email subdomain or an owned verified domain; match the application region. Message polling, message.created webhooks, attachment retrieval and threaded sends use the grant ID. Do not run nylas init or create an account/key without authorization. Documentation review only; no setup or live integration executed."
+        }
+      ]
+    },
+    {
+      "provider": "nylas",
+      "field": "threads",
+      "display": "Attachment retrieval and threaded sends use the grant ID.",
+      "plan": "Feature-specific plan entitlement and attachment size limits unknown.",
+      "saved_refs": [
+        {
+          "field": "agent_instructions",
+          "path": "evidence.note",
+          "quote": "Reviewed 2026-11-18 by plain public HTTP: Choose Agent Accounts to provision a hosted mailbox, or Connect to access an existing authorized mailbox. Agent Accounts use a managed *.nylas.email subdomain or an owned verified domain; match the application region. Message polling, message.created webhooks, attachment retrieval and threaded sends use the grant ID. Do not run nylas init or create an account/key without authorization. Documentation review only; no setup or live integration executed."
+        }
+      ]
+    },
+    {
+      "provider": "nylas",
+      "field": "limits",
+      "display": "Free: 3,000 emails/month; Essentials: 10,000/month. Direction-specific counting and per-day/burst caps unknown here.",
+      "plan": "Agent Accounts only; storage, bandwidth and connected-account quotas remain separate.",
+      "saved_refs": [
+        {
+          "field": "pricing",
+          "path": "scope.agent_accounts",
+          "quote": "Free: 3 accounts, 3K emails/month, 3 GB storage and bandwidth. Essentials: 10 accounts, 10K emails/month, 10 GB storage/bandwidth and 1 custom sending domain."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.separate",
+          "quote": "Connected existing email/calendar accounts have separate quotas. Paid overages depend on plan and storage/bandwidth/email usage; no all-in operating cost estimated."
+        }
+      ]
+    },
+    {
+      "provider": "agentmail",
+      "field": "domains",
+      "display": "Custom domains are documented; publish the domain-specific DNS records supplied by AgentMail.",
+      "plan": "Unknown — feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-03",
+      "review_after": "2026-12-31",
+      "source_url": "https://docs.agentmail.to/custom-domains",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 3, 2026; no account access, installation or live provider execution."
+    },
+    {
+      "provider": "agentmail",
+      "field": "mcp",
+      "display": "Hosted MCP provides inbox, message, thread and attachment tools; compatible clients can subscribe through MCP Events.",
+      "plan": "Unknown — feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-03",
+      "review_after": "2026-12-31",
+      "source_url": "https://docs.agentmail.to/integrations/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 3, 2026; no account access, installation or live provider execution."
+    },
+    {
+      "provider": "agentmail",
+      "field": "events",
+      "display": "HTTP webhooks, WebSockets and polling webhooks are documented. Event subscriptions are explicit; spam/blocked/unauthenticated mail has separate event types.",
+      "plan": "Unknown — feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-03",
+      "review_after": "2026-12-31",
+      "source_url": "https://docs.agentmail.to/webhooks-overview",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 3, 2026; no account access, installation or live provider execution."
+    },
+    {
+      "provider": "agentmail",
+      "field": "threads",
+      "display": "MCP documentation lists thread and attachment tools. This establishes a documented interface, not tested reply correctness or attachment fidelity.",
+      "plan": "Unknown — feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-03",
+      "review_after": "2026-12-31",
+      "source_url": "https://docs.agentmail.to/integrations/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 3, 2026; no account access, installation or live provider execution."
+    },
+    {
+      "provider": "agentmail",
+      "field": "authentication",
+      "display": "AgentMail supplies SPF, DKIM and DMARC records for custom domains; the owner publishes them. SPF uses the MAIL FROM subdomain. Authentication does not establish inbox placement.",
+      "plan": "Unknown — feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-03",
+      "review_after": "2026-12-31",
+      "source_url": "https://docs.agentmail.to/email-protocols",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 3, 2026; no account access, installation or live provider execution."
+    },
+    {
+      "provider": "resend-inbound",
+      "field": "mcp",
+      "display": "Hosted MCP uses OAuth and Streamable HTTP; a local server is also documented. Inbound tools are documented separately from sending.",
+      "plan": "Unknown — feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-03",
+      "review_after": "2026-12-31",
+      "source_url": "https://resend.com/docs/mcp-server",
+      "sources": [
+        {
+          "label": "Receiving tools",
+          "url": "https://resend.com/docs/dashboard/receiving/introduction"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 3, 2026; no account access, installation or live provider execution."
+    },
+    {
+      "provider": "resend-inbound",
+      "field": "authentication",
+      "display": "Owner publishes Resend-generated SPF and DKIM DNS records; the guide separately instructs adding DMARC after verification.",
+      "plan": "Unknown — feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-03",
+      "review_after": "2026-12-31",
+      "source_url": "https://resend.com/docs/add-a-domain",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 3, 2026; no account access, installation or live provider execution."
+    },
+    {
+      "provider": "postmark-inbound",
+      "field": "domains",
+      "display": "Sender Signatures authorize individual From addresses; Domain Verification authorizes sending across a domain. Inbound custom-domain setup is unknown in this bounded review.",
+      "plan": "Unknown — feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-03",
+      "review_after": "2026-12-31",
+      "source_url": "https://postmarkapp.com/support/article/1002-getting-started-with-postmark",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 3, 2026; no account access, installation or live provider execution."
+    },
+    {
+      "provider": "postmark-inbound",
+      "field": "authentication",
+      "display": "Domain Verification requires owner-published DKIM. A custom Return-Path supports SPF alignment; a complete DMARC-policy setup is not established by this reviewed page.",
+      "plan": "Unknown — feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-03",
+      "review_after": "2026-12-31",
+      "source_url": "https://postmarkapp.com/support/article/1002-getting-started-with-postmark",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 3, 2026; no account access, installation or live provider execution."
+    },
+    {
+      "provider": "postmark-inbound",
+      "field": "mcp",
+      "display": "Official Postmark MCP documents sending, message search and webhook management. Complete inbound-mailbox tools are unknown here; use the official ActiveCampaign/postmark-mcp repository linked by Postmark.",
+      "plan": "Unknown — feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-03",
+      "review_after": "2026-12-31",
+      "source_url": "https://postmarkapp.com/lp/mcp",
+      "sources": [
+        {
+          "label": "Official MCP repository",
+          "url": "https://github.com/ActiveCampaign/postmark-mcp"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 3, 2026; no account access, installation or live provider execution."
+    },
+    {
+      "provider": "mailgun-routes",
+      "field": "mcp",
+      "display": "Mailgun documents a local MCP server for sending, stored-message retrieval, webhooks and inbound route management; its docs state no hosted version.",
+      "plan": "Unknown — feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-03",
+      "review_after": "2026-12-31",
+      "source_url": "https://documentation.mailgun.com/docs/mailgun/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 3, 2026; no account access, installation or live provider execution."
+    },
+    {
+      "provider": "mailgun-routes",
+      "field": "events",
+      "display": "The official MCP documentation includes webhook configuration and inbound route management. Event payloads, retention and retry behavior remain unknown here.",
+      "plan": "Unknown — feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-03",
+      "review_after": "2026-12-31",
+      "source_url": "https://documentation.mailgun.com/docs/mailgun/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 3, 2026; no account access, installation or live provider execution."
+    },
+    {
+      "provider": "mailgun-routes",
+      "field": "authentication",
+      "display": "Owner adds Mailgun-provided SPF and DKIM DNS records for domain verification. DMARC handling is unknown in this bounded source review.",
+      "plan": "Unknown — feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-03",
+      "review_after": "2026-12-31",
+      "source_url": "https://documentation.mailgun.com/docs/mailgun/user-manual/domains/domains-verify",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 3, 2026; no account access, installation or live provider execution."
+    },
+    {
+      "provider": "cloudflare-email-routing-workers",
+      "field": "authentication",
+      "display": "Email Service documents automatic authentication handling with DNS configuration required. Sending and routing use separate SPF locations and DKIM selectors; SPF, DKIM and DMARC records must be configured as supplied.",
+      "plan": "Sending entitlement still follows the separately dated Workers plan terms; authentication-specific plan gate unknown.",
+      "status": "confirmed",
+      "verified_at": "2026-12-03",
+      "review_after": "2026-12-31",
+      "source_url": "https://developers.cloudflare.com/email-service/concepts/email-authentication/",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 3, 2026; no account access, installation or live provider execution."
+    },
+    {
+      "provider": "nylas",
+      "field": "mcp",
+      "display": "Hosted MCP exposes mailbox tools through sign-in or API-key authentication. Access is limited by selected grants or IAM permissions; a working Agent Account integration was not tested.",
+      "plan": "Unknown — feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-03",
+      "review_after": "2026-12-31",
+      "source_url": "https://developer.nylas.com/docs/dev-guide/mcp/",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 3, 2026; no account access, installation or live provider execution."
+    },
+    {
+      "provider": "nylas",
+      "field": "authentication",
+      "display": "Nylas generates SPF/DKIM and MX records for the owner to publish. DMARC is configured separately and is not part of domain verification.",
+      "plan": "Unknown — feature-specific plan entitlement is not established by this review.",
+      "status": "confirmed",
+      "verified_at": "2026-12-03",
+      "review_after": "2026-12-31",
+      "source_url": "https://developer.nylas.com/docs/v3/agent-accounts/dns-provider-setup/",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 3, 2026; no account access, installation or live provider execution."
+    }
+  ]
+}

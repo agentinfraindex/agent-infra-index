@@ -1,0 +1,44 @@
+---
+import changes from "../data/changes.json";
+import { reviewedChanges, changeLabel, formatDate } from "../lib/reviewed-changes.mjs";
+const { current, week } = reviewedChanges(changes);
+---
+<section class="reviewed-notes" aria-labelledby="reviewed-notes-heading">
+  <div class="notes-heading">
+    <div>
+      <h2 id="reviewed-notes-heading">Reviewed provider notes</h2>
+      <p class="notes-week">Week of {formatDate(week)}</p>
+    </div>
+    <a href="/changes/#provider-notes">All reviewed notes →</a>
+  </div>
+  <p class="notes-context">Source-reviewed research. A pricing clarification records what we confirmed; it does not mean the provider changed its price.</p>
+  {current.length ? (
+    <ul>
+      {current.slice(0, 3).map(note => (
+        <li>
+          <p class="note-meta">{changeLabel(note.kind)} · <time datetime={note.date}>{formatDate(note.date)}</time></p>
+          <h3><a href={note.url}>{note.provider}: {note.title}</a></h3>
+          <p>{note.change}</p>
+          <a class="note-source" href={note.review.sources[0].url}>Official source ↗</a>
+        </li>
+      ))}
+    </ul>
+  ) : <p class="empty-notes">No reviewed provider notes published for this week yet. Earlier dated notes remain in the changelog.</p>}
+</section>
+<style>
+  .reviewed-notes { margin:48px 0; padding:28px 0 0; border-top:1px solid var(--line); }
+  .notes-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px 24px; }
+  h2 { margin:8px 0; font-size:25px; letter-spacing:-.6px; }
+  .notes-week { font-size:12px; color:var(--muted); margin-bottom:14px; }
+  .notes-context { max-width:760px; color:var(--muted); font-size:16px; }
+  ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; list-style:none; margin:24px 0 0; padding:0; }
+  li { min-width:0; }
+  .note-meta { color:var(--muted); font-size:12px; }
+  h3 { font-size:17px; line-height:1.45; margin:8px 0; }
+  li > p:not(.note-meta), .empty-notes { color:var(--muted); font-size:16px; }
+  .empty-notes { margin-top:18px; }
+  a { display:inline-block; padding:10px 0; text-decoration:underline; text-underline-offset:4px; }
+  .notes-heading > a, .note-source { font-size:16px; min-height:44px; }
+  h3 a { padding:0; }
+  @media(max-width:760px) { .reviewed-notes { padding:24px 0 0; } ul { grid-template-columns:1fr; gap:20px; } li + li { border-top:1px solid var(--line); padding-top:20px; } }
+</style>

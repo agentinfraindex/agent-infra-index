@@ -1,0 +1,6 @@
+---
+import { testSchedule } from '../lib/test-schedule.mjs';
+const { id } = Astro.props;
+const row = testSchedule[id];
+---
+<p class="muted">Last tested {row.last_tested ?? '— never benchmarked'} · Next re-test {row.next_retest ?? '— pending first test'}</p>

@@ -1,0 +1,27 @@
+name: Data correction
+description: Correct a listing or measurement with public evidence.
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include secrets, tokens or personal information. Report security issues privately using SECURITY.md. Listings cannot be bought."
+  - type: textarea
+    id: location
+    attributes:
+      label: Affected listing or data file
+      description: Include the provider ID, public page or repository file.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Correction and evidence
+      description: Describe the correction and link a dated public source for every claim. Mark unknowns unknown.
+    validations:
+      required: true
+  - type: textarea
+    id: affiliation
+    attributes:
+      label: Conflict of interest
+      description: Disclose vendor employment or affiliation, or state none.
+    validations:
+      required: true

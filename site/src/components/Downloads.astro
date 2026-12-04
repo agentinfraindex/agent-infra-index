@@ -1,0 +1,19 @@
+---
+import Icon from "./Icon.astro";
+---
+<section class="downloads" aria-label="Free data downloads">
+  <div><h2>Download the data</h2><p>Dated snapshots, source links and recorded measurements. Free, with no signup required.</p></div>
+  <div class="download-links">
+    <a href="/data/providers.csv" download>Provider pricing · CSV <Icon name="arrow" size={14} /></a>
+    <a href="/data/benchmarks/latest.csv" download>Benchmarks · CSV <Icon name="arrow" size={14} /></a>
+    <a href="/data/benchmarks/latest.json" download>Benchmarks · JSON <Icon name="arrow" size={14} /></a>
+  </div>
+</section>
+<style>
+  .downloads { display:grid; grid-template-columns:1fr 1fr; gap:24px; padding:28px 0; border-block:1px solid var(--line); margin:32px 0 40px; }
+  h2 { font-size:23px; letter-spacing:-.6px; margin:8px 0; }
+  p { color:var(--muted); font-size:16px; line-height:1.6; max-width:430px; }
+  .download-links { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:5px; min-width:0; }
+  a { display:inline-flex; align-items:center; gap:10px; padding:11px 0; font-size:16px; text-decoration:underline; text-underline-offset:4px; }
+  @media(max-width:700px) { .downloads { grid-template-columns:1fr; gap:14px; padding:24px 0; } }
+</style>

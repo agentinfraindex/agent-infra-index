@@ -1,0 +1,18 @@
+---
+import jobs from '../data/jobs.json';
+import { listed } from '../lib/data';
+const { category, providers } = Astro.props;
+const related = jobs.filter(job => (!category || job.options.some(option =>
+  listed.some(provider => provider.id === option.id && provider.coverage.categories.includes(category))))
+  && (!providers || job.options.some(option => providers.includes(option.id))));
+---
+{related.length > 0 && <nav aria-label="Task guides" class="task-guides">
+  <p>Choose by task</p>
+  <ul>{related.map(job => <li><a href={`/jobs/${job.id}/`}>{job.title}</a></li>)}</ul>
+</nav>}
+<style>
+  .task-guides { margin: 24px 0; }
+  p { font-weight: 600; }
+  ul { padding-inline-start: 22px; }
+  li { margin: 10px 0; line-height: 1.6; }
+</style>

@@ -1,0 +1,50 @@
+---
+import { boardEmbedSnippets } from '../lib/category-results.mjs';
+const { board, heading = 'Embed this board' } = Astro.props;
+const snippets = boardEmbedSnippets(board);
+const id = `embed-board-${board.slug}`;
+---
+<section class="embed-board" aria-labelledby={id} data-embed-board={board.slug}>
+  <h3 id={id}>{heading}</h3>
+  <p>Share the <a href={board.path}>{board.title.toLowerCase()}</a> with a linked chart and credit. {board.dateNote} <a href={`${board.path}#board-limits`}>See limits</a>.</p>
+  <p>The image URL stays the same and refreshes when a new saved batch publishes. Third-party image caches may take longer. The copied attribution records the dates at copy time; follow the board for current dates.</p>
+  {['html', 'markdown'].map(format => <details>
+    <summary>{format === 'html' ? 'HTML · blogs and websites' : 'Markdown · READMEs'}</summary>
+    <pre id={`${id}-${format}`} tabindex="0" aria-label={`${format === 'html' ? 'HTML' : 'Markdown'} board embed snippet`}><code>{snippets[format]}</code></pre>
+    <div class="copy-action">
+      <button type="button" data-copy-board={`${id}-${format}`} hidden>Copy {format === 'html' ? 'HTML' : 'Markdown'}</button>
+      <span role="status" aria-live="polite"></span>
+    </div>
+  </details>)}
+  <p>You can also select and copy either snippet directly.</p>
+</section>
+<style>
+  .embed-board { margin-top:24px; min-width:0; }
+  h3 { font-size:20px; line-height:1.3; }
+  p { font-size:14px; line-height:1.6; margin:12px 0; }
+  a { text-decoration:underline; text-underline-offset:3px; }
+  details { border-top:1px solid var(--line); padding:12px 0; min-width:0; }
+  summary { cursor:pointer; padding:6px 0; font-size:14px; font-weight:600; }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; user-select:all; font:12px/1.6 monospace; padding:14px; margin:12px 0; border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink); }
+  code { font:inherit; }
+  .copy-action { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+  button { font:inherit; font-size:13px; padding:9px 12px; border:1px solid var(--line); border-radius:7px; background:white; color:var(--ink); cursor:pointer; }
+  [role=status] { font-size:13px; }
+</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-board]').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const field = document.getElementById(button.dataset.copyBoard!);
+      if (!field) return;
+      const status = button.parentElement?.querySelector('[role="status"]');
+      try { await navigator.clipboard.writeText(field.textContent ?? ''); if (status) status.textContent = 'Snippet copied.'; }
+      catch {
+        field.focus();
+        const range = document.createRange(); range.selectNodeContents(field);
+        const selection = window.getSelection(); selection?.removeAllRanges(); selection?.addRange(range);
+        if (status) status.textContent = 'Select and copy the snippet above.';
+      }
+    });
+  });
+</script>

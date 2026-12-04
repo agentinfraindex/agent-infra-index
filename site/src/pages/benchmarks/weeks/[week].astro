@@ -1,0 +1,57 @@
+---
+import TestDates from '../../../components/TestDates.astro';
+import Base from '../../../layouts/Base.astro';
+import Newsletter from '../../../components/Newsletter.astro';
+import BenchmarkMovement from '../../../components/BenchmarkMovement.astro';
+import BenchmarkErrors from '../../../components/BenchmarkErrors.astro';
+import BatchTiming from '../../../components/BatchTiming.astro';
+import BenchmarkReuse from '../../../components/BenchmarkReuse.astro';
+import { benchmarkReuse } from '../../../lib/benchmark-reuse.mjs';
+import { loadSnapshots, snapshotSlug } from '../../../lib/benchmark-snapshots.mjs';
+import { loadWeekBenchmarks, singleProviderNote, savedCoverageNote } from '../../../lib/benchmarks.mjs';
+import { coverageLabels } from '../../../../../harness/coverage.mjs';
+import '../../../styles/benchmarks.css';
+export function getStaticPaths() {
+  const snapshots = loadSnapshots();
+  return [...new Set(snapshots.map(snapshot => snapshot.week))].map(week => ({
+    params: { week }, props: { week, snapshots: snapshots.filter(snapshot => snapshot.week === week).sort((a, b) => a.provider.name.localeCompare(b.provider.name) || a.result.date.localeCompare(b.result.date)) },
+  }));
+}
+const { week, snapshots } = Astro.props;
+const coverage = loadWeekBenchmarks(week);
+const reuse = benchmarkReuse(week, snapshots);
+---
+<Base newsletterInPage title={`Saved ${week} benchmark results | Agent Infra Index`} description={`Saved ${week} sandbox and cloud-browser measurement batches, with original dates, sample counts, methods, limits and raw evidence.`} structuredData={reuse.dataset}>
+  <div class="page-heading">
+    <a class="breadcrumb" href="/benchmarks/">← Latest results &amp; methodology</a>
+    <p class="eyebrow">SAVED WEEK · {week}</p>
+    <h1>Results with a date.</h1>
+    <p class="lead">The original measurement batches for {week}. Later weeks do not replace these numbers.</p>
+  </div>
+  <section class="bench-results" aria-label={`Saved ${week} measurements`}>
+    {coverage && <div class="bench-caveat">
+      <p><strong>Testing coverage · {week}.</strong>{' '}{coverage.results.length} of {coverage.expected} configured providers recorded measurements in this week. Saved batches below retain their original dates.</p>
+      {(savedCoverageNote(week) || singleProviderNote(coverage)) && <p>{savedCoverageNote(week) || singleProviderNote(coverage)}</p>}{week === '2026-W46' && <p>Cloudbrowser was held out of W46 pending browser deletion verification. It is excluded from the configured providers above and has no benchmark result this week.</p>}
+      {coverage.unmeasured.length > 0 && <details><summary>{coverage.unmeasured.length} provider{coverage.unmeasured.length === 1 ? "" : "s"} not measured in {week}</summary><p>These are testing coverage gaps, not provider outages or failed samples.</p><ul>{coverage.unmeasured.map(item => <li><a href={`/p/${item.slug}/`}>{item.name}</a> — {coverageLabels[item.reason]}</li>)}</ul></details>}
+    </div>}
+    {new Set(snapshots.map(s => s.result.date.slice(0, 10))).size > 1 && <p class="bench-caveat">These batches were measured on different UTC dates. Each result lists its own measurement time.</p>}
+    <p class="bench-caveat">Compare within a workflow only. Default resources and regions differ; ten samples do not establish a general provider ranking or uptime guarantee. Timing summaries use successful samples only. Each saved batch retains its own method and limits; it does not verify current pricing or account allowances. If a provider has multiple batches, each is listed with its measurement time.</p>
+    {[["sandbox", "Sandboxes"], ["browser", "Cloud browsers"]].filter(([kind]) => snapshots.some(snapshot => snapshot.result.kind === kind)).map(([kind, title]) => <section class="bench-group" aria-label={title}>
+      <h2>{title}</h2>
+      <div class="bench-list">
+        {snapshots.filter(snapshot => snapshot.result.kind === kind).map(snapshot => <article class="bench-result">
+          <BatchTiming snapshot={snapshot} />
+          <TestDates id={snapshot.provider.id} />
+          <p><a href={`/p/${snapshot.provider.slug}/results/`}>All {snapshot.provider.name} results &amp; share kit</a></p>
+          <div class="bench-detail"><BenchmarkMovement snapshot={snapshot} /><BenchmarkErrors result={snapshot.result} providerName={snapshot.provider.name} /><p>{snapshot.method.limits}</p><p><a href={`/benchmarks/results/${snapshotSlug(snapshot)}/`}>Saved batch &amp; method</a> · <a href={`/data/benchmarks/snapshots/${snapshotSlug(snapshot)}.json`}>Raw snapshot JSON</a></p></div>
+        </article>)}
+      </div>
+    </section>)}
+  </section>
+  <BenchmarkReuse reuse={reuse} />
+  <Newsletter heading="Follow new benchmark results" campaign="benchmarks" />
+</Base>
+<style>
+  .bench-list { grid-template-columns:minmax(0,1fr); }
+  .bench-result > p {font-size:13px;color:var(--muted);line-height:1.6;margin-top:12px;}
+</style>

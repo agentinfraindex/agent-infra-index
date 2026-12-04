@@ -1,0 +1,117 @@
+---
+import TestDates from '../../components/TestDates.astro';
+import { relatedLink } from "../../lib/alternatives.mjs";
+import jobs from "../../data/jobs.json";
+import { providerSchema } from "../../lib/seo.mjs";
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import ClaimStatus from "../../components/ClaimStatus.astro";
+import FeaturedBadge from "../../components/FeaturedBadge.astro";
+import Newsletter from "../../components/Newsletter.astro";
+import BenchmarkErrors from "../../components/BenchmarkErrors.astro";
+import ProviderHistory from "../../components/ProviderHistory.astro";
+import AgentInstructions from "../../components/AgentInstructions.astro";
+import EmbedBadge from "../../components/EmbedBadge.astro";
+import ComparisonLinks from "../../components/ComparisonLinks.astro";
+import { listedBadge, resultBadge } from "../../lib/badges.mjs";
+import { loadSnapshots } from "../../lib/benchmark-snapshots.mjs";
+import ShareResult from "../../components/ShareResult.astro";
+import { socialCards, socialPreview } from "../../lib/social-cards.mjs";
+import { CATS, all } from "../../lib/data";
+import { formatDay } from "../../lib/claims.mjs";
+import { loadProviderBenchmark } from "../../lib/benchmarks.mjs";
+export function getStaticPaths() {
+  return all.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const measured = loadProviderBenchmark(p.slug);
+const shareCard = socialCards.find(card => card.key === `provider-${p.slug}`);
+const badges = [resultBadge(p.slug, loadSnapshots()), listedBadge(p.slug)].filter(Boolean);
+const fields = [{ key: 'description', title: 'What it does' }, { key: 'pricing', title: 'Starting plan' }, { key: 'free_access', title: 'Free access' }];
+const related = relatedLink(p, all);
+---
+<Base newsletterInPage title={`${p.name} pricing & benchmarks | Agent Infra Index`} description={p.claims.description.value} structuredData={providerSchema(p)}>
+  <div class="page-heading">
+    <a class="breadcrumb" href={`/c/${p.category}/`}><Icon size={14} /> {CATS[p.category].title}</a>
+    <div class="provider-title"><h1>{p.name}</h1><FeaturedBadge provider={p} /></div>
+    <p class="lead">{p.claims.description.value}</p>
+  </div>
+  <nav class="provider-navigation" aria-label={`${p.name} page sections`}>
+    <a href="#pricing-availability">Pricing & free access</a>
+    {!p.coverage.archived && <a href={`/p/${p.id}/pricing/`}>Pricing</a>}
+    {badges.some(badge => badge.data) && <a href={`/p/${p.slug}/results/`}>Benchmark results &amp; share kit</a>}
+    {measured && <a href="#across-weeks">Across weeks</a>}
+    <a href="#agent-instructions">Agent setup</a>
+    {!p.coverage.archived && <a href={related.href}>{related.label}</a>}
+  </nav>
+  {p.coverage.archived && <section class="content-card"><p class="eyebrow">ARCHIVED COVERAGE</p><p>This is a historical directory entry. Its recorded measurements and source dates remain available; confirm current service availability directly.</p><p><a href={p.coverage.archive.url}>Archival source</a> · Recorded {formatDay(p.coverage.archive.recorded_at.slice(0, 10))}</p>{p.coverage.archive.replacement_provider_id && <a href={`/p/${p.coverage.archive.replacement_provider_id}/`}>View the replacement listing</a>}</section>}
+  <Newsletter freeTier />
+  <div class="detail-grid">
+    <section id="pricing-availability" class="content-card" aria-labelledby="pricing-availability-heading" tabindex="-1">
+      <p class="eyebrow">AT A GLANCE</p>
+      <h2 id="pricing-availability-heading">Pricing & availability.</h2>
+      <div class="claim-facts">
+        <section class="claim-fact" aria-labelledby="pricing-heading">
+          <h3 id="pricing-heading">Starting plan</h3>
+          <p class="claim-value">{p.claims.pricing.value ?? "Not yet confirmed"}</p>
+          <ClaimStatus claim={p.claims.pricing} context={p.freshness.contexts.pricing} />
+        </section>
+        <section class="claim-fact" aria-labelledby="access-heading">
+          <h3 id="access-heading">Free access</h3>
+          <p class="claim-value">{p.freshness.access.known ? p.freshness.access.label : "Eligibility needs confirmation"}</p>
+          <ClaimStatus claim={p.claims.free_access} context={p.freshness.contexts.free_access} />
+        </section>
+      </div>
+      <details class="claim-evidence">
+        <summary>Sources & verification details</summary>
+        <p class="muted">Coverage: {p.coverage.categories.map(id => CATS[id].short).join(", ")}. Source-check target: every {p.coverage.source_refresh_days} days, earlier when a claim needs review. Dates below describe independent facts.</p>
+        <p class="muted">Source checks detect possible changes. They do not renew a claim’s confirmation date. Dates and recheck deadlines use UTC.</p>
+        {fields.map(({ key, title }) => {
+          const claim = p.claims[key];
+          return <section>
+            <h3>{title}</h3>
+            <ClaimStatus claim={claim} context={p.freshness.contexts[key]} />
+            <p>{claim.evidence.note}</p>
+            {p.sourceCheck?.url === claim.evidence.url && <p class="muted">Source last fetched {formatDay(p.sourceCheck.checked_at.slice(0, 10))}: {['baseline', 'unchanged', 'changed'].includes(p.sourceCheck.status) ? 'readable' : 'unavailable for automated checking'}. This did not reverify the claim.</p>}
+            {claim.review_note && <p>{claim.review_note}</p>}
+            {Object.keys(claim.scope).length > 0 && <dl class="claim-scope">{Object.entries(claim.scope).map(([key, value]) => <div><dt>{key.replaceAll('_', ' ')}</dt><dd>{String(value)}</dd></div>)}</dl>}
+            <p class="muted">{claim.verified_at ? `Last confirmed ${formatDay(claim.verified_at)}. Recheck due ${formatDay(claim.review_after)}.` : 'No confirmed verification date yet.'} {claim.origin === 'legacy_snapshot' && 'Carried forward from our dated directory snapshot; not a new vendor check.'}</p>
+            <a href={claim.evidence.url} rel="nofollow" data-analytics-evidence>Vendor source <Icon name="external" size={12} /></a>
+            {claim.evidence.sources?.filter(source => source.url !== claim.evidence.url).map(source => <p><a href={source.url} rel="nofollow" data-analytics-evidence>{source.label} <Icon name="external" size={12} /></a></p>)}
+          </section>;
+        })}
+      </details>
+      <div class="detail-actions">
+        <a class="button button-dark" href={p.homepage}>Visit website <Icon name="external" size={14} /></a>
+        <a class="button button-secondary" href={p.pricing_url} rel="nofollow">See vendor pricing <Icon name="arrow" size={14} /></a>
+      </div>
+      <p class="muted">Pricing is a dated snapshot. Confirm current plans, eligibility, and usage limits with the provider.</p>
+      <p>Is this your product? <a href={`/submit.md?provider_id=${encodeURIComponent(p.id)}`}>Correct or update this listing</a>.</p>
+    </section>
+    <aside id="benchmark-history" class="content-card detail-aside" aria-labelledby="benchmark-history-heading" tabindex="-1">
+      <span class="category-icon"><Icon name="chart" size={29} /></span>
+      <p class="eyebrow">BENCHMARK HISTORY</p>
+      <TestDates id={p.id} />
+      <h2 id="benchmark-history-heading">{measured ? 'Measurements you can inspect.' : 'Listed, not yet benchmarked.'}</h2>
+      <p>{measured
+        ? `${measured.passed} of ${measured.recorded} samples completed in ${measured.week}. Measured ${formatDay(measured.date.slice(0, 10))}; these results do not verify pricing or free access.`
+        : ["sandboxes", "browser"].includes(p.category)
+          ? "This provider has no published measurements yet. Our configured tests currently cover selected sandboxes and browsers."
+          : "This category is not benchmarked yet. Our first workloads cover sandboxes and browsers."}</p>
+      {measured && <BenchmarkErrors result={measured} providerName={p.name} />}
+      {badges.some(badge => badge.data) && <p><a href={`/p/${p.slug}/results/`}>All {p.name} results &amp; vendor share kit</a></p>}
+      <a class="button button-secondary" href="/benchmarks/">{measured ? 'View results & methodology' : 'Our methodology'} <Icon name="arrow" size={15} /></a>
+      {shareCard && <ShareResult href={shareCard.resultUrl} image={new URL(socialPreview(`/p/${p.slug}/`).url).pathname} />}
+      <EmbedBadge slug={p.slug} badges={badges} />
+    </aside>
+  </div>
+  {jobs.filter(job => job.options.some(option => option.id === p.id)).map(job => <p><a href={`/jobs/${job.id}/`}>{job.title}</a></p>)}
+  <ProviderHistory slug={p.slug} name={p.name} />
+  <ComparisonLinks provider={p} />
+  <AgentInstructions provider={p} />
+</Base>
+<style>
+  .provider-navigation { display: flex; flex-wrap: wrap; gap: 10px; margin: -12px 0 28px; }
+  .provider-navigation a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 15px; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; font-weight: 550; }
+  .provider-navigation a:hover { background: white; border-color: var(--ink); }
+</style>

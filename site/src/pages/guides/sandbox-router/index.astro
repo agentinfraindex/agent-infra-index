@@ -1,0 +1,85 @@
+---
+import Base from '../../../layouts/Base.astro';
+import RouterFact from '../../../components/RouterFact.astro';
+import { listed } from '../../../lib/data';
+import { loadSnapshots } from '../../../lib/benchmark-snapshots.mjs';
+import { categoryResults } from '../../../lib/category-results.mjs';
+import { sandboxRouterDataset } from '../../../lib/sandbox-router.mjs';
+import { jobArticleSchema } from '../../../lib/seo.mjs';
+
+const board = categoryResults('sandboxes', loadSnapshots());
+const guide = sandboxRouterDataset(listed, board?.rows ?? []);
+const counts = field => guide.coverage[field];
+---
+<Base title="Sandbox router matrix | Agent Infra Index" description={guide.description} structuredData={jobArticleSchema(guide)}>
+  <div class="page-heading">
+    <a class="breadcrumb" href="/c/sandboxes/">← Sandbox directory</a>
+    <p class="eyebrow">SAVED CLAIMS · SAVED TIMINGS · NO RANKING</p>
+    <h1>Sandbox router matrix</h1>
+    <p class="lead">A common API can normalize create, execute and destroy calls. It cannot safely flatten billing, persistence, session, region or isolation semantics that the provider has not stated.</p>
+    <p>{guide.description}</p>
+    <p class="muted">Guide updated <time datetime={guide.updated}>{guide.updated} UTC</time>. Provider claim and benchmark dates below remain independent; this guide does not renew them.</p>
+  </div>
+
+  <p><a href="/guides/sandbox-secrets/">Keeping API keys safe inside agent sandboxes: secret delivery, egress, images and audit claims</a></p>
+  <section class="content-card answer" aria-labelledby="answer-title">
+    <h2 id="answer-title">Where routing is hardest</h2>
+    <p><strong>Coverage is uneven.</strong> Saved create-stage timing exists for {guide.coverage.startup.partial} of {guide.rows.length} listed sandboxes. A maximum session is stated for {counts('max_session').known}, with one additional idle-timeout-only claim. Supported compute regions are not established for any provider; one row has only a regional price example.</p>
+    <p><strong>Billing is not one scalar.</strong> The saved claims mix CPU, memory, storage, creation, network, active-time, reserved-time, subscriptions, credits and hard allowances. {counts('billing_unit').known} rows state a resource billing basis; {counts('billing_unit').partial} are incomplete and {counts('billing_unit').unknown} remain unknown.</p>
+    <p><strong>Lifecycle words are not interchangeable.</strong> “Persistent” can mean live memory, a writable root disk, an attached volume or a restorable snapshot. The matrix preserves those scopes instead of turning them into one boolean.</p>
+    <p class="limits"><strong>Limits:</strong> {guide.limits}</p>
+    <p><a href={guide.source_url}>Download the same matrix as JSON</a> · <a href="/benchmarks/sandboxes/">Inspect the saved sandbox board</a> · <a href="/sandboxes/picker/">Filter the broader saved evidence</a></p>
+  </section>
+
+  <section class="matrix" aria-labelledby="matrix-title">
+    <h2 id="matrix-title">What a router has to normalize</h2>
+    <p>Alphabetical, not scored. “Unknown” means the fact is not stated in the saved claims used here—not that the provider lacks the capability. “Partial” means the saved evidence answers only part of the field.</p>
+    <div class="table-scroll" tabindex="0" aria-label="Scrollable sandbox router matrix">
+      <table>
+        <thead><tr><th>Provider</th><th>Saved price and billing unit</th><th>Free tier</th><th>Create / first command</th><th>Max session</th><th>Persistence</th><th>Regions</th><th>SDK languages</th><th>Isolation type</th></tr></thead>
+        <tbody>{guide.rows.map(row => <tr id={row.id}>
+          <th scope="row"><a href={row.url}>{row.name}</a></th>
+          <td><RouterFact fact={row.facts.price} label="Saved price" /><RouterFact fact={row.facts.billing_unit} label="Billing unit" /></td>
+          <td><RouterFact fact={row.facts.free_tier} /></td>
+          <td><RouterFact fact={row.facts.startup} /></td>
+          <td><RouterFact fact={row.facts.max_session} /></td>
+          <td><RouterFact fact={row.facts.persistence} /></td>
+          <td><RouterFact fact={row.facts.regions} /></td>
+          <td><RouterFact fact={row.facts.sdk_languages} /></td>
+          <td><RouterFact fact={row.facts.isolation} /></td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="content-card contract" aria-labelledby="contract-title">
+    <h2 id="contract-title">A safe router contract</h2>
+    <ol>
+      <li>Return the provider’s billing basis and excluded meters with every price estimate; never turn credits or allowances into a universal zero price.</li>
+      <li>Represent persistence as typed state—memory, root disk, volume or snapshot—with plan scope and cleanup behavior.</li>
+      <li>Keep maximum runtime, idle timeout and pause behavior as separate fields.</li>
+      <li>Treat region availability, data residency, isolation and compliance as unknown until independently scoped evidence states them.</li>
+      <li>Attach the original claim or batch date, source, sample count and limits to each routing decision.</li>
+    </ol>
+    <p>{guide.limits}</p>
+    <p><a href="/jobs/short-python-sandbox/">Run code in a sandbox guide</a> · <a href="/docs/">Developer resources</a> · <a href="/mcp/">Query the index through MCP</a></p>
+  </section>
+</Base>
+<style>
+  .page-heading > p { max-width: 900px; }
+  .answer, .contract { display: grid; gap: 14px; }
+  .answer a, .contract a, .matrix a { text-decoration: underline; text-underline-offset: 3px; }
+  .limits { padding-left: 14px; border-left: 3px solid var(--accent); }
+  .matrix { margin: 34px 0; }
+  .matrix > p { max-width: 920px; margin: 10px 0 18px; }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  table { min-width: 1900px; width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
+  th:last-child, td:last-child { border-right: 0; }
+  thead th { position: sticky; top: 0; background: var(--paper); font-size: 12px; z-index: 1; }
+  tbody th { min-width: 150px; font-size: 15px; background: #fff; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  .contract ol { padding-left: 22px; }
+  .contract li { margin: 9px 0; line-height: 1.55; }
+  @media (max-width: 600px) { .answer, .contract { padding: 20px; } }
+</style>

@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import FreeTierTable from '../../components/FreeTierTable.astro';
+import { sheets } from '../../lib/free-tier';
+export function getStaticPaths() {
+  return sheets.map(sheet => ({ params: { category: sheet.id }, props: { sheet } }));
+}
+const { sheet } = Astro.props;
+---
+<Base newsletterInPage title={sheet.category + ' free-tier cheat sheet | Agent Infra Index'} description={`Free plans, credits, trials and card requirements for ${sheet.category.toLowerCase()}, with official sources and check dates.`}>
+  <header class="page-heading"><a href="/free-tier/">← All free-tier cheat sheets</a><h1>{sheet.category} free-tier cheat sheet</h1>
+    <p class="lead">Compare free access for {sheet.offers.length} {sheet.offers.length === 1 ? 'listing' : 'listings'}. Unknown means the published terms leave the answer open.</p>
+    <a href={`/free-tier/${sheet.id}/index.md`}>Read as Markdown</a> · <a href="/data/free-tier.json">All offers as JSON</a>
+    {sheet.id === 'sandboxes' && <> · <a href="/sandboxes/picker/">Filter sandbox terms and measurements</a></>}
+  </header>
+  <FreeTierTable sheet={sheet} /><Newsletter freeTier />
+</Base>

@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import JobLinks from '../components/JobLinks.astro';
+import ClaimStatus from '../components/ClaimStatus.astro';
+import { listed, CATS } from '../lib/data';
+import { ACCESS, formatDay } from '../lib/claims.mjs';
+import { pricingGroups, accessDefinitions, pricingUrl, PRICING_NOTICE, PRICING_HUB_TITLE, PRICING_HUB_DESCRIPTION } from '../lib/pricing.mjs';
+const groups = pricingGroups(listed, CATS);
+const definitions = accessDefinitions(listed);
+---
+<Base title={`${PRICING_HUB_TITLE} | Agent Infra Index`} description={PRICING_HUB_DESCRIPTION}>
+  <div class="page-heading">
+    <p class="eyebrow">PRICING & FREE ACCESS</p>
+    <h1>{PRICING_HUB_TITLE}</h1>
+    <p class="lead">Explore saved free plans, allowances, starter credits and trials for your agent workflow.</p>
+    <p class="intro">{PRICING_NOTICE} Listings appear alphabetically within each category, including paid access and unresolved eligibility. Published plan terms do not establish a remaining account balance or permission to spend.</p>
+  </div>
+  <nav class="category-links" aria-label="Pricing categories">{groups.map(group => <a href={`#${group.id}`}>{group.short}</a>)}</nav>
+  <JobLinks />
+  <details class="content-card definitions">
+    <summary>What the saved free-access types mean</summary>
+    <p>Free plans and free allowances describe ongoing access with provider-specific limits. Starter credits and trials are starting offers; free software and free listings describe a different scope. Check eligibility means the saved claim is unresolved. Read each dated scope before relying on an offer.</p>
+    <dl>{definitions.map(def => <div><dt>{def.label} <code>({def.value})</code></dt><dd>{def.example ? <>Saved example — <a href={def.example.url}>{def.example.name}</a>: {def.example.text} {def.example.renewal}</> : def.label}</dd></div>)}</dl>
+  </details>
+  {groups.map(group => <section id={group.id} class="pricing-category" aria-labelledby={`${group.id}-heading`}>
+    <h2 id={`${group.id}-heading`}><a href={`/c/${group.id}/`}>{group.title}</a></h2>
+    <ul>{group.providers.map(p => <li class="content-card pricing-row" data-pricing-provider={p.id}>
+      <h3><a href={pricingUrl(p.id)}>{p.name} pricing</a></h3>
+      <div>
+        <p data-free-value>{ACCESS[p.claims.free_access.value].label} <code>({p.claims.free_access.value})</code></p>
+        <ClaimStatus claim={p.claims.free_access} context={p.freshness.contexts.free_access} />
+        <p class="muted">{p.claims.free_access.verified_at ? <>Free access verified <time datetime={p.claims.free_access.verified_at}>{formatDay(p.claims.free_access.verified_at)}</time>.</> : 'Free access has no confirmed verification date.'} <a href={pricingUrl(p.id)}>Scope, pricing & sources</a></p>
+      </div>
+    </li>)}</ul>
+  </section>)}
+  <p class="subscribe-link">Follow pricing changes and saved benchmark results in the <a href="/subscribe/">free weekly brief</a>.</p>
+</Base>
+<style>
+  .intro { margin-top: 24px; max-width: 850px; line-height: 1.7; }
+  .category-links { display: flex; flex-wrap: wrap; gap: 16px 28px; margin-bottom: 28px; }
+  .definitions { margin-bottom: 40px; overflow-wrap: anywhere; }
+  summary { cursor: pointer; font-weight: 550; }
+  .definitions p, dd { line-height: 1.7; }
+  .definitions p { margin-top: 16px; }
+  dt { margin-top: 20px; font-weight: 550; }
+  dd { margin: 6px 0 0; }
+  .pricing-category { margin: 40px 0; scroll-margin-top: 110px; }
+  .pricing-category ul { list-style: none; padding: 0; margin-top: 22px; }
+  .pricing-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 28px; margin: 14px 0; overflow-wrap: anywhere; }
+  .pricing-row h3 { font-size: 21px; }
+  .pricing-row p { line-height: 1.7; margin-bottom: 8px; }
+  .pricing-row .muted { margin-top: 8px; font-size: 14px; }
+  code { font-size: 13px; }
+  a { text-decoration: underline; text-underline-offset: 3px; }
+  .subscribe-link { margin: 28px 0; line-height: 1.7; }
+  @media (max-width: 650px) { .pricing-row { grid-template-columns: 1fr; gap: 16px; } }
+</style>

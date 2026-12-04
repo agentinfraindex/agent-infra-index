@@ -1,0 +1,193 @@
+---
+import "../styles/global.css";
+import "../styles/design-system.css";
+import Icon from "../components/Icon.astro";
+import FooterSignup from "../components/FooterSignup.astro";
+import { canonicalUrl, pageSchema, pageTitle, serializeJsonLd, SITE } from "../lib/seo.mjs";
+import { socialPreview } from "../lib/social-cards.mjs";
+const {
+  title = "Agent Infra Index | Find infrastructure for AI agents",
+  structuredData = null,
+  newsletterInPage = false,
+  description = "An independent directory of agent infrastructure. Compare sandboxes, browsers, inboxes, memory, and agent runtimes with source-linked pricing.",
+} = Astro.props;
+const path = Astro.url.pathname;
+const canonical = canonicalUrl(path);
+const preview = Astro.props.socialImage ?? socialPreview(path);
+const markdownUrl = canonical + "index.md";
+const noindex = path.endsWith("/thanks/") || /^\/404(?:\/|\.html)?$/.test(path);
+const searchTitle = pageTitle(title);
+const schema = structuredData ?? pageSchema(path, searchTitle, description);
+const nav = [
+  ["Find solutions", "/find/"],
+  ["Explore", "/#directory"],
+  ["Benchmarks", "/benchmarks/"],
+  ["Changelog", "/changes/"],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#faf9f6" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={preview.url} />
+    <meta property="og:image:width" content={preview.width} />
+    <meta property="og:image:height" content={preview.height} />
+    <meta property="og:image:alt" content={preview.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@agentinfraindex" />
+    <meta name="twitter:image" content={preview.url} />
+    <meta name="twitter:image:alt" content={preview.alt} />
+    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
+    {!path.startsWith("/benchmarks/weeks/") && <link rel="alternate" type="application/atom+xml" title="Agent Infra Index feed" href={`${SITE}/feed.xml`} />}
+    <link rel="describedby" href="/llms.txt" />
+    <meta name="is-agentic-site-type" content="content" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {!noindex && <script type="application/ld+json" set:html={serializeJsonLd(schema)} />}
+
+    <title>{searchTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <header class="site-header">
+      <div class="header-inner container">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+          <span>
+            Agent Infra<span class="brand-light"> Index</span>
+          </span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          {nav.map(([label, url]) => (
+            <a
+              href={url}
+              aria-current={
+                (
+                  url === "/#directory"
+                    ? path === "/" ||
+                      path.startsWith("/c/") ||
+                      path.startsWith("/p/")
+                    : path === url
+                )
+                  ? "page"
+                  : undefined
+              }
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <a class="header-cta" href="/newsletter/">
+          The weekly brief <Icon name="arrow" size={15} />
+        </a>
+        <button
+          class="menu-toggle"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <nav
+        id="mobile-nav"
+        class="mobile-nav container"
+        aria-label="Mobile navigation"
+        hidden
+      >
+        {nav.map(([label, url]) => (
+          <a href={url}>{label}</a>
+        ))}
+        <a href="/newsletter/">The weekly brief</a>
+      </nav>
+    </header>
+    <main id="main" class="container" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer container">
+      <FooterSignup linkOnly={newsletterInPage} />
+      <div class="footer-top">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+          <span>
+            Agent Infra<span class="brand-light"> Index</span>
+          </span>
+        </a>
+        <p>A little clarity for what comes next.</p>
+        <nav aria-label="Footer navigation">
+          <a href="/submit/">Submit a provider</a>
+          <a href="/sponsor/">Sponsor</a>
+          <a href="/about/">About</a>
+          <a href="/docs/">For agents</a>
+          <a href="/contact/">Contact</a>
+          <a href="https://x.com/agentinfraindex">@agentinfraindex</a>
+          <a href="/terms/">Terms</a>
+          <a href="/privacy/">Privacy</a>
+          {!path.startsWith("/benchmarks/weeks/") && <a href="/jobs/">Task guides</a>}
+          {!path.startsWith("/benchmarks/weeks/") && <a href="/discover/">Discover</a>}
+          <a href="/pricing/">Pricing</a>
+          <a href="/benchmarks/">Results & methodology</a>{!path.startsWith("/benchmarks/weeks/") && <a href="/compare/">Compare providers</a>}{!path.startsWith("/benchmarks/weeks/") && <a href="/feed.xml">Feed</a>}
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>Independently curated. Built for builders.</span>
+        <span>Sponsorship never changes our methodology or results.</span>
+      </div>
+    </footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+      const menu = document.querySelector<HTMLElement>("#mobile-nav");
+      function closeMenu() {
+        toggle?.setAttribute("aria-expanded", "false");
+        toggle?.setAttribute("aria-label", "Open navigation");
+        if (menu) menu.hidden = true;
+      }
+      toggle?.addEventListener("click", () => {
+        const open = toggle.getAttribute("aria-expanded") !== "true";
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute(
+          "aria-label",
+          open ? "Close navigation" : "Open navigation",
+        );
+        if (menu) menu.hidden = !open;
+      });
+      menu
+        ?.querySelectorAll("a")
+        .forEach((link) => link.addEventListener("click", closeMenu));
+      document.addEventListener("keydown", (event) => {
+        if (
+          event.key === "Escape" &&
+          toggle?.getAttribute("aria-expanded") === "true"
+        ) {
+          closeMenu();
+          toggle.focus();
+        }
+      });
+    </script>
+    <script>
+    import { observePage } from '../lib/analytics-browser.mjs';
+    observePage();
+  </script>
+  </body>
+</html>

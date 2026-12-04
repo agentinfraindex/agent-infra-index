@@ -1,0 +1,45 @@
+---
+import { badgeSnippets } from '../lib/badges.mjs';
+const { slug, badges } = Astro.props;
+---
+<section class="embed-badges" aria-labelledby="embed-badge-heading">
+  <h3 id="embed-badge-heading">Embed badge</h3>
+  <p class="muted">Copy a snippet into your README or docs. Result badges update to the latest published batch; follow the link for dates, workflow, reference errors and limits. Timings use successful runs only.</p>
+  {badges.map(badge => {
+    const snippets = badgeSnippets(slug, badge);
+    return <details>
+      <summary>{badge.data ? 'Result badge' : 'Listed badge'}</summary>
+      <a href={snippets.link}><img src={new URL(snippets.image).pathname} alt={badge.alt} height="20" loading="lazy" /></a>
+      {['markdown', 'html'].map(format => <div class="snippet">
+        <label for={`badge-${badge.slug}-${format}`}>{format === 'html' ? 'HTML' : 'Markdown'}</label>
+        <textarea id={`badge-${badge.slug}-${format}`} readonly rows="4" spellcheck="false">{snippets[format]}</textarea>
+        <button type="button" data-copy-badge={`badge-${badge.slug}-${format}`} hidden>Copy {format === 'html' ? 'HTML' : 'Markdown'}</button>
+        <span role="status" aria-live="polite"></span>
+      </div>)}
+    </details>;
+  })}
+  <p class="muted">You can also select and copy the snippets directly.</p>
+</section>
+<style>
+  .embed-badges { margin-top:24px; min-width:0; }
+  h3 { font-size:17px; }
+  p { font-size:13px; }
+  details { border-top:1px solid var(--line); padding:12px 0; min-width:0; }
+  summary { cursor:pointer; padding:6px 0; font-size:14px; font-weight:600; }
+  img { display:block; max-width:100%; height:auto; margin:12px 0; }
+  label { display:block; font-size:13px; margin:10px 0 5px; }
+  textarea { display:block; box-sizing:border-box; width:100%; min-width:0; font:12px/1.5 monospace; padding:9px; border:1px solid var(--line); border-radius:6px; resize:vertical; background:#fff; color:var(--ink); }
+  button { font:inherit; font-size:13px; padding:9px 12px; margin:8px 8px 0 0; border:1px solid var(--line); border-radius:7px; background:white; color:var(--ink); cursor:pointer; }
+  [role=status] { font-size:13px; }
+</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-badge]').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const field = document.getElementById(button.dataset.copyBadge!) as HTMLTextAreaElement;
+      const status = button.parentElement?.querySelector('[role="status"]');
+      try { await navigator.clipboard.writeText(field.value); if (status) status.textContent = 'Snippet copied.'; }
+      catch { field.focus(); field.select(); if (status) status.textContent = 'Select and copy the snippet above.'; }
+    });
+  });
+</script>

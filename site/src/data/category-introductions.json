@@ -1,0 +1,62 @@
+{
+  "reviewed_at": "2026-10-23",
+  "categories": {
+    "sandboxes": {
+      "purpose": "Run an agent’s generated code in a separate execution environment, with control over files, dependencies, and cleanup.",
+      "scope": "Compare the runtime and resource limits your task needs. Sandbox isolation and network access depend on the provider and configuration.",
+      "examples": [
+        { "title": "Turn a CSV into a report", "task": "Have an agent write a Python script, run it against a synthetic CSV, and collect the output before deleting the sandbox.", "provider_id": "e2b" },
+        { "title": "Run a Python processing job", "task": "Move a data-processing function to managed compute, choose its dependencies and resources, and inspect the returned result.", "provider_id": "modal" }
+      ]
+    },
+    "browser": {
+      "purpose": "Let an agent control a remote browser to read rendered pages, interact with websites, and capture what it sees.",
+      "scope": "Compare browser sessions, automation clients, and session limits. Browser control is a different task from calling a search or extraction API.",
+      "examples": [
+        { "title": "Check a multi-step website flow", "task": "Connect an automation client to a browser session, navigate a test site, inspect the result, and end the session.", "provider_id": "browserbase" },
+        { "title": "Capture a rendered page", "task": "Request a screenshot of a page you control so an agent can include the visual result in a report.", "provider_id": "browserless" }
+      ]
+    },
+    "inbox": {
+      "purpose": "Give an agent an email inbox, or turn incoming messages into events your application can process.",
+      "scope": "Check whether you need a new inbox, an existing account connection, or inbound routing. Sending, attachments, and threaded replies vary by service.",
+      "examples": [
+        { "title": "Keep an email conversation in one thread", "task": "Read a synthetic message in an agent inbox and prepare a reply using the service’s thread support.", "provider_id": "agentmail" },
+        { "title": "Process an emailed attachment", "task": "Handle an incoming-message webhook, retrieve its content and attachment, and pass the file to your application.", "provider_id": "resend-inbound" }
+      ]
+    },
+    "memory": {
+      "purpose": "Keep useful context beyond a single agent run, then retrieve it when a later task needs it.",
+      "scope": "Compare what is stored and how it is retrieved. A memory layer, a stateful agent runtime, and a vector database provide different building blocks.",
+      "examples": [
+        { "title": "Recall a preference in a later conversation", "task": "Save a synthetic user preference, then search for relevant memory when the agent starts another conversation.", "provider_id": "mem0" },
+        { "title": "Continue a stateful agent’s work", "task": "Give an agent a small fictional project brief, then continue the conversation using its retained memory and tools.", "provider_id": "letta" }
+      ]
+    },
+    "a2a_hosting_payments": {
+      "purpose": "Find services for agent discovery, managed deployment, and payments when your agent needs to work beyond a local process.",
+      "scope": "This category groups different jobs. An A2A directory, a hosting runtime, and a payment protocol are not interchangeable or a single benchmark track.",
+      "examples": [
+        { "title": "Deploy an agent service", "task": "Package an agent for a managed runtime and connect the tools it needs to handle application requests.", "provider_id": "aws-bedrock-agentcore" },
+        { "title": "Pay for a supported API response", "task": "Design a client that handles an HTTP payment request before retrieving a paid API response, with an explicit spending limit.", "provider_id": "coinbase-x402" }
+      ]
+    },
+    "agent-ops": {
+      "reviewed_at": "2026-11-04",
+      "purpose": "Coordinate tasks, approvals and handoffs across a team of agents and the people responsible for their work.",
+      "scope": "A shared board records work and decisions. Approval enforcement depends on supported tools and on external agents following the workflow.",
+      "examples": [
+        {
+          "title": "Hand off a task between agents",
+          "task": "Assign a fictional task to a remote agent, track its status and attach evidence before handing the result to another team member.",
+          "provider_id": "pragor"
+        },
+        {
+          "title": "Review an agent’s proposed action",
+          "task": "Raise an approval request for a fictional action, wait for a human decision and inspect the recorded outcome without performing the external action.",
+          "provider_id": "pragor"
+        }
+      ]
+    }
+  }
+}

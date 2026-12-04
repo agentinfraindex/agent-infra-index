@@ -1,0 +1,120 @@
+{
+  "e2b": {
+    "name": "E2B",
+    "slug": "e2b",
+    "kind": "sandbox",
+    "caveat": "Default sandbox image; package installation requires network access."
+  },
+  "daytona": {
+    "name": "Daytona",
+    "slug": "daytona",
+    "kind": "sandbox",
+    "caveat": "Default sandbox configuration. Network availability depends on the account tier."
+  },
+  "modal": {
+    "name": "Modal",
+    "slug": "modal",
+    "kind": "sandbox",
+    "caveat": "Debian slim image. Available credits depend on account verification; no cost estimate is included."
+  },
+  "browserbase": {
+    "name": "Browserbase",
+    "slug": "browserbase",
+    "kind": "browser",
+    "caveat": "Default session settings, with at least 13 seconds between creates to respect the observed 5-per-minute burst limit. Requests release after every sample."
+  },
+  "browserless": {
+    "name": "Browserless",
+    "slug": "browserless",
+    "kind": "browser",
+    "caveat": "San Francisco CDP endpoint; 120-second session timeout for this account’s plan. Session ends on disconnect. Regions differ between providers."
+  },
+  "steel": {
+    "name": "Steel",
+    "slug": "steel",
+    "kind": "browser",
+    "caveat": "Explicit session creation and release. No proxy or CAPTCHA options enabled."
+  },
+  "hyperbrowser": {
+    "name": "Hyperbrowser",
+    "slug": "hyperbrowser",
+    "kind": "browser",
+    "caveat": "Default browser session; explicitly stopped after each sample. Account concurrency limits apply."
+  },
+  "cloudbrowser": {
+    "name": "Cloudbrowser",
+    "slug": "cloudbrowser",
+    "kind": "browser",
+    "benchmark_enrollment": "held",
+    "caveat": "Untrusted provider; new Free-plan browser with autoPause, default context and public fixture/reference pages only. Sequential runs; delete after each sample and sweep harness leftovers. At most ten samples and 1,800 account seconds per UTC month, reserving 180 seconds per sample."
+  },
+  "kernel": {
+    "name": "Kernel",
+    "slug": "kernel",
+    "kind": "browser",
+    "caveat": "Default browser configuration; explicitly deleted after each sample."
+  },
+  "solari": {
+    "name": "Solari",
+    "slug": "solari",
+    "kind": "browser",
+    "first_week": "2026-W46",
+    "caveat": "Free-plan standard browser over Playwright CDP; 120-second requested session limit, sequential creates and explicit DELETE with terminal-state confirmation. No recording, stealth, proxy or CAPTCHA options. Provider regions differ; ten samples describe this batch only."
+  },
+  "browser-use-cloud": {
+    "name": "Browser Use Cloud",
+    "slug": "browser-use-cloud",
+    "kind": "browser",
+    "first_week": "2026-W48",
+    "caveat": "Default Browser Use cloud browser over Playwright CDP; five-minute requested session limit and explicit stop after every sample. The harness disables proxy, CAPTCHA solving and recording; Browser Use documents stealth as built into its managed browser. If a run uses vendor-provided testing credits, that funding is disclosed as a method limit and does not itself establish an allowance."
+  },
+  "upstash-box": {
+    "name": "Upstash Box",
+    "slug": "upstash-box",
+    "kind": "sandbox",
+    "benchmark_enrollment": "held",
+    "caveat": "Small Python box, shell execution only. Adapter is disabled pending credentials and allowance review."
+  },
+  "freestyle": {
+    "name": "Freestyle",
+    "slug": "freestyle",
+    "kind": "sandbox",
+    "benchmark_enrollment": "held",
+    "caveat": "Small Ubuntu VM; its image includes Python packages, including requests. Adapter is disabled pending credentials and allowance review."
+  },
+  "tensorlake": {
+    "name": "Tensorlake",
+    "slug": "tensorlake",
+    "kind": "sandbox",
+    "benchmark_enrollment": "held",
+    "caveat": "One CPU and 1 GiB memory in the managed sandbox. Adapter is disabled pending credentials and allowance review."
+  },
+  "ably": {
+    "name": "Ably",
+    "slug": "ably",
+    "kind": "messaging",
+    "benchmark_enrollment": "held",
+    "caveat": "Planned workload. Live testing is disabled."
+  },
+  "firecrawl": {
+    "name": "Firecrawl",
+    "slug": "firecrawl",
+    "kind": "web-data",
+    "benchmark_enrollment": "held",
+    "caveat": "Planned workload. Live testing is disabled."
+  },
+  "exa": {
+    "name": "Exa",
+    "slug": "exa",
+    "kind": "web-data",
+    "benchmark_enrollment": "held",
+    "caveat": "Planned workload. Live testing is disabled."
+  },
+  "tavily": {
+    "name": "Tavily",
+    "slug": "tavily",
+    "kind": "web-data",
+    "benchmark_enrollment": "held",
+    "caveat": "Planned workload. Live testing is disabled."
+  }
+}

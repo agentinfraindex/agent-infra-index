@@ -1,0 +1,1334 @@
+[
+  {
+    "id": "completed",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "sender_accepted",
+        "type": "sender_accepted",
+        "at_ms": 0
+      },
+      {
+        "event_id": "received",
+        "type": "received",
+        "at_ms": 200,
+        "message_id": "synthetic-inbound",
+        "thread_id": "receiver-thread"
+      },
+      {
+        "event_id": "notified",
+        "type": "notified",
+        "at_ms": 250,
+        "message_id": "synthetic-inbound"
+      },
+      {
+        "event_id": "attachment_read",
+        "type": "attachment_read",
+        "at_ms": 300,
+        "message_id": "synthetic-inbound",
+        "content_base64": "QWdlbnQgSW5mcmEgc3ludGhldGljIGF0dGFjaG1lbnQgdjEKcmVmZXJlbmNlOiA0Mgo="
+      },
+      {
+        "event_id": "reply_sent",
+        "type": "reply_sent",
+        "at_ms": 400,
+        "thread_id": "receiver-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "reply_received",
+        "type": "reply_received",
+        "at_ms": 600,
+        "thread_id": "sender-thread",
+        "in_reply_to": "synthetic-inbound",
+        "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 700,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "completed",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "webhook-retry",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "sender_accepted",
+        "type": "sender_accepted",
+        "at_ms": 0
+      },
+      {
+        "event_id": "received",
+        "type": "received",
+        "at_ms": 200,
+        "message_id": "synthetic-inbound",
+        "thread_id": "receiver-thread"
+      },
+      {
+        "event_id": "notified",
+        "type": "notified",
+        "at_ms": 250,
+        "message_id": "synthetic-inbound"
+      },
+      {
+        "event_id": "notified",
+        "type": "notified",
+        "at_ms": 260,
+        "message_id": "synthetic-inbound"
+      },
+      {
+        "event_id": "attachment_read",
+        "type": "attachment_read",
+        "at_ms": 300,
+        "message_id": "synthetic-inbound",
+        "content_base64": "QWdlbnQgSW5mcmEgc3ludGhldGljIGF0dGFjaG1lbnQgdjEKcmVmZXJlbmNlOiA0Mgo="
+      },
+      {
+        "event_id": "reply_sent",
+        "type": "reply_sent",
+        "at_ms": 400,
+        "thread_id": "receiver-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "reply_received",
+        "type": "reply_received",
+        "at_ms": 600,
+        "thread_id": "sender-thread",
+        "in_reply_to": "synthetic-inbound",
+        "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 700,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "completed",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "duplicate-notification",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "sender_accepted",
+        "type": "sender_accepted",
+        "at_ms": 0
+      },
+      {
+        "event_id": "received",
+        "type": "received",
+        "at_ms": 200,
+        "message_id": "synthetic-inbound",
+        "thread_id": "receiver-thread"
+      },
+      {
+        "event_id": "notified",
+        "type": "notified",
+        "at_ms": 250,
+        "message_id": "synthetic-inbound"
+      },
+      {
+        "event_id": "notification-second-id",
+        "type": "notified",
+        "at_ms": 260,
+        "message_id": "synthetic-inbound"
+      },
+      {
+        "event_id": "attachment_read",
+        "type": "attachment_read",
+        "at_ms": 300,
+        "message_id": "synthetic-inbound",
+        "content_base64": "QWdlbnQgSW5mcmEgc3ludGhldGljIGF0dGFjaG1lbnQgdjEKcmVmZXJlbmNlOiA0Mgo="
+      },
+      {
+        "event_id": "reply_sent",
+        "type": "reply_sent",
+        "at_ms": 400,
+        "thread_id": "receiver-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "reply_received",
+        "type": "reply_received",
+        "at_ms": 600,
+        "thread_id": "sender-thread",
+        "in_reply_to": "synthetic-inbound",
+        "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 700,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "completed",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "missing-notification",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "sender_accepted",
+        "type": "sender_accepted",
+        "at_ms": 0
+      },
+      {
+        "event_id": "received",
+        "type": "received",
+        "at_ms": 200,
+        "message_id": "synthetic-inbound",
+        "thread_id": "receiver-thread"
+      },
+      {
+        "event_id": "attachment_read",
+        "type": "attachment_read",
+        "at_ms": 300,
+        "message_id": "synthetic-inbound",
+        "content_base64": "QWdlbnQgSW5mcmEgc3ludGhldGljIGF0dGFjaG1lbnQgdjEKcmVmZXJlbmNlOiA0Mgo="
+      },
+      {
+        "event_id": "reply_sent",
+        "type": "reply_sent",
+        "at_ms": 400,
+        "thread_id": "receiver-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "reply_received",
+        "type": "reply_received",
+        "at_ms": 600,
+        "thread_id": "sender-thread",
+        "in_reply_to": "synthetic-inbound",
+        "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 120000,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "notification_timeout",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "missing-message",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "sender_accepted",
+        "type": "sender_accepted",
+        "at_ms": 0
+      },
+      {
+        "event_id": "notified",
+        "type": "notified",
+        "at_ms": 250,
+        "message_id": "synthetic-inbound"
+      },
+      {
+        "event_id": "attachment_read",
+        "type": "attachment_read",
+        "at_ms": 300,
+        "message_id": "synthetic-inbound",
+        "content_base64": "QWdlbnQgSW5mcmEgc3ludGhldGljIGF0dGFjaG1lbnQgdjEKcmVmZXJlbmNlOiA0Mgo="
+      },
+      {
+        "event_id": "reply_sent",
+        "type": "reply_sent",
+        "at_ms": 400,
+        "thread_id": "receiver-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "reply_received",
+        "type": "reply_received",
+        "at_ms": 600,
+        "thread_id": "sender-thread",
+        "in_reply_to": "synthetic-inbound",
+        "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 120000,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "arrival_timeout",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "late-message",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "sender_accepted",
+        "type": "sender_accepted",
+        "at_ms": 0
+      },
+      {
+        "event_id": "notified",
+        "type": "notified",
+        "at_ms": 250,
+        "message_id": "synthetic-inbound"
+      },
+      {
+        "event_id": "received",
+        "type": "received",
+        "at_ms": 31000,
+        "message_id": "synthetic-inbound",
+        "thread_id": "receiver-thread"
+      },
+      {
+        "event_id": "attachment_read",
+        "type": "attachment_read",
+        "at_ms": 31100,
+        "message_id": "synthetic-inbound",
+        "content_base64": "QWdlbnQgSW5mcmEgc3ludGhldGljIGF0dGFjaG1lbnQgdjEKcmVmZXJlbmNlOiA0Mgo="
+      },
+      {
+        "event_id": "reply_sent",
+        "type": "reply_sent",
+        "at_ms": 31200,
+        "thread_id": "receiver-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "reply_received",
+        "type": "reply_received",
+        "at_ms": 31300,
+        "thread_id": "sender-thread",
+        "in_reply_to": "synthetic-inbound",
+        "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 32000,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "arrival_timeout",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "corrupt-attachment",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "sender_accepted",
+        "type": "sender_accepted",
+        "at_ms": 0
+      },
+      {
+        "event_id": "received",
+        "type": "received",
+        "at_ms": 200,
+        "message_id": "synthetic-inbound",
+        "thread_id": "receiver-thread"
+      },
+      {
+        "event_id": "notified",
+        "type": "notified",
+        "at_ms": 250,
+        "message_id": "synthetic-inbound"
+      },
+      {
+        "event_id": "attachment_read",
+        "type": "attachment_read",
+        "at_ms": 300,
+        "message_id": "synthetic-inbound",
+        "content_base64": "Y29ycnVwdGVk"
+      },
+      {
+        "event_id": "reply_sent",
+        "type": "reply_sent",
+        "at_ms": 400,
+        "thread_id": "receiver-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "reply_received",
+        "type": "reply_received",
+        "at_ms": 600,
+        "thread_id": "sender-thread",
+        "in_reply_to": "synthetic-inbound",
+        "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 700,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "attachment_integrity_failure",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "missing-attachment",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "sender_accepted",
+        "type": "sender_accepted",
+        "at_ms": 0
+      },
+      {
+        "event_id": "received",
+        "type": "received",
+        "at_ms": 200,
+        "message_id": "synthetic-inbound",
+        "thread_id": "receiver-thread"
+      },
+      {
+        "event_id": "notified",
+        "type": "notified",
+        "at_ms": 250,
+        "message_id": "synthetic-inbound"
+      },
+      {
+        "event_id": "reply_sent",
+        "type": "reply_sent",
+        "at_ms": 400,
+        "thread_id": "receiver-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "reply_received",
+        "type": "reply_received",
+        "at_ms": 600,
+        "thread_id": "sender-thread",
+        "in_reply_to": "synthetic-inbound",
+        "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 120000,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "attachment_missing",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "wrong-outbound-thread",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "sender_accepted",
+        "type": "sender_accepted",
+        "at_ms": 0
+      },
+      {
+        "event_id": "received",
+        "type": "received",
+        "at_ms": 200,
+        "message_id": "synthetic-inbound",
+        "thread_id": "receiver-thread"
+      },
+      {
+        "event_id": "notified",
+        "type": "notified",
+        "at_ms": 250,
+        "message_id": "synthetic-inbound"
+      },
+      {
+        "event_id": "attachment_read",
+        "type": "attachment_read",
+        "at_ms": 300,
+        "message_id": "synthetic-inbound",
+        "content_base64": "QWdlbnQgSW5mcmEgc3ludGhldGljIGF0dGFjaG1lbnQgdjEKcmVmZXJlbmNlOiA0Mgo="
+      },
+      {
+        "event_id": "reply_sent",
+        "type": "reply_sent",
+        "at_ms": 400,
+        "thread_id": "wrong-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "reply_received",
+        "type": "reply_received",
+        "at_ms": 600,
+        "thread_id": "sender-thread",
+        "in_reply_to": "synthetic-inbound",
+        "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 700,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "reply_thread_mismatch",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "wrong-sender-thread",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "sender_accepted",
+        "type": "sender_accepted",
+        "at_ms": 0
+      },
+      {
+        "event_id": "received",
+        "type": "received",
+        "at_ms": 200,
+        "message_id": "synthetic-inbound",
+        "thread_id": "receiver-thread"
+      },
+      {
+        "event_id": "notified",
+        "type": "notified",
+        "at_ms": 250,
+        "message_id": "synthetic-inbound"
+      },
+      {
+        "event_id": "attachment_read",
+        "type": "attachment_read",
+        "at_ms": 300,
+        "message_id": "synthetic-inbound",
+        "content_base64": "QWdlbnQgSW5mcmEgc3ludGhldGljIGF0dGFjaG1lbnQgdjEKcmVmZXJlbmNlOiA0Mgo="
+      },
+      {
+        "event_id": "reply_sent",
+        "type": "reply_sent",
+        "at_ms": 400,
+        "thread_id": "receiver-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "reply_received",
+        "type": "reply_received",
+        "at_ms": 600,
+        "thread_id": "wrong-thread",
+        "in_reply_to": "synthetic-inbound",
+        "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 700,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "reply_thread_or_content_mismatch",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "missing-reply",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "sender_accepted",
+        "type": "sender_accepted",
+        "at_ms": 0
+      },
+      {
+        "event_id": "received",
+        "type": "received",
+        "at_ms": 200,
+        "message_id": "synthetic-inbound",
+        "thread_id": "receiver-thread"
+      },
+      {
+        "event_id": "notified",
+        "type": "notified",
+        "at_ms": 250,
+        "message_id": "synthetic-inbound"
+      },
+      {
+        "event_id": "attachment_read",
+        "type": "attachment_read",
+        "at_ms": 300,
+        "message_id": "synthetic-inbound",
+        "content_base64": "QWdlbnQgSW5mcmEgc3ludGhldGljIGF0dGFjaG1lbnQgdjEKcmVmZXJlbmNlOiA0Mgo="
+      },
+      {
+        "event_id": "reply_sent",
+        "type": "reply_sent",
+        "at_ms": 400,
+        "thread_id": "receiver-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 120000,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "reply_timeout",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "duplicate-inbound",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "sender_accepted",
+        "type": "sender_accepted",
+        "at_ms": 0
+      },
+      {
+        "event_id": "received",
+        "type": "received",
+        "at_ms": 200,
+        "message_id": "synthetic-inbound",
+        "thread_id": "receiver-thread"
+      },
+      {
+        "event_id": "second-message",
+        "type": "received",
+        "at_ms": 210,
+        "message_id": "synthetic-inbound",
+        "thread_id": "receiver-thread"
+      },
+      {
+        "event_id": "notified",
+        "type": "notified",
+        "at_ms": 250,
+        "message_id": "synthetic-inbound"
+      },
+      {
+        "event_id": "attachment_read",
+        "type": "attachment_read",
+        "at_ms": 300,
+        "message_id": "synthetic-inbound",
+        "content_base64": "QWdlbnQgSW5mcmEgc3ludGhldGljIGF0dGFjaG1lbnQgdjEKcmVmZXJlbmNlOiA0Mgo="
+      },
+      {
+        "event_id": "reply_sent",
+        "type": "reply_sent",
+        "at_ms": 400,
+        "thread_id": "receiver-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "reply_received",
+        "type": "reply_received",
+        "at_ms": 600,
+        "thread_id": "sender-thread",
+        "in_reply_to": "synthetic-inbound",
+        "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 700,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "duplicate_message",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "double-send",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "sender_accepted",
+        "type": "sender_accepted",
+        "at_ms": 0
+      },
+      {
+        "event_id": "received",
+        "type": "received",
+        "at_ms": 200,
+        "message_id": "synthetic-inbound",
+        "thread_id": "receiver-thread"
+      },
+      {
+        "event_id": "notified",
+        "type": "notified",
+        "at_ms": 250,
+        "message_id": "synthetic-inbound"
+      },
+      {
+        "event_id": "attachment_read",
+        "type": "attachment_read",
+        "at_ms": 300,
+        "message_id": "synthetic-inbound",
+        "content_base64": "QWdlbnQgSW5mcmEgc3ludGhldGljIGF0dGFjaG1lbnQgdjEKcmVmZXJlbmNlOiA0Mgo="
+      },
+      {
+        "event_id": "reply_sent",
+        "type": "reply_sent",
+        "at_ms": 400,
+        "thread_id": "receiver-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "second-reply",
+        "type": "reply_sent",
+        "at_ms": 410,
+        "thread_id": "receiver-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "reply_received",
+        "type": "reply_received",
+        "at_ms": 600,
+        "thread_id": "sender-thread",
+        "in_reply_to": "synthetic-inbound",
+        "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 700,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "duplicate_reply",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "cleanup-unverified",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "sender_accepted",
+        "type": "sender_accepted",
+        "at_ms": 0
+      },
+      {
+        "event_id": "received",
+        "type": "received",
+        "at_ms": 200,
+        "message_id": "synthetic-inbound",
+        "thread_id": "receiver-thread"
+      },
+      {
+        "event_id": "notified",
+        "type": "notified",
+        "at_ms": 250,
+        "message_id": "synthetic-inbound"
+      },
+      {
+        "event_id": "attachment_read",
+        "type": "attachment_read",
+        "at_ms": 300,
+        "message_id": "synthetic-inbound",
+        "content_base64": "QWdlbnQgSW5mcmEgc3ludGhldGljIGF0dGFjaG1lbnQgdjEKcmVmZXJlbmNlOiA0Mgo="
+      },
+      {
+        "event_id": "reply_sent",
+        "type": "reply_sent",
+        "at_ms": 400,
+        "thread_id": "receiver-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "reply_received",
+        "type": "reply_received",
+        "at_ms": 600,
+        "thread_id": "sender-thread",
+        "in_reply_to": "synthetic-inbound",
+        "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 700,
+        "verified": false
+      }
+    ],
+    "expected_outcome": "harness_cleanup_unverified",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "reference-outage",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "reference_failure",
+        "type": "reference_failure",
+        "at_ms": 0
+      },
+      {
+        "event_id": "sender_accepted",
+        "type": "sender_accepted",
+        "at_ms": 0
+      },
+      {
+        "event_id": "received",
+        "type": "received",
+        "at_ms": 200,
+        "message_id": "synthetic-inbound",
+        "thread_id": "receiver-thread"
+      },
+      {
+        "event_id": "notified",
+        "type": "notified",
+        "at_ms": 250,
+        "message_id": "synthetic-inbound"
+      },
+      {
+        "event_id": "attachment_read",
+        "type": "attachment_read",
+        "at_ms": 300,
+        "message_id": "synthetic-inbound",
+        "content_base64": "QWdlbnQgSW5mcmEgc3ludGhldGljIGF0dGFjaG1lbnQgdjEKcmVmZXJlbmNlOiA0Mgo="
+      },
+      {
+        "event_id": "reply_sent",
+        "type": "reply_sent",
+        "at_ms": 400,
+        "thread_id": "receiver-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "reply_received",
+        "type": "reply_received",
+        "at_ms": 600,
+        "thread_id": "sender-thread",
+        "in_reply_to": "synthetic-inbound",
+        "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 700,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "reference_failure",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "harness-outage",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "harness_failure",
+        "type": "harness_failure",
+        "at_ms": 0
+      },
+      {
+        "event_id": "sender_accepted",
+        "type": "sender_accepted",
+        "at_ms": 0
+      },
+      {
+        "event_id": "received",
+        "type": "received",
+        "at_ms": 200,
+        "message_id": "synthetic-inbound",
+        "thread_id": "receiver-thread"
+      },
+      {
+        "event_id": "notified",
+        "type": "notified",
+        "at_ms": 250,
+        "message_id": "synthetic-inbound"
+      },
+      {
+        "event_id": "attachment_read",
+        "type": "attachment_read",
+        "at_ms": 300,
+        "message_id": "synthetic-inbound",
+        "content_base64": "QWdlbnQgSW5mcmEgc3ludGhldGljIGF0dGFjaG1lbnQgdjEKcmVmZXJlbmNlOiA0Mgo="
+      },
+      {
+        "event_id": "reply_sent",
+        "type": "reply_sent",
+        "at_ms": 400,
+        "thread_id": "receiver-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "reply_received",
+        "type": "reply_received",
+        "at_ms": 600,
+        "thread_id": "sender-thread",
+        "in_reply_to": "synthetic-inbound",
+        "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 700,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "harness_fault",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "event-id-collision",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "sender_accepted",
+        "type": "sender_accepted",
+        "at_ms": 0
+      },
+      {
+        "event_id": "received",
+        "type": "received",
+        "at_ms": 200,
+        "message_id": "synthetic-inbound",
+        "thread_id": "receiver-thread"
+      },
+      {
+        "event_id": "notified",
+        "type": "notified",
+        "at_ms": 250,
+        "message_id": "synthetic-inbound"
+      },
+      {
+        "event_id": "notified",
+        "type": "notified",
+        "at_ms": 260,
+        "message_id": "different-message"
+      },
+      {
+        "event_id": "attachment_read",
+        "type": "attachment_read",
+        "at_ms": 300,
+        "message_id": "synthetic-inbound",
+        "content_base64": "QWdlbnQgSW5mcmEgc3ludGhldGljIGF0dGFjaG1lbnQgdjEKcmVmZXJlbmNlOiA0Mgo="
+      },
+      {
+        "event_id": "reply_sent",
+        "type": "reply_sent",
+        "at_ms": 400,
+        "thread_id": "receiver-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "reply_received",
+        "type": "reply_received",
+        "at_ms": 600,
+        "thread_id": "sender-thread",
+        "in_reply_to": "synthetic-inbound",
+        "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 700,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "harness_invalid_evidence",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "unsupported-notification",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "unsupported",
+        "type": "unsupported",
+        "at_ms": 0,
+        "capability": "notification"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 1,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "unsupported_notification",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "unsupported-attachment",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "unsupported",
+        "type": "unsupported",
+        "at_ms": 0,
+        "capability": "attachment"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 1,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "unsupported_attachment",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "unsupported-threaded_reply",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "unsupported",
+        "type": "unsupported",
+        "at_ms": 0,
+        "capability": "threaded_reply"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 1,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "unsupported_threaded_reply",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "short-observation",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "sender_accepted",
+        "type": "sender_accepted",
+        "at_ms": 0
+      },
+      {
+        "event_id": "received",
+        "type": "received",
+        "at_ms": 200,
+        "message_id": "synthetic-inbound",
+        "thread_id": "receiver-thread"
+      },
+      {
+        "event_id": "attachment_read",
+        "type": "attachment_read",
+        "at_ms": 300,
+        "message_id": "synthetic-inbound",
+        "content_base64": "QWdlbnQgSW5mcmEgc3ludGhldGljIGF0dGFjaG1lbnQgdjEKcmVmZXJlbmNlOiA0Mgo="
+      },
+      {
+        "event_id": "reply_sent",
+        "type": "reply_sent",
+        "at_ms": 400,
+        "thread_id": "receiver-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "reply_received",
+        "type": "reply_received",
+        "at_ms": 600,
+        "thread_id": "sender-thread",
+        "in_reply_to": "synthetic-inbound",
+        "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 700,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "harness_incomplete_observation",
+    "observed_until_ms": 700
+  },
+  {
+    "id": "late-notification",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "sender_accepted",
+        "type": "sender_accepted",
+        "at_ms": 0
+      },
+      {
+        "event_id": "received",
+        "type": "received",
+        "at_ms": 200,
+        "message_id": "synthetic-inbound",
+        "thread_id": "receiver-thread"
+      },
+      {
+        "event_id": "notified",
+        "type": "notified",
+        "at_ms": 31000,
+        "message_id": "synthetic-inbound"
+      },
+      {
+        "event_id": "attachment_read",
+        "type": "attachment_read",
+        "at_ms": 31300,
+        "message_id": "synthetic-inbound",
+        "content_base64": "QWdlbnQgSW5mcmEgc3ludGhldGljIGF0dGFjaG1lbnQgdjEKcmVmZXJlbmNlOiA0Mgo="
+      },
+      {
+        "event_id": "reply_sent",
+        "type": "reply_sent",
+        "at_ms": 31400,
+        "thread_id": "receiver-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "reply_received",
+        "type": "reply_received",
+        "at_ms": 31600,
+        "thread_id": "sender-thread",
+        "in_reply_to": "synthetic-inbound",
+        "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 120000,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "notification_timeout",
+    "observed_until_ms": 120000
+  },
+  {
+    "id": "late-reply",
+    "method": "inbox-workflow-v1",
+    "mode": "synthetic_offline",
+    "expected": {
+      "message_id": "synthetic-inbound",
+      "thread_id": "receiver-thread",
+      "reply_thread_id": "sender-thread",
+      "attachment_bytes": 50,
+      "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+    },
+    "events": [
+      {
+        "event_id": "sender_accepted",
+        "type": "sender_accepted",
+        "at_ms": 0
+      },
+      {
+        "event_id": "received",
+        "type": "received",
+        "at_ms": 200,
+        "message_id": "synthetic-inbound",
+        "thread_id": "receiver-thread"
+      },
+      {
+        "event_id": "notified",
+        "type": "notified",
+        "at_ms": 250,
+        "message_id": "synthetic-inbound"
+      },
+      {
+        "event_id": "attachment_read",
+        "type": "attachment_read",
+        "at_ms": 300,
+        "message_id": "synthetic-inbound",
+        "content_base64": "QWdlbnQgSW5mcmEgc3ludGhldGljIGF0dGFjaG1lbnQgdjEKcmVmZXJlbmNlOiA0Mgo="
+      },
+      {
+        "event_id": "reply_sent",
+        "type": "reply_sent",
+        "at_ms": 400,
+        "thread_id": "receiver-thread",
+        "in_reply_to": "synthetic-inbound"
+      },
+      {
+        "event_id": "reply_received",
+        "type": "reply_received",
+        "at_ms": 91000,
+        "thread_id": "sender-thread",
+        "in_reply_to": "synthetic-inbound",
+        "attachment_sha256": "1f491748afcf1c27bf2821c8018f01a5ed7b17dc6e61d43a7fd31a78c60fef6d"
+      },
+      {
+        "event_id": "cleanup",
+        "type": "cleanup",
+        "at_ms": 120000,
+        "verified": true
+      }
+    ],
+    "expected_outcome": "reply_timeout",
+    "observed_until_ms": 120000
+  }
+]

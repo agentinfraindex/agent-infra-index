@@ -1,0 +1,20 @@
+---
+import placements from '../data/featured.json';
+import { all } from '../lib/data';
+import { validatePlacements, pendingOrActive, placementActive } from '../lib/featured.mjs';
+import FeaturedBadge from './FeaturedBadge.astro';
+import Icon from './Icon.astro';
+const { category } = Astro.props;
+const matching = pendingOrActive(validatePlacements(placements, all)).filter(p => p.category === category && !all.find(provider => provider.id === p.provider_id)?.coverage.archived);
+---
+{matching.length > 0 && <aside class="featured-section" data-featured-section aria-label="Featured paid placement" hidden={!matching.some(p => placementActive(p))}>
+  <div class="featured-section-heading"><p class="eyebrow">FEATURED · PAID PLACEMENT</p><a href="/sponsor/">About placements</a></div>
+  {matching.map(placement => {
+    const provider = all.find(p => p.id === placement.provider_id)!;
+    return <article class="featured-card" data-paid-placement data-start={placement.starts_at} data-end={placement.ends_at} hidden={!placementActive(placement)}>
+      <div><h2><a href={`/p/${provider.slug}/`}>{provider.name}</a></h2><p>{provider.claims.description.value}</p><small>Placement ends <time datetime={placement.ends_at}>{new Date(placement.ends_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' })}</time> UTC. Benchmark results are independent.</small></div>
+      <a class="button button-secondary" href={`/p/${provider.slug}/`}>View provider <Icon name="arrow" size={15} /></a>
+      <FeaturedBadge provider={provider} />
+    </article>;
+  })}
+</aside>}

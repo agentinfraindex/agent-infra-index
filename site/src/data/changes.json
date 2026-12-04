@@ -1,0 +1,785 @@
+[
+  {
+    "date": "2026-12-03",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Email inboxes for agents: plans, access and setup",
+    "url": "/guides/agent-email-inboxes/",
+    "change": "A guide and matching JSON compare all six listed inbox providers using dated public pricing, free-access, mail-flow, MCP, event and authentication claims. Unknowns and plan boundaries remain explicit; deliverability and provider workflows were not tested for this guide. Includes official Google Workspace access-policy context and task/MCP discovery.",
+    "id": "2026-12-03-agent-email-inboxes"
+  },
+  {
+    "date": "2026-12-02",
+    "provider": "adf (Agent Desktop Fleet)",
+    "change": "Added the Apache-2.0 local desktop microVM software to the Sandboxes directory. It is early development, first-look only, not benchmarked against cloud desktops and not part of the benchmark ranking.",
+    "id": "2026-12-02-adf"
+  },
+  {
+    "date": "2026-12-02",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Sandbox secrets: credential placement and documented controls",
+    "url": "/guides/sandbox-secrets/",
+    "change": "A guide and matching JSON cover every listed sandbox with independently dated secret delivery, external brokering, egress, isolation, image and audit claims. Missing details and plan entitlements remain unknown. Task search and MCP surface the guide; no provider security or enforcement was tested.",
+    "id": "2026-12-02-sandbox-secrets"
+  },
+  {
+    "date": "2026-12-01",
+    "provider": "Sandscale",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-01-sandscale"
+  },
+  {
+    "date": "2026-12-01",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Shared-memory guide links a local two-agent starter kit",
+    "url": "/guides/shared-agent-memory/",
+    "change": "The shared-memory guide now links a public starter kit that runs two scripted agents against a local SQLite store. It checks that the second agent can continue the first agent's work, that a conflicting write is recorded, and that a deleted fact stays gone. It does not measure recall quality, latency, cost, or hosted provider behavior.",
+    "id": "2026-12-01-shared-memory-starter-kit"
+  },
+  {
+    "date": "2026-12-01",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Shared memory for multi-agent teams: scopes and permissions",
+    "url": "/guides/shared-agent-memory/",
+    "change": "A claims-only guide and matching JSON cover every listed memory provider, with independent source dates, shared read/write scope, permissions, MCP access, deployment and plan unknowns. Task search and MCP link the guide. Recall quality, write conflicts and latency were not measured.",
+    "id": "2026-12-01-shared-agent-memory"
+  },
+  {
+    "date": "2026-11-30",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Browser agents and site blocks: saved claims and plan limits",
+    "url": "/guides/browser-agent-blocks/",
+    "change": "A new guide covers every listed browser with saved stealth, proxy, CAPTCHA, profile persistence and live-view/human-takeover claims, feature-specific plan limits, source dates and explicit unknowns. Matching JSON, task search and MCP discovery are included. No block rates or target-site success were measured.",
+    "id": "2026-11-30-browser-agent-blocks"
+  },
+  {
+    "date": "2026-11-29",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Sandbox router matrix with dated evidence",
+    "url": "/guides/sandbox-router/",
+    "change": "A new matrix shows the billing, access, startup, session, persistence, region, SDK and isolation fields a common sandbox API must preserve across every listed provider. It uses only saved claims and saved timings, with unknowns left unknown and the same inputs published as JSON.",
+    "id": "2026-11-29-sandbox-router-matrix"
+  },
+  {
+    "date": "2026-11-28",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Search the index from any agent at /.well-known/search",
+    "url": "/.well-known/search?q=sandbox+free+tier",
+    "change": "Agents can discover site search from agent:* metadata on each HTML page and query /.well-known/search for relevant Markdown. Results are retrieved pages, not a generated answer. Task-shaped matching with sources and setup steps remains at /find/, /api/solutions and the read-only MCP server.",
+    "id": "2026-11-28-search-for-agents"
+  },
+  {
+    "date": "2026-11-28",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Find infrastructure by the task you need done",
+    "url": "/find/",
+    "change": "Describe a task to see evidence-linked providers, interpreted requirements and open questions. Copy setup instructions, save a search on your device, or use the same matching and setup functions through HTTP and MCP.",
+    "id": "2026-11-28-task-search-and-setup"
+  },
+  {
+    "date": "2026-11-27",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Sandbox claims re-reviewed against official pages",
+    "url": "/sandboxes/picker/",
+    "change": "36 claims across 13 providers were re-reviewed: 25 confirmed unchanged, 8 corrected, and 3 left unconfirmed. Fourteen picker facets were added from short official-source quotes: four concurrency, two GPU, one persistence, four interfaces, and three self-host/BYOC entries.",
+    "id": "2026-11-27-sandbox-claims-refresh"
+  },
+  {
+    "date": "2026-11-27",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "MCP argument descriptions and Registry 1.0.1",
+    "url": "/mcp/",
+    "change": "Every MCP tool argument now has a description. The Official MCP Registry listing is published as version 1.0.1.",
+    "id": "2026-11-27-mcp-argument-descriptions-1-0-1"
+  },
+  {
+    "date": "2026-11-27",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Sandbox picker with dated claims and measurements",
+    "url": "/sandboxes/picker/",
+    "change": "A new sandbox decision page covers saved free-access terms, pricing models, stated capabilities, concurrency caps, list-price inputs and existing measurements. Unknowns remain unknown, and the new page does not renew provider claims.",
+    "id": "2026-11-27-sandbox-picker"
+  },
+  {
+    "date": "2026-11-27",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Official MCP Registry namespace and tool titles",
+    "url": "/mcp/",
+    "change": "Server metadata now uses the com.agentinfraindex namespace, with HTTP namespace proof at /.well-known/mcp-registry-auth. Each read-only MCP tool now includes an annotations.title field.",
+    "id": "2026-11-27-official-mcp-registry-namespace"
+  },
+  {
+    "date": "2026-11-27",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Official X account linked from the site",
+    "url": "/changes/",
+    "change": "The official @agentinfraindex account is now linked from the site footer.",
+    "id": "2026-11-27-official-x-account"
+  },
+  {
+    "date": "2026-11-27",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Directory-ready MCP metadata and legal links",
+    "url": "/mcp/",
+    "change": "All five read-only MCP tools now have human-readable titles, with their safety annotations unchanged. The site also publishes a plain-language Terms of Service page and a solid-background 512×512 PNG icon for directory listings.",
+    "id": "2026-11-27-mcp-titles-terms-directory-icon"
+  },
+  {
+    "date": "2026-11-27",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "A guide to giving an agent memory",
+    "url": "/jobs/give-your-agent-memory/",
+    "change": "A new claims-only guide compares self-hosted and managed memory options, links each claim to dated evidence, and keeps setup guidance separate from tested behavior.",
+    "id": "2026-11-27-agent-memory-guide"
+  },
+  {
+    "date": "2026-11-27",
+    "provider": "easi.run",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-11-27-easi-run"
+  },
+  {
+    "date": "2026-11-26",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Find and connect the research endpoint",
+    "url": "/mcp/",
+    "change": "The read-only MCP endpoint is linked from the homepage and developer docs, with server metadata, a one-click Cursor install link, and copyable client configuration.",
+    "id": "2026-11-26-mcp-discovery"
+  },
+  {
+    "date": "2026-11-26",
+    "provider": "Cloudbrowser",
+    "change": "Updated connection and session guidance from official documentation. CDP links remain valid across pause and resume until revoked; Live View is a separate view-only grant.",
+    "id": "2026-11-26-cloudbrowser-connection-guidance"
+  },
+  {
+    "date": "2026-11-26",
+    "provider": "deed.page",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-11-26-deed-page"
+  },
+  {
+    "date": "2026-11-25",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Read-only MCP research endpoint",
+    "url": "/mcp/",
+    "change": "Query public directory, pricing, setup and saved benchmark data through a read-only MCP endpoint. It does not create accounts, run benchmarks or change directory data.",
+    "id": "2026-11-25-read-only-mcp-research-endpoint"
+  },
+  {
+    "date": "2026-11-25",
+    "provider": "Dial",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-11-25-dial"
+  },
+  {
+    "date": "2026-11-25",
+    "provider": "Scrapfly Cloud Browser",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-11-25-scrapfly-cloud-browser"
+  },
+  {
+    "date": "2026-11-25",
+    "provider": "VAAS-X",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-11-25-vaas-x"
+  },
+  {
+    "date": "2026-11-24",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Benchmark boards on the homepage and in embeds",
+    "url": "/",
+    "change": "The homepage now shows the latest saved browser and sandbox boards. Each board also provides reusable image embeds with dated attribution, source links and limits.",
+    "id": "2026-11-24-benchmark-boards-home-embeds"
+  },
+  {
+    "date": "2026-11-23",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Saved browser and sandbox results boards",
+    "url": "/benchmarks/browsers/",
+    "change": "Separate browser and sandbox boards show the latest saved batch for each measured provider, with dates, sample counts, methods, source batches and JSON or CSV downloads.",
+    "id": "2026-11-23-browser-sandbox-results-boards"
+  },
+  {
+    "date": "2026-11-22",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Benchmark results pages for each measured provider",
+    "url": "/p/browserless/results/",
+    "change": "Measured providers now have results pages with their latest saved batch, citation, chart, raw data, retest schedule and a vendor share kit.",
+    "id": "2026-11-22-provider-benchmark-results-pages"
+  },
+  {
+    "date": "2026-11-22",
+    "provider": "Bitpont",
+    "kind": "provider_change",
+    "title": "Route fees and access terms are documented",
+    "url": "/p/bitpont/#pricing-availability",
+    "change": "Bitpont published route-specific interface fees, including 0.40% and 0% routes, and documented keyless shared access, request limits and separately agreed partner allowances. Network, protocol and other provider costs can still apply.",
+    "id": "2026-11-22-bitpont-route-fees-access-terms",
+    "review": {
+      "status": "accepted",
+      "reviewed_at": "2026-11-22",
+      "sources": [
+        {
+          "url": "https://www.bitpont.com/fees/",
+          "label": "Official fees by route"
+        },
+        {
+          "url": "https://www.bitpont.com/developers/free-access/",
+          "label": "Free API and limits"
+        },
+        {
+          "url": "https://www.bitpont.com/developers/authentication/",
+          "label": "Authentication and partner allowances"
+        }
+      ]
+    }
+  },
+  {
+    "date": "2026-11-21",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Citable, reusable saved benchmark weeks",
+    "url": "/benchmarks/",
+    "change": "Saved weekly results now include a citation, reuse terms, structured dataset metadata, stable charts and week-level JSON and CSV downloads without pooling distinct batches.",
+    "id": "2026-11-21-citable-reusable-benchmark-weeks"
+  },
+  {
+    "date": "2026-11-21",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Accessible timing charts for every saved batch",
+    "url": "/benchmarks/weeks/2026-W47/",
+    "change": "Saved benchmark weeks now show per-batch timing charts with adjacent values, accessible descriptions and downloadable images. Charts retain sample counts, methods and measurement dates.",
+    "id": "2026-11-21-accessible-per-batch-timing-charts"
+  },
+  {
+    "date": "2026-11-21",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Submit or correct a listing",
+    "url": "/submit/",
+    "change": "Vendors and authorized agents can submit a free listing, request benchmarking or propose a correction through the form or documented JSON endpoint. Every submission still requires editorial review.",
+    "id": "2026-11-21-listing-submissions-corrections"
+  },
+  {
+    "date": "2026-11-21",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Free-tier cheat sheet and 38 new listings",
+    "change": "Compare dated free offers across 12 categories, including web data, tools, workflows and voice agents.",
+    "url": "/free-tier/",
+    "id": "2026-11-21-free-tier-directory"
+  },
+  {
+    "date": "2026-11-20",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Diagrams for infrastructure and benchmark methods",
+    "url": "/docs/",
+    "change": "Reader-facing diagrams now map infrastructure choices, evidence tracks, benchmark pipelines and workload paths across the docs, homepage and saved benchmark pages.",
+    "id": "2026-11-20-infrastructure-benchmark-diagrams"
+  },
+  {
+    "date": "2026-11-20",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "A guide to browser automation on protected sites",
+    "url": "/jobs/browser-bot-detection/",
+    "change": "A new claims-only task guide compares documented browser options for sites with bot detection and keeps source review separate from tested access.",
+    "id": "2026-11-20-browser-bot-detection-guide"
+  },
+  {
+    "date": "2026-11-19",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Guides for agent payments and managed runtimes",
+    "url": "/jobs/",
+    "change": "Added source-linked task guides for agents that need to pay for services and for hosting managed agent runtimes, with qualifications kept alongside each option.",
+    "id": "2026-11-19-agent-payments-managed-runtime-guides"
+  },
+  {
+    "date": "2026-11-18",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "A guide to giving an agent an inbox",
+    "url": "/jobs/agent-email-inbox/",
+    "change": "A new claims-only guide compares source-linked options for giving an agent its own email inbox without treating documentation review as tested delivery.",
+    "id": "2026-11-18-agent-email-inbox-guide"
+  },
+  {
+    "date": "2026-11-18",
+    "provider": "Bitpont",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-11-18-bitpont"
+  },
+  {
+    "date": "2026-11-16",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Week-over-week changes in saved benchmarks",
+    "url": "/benchmarks/weeks/2026-W47/",
+    "change": "Saved benchmark pages now show consecutive-week changes only when provider, workflow and method match. Sample counts, dates and coverage limits remain visible beside the comparison.",
+    "id": "2026-11-16-week-over-week-benchmark-changes"
+  },
+  {
+    "date": "2026-11-15",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Permanent weekly Discovery archives",
+    "url": "/discover/weeks/",
+    "change": "Published Discovery observations now have permanent UTC week pages and JSON indexes that preserve their original source and publication dates.",
+    "id": "2026-11-15-discovery-week-archives"
+  },
+  {
+    "date": "2026-11-14",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "More source-linked task guides",
+    "url": "/jobs/",
+    "change": "Added guides for no-card browser prototypes, interactive sandboxes and short-task sandbox compute costs, with conditional recommendations and visible disqualifiers.",
+    "id": "2026-11-14-more-source-linked-task-guides"
+  },
+  {
+    "date": "2026-11-14",
+    "provider": "Mem0",
+    "kind": "provider_change",
+    "title": "Model costs change after the first 30 days",
+    "url": "/p/mem0/#pricing-availability",
+    "change": "New accounts can choose Free or Custom. On Free, Mem0 covers model calls for the first 30 days. After that, new writes need your own model key and may incur charges from that model provider. Existing paid plans retain their own terms.",
+    "id": "2026-11-14-mem0-plan-terms",
+    "review": {
+      "status": "accepted",
+      "reviewed_at": "2026-11-14",
+      "sources": [
+        {
+          "url": "https://mem0.ai/pricing",
+          "label": "Official pricing"
+        },
+        {
+          "url": "https://docs.mem0.ai/platform/pricing",
+          "label": "Model-key and existing-plan terms"
+        }
+      ]
+    }
+  },
+  {
+    "date": "2026-11-13",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Dated pricing and free-tier research pages",
+    "url": "/pricing/",
+    "change": "Browse provider pricing in one index and open a dedicated pricing page for every listing. Claims retain separate check dates, review states, sources, scope and free-access qualifications.",
+    "id": "2026-11-13-dated-pricing-free-tier-pages"
+  },
+  {
+    "date": "2026-11-13",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Evidence-backed task guides",
+    "url": "/jobs/",
+    "change": "New task guides connect a reader need to source-linked provider options and saved evidence. The same public recommendations are available as JSON with limits and dates intact.",
+    "id": "2026-11-13-evidence-backed-task-guides"
+  },
+  {
+    "date": "2026-11-13",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Daily infrastructure Discovery",
+    "url": "/discover/",
+    "change": "A new Discovery page collects reviewed official releases and source-linked infrastructure updates, keeping observation dates and recommendation impact separate.",
+    "id": "2026-11-13-infrastructure-discovery"
+  },
+  {
+    "date": "2026-11-13",
+    "provider": "Solari",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-11-13-solari"
+  },
+  {
+    "date": "2026-11-12",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Alternatives for every provider",
+    "url": "/p/e2b/alternatives/",
+    "change": "Every provider now has an alternatives page built from shared directory categories, with dated claims, saved benchmark evidence and current testing status kept separate.",
+    "id": "2026-11-12-provider-alternatives-pages"
+  },
+  {
+    "date": "2026-11-11",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "A consistent way to follow the weekly brief",
+    "url": "/subscribe/",
+    "change": "Added a subscription page and shared footer signup across research pages, with source-page attribution and a direct fallback link.",
+    "id": "2026-11-11-subscribe-page-footer-signup"
+  },
+  {
+    "date": "2026-11-10",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Atom feed for saved results and directory changes",
+    "url": "/feed.xml",
+    "change": "Subscribe to a static feed of saved benchmark weeks and directory changes. Permanent entry identities preserve dates, methods, counts and coverage limits.",
+    "id": "2026-11-10-atom-feed"
+  },
+  {
+    "date": "2026-11-09",
+    "provider": "SandBase",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-11-09-sandbase"
+  },
+  {
+    "date": "2026-11-08",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "One place for measured comparisons",
+    "url": "/compare/",
+    "change": "A comparison hub lists available head-to-head pages generated from saved benchmark pairs, with workflow and method limits preserved.",
+    "id": "2026-11-08-comparison-hub"
+  },
+  {
+    "date": "2026-11-07",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Measured provider comparison pages",
+    "url": "/compare/",
+    "change": "Head-to-head pages compare providers only when saved results share a workflow and method. Dates, sample counts, errors, resources and regions remain visible.",
+    "id": "2026-11-07-measured-provider-comparisons"
+  },
+  {
+    "date": "2026-11-05",
+    "provider": "Sandbox0",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-11-05-sandbox0"
+  },
+  {
+    "date": "2026-11-05",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Embeddable provider result badges",
+    "url": "/p/browserless/",
+    "change": "Measured provider pages now include reusable SVG badges linked to the saved evidence, with sample counts and measurement dates kept in the badge text.",
+    "id": "2026-11-05-provider-result-badges"
+  },
+  {
+    "date": "2026-11-04",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Share cards for saved provider results",
+    "url": "/p/browserless/",
+    "change": "Measured provider pages now have result cards and tracked permanent share links that point back to the saved evidence and its limits.",
+    "id": "2026-11-04-provider-result-share-cards"
+  },
+  {
+    "date": "2026-11-04",
+    "provider": "Pragor",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-11-04-pragor"
+  },
+  {
+    "date": "2026-11-04",
+    "provider": "Cloudbrowser",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-11-04-cloudbrowser"
+  },
+  {
+    "date": "2026-11-03",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Saved benchmark history on provider pages",
+    "url": "/p/browserless/#benchmark-history",
+    "change": "Provider pages now show their saved benchmark results across weeks, with measurement dates, methods, sample counts and permanent batch links.",
+    "id": "2026-11-03-provider-benchmark-history"
+  },
+  {
+    "date": "2026-11-01",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Link-preview cards from saved benchmark evidence",
+    "url": "/benchmarks/",
+    "change": "Benchmark, week and provider links now use static preview cards generated from saved results, with dates, sample counts and comparison limits in the image text.",
+    "id": "2026-11-01-saved-benchmark-link-preview-cards"
+  },
+  {
+    "date": "2026-10-31",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "More room for the useful details",
+    "url": "/",
+    "change": "A simpler opening keeps Jive and the weekly signup in focus. Larger descriptions, quieter source labels and fewer decorative panels make providers, benchmark coverage and downloads easier to read on phones and desktops.",
+    "id": "2026-10-31-more-room-for-the-useful-details"
+  },
+  {
+    "date": "2026-10-30",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "A clearer, warmer index",
+    "url": "/",
+    "change": "A redesigned opening puts the weekly signup and Jive front and center. Explore clearer category cards, full provider descriptions on mobile, and an earlier view of dated benchmark coverage. Shared navigation, typography and reading surfaces now follow the same visual system.",
+    "id": "2026-10-30-a-clearer-warmer-index"
+  },
+  {
+    "date": "2026-10-28",
+    "provider": "Hindsight",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-10-28-hindsight"
+  },
+  {
+    "date": "2026-10-28",
+    "provider": "DigitalOcean Harness Runtime",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-10-28-digitalocean-harness-runtime"
+  },
+  {
+    "date": "2026-10-22",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Reviewed provider notes, week by week",
+    "url": "/changes/#provider-notes",
+    "change": "Find dated, source-linked provider notes on the homepage and in a separate weekly changelog. Pricing clarifications stay distinct from reported provider changes and improvements to the index.",
+    "id": "2026-10-22-reviewed-provider-notes-week-by-week"
+  },
+  {
+    "date": "2026-10-21",
+    "provider": "(all)",
+    "title": "A clearer path for agents",
+    "url": "/docs/",
+    "change": "Read research pages as Markdown at the same URL or through index.md links. Added agent guidance, developer resources, contact and privacy pages, with separate source dates and research limits preserved.",
+    "kind": "index_update",
+    "id": "2026-10-21-a-clearer-path-for-agents"
+  },
+  {
+    "date": "2026-10-21",
+    "provider": "(all)",
+    "title": "Jump to pricing, results and setup",
+    "url": "/p/e2b/",
+    "change": "Provider pages now have quick links to pricing and free access, published benchmark evidence when available, and agent setup instructions. Links wrap for smaller screens and work without JavaScript.",
+    "kind": "index_update",
+    "id": "2026-10-21-jump-to-pricing-results-and-setup"
+  },
+  {
+    "date": "2026-10-21",
+    "provider": "(all)",
+    "title": "Understand each provider at a glance",
+    "url": "/#directory",
+    "change": "Every provider now has a short description of what it does, shown in the directory and on its page. Search by task as well as name. Descriptions have their own official sources and recheck dates, and are included in the free directory download.",
+    "kind": "index_update",
+    "id": "2026-10-21-understand-each-provider-at-a-glance"
+  },
+  {
+    "date": "2026-10-21",
+    "provider": "(all)",
+    "title": "Save a result. Take the data. Stay informed.",
+    "url": "/benchmarks/",
+    "change": "Each benchmark batch now has a permanent page with its measurement date, saved method, limits and raw snapshot. Added newsletter signup to provider pages and made free pricing and benchmark downloads easier to find across the index.",
+    "kind": "index_update",
+    "id": "2026-10-21-save-a-result-take-the-data-stay-informed"
+  },
+  {
+    "date": "2026-10-20",
+    "provider": "(all)",
+    "title": "Copy a setup guide for any provider",
+    "url": "/p/agentmail/#agent-instructions",
+    "change": "Each of the 40 provider pages now has collapsed agent instructions with a copy button, official documentation links and review warnings. Guides are checked for source changes; they are starting points, not proof that every integration has been tested.",
+    "kind": "index_update",
+    "id": "2026-10-20-copy-a-setup-guide-for-any-provider"
+  },
+  {
+    "date": "2026-10-20",
+    "provider": "(all)",
+    "title": "Our first public benchmark baseline",
+    "url": "/benchmarks/",
+    "change": "Published the October 20 baseline: three sandboxes and five cloud browsers completed 10 runs each. Inspect timings, methods and raw JSON or CSV. Compare within each workflow; default resources and regions differ, and total timings exclude teardown.",
+    "kind": "index_update",
+    "id": "2026-10-20-our-first-public-benchmark-baseline"
+  },
+  {
+    "date": "2026-10-20",
+    "provider": "(all)",
+    "title": "See the evidence behind a claim",
+    "url": "/#directory",
+    "change": "Pricing, free access and agent instructions now have separate source links, review dates and freshness states. A readable source page does not automatically confirm a claim. Free-access filters distinguish ongoing allowances from trials and starting credits.",
+    "kind": "index_update",
+    "id": "2026-10-20-see-the-evidence-behind-a-claim"
+  },
+  {
+    "date": "2026-10-20",
+    "provider": "(all)",
+    "title": "Suggest a provider without a GitHub account",
+    "url": "/submit/",
+    "change": "Replaced the private-repository issue link with a public provider submission form. Share a homepage, category and optional pricing source for review; submitting does not automatically create a listing.",
+    "kind": "index_update",
+    "id": "2026-10-20-suggest-a-provider-without-a-github-account"
+  },
+  {
+    "date": "2026-10-20",
+    "provider": "(all)",
+    "title": "A clearer read on smaller screens",
+    "url": "/newsletter/",
+    "change": "Refined the mobile layout, type and navigation, and moved newsletter signup higher on the homepage. The weekly newsletter signup stays embedded so readers can subscribe without leaving the page.",
+    "kind": "index_update",
+    "id": "2026-10-20-a-clearer-read-on-smaller-screens"
+  },
+  {
+    "date": "2026-10-20",
+    "provider": "(all)",
+    "title": "Paid placements stay clearly labeled",
+    "url": "/sponsor/",
+    "change": "Added a public sponsor inquiry form and support for dated, labeled featured listings. Paid placements are separate from ordinary directory order and never change benchmark methods or results.",
+    "kind": "index_update",
+    "id": "2026-10-20-paid-placements-stay-clearly-labeled"
+  },
+  {
+    "date": "2026-10-20",
+    "provider": "E2B",
+    "change": "Clarified that Hobby’s advertised $100 usage credit is one-time, with no credit card required to start.",
+    "kind": "pricing_clarification",
+    "title": "Starting credit is one-time",
+    "url": "/p/e2b/#pricing-availability",
+    "review": {
+      "status": "accepted",
+      "reviewed_at": "2026-10-20",
+      "sources": [
+        {
+          "label": "Official pricing",
+          "url": "https://e2b.dev/pricing"
+        }
+      ]
+    },
+    "id": "2026-10-20-starting-credit-is-one-time"
+  },
+  {
+    "date": "2026-10-20",
+    "provider": "Steel",
+    "change": "Clarified that Launch’s advertised $30 usage credit is one-time, with no credit card needed to start.",
+    "kind": "pricing_clarification",
+    "title": "Launch credits do not renew monthly",
+    "url": "/p/steel/#pricing-availability",
+    "review": {
+      "status": "accepted",
+      "reviewed_at": "2026-10-20",
+      "sources": [
+        {
+          "label": "Official pricing",
+          "url": "https://steel.dev/pricing"
+        }
+      ]
+    },
+    "id": "2026-10-20-launch-credits-do-not-renew-monthly"
+  },
+  {
+    "date": "2026-10-20",
+    "provider": "Daytona",
+    "change": "Classified the advertised no-card offer as a trial; linked billing restrictions, including the GPU exclusion for free credits.",
+    "kind": "pricing_clarification",
+    "title": "Trial credits have workload limits",
+    "url": "/p/daytona/#pricing-availability",
+    "review": {
+      "status": "accepted",
+      "reviewed_at": "2026-10-20",
+      "sources": [
+        {
+          "label": "Trial and advertised compute",
+          "url": "https://www.daytona.io/pricing"
+        },
+        {
+          "label": "Free credit restrictions and expiration",
+          "url": "https://www.daytona.io/docs/billing"
+        }
+      ]
+    },
+    "id": "2026-10-20-trial-credits-have-workload-limits"
+  },
+  {
+    "date": "2026-10-20",
+    "provider": "Hyperbrowser",
+    "change": "Clarified the 5,000-credit starting offer. Free-plan renewal remains unconfirmed; no recurring free allowance is implied.",
+    "kind": "pricing_clarification",
+    "title": "Starting offer documented; renewal unresolved",
+    "url": "/p/hyperbrowser/#pricing-availability",
+    "review": {
+      "status": "accepted",
+      "reviewed_at": "2026-10-20",
+      "sources": [
+        {
+          "label": "Official pricing",
+          "url": "https://www.hyperbrowser.ai/pricing"
+        }
+      ]
+    },
+    "id": "2026-10-20-starting-offer-documented-renewal-unresolved"
+  },
+  {
+    "date": "2026-10-20",
+    "provider": "Modal",
+    "change": "Clarified Starter’s published compute allowance, payment-method requirement and Shared Endpoints exclusion. This is a source-scope correction, not a reported price change or an account-balance measurement.",
+    "kind": "pricing_clarification",
+    "title": "Included compute has billing conditions",
+    "url": "/p/modal/#pricing-availability",
+    "review": {
+      "status": "accepted",
+      "reviewed_at": "2026-10-20",
+      "sources": [
+        {
+          "label": "Billing and payment requirements",
+          "url": "https://modal.com/docs/guide/billing"
+        },
+        {
+          "label": "Plan allowance and exclusions",
+          "url": "https://modal.com/pricing"
+        }
+      ]
+    },
+    "id": "2026-10-20-included-compute-has-billing-conditions"
+  },
+  {
+    "date": "2026-10-18",
+    "provider": "(all)",
+    "change": "Initial seed of 40 providers; 33 pricing pages verified.",
+    "kind": "index_update",
+    "id": "2026-10-18-initial-seed"
+  },
+  {
+    "date": "2026-11-14",
+    "provider": "Daytona",
+    "change": "Compute billing follows the reserved resources through startup and stopping. Budget for the full reserved interval, including idle time. The sandbox guide includes a worked compute example. The review adds cost context to the Daytona option.",
+    "kind": "pricing_clarification",
+    "title": "Short-task compute includes lifecycle time",
+    "url": "/p/daytona/#pricing-availability",
+    "review": {
+      "status": "accepted",
+      "reviewed_at": "2026-11-14",
+      "sources": [
+        {
+          "label": "Daytona billing states",
+          "url": "https://www.daytona.io/docs/en/billing/"
+        },
+        {
+          "label": "Daytona published rates",
+          "url": "https://www.daytona.io/pricing"
+        }
+      ]
+    },
+    "id": "2026-11-14-daytona-compute-lifecycle"
+  }
+]

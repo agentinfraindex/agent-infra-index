@@ -1,0 +1,36 @@
+node_modules/
+dist/
+.astro/
+pricing_text/
+screens/
+__pycache__/
+data/**/*.tmp
+.wrangler/
+
+# local API keys, never commit
+.secrets/
+
+# Generated public benchmark downloads
+site/public/data/benchmarks/
+
+# Generated public directory export
+site/public/data/providers.csv
+
+# Generated stable category redirects
+site/public/_redirects
+
+# Private development files
+.local/
+
+# Build-time Markdown bundle consumed by Pages middleware
+site/src/data/markdown.generated.json
+site/src/data/submission-prefills.generated.json
+site/src/data/mcp.generated.json
+
+.env
+.env.*
+*.pem
+*.key
+secrets/
+.venv/
+*.pyc

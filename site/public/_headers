@@ -1,0 +1,40 @@
+/_astro/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/.well-known/mcp-registry-auth
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=300
+  X-Content-Type-Options: nosniff
+
+/.well-known/mcptry-verify.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=300
+  X-Content-Type-Options: nosniff
+
+/badges/*
+  Content-Type: image/svg+xml; charset=utf-8
+  Cache-Control: public, max-age=300
+  X-Content-Type-Options: nosniff
+
+/feed.xml
+  Content-Type: application/atom+xml; charset=utf-8
+  Cache-Control: public, max-age=300
+  X-Content-Type-Options: nosniff
+
+/server.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, no-cache
+  X-Content-Type-Options: nosniff
+
+/submit.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/images/benchmarks/board-browsers.png
+  Cache-Control: public, no-cache
+  X-Content-Type-Options: nosniff
+
+/images/benchmarks/board-sandboxes.png
+  Cache-Control: public, no-cache
+  X-Content-Type-Options: nosniff

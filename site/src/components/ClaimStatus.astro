@@ -1,0 +1,25 @@
+---
+import { claimPresentation } from '../lib/claims.mjs';
+const { claim, context = {}, compact = false } = Astro.props;
+const view = claimPresentation(claim, context);
+---
+<span class:list={['claim-status', { 'claim-status-compact': compact }]} data-claim-status data-claim={JSON.stringify({ status: claim.status, verified_at: claim.verified_at, review_after: claim.review_after, ...context })} data-state={view.state}>
+  <span class="claim-status-label" data-claim-label>{view.label}</span>
+  {view.date && <time datetime={claim.verified_at}>{view.date}</time>}
+</span>
+<script>
+  import { claimPresentation } from '../lib/claims.mjs';
+  function refreshClaims() {
+    document.querySelectorAll<HTMLElement>('[data-claim-status]').forEach(element => {
+      const { pending, unavailable, ...claim } = JSON.parse(element.dataset.claim!);
+      const view = claimPresentation(claim, { pending, unavailable });
+      element.dataset.state = view.state;
+      element.querySelector('[data-claim-label]')!.textContent = view.label;
+    });
+    document.dispatchEvent(new Event('claims:refreshed'));
+  }
+  refreshClaims();
+  // Re-evaluate dates after a midnight boundary or a suspended mobile tab resumes.
+  setInterval(refreshClaims, 60_000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshClaims(); });
+</script>

@@ -1,0 +1,66 @@
+---
+import TestDates from '../../../components/TestDates.astro';
+import Newsletter from "../../../components/Newsletter.astro";
+import { relatedLink } from "../../../lib/alternatives.mjs";
+import Base from '../../../layouts/Base.astro';
+import JobLinks from '../../../components/JobLinks.astro';
+import PricingClaim from '../../../components/PricingClaim.astro';
+import { listed } from '../../../lib/data';
+import { pricingSchema } from '../../../lib/seo.mjs';
+import { formatDay } from '../../../lib/claims.mjs';
+import { loadSnapshots } from '../../../lib/benchmark-snapshots.mjs';
+import { pricingPages, PRICING_NOTICE } from '../../../lib/pricing.mjs';
+export function getStaticPaths() {
+  return pricingPages(listed, loadSnapshots()).map(page => ({ params: { slug: page.provider.id }, props: { page } }));
+}
+const { page } = Astro.props;
+const { provider, current } = page;
+const { batch } = current;
+const related = relatedLink(provider, listed);
+---
+<Base newsletterInPage title={`${page.title} | Agent Infra Index`} description={page.description} structuredData={pricingSchema(page)}>
+  <div class="page-heading">
+    <a class="breadcrumb" href="/pricing/">← Pricing & free tiers</a>
+    <p class="eyebrow">DATED PRICING & ELIGIBILITY</p>
+    <h1>{provider.name} pricing and free tier</h1>
+    <TestDates id={provider.id} />
+    <p class="lead">{provider.claims.description.value}</p>
+    <p class="notice">{PRICING_NOTICE} Pricing and free access have independent verification dates below; a source fetch does not renew them.</p>
+  </div>
+  <Newsletter freeTier />
+  <div class="pricing-grid">
+    <PricingClaim provider={provider} field="pricing" />
+    <PricingClaim provider={provider} field="free_access" />
+  </div>
+  <section class="content-card saved-benchmark" aria-labelledby="saved-benchmark-heading">
+    <h2 id="saved-benchmark-heading">Latest saved benchmark</h2>
+    <p data-result>{current.result}</p>
+    {current.status && <p class="muted" data-testing-status>{current.status}</p>}
+    {batch && <>
+      <p>Measured <time datetime={batch.data.date}>{formatDay(batch.data.date.slice(0, 10))}</time> UTC · {batch.data.workflow} workflow · Method v{batch.data.version} · {batch.data.referenceErrors} reference-page errors.</p>
+      <p>{batch.snapshot.method.limits}</p>
+      <p>{batch.snapshot.provider.caveat}</p>
+      <p><a href={batch.resultUrl}>Saved batch & raw evidence</a> · <a href={batch.weekUrl}>{batch.data.week} week page</a></p>
+    </>}
+    <p>{page.limits}</p>
+    <p>Reference-page errors are not provider reliability failures. A testing pause is separate from an older measurement; saved measurements do not verify current plans or remaining allowance.</p>
+    <a href="/benchmarks/#methodology">Full methodology & limits</a>
+  </section>
+  <nav class="content-card research-links" aria-label={`${provider.name} research links`}>
+    <h2>Continue researching {provider.name}</h2>
+    <JobLinks providers={[provider.id]} />
+    <p><a href={`/p/${provider.id}/`}>{provider.name} details & setup</a> · <a href={related.href}>{related.label}</a></p>
+    {page.comparisons.length > 0 && <ul>{page.comparisons.map(pair => <li><a href={pair.url}>{pair.name}</a></li>)}</ul>}
+    <p>Follow saved results and pricing changes in the <a href="/subscribe/">free weekly brief</a>.</p>
+  </nav>
+</Base>
+<style>
+  .notice { margin-top: 24px; max-width: 820px; line-height: 1.7; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .saved-benchmark, .research-links { margin-top: 28px; overflow-wrap: anywhere; }
+  .saved-benchmark p, .research-links p { margin: 16px 0; line-height: 1.7; }
+  .research-links ul { padding-left: 22px; }
+  .research-links li { margin: 12px 0; line-height: 1.6; }
+  a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 700px) { .pricing-grid { grid-template-columns: 1fr; } }
+</style>

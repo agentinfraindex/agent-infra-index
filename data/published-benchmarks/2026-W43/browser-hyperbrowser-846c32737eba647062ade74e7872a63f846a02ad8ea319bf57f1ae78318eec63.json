@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "week": "2026-W43",
+  "provider": {
+    "id": "hyperbrowser",
+    "name": "Hyperbrowser",
+    "slug": "hyperbrowser",
+    "caveat": "Default browser session; explicitly stopped after each sample. Account concurrency limits apply."
+  },
+  "result": {
+    "schema_version": 2,
+    "methodology_version": 2,
+    "kind": "browser",
+    "provider": "hyperbrowser",
+    "date": "2026-10-20T17:02:33.523Z",
+    "requested_runs": 10,
+    "min_create_interval_ms": 0,
+    "summary": {
+      "runs": 10,
+      "success_rate": 1,
+      "error_counts": {},
+      "create_ms_p50": 678.3298825000002,
+      "create_ms_p90": 1048.2816750000002,
+      "total_ms_p50": 2356.5279295,
+      "total_ms_p90": 3607.0514330000005,
+      "fixture_ms_p50": 349.1301264999993,
+      "fixture_ms_p90": 399.73091699999713,
+      "real_ms_p50": 642.4920695000001,
+      "real_ms_p90": 983.0034560000004,
+      "extract_shot_ms_p50": 682.4700330000005,
+      "extract_shot_ms_p90": 1307.0722910000004
+    },
+    "samples": [
+      {
+        "ok": true,
+        "create_ms": 875.2041380000001,
+        "total_ms": 3451.0736880000004,
+        "fixture_ms": 322.99317199999996,
+        "real_ms": 945.8040869999998,
+        "extract_shot_ms": 1307.0722910000004,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": true,
+        "create_ms": 752.2084040000004,
+        "total_ms": 2399.7236930000004,
+        "fixture_ms": 357.69055599999956,
+        "real_ms": 606.7513829999998,
+        "extract_shot_ms": 683.0733500000006,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": true,
+        "create_ms": 611.1766319999997,
+        "total_ms": 2226.978416,
+        "fixture_ms": 314.51269200000024,
+        "real_ms": 642.3315050000001,
+        "extract_shot_ms": 658.9575869999999,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": true,
+        "create_ms": 1048.2816750000002,
+        "total_ms": 3607.0514330000005,
+        "fixture_ms": 308.0995359999997,
+        "real_ms": 983.0034560000004,
+        "extract_shot_ms": 1267.6667660000003,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": true,
+        "create_ms": 678.3512300000002,
+        "total_ms": 2289.1572969999997,
+        "fixture_ms": 348.2643939999998,
+        "real_ms": 642.652634,
+        "extract_shot_ms": 619.8890389999997,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": true,
+        "create_ms": 560.7318259999993,
+        "total_ms": 2229.0296179999987,
+        "fixture_ms": 377.00981200000024,
+        "real_ms": 609.4212639999987,
+        "extract_shot_ms": 681.8667160000005,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": true,
+        "create_ms": 676.6673590000028,
+        "total_ms": 3272.3949150000008,
+        "fixture_ms": 332.1801889999988,
+        "real_ms": 959.4514520000012,
+        "extract_shot_ms": 1304.095914999998,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": true,
+        "create_ms": 678.3085350000001,
+        "total_ms": 3126.4876889999978,
+        "fixture_ms": 349.99585899999875,
+        "real_ms": 851.6256329999997,
+        "extract_shot_ms": 1246.5576619999993,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": true,
+        "create_ms": 680.0016140000007,
+        "total_ms": 2313.332166,
+        "fixture_ms": 399.73091699999713,
+        "real_ms": 599.4676550000004,
+        "extract_shot_ms": 634.1319800000019,
+        "fixture_titles": 30,
+        "real_titles": 30
+      },
+      {
+        "ok": true,
+        "create_ms": 628.1937800000014,
+        "total_ms": 2242.6274779999985,
+        "fixture_ms": 361.58494999999675,
+        "real_ms": 578.7045430000035,
+        "extract_shot_ms": 674.1442049999969,
+        "fixture_titles": 30,
+        "real_titles": 30
+      }
+    ]
+  },
+  "method": {
+    "version": 2,
+    "steps": [
+      "Create a browser session and connect over CDP using Playwright.",
+      "Load our static fixture, then Hacker News.",
+      "Extract 30 titles, take a full-page screenshot, and release the session."
+    ],
+    "limits": "Ten runs are a small sample. Default resources and regions differ. Median timings use successful samples only; total excludes teardown. Compare only within the same workflow. Costs are not measured."
+  }
+}

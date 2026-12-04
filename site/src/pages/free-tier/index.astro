@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import BeehiivForm from '../../components/BeehiivForm.astro';
+import FreeTierTable from '../../components/FreeTierTable.astro';
+import { sheets } from '../../lib/free-tier';
+---
+<Base newsletterInPage title="Agent Infra Free-Tier Cheat Sheet" description="Compare recurring free plans, one-time credits, trial limits and card requirements for agent infrastructure. Includes dated official sources.">
+  <header class="page-heading"><h1>Agent Infra Free-Tier Cheat Sheet</h1>
+    <p class="lead">See what you can use for free, whether you need a card, and when the allowance runs out. Choose a category for the short version.</p>
+    <p><a href="/free-tier/index.md" download="agent-infra-free-tiers.md">Download Markdown</a> · <a href="/data/free-tier.json" download="agent-infra-free-tiers.json">Download JSON</a></p>
+  </header>
+  <nav aria-label="Cheat sheets by category">{sheets.map(s => <a href={`/free-tier/${s.id}/`}>{s.category} <span>{s.offers.length}</span></a>)}</nav>
+  <aside class="content-card"><h2>Keep up with pricing changes</h2><p>Subscribe to save the cheat sheet and get pricing changes in the free Tuesday brief.</p><BeehiivForm source="free-tier" campaign="free-tier" /></aside>
+  <section><h2>All offers</h2><p>“Unknown” means the published terms leave the answer open. Each date is a source check. Self-hosted software can still have hosting or model costs.</p>
+    {sheets.map(sheet => <FreeTierTable sheet={sheet} />)}
+  </section>
+</Base>
+<style>
+  nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)); gap:.6rem; margin:1rem 0 2rem; }
+  nav a { display:flex; justify-content:space-between; padding:.9rem 1rem; border:1px solid var(--line); border-radius:6px; }
+  nav span { color:var(--muted); } .page-heading p, aside p { margin:1rem 0; } aside { margin-bottom:2rem; }
+  header a { text-decoration:underline; }
+</style>

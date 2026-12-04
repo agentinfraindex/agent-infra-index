@@ -1,0 +1,789 @@
+{
+  "schema_version": 1,
+  "providers": [
+    {
+      "provider_id": "e2b",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "daytona",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "modal",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "vercel-sandbox",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "cloudflare-sandbox",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "runloop",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "codesandbox-sdk",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "blaxel",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "northflank-sandboxes",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "browserbase",
+      "categories": [
+        "browser"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "browserless",
+      "categories": [
+        "browser"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "hyperbrowser",
+      "categories": [
+        "browser"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "steel",
+      "categories": [
+        "browser"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "browser-use-cloud",
+      "categories": [
+        "browser"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "anchor-browser",
+      "categories": [
+        "browser"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "kernel",
+      "categories": [
+        "browser"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "bright-data-browser-api",
+      "categories": [
+        "browser"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "cloudflare-browser-rendering",
+      "categories": [
+        "browser"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "agentmail",
+      "categories": [
+        "inbox"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "resend-inbound",
+      "categories": [
+        "inbox"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "postmark-inbound",
+      "categories": [
+        "inbox"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "mailgun-routes",
+      "categories": [
+        "inbox"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "cloudflare-email-routing-workers",
+      "categories": [
+        "inbox"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "nylas",
+      "categories": [
+        "inbox"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "mem0",
+      "categories": [
+        "memory"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "zep",
+      "categories": [
+        "memory"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "letta",
+      "categories": [
+        "memory"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "supermemory",
+      "categories": [
+        "memory"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "langmem-langgraph-platform",
+      "categories": [
+        "memory"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "pinecone",
+      "categories": [
+        "memory"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "upstash-vector",
+      "categories": [
+        "memory"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "cognee",
+      "categories": [
+        "memory"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "a2a-registry",
+      "categories": [
+        "a2a_hosting_payments"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "agentpeering",
+      "categories": [
+        "a2a_hosting_payments"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "aws-bedrock-agentcore",
+      "categories": [
+        "a2a_hosting_payments"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "google-vertex-ai-agent-engine",
+      "categories": [
+        "a2a_hosting_payments"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "stripe-agent-toolkit",
+      "categories": [
+        "a2a_hosting_payments"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "coinbase-x402",
+      "categories": [
+        "a2a_hosting_payments"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "skyfire",
+      "categories": [
+        "a2a_hosting_payments"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "payman",
+      "categories": [
+        "a2a_hosting_payments"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "digitalocean-harness-runtime",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "hindsight",
+      "categories": [
+        "memory"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "cloudbrowser",
+      "categories": [
+        "browser"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "pragor",
+      "categories": [
+        "agent-ops"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "sandbox0",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "sandbase",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "solari",
+      "categories": [
+        "browser"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "bitpont",
+      "categories": [
+        "a2a_hosting_payments"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "upstash-box",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "freestyle",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "tensorlake",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "fly-sprites",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "firecrawl",
+      "categories": [
+        "web-data"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "exa",
+      "categories": [
+        "web-data"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "tavily",
+      "categories": [
+        "web-data"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "parallel",
+      "categories": [
+        "web-data"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "jina-reader",
+      "categories": [
+        "web-data"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "crawl4ai",
+      "categories": [
+        "web-data"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "linkup",
+      "categories": [
+        "web-data"
+      ],
+      "state": "awaiting_verification",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "composio",
+      "categories": [
+        "tools-mcp"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "arcade",
+      "categories": [
+        "tools-mcp"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "klavis",
+      "categories": [
+        "tools-mcp"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "pipedream",
+      "categories": [
+        "tools-mcp"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "workos",
+      "categories": [
+        "tools-mcp"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "langfuse",
+      "categories": [
+        "observability-evals"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "braintrust",
+      "categories": [
+        "observability-evals"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "phoenix",
+      "categories": [
+        "observability-evals"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "opik",
+      "categories": [
+        "observability-evals"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "promptfoo",
+      "categories": [
+        "observability-evals"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "langsmith",
+      "categories": [
+        "observability-evals"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "inngest",
+      "categories": [
+        "durable-workflows"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "trigger-dev",
+      "categories": [
+        "durable-workflows"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "temporal",
+      "categories": [
+        "durable-workflows"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "restate",
+      "categories": [
+        "durable-workflows"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "hatchet",
+      "categories": [
+        "durable-workflows"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "openrouter",
+      "categories": [
+        "llm-gateways"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "litellm",
+      "categories": [
+        "llm-gateways"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "portkey",
+      "categories": [
+        "llm-gateways"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "livekit",
+      "categories": [
+        "voice-agents"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "vapi",
+      "categories": [
+        "voice-agents"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "retell-ai",
+      "categories": [
+        "voice-agents"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "pipecat",
+      "categories": [
+        "voice-agents"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "elevenlabs-agents",
+      "categories": [
+        "voice-agents"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "qdrant",
+      "categories": [
+        "memory"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "weaviate",
+      "categories": [
+        "memory"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "chroma",
+      "categories": [
+        "memory"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "ably",
+      "categories": [
+        "real-time-messaging"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "pusher",
+      "categories": [
+        "real-time-messaging"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "pubnub",
+      "categories": [
+        "real-time-messaging"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "liveblocks",
+      "categories": [
+        "real-time-messaging"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "supabase-realtime",
+      "categories": [
+        "real-time-messaging"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "dial",
+      "categories": [
+        "voice-agents"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "scrapfly-cloud-browser",
+      "categories": [
+        "browser"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "deed-page",
+      "categories": [
+        "a2a_hosting_payments"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "easi-run",
+      "categories": [
+        "browser"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "vaas-x",
+      "categories": [
+        "memory"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "sandscale",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "adf",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    }
+  ]
+}

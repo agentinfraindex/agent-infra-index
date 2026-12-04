@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import { listed } from '../../lib/data';
+import { loadSnapshots } from '../../lib/benchmark-snapshots.mjs';
+import { decisionDataset } from '../../lib/decision-data.mjs';
+import { decide, decisionHtml, decisionSummaryHtml } from '../../lib/decisions.mjs';
+import { jobArticleSchema } from '../../lib/seo.mjs';
+
+export function getStaticPaths() {
+  return decisionDataset(listed, loadSnapshots()).map(job => ({ params: { slug: job.id }, props: { job } }));
+}
+const { job } = Astro.props;
+const decision = decide(job);
+---
+<Base title={`${job.title} | Agent Infra Index`} description={job.description} structuredData={jobArticleSchema(job)}>
+  <div class="page-heading">
+    <a class="breadcrumb" href="/jobs/">← All tasks</a>
+    <h1>{job.title}</h1>
+    <p class="lead">{job.description}</p>
+    <p>{job.requirements}</p>
+  </div>
+  <section class="job-summary" id="job-summary" aria-label="Current recommendations" set:html={decisionSummaryHtml(decision)} />
+  <form class="job-filters" method="get" aria-label="Filter recommendations">
+    <label>Access
+      <select name="access" data-job-filter>
+        <option value="any" data-filter="access">Any access</option>
+        <option value="free-plan" data-filter="access">Standing free plan</option>
+        <option value="recurring-allowance" data-filter="access">Free plan or recurring allowance</option>
+      </select>
+    </label>
+    <label>Evidence
+      <select name="evidence" data-job-filter>
+        <option value="any" data-filter="evidence">Documentation or measurement</option>
+        <option value="measured" data-filter="evidence">Saved measurement required</option>
+      </select>
+    </label>
+    <button class="button button-secondary" type="submit">Apply filters</button>
+  </form>
+  <section class="job-options" id="job-options" aria-label="Provider options" set:html={decisionHtml(decision)} />
+  <section class="job-limits">
+    <h2>Check before choosing</h2>
+    <p class="muted">Guide updated <time datetime={job.updated}>{job.updated} UTC</time>.</p>
+    <p>{job.limits}</p>
+    <p>{job.measurementLimits}</p>
+    {['browser-bot-detection', 'managed-playwright'].includes(job.id) && <p><a href="/guides/browser-agent-blocks/">Browser agents and site blocks: compare saved feature claims and plan limits across the directory</a></p>}
+    {job.id === 'short-python-sandbox' && <p><a href="/guides/sandbox-router/">Sandbox router matrix: compare the provider-specific fields a common API must preserve</a></p>}
+    <p><a href="/benchmarks/#methodology">Benchmark methods</a> · <a id="job-api" href={`/api/recommendations?task=${job.id}`}>Read this answer as JSON</a></p>
+  </section>
+</Base>
+<style>
+  .job-summary { max-width: 760px; margin: 0 0 24px; padding-inline-start: 16px; border-inline-start: 2px solid #4e726b; }
+  .job-summary :global(h2) { font-size: 1.125rem; margin-bottom: 6px; }
+  .job-summary :global(ul) { display: grid; gap: 6px; margin: 0; padding-inline-start: 20px; }
+  .job-summary :global(li), .job-summary :global(p) { line-height: 1.55; }
+  .job-summary :global(ul + p) { margin-top: 9px; color: var(--muted); }
+  .job-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; }
+  .job-filters label { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 100%; gap: 6px; font-weight: 600; }
+  .job-filters select { min-height: 42px; min-width: 0; max-width: 100%; color: inherit; font: inherit; }
+  .job-options :global(.job-table-scroll) { min-width: 0; overflow-x: auto; }
+  .job-options :global(table) { min-width: 560px; width: 100%; border-collapse: collapse; overflow-wrap: normal; }
+  .job-options :global(caption) { text-align: left; margin-bottom: 8px; }
+  .job-options :global(th), .job-options :global(td) { text-align: left; padding: 8px; border-bottom: 1px solid var(--border, #ddd); }
+  .job-options { display: grid; gap: 16px; margin-top: 24px; }
+  .job-options :global(.job-option) { display: grid; gap: 10px; overflow-wrap: anywhere; }
+  .job-options :global(.job-option p) { line-height: 1.6; }
+  .job-limits { display: grid; gap: 12px; margin-top: 32px; max-width: 760px; }
+</style>

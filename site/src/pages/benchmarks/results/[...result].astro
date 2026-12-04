@@ -1,0 +1,49 @@
+---
+import TestDates from '../../../components/TestDates.astro';
+import Base from '../../../layouts/Base.astro';
+import Newsletter from '../../../components/Newsletter.astro';
+import BenchmarkErrors from '../../../components/BenchmarkErrors.astro';
+import ShareResult from '../../../components/ShareResult.astro';
+import { loadSnapshots, snapshotSlug } from '../../../lib/benchmark-snapshots.mjs';
+import { seconds } from '../../../lib/benchmarks.mjs';
+export function getStaticPaths() {
+  return loadSnapshots().map(snapshot => ({ params:{result:snapshotSlug(snapshot)}, props:{snapshot} }));
+}
+const { snapshot } = Astro.props;
+const result = snapshot.result;
+const passed = result.samples.filter(s => s.ok).length;
+const slug = snapshotSlug(snapshot);
+const raw = `/data/benchmarks/snapshots/${slug}.json`;
+---
+<Base newsletterInPage title={`${snapshot.provider.name} · ${snapshot.week} benchmark result | Agent Infra Index`} description={`Dated ${result.kind} measurements for ${snapshot.provider.name}, measured ${result.date}. Method, limits and raw samples.`}>
+  <div class="page-heading">
+    <a class="breadcrumb" href="/benchmarks/">← All benchmark results</a>
+    <p class="eyebrow">DATED MEASUREMENT · {snapshot.week} · {result.kind}</p>
+    <h1>{snapshot.provider.name}.</h1>
+    <p class="lead">A saved measurement batch. New runs do not replace this page.</p>
+  </div>
+  <section class="content-card">
+    <TestDates id={snapshot.provider.id} />
+    <p>Measured <time datetime={result.date}>{new Date(result.date).toLocaleString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})} UTC</time> · <a href="#method">Method v{snapshot.method.version}</a></p>
+    <dl class="result-metrics"><div><dt>Completed / recorded</dt><dd>{passed} / {result.samples.length}</dd></div><div><dt>Create · median</dt><dd>{seconds(result.summary.create_ms_p50)}</dd></div><div><dt>Total · median</dt><dd>{seconds(result.summary.total_ms_p50)}</dd></div></dl>
+    <p>{snapshot.method.limits}</p>
+    <p>{snapshot.provider.caveat}</p>
+    {result.samples.some(s => !s.ok) && <p>Failed samples are retained in the raw data and excluded from timing summaries. This batch is not a provider uptime guarantee.</p>}
+    <BenchmarkErrors result={result} providerName={snapshot.provider.name} />
+    <ShareResult href={`/benchmarks/results/${slug}/`} />
+    <a class="text-link" href={raw}>Download this snapshot · JSON</a>
+  </section>
+  <section class="content-card" id="method">
+    <p class="eyebrow">SAVED METHOD</p><h2>The workload behind these numbers.</h2>
+    <ol>{snapshot.method.steps.map(step=><li>{step}</li>)}</ol>
+    <p><a href="/benchmarks/#methodology">Current methodology</a> · <a href={`/p/${snapshot.provider.slug}/`}>Provider pricing &amp; documentation</a></p>
+    <p class="muted">This historical result does not verify current pricing, account allowances or service availability. Paid placements never change methods or results.</p>
+  </section>
+  <Newsletter />
+</Base>
+<style>
+  .result-metrics {display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:25px 0;}
+  dt {font-size:13px;color:var(--muted);} dd {font-size:28px;font-weight:650;margin:8px 0;letter-spacing:-.6px;}
+  .content-card {margin-bottom:24px;} .content-card p {margin-top:15px;} ol {padding-left:22px;line-height:1.8;margin:18px 0;}
+  @media(max-width:500px){.result-metrics{grid-template-columns:1fr;gap:14px;}dd{font-size:25px;}}
+</style>

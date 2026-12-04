@@ -1,0 +1,34 @@
+name: Tool listing
+description: Propose developer infrastructure for AI agents.
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include secrets, tokens or personal information. Report security issues privately using SECURITY.md. Listings cannot be bought."
+  - type: textarea
+    id: tool
+    attributes:
+      label: Tool name and website
+      description: Include the name, official homepage, category and pricing URL.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Dated public evidence
+      description: Provide a public URL and date checked for pricing, free access, integration instructions and description. Mark unknowns unknown.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Agent infrastructure use
+      description: Explain the developer workflow. Consumer applications are out of scope.
+    validations:
+      required: true
+  - type: textarea
+    id: affiliation
+    attributes:
+      label: Conflict of interest
+      description: Disclose vendor employment or affiliation, or state none.
+    validations:
+      required: true

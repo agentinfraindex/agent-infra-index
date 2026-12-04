@@ -1,0 +1,21 @@
+---
+import { sinceLastWeek, signedSeconds } from '../lib/benchmark-movement.mjs';
+import { seconds } from '../lib/benchmarks.mjs';
+const { snapshot, snapshots } = Astro.props;
+const movement = sinceLastWeek(snapshot, snapshots);
+---
+{movement && <div class="benchmark-movement">
+  <p><strong>Since last week</strong> (<a href={movement.previousUrl}>{movement.previousWeek}</a> → <a href={movement.currentUrl}>{movement.week}</a>): {movement.metrics.map((metric, index) => <>{index > 0 && ' · '}{metric.label}{' '}{seconds(metric.before)} → {seconds(metric.after)} ({signedSeconds(metric.delta)})</>)}</p>
+  <details><summary>Samples and comparison limits</summary>
+    <p>Completed workloads: {movement.before.completed}/{movement.before.recorded} → {movement.after.completed}/{movement.after.recorded}. Reference-page errors: {movement.before.referenceErrors} → {movement.after.referenceErrors}. Reference-page errors are not provider reliability failures; completion counts are not a provider reliability rate.</p>
+    <p>Same workload and method v{movement.version}; default resources and regions can differ. Timings use successful samples only and exclude teardown. Ten samples per week do not establish a performance or reliability trend.</p>
+  </details>
+</div>}
+<style>
+  .benchmark-movement { margin: 14px 0; font-size: 13px; line-height: 1.7; color: var(--muted); }
+  p { margin: 0 0 8px; }
+  a, strong, summary { color: var(--ink); }
+  a { text-underline-offset: 3px; }
+  summary { cursor: pointer; }
+  details p { margin-top: 10px; }
+</style>

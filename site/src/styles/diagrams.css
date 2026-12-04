@@ -1,0 +1,97 @@
+.editorial-diagram,
+.workload-diagram {
+  --diagram-paper: #fff;
+  --diagram-paper-2: #f3f1eb;
+  --diagram-ink: var(--ink);
+  --diagram-muted: var(--muted);
+  --diagram-rule: #dfe3da;
+  --diagram-accent: var(--accent);
+  margin: 42px 0;
+}
+
+.diagram-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px 32px;
+  margin-bottom: 16px;
+}
+
+.diagram-heading h2,
+.diagram-heading h3 {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+.diagram-heading p {
+  max-width: 560px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.diagram-canvas {
+  overflow: hidden;
+  padding: 18px 20px;
+  background: var(--diagram-paper);
+  border: 1px solid var(--diagram-rule);
+  border-radius: 10px;
+}
+
+.editorial-diagram figure {
+  margin: 0;
+}
+
+.diagram-canvas svg,
+.workload-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.diagram-mobile {
+  display: none !important;
+}
+
+.diagram-caption {
+  max-width: 850px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.diagram-svg .d-paper { fill: var(--diagram-paper); }
+.diagram-svg .d-paper-2 { fill: var(--diagram-paper-2); }
+.diagram-svg .d-node { fill: var(--diagram-paper); stroke: var(--diagram-rule); }
+.diagram-svg .d-node-focal { fill: #f5efe7; stroke: var(--diagram-accent); }
+.diagram-svg .d-ink { fill: var(--diagram-ink); }
+.diagram-svg .d-muted { fill: var(--diagram-muted); }
+.diagram-svg .d-accent { fill: var(--diagram-accent); }
+.diagram-svg .d-rule { stroke: var(--diagram-rule); }
+.diagram-svg .d-line { fill: none; stroke: #9ca49f; }
+.diagram-svg .d-line-accent { fill: none; stroke: var(--diagram-accent); }
+.diagram-svg .d-track { fill: #e8ebe5; }
+.diagram-svg .d-series { fill: var(--diagram-accent); }
+.diagram-svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.diagram-svg .d-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+.workload-diagram {
+  margin: 18px 0 20px;
+  padding: 12px 8px 8px;
+  background: #faf9f6;
+  border-block: 1px solid var(--line);
+}
+
+@media (max-width: 700px) {
+  .editorial-diagram { margin: 34px 0; }
+  .diagram-heading { display: block; margin-bottom: 13px; }
+  .diagram-heading h2, .diagram-heading h3 { font-size: 21px; }
+  .diagram-heading p { margin-top: 8px; font-size: 13px; }
+  .diagram-canvas { padding: 12px; border-radius: 8px; }
+  .diagram-desktop { display: none !important; }
+  .diagram-mobile { display: block !important; }
+  .diagram-caption { font-size: 12px; }
+}

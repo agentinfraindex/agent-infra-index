@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import CategoryResultsLinks from '../../components/CategoryResultsLinks.astro';
+import EmbedBoard from '../../components/EmbedBoard.astro';
+import { loadSnapshots } from '../../lib/benchmark-snapshots.mjs';
+import { seconds } from '../../lib/benchmarks.mjs';
+import { categoryResultsBoards, boardLimits, boardPermission } from '../../lib/category-results.mjs';
+import { independence } from '../../lib/provider-results.mjs';
+export function getStaticPaths() {
+  return categoryResultsBoards(loadSnapshots()).map(board => ({ params: { board: board.slug }, props: { board } }));
+}
+const { board } = Astro.props;
+---
+<Base newsletterInPage title={`${board.title} | Agent Infra Index`}
+  description={`${board.dateNote} Latest saved ${board.kind} batches, readable timing percentiles, sample counts, methods, source data and limits.`}
+  socialImage={board.preview} structuredData={board.dataset}>
+  <div class="page-heading">
+    <a class="breadcrumb" href="/benchmarks/">← All benchmark weeks &amp; methods</a>
+    <p class="eyebrow">SAVED MEASUREMENTS · {board.kind} workflow</p>
+    <h1>{board.title}.</h1>
+    <p class="lead">One latest saved public batch per provider, in alphabetical order. Each row keeps its original measurement date and method.</p>
+    <p class="date-note">{board.dateNote}</p>
+    <p>{independence}</p>
+    {board.slug === 'sandboxes' && <p><a href="/sandboxes/picker/">Open the sandbox picker for saved terms, stated capabilities and these measurements</a></p>}
+  </div>
+  <section class="content-card" aria-labelledby="board-results">
+    <h2 id="board-results">Latest saved batches</h2>
+    <p class="limits" id="board-limits">{boardLimits}</p>
+    <p>p50 is the median; p90 is the 90th percentile. Displayed timings are rounded to two decimal seconds; the raw saved milliseconds remain in the downloads (1,000 ms = 1 second). Failed samples remain in the recorded count and raw data. “—” means no saved timing percentile.</p>
+    <p class="table-help">Scroll the table horizontally to see all timing and re-test columns.</p>
+    <div class="table-scroll" role="region" aria-label="Saved results table; scroll horizontally on small screens" tabindex="0">
+      <table>
+        <caption>{board.dateNote} Scroll for all columns on small screens.</caption>
+        <thead><tr><th scope="col">Provider</th><th scope="col">Test date (UTC) &amp; week</th><th scope="col">Method</th><th scope="col">Completed / recorded</th><th scope="col">Total p50</th><th scope="col">Total p90</th><th scope="col">Create p50</th><th scope="col">Next re-test due</th></tr></thead>
+        <tbody>{board.rows.map(row => <tr data-board-provider={row.provider}>
+          <th scope="row"><a href={row.results_url}>{row.name}</a></th>
+          <td><time datetime={row.measured_at} title={row.measured_at}>{row.measured_at.slice(0, 10)}</time><br /><a href={`/benchmarks/weeks/${row.week}/`}>{row.week}</a></td>
+          <td>v{row.method_version}</td>
+          <td>{row.completed} / {row.recorded}{Object.entries(row.error_counts).map(([kind, count]) => <small>{count} {kind === 'reference' ? 'reference-page' : kind} {count === 1 ? 'error' : 'errors'}</small>)}{row.stop_reason && <small>Stopped: {row.stop_reason}</small>}</td>
+          <td class="number">{seconds(row.total_ms_p50)}</td><td class="number">{seconds(row.total_ms_p90)}</td><td class="number">{seconds(row.create_ms_p50)}</td>
+          <td><time datetime={row.next_retest_due}>{row.next_retest_due}</time><small>{row.next_retest}</small></td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p>Next-due dates are review targets from the existing cadence, not guaranteed runs. Enrollment and verified allowance are still required. A build does not renew the measurements.</p>
+  </section>
+  <section class="content-card share-kit" aria-labelledby="share-chart">
+    <h2 id="share-chart">Cite or reuse this board</h2>
+    <figure><a href={board.chartUrl} download><img src={board.chartUrl} width="1200" height="675" alt={board.alt} /></a><figcaption>{board.dateNote} {boardLimits}</figcaption></figure>
+    <p class="citation" data-benchmark-citation>{board.citation}</p>
+    <div class="copy-action"><button type="button" data-copy-citation hidden>Copy citation</button><span role="status" aria-live="polite"></span></div>
+    <p><a href={board.chartUrl} download>Chart PNG · 1200 × 675</a> · <a href={board.csvUrl} download>Board rows CSV</a> · <a href={board.jsonUrl} download>Board rows JSON</a></p>
+    <p id="reuse-permission">{boardPermission} Keep measurement dates, sample counts and limits with the chart or data.</p>
+    <p>This board and its row downloads update when a new saved batch publishes. The citation identifies the batches shown; use the permanent batch and snapshot links below for fixed evidence.</p>
+    <EmbedBoard board={board} />
+  </section>
+  <section class="content-card" aria-labelledby="saved-sources">
+    <h2 id="saved-sources">Saved methods &amp; source batches</h2>
+    {board.rows.map(row => <details>
+      <summary>{row.name} · {row.week} · method v{row.method_version}</summary>
+      <p>Measured <time datetime={row.measured_at}>{row.measured_at}</time>; {row.completed} of {row.recorded} samples completed.</p>
+      <ol>{row.method_steps.map(step => <li>{step}</li>)}</ol>
+      <p>{row.limits}</p><p>{row.caveat}</p>
+      <p><a href={row.batch_url}>Permanent saved batch</a> · <a href={row.snapshot_url} download>Raw snapshot JSON</a> · <a href={row.results_url}>Provider results &amp; share kit</a></p>
+    </details>)}
+  </section>
+  <CategoryResultsLinks />
+  <Newsletter heading="Follow new benchmark results" campaign="benchmarks" />
+</Base>
+<style>
+  .content-card { min-width:0; margin-bottom:24px; }
+  h2 { margin-bottom:16px; }
+  p, li, figcaption, summary { line-height:1.65; }
+  p { margin:16px 0; }
+  .date-note { font-weight:600; }
+  .limits { padding:16px; border-left:3px solid var(--accent); background:var(--paper); }
+  a { overflow-wrap:anywhere; text-underline-offset:3px; }
+  .table-scroll { max-width:100%; overflow-x:auto; border:1px solid var(--line); border-radius:8px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; text-align:left; }
+  caption { text-align:left; padding:12px; color:var(--muted); }
+  th, td { padding:14px 12px; border-top:1px solid var(--line); vertical-align:top; }
+  thead { background:var(--paper); }
+  tbody th { min-width:150px; }
+  td { min-width:100px; }
+  .number { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .table-help { color:var(--muted); font-size:14px; }
+  small { display:block; margin-top:6px; line-height:1.4; color:var(--muted); }
+  figure { margin:0; }
+  img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:8px; }
+  figcaption { margin-top:12px; color:var(--muted); font-size:14px; }
+  .citation { padding:16px; border:1px solid var(--line); border-radius:8px; background:var(--paper); overflow-wrap:anywhere; user-select:all; }
+  .copy-action { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+  button { font:inherit; color:inherit; background:white; border:1px solid var(--line); border-radius:7px; padding:9px 12px; cursor:pointer; }
+  details { padding:16px 0; border-top:1px solid var(--line); }
+  summary { cursor:pointer; font-weight:600; }
+  ol { padding-left:22px; }
+</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-citation]').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const section = button.closest('.share-kit');
+      const citation = section?.querySelector('[data-benchmark-citation]')?.textContent ?? '';
+      const status = section?.querySelector('.copy-action [role="status"]');
+      try { await navigator.clipboard.writeText(citation); if (status) status.textContent = 'Citation copied.'; }
+      catch { if (status) status.textContent = 'Select and copy the citation text above.'; }
+    });
+  });
+</script>
