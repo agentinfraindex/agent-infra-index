@@ -2,8 +2,10 @@
 import Base from "../layouts/Base.astro";
 import Newsletter from "../components/Newsletter.astro";
 import changes from "../data/changes.json";
-import { reviewedChanges, changeLabel, formatDate } from "../lib/reviewed-changes.mjs";
+import providers from "../data/providers.json";
+import { reviewedChanges, directoryAdditions, changeLabel, formatDate } from "../lib/reviewed-changes.mjs";
 const { weeks, index } = reviewedChanges(changes);
+const indexChanges = [...directoryAdditions(changes, providers), ...index].sort((a, b) => b.date.localeCompare(a.date));
 ---
 
 <Base newsletterInPage title="Pricing & index changelog | Agent Infra Index" description="Read dated updates to provider pricing, free access, and the directory, with links to the evidence.">
@@ -49,7 +51,7 @@ const { weeks, index } = reviewedChanges(changes);
     <h2 id="index-improvements-heading" tabindex="-1">Index improvements</h2>
     <p class="section-intro">Changes to this site and its research tools.</p>
     <ol class="timeline">
-    {index.map((c) => (
+    {indexChanges.map((c) => (
       <li>
         <time datetime={c.date}>
           {new Date(c.date + "T12:00:00Z").toLocaleDateString("en-US", {
@@ -61,7 +63,7 @@ const { weeks, index } = reviewedChanges(changes);
         </time>
         <article class="content-card">
           <p class="eyebrow">
-            INDEX UPDATE
+            {c.kind === 'directory_addition' ? 'DIRECTORY LISTING' : 'INDEX UPDATE'}
           </p>
           <h3>
             {c.url ? (

@@ -1,0 +1,78 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { claudeAgentGuardrailsDataset } from '../../../lib/claude-agent-guardrails.mjs';
+import { jobArticleSchema } from '../../../lib/seo.mjs';
+const guide = claudeAgentGuardrailsDataset();
+---
+<Base title={`${guide.title} | Agent Infra Index`} description={guide.description} structuredData={jobArticleSchema(guide)}>
+  <div class="page-heading">
+    <a class="breadcrumb" href="/docs/">← Developer resources</a>
+    <p class="eyebrow">TERRAFORM PLAN CHECKS · PROVIDER BETA</p>
+    <h1>{guide.title}</h1>
+    <p class="lead">Agents get tools, spend capacity and network reach from Terraform configuration. <a href={guide.links.repo}>claude-agent-guardrails</a> is a free, open-source Apache-2.0 kit that checks <code>terraform plan</code> JSON before <code>terraform apply</code>, using OPA/Rego and Conftest.</p>
+    <p>{guide.disclosure}</p>
+    <p>Checked <time datetime={guide.updated}>December 4, 2026</time>. Attribute facts come from the <a href={guide.links.provider}>provider v0.1.0 resource docs</a> and the Claude documentation linked below.</p>
+  </div>
+  <section class="content-card answer" aria-labelledby="plan-title">
+    <h2 id="plan-title">Check the plan before apply</h2>
+    <p>Anthropic announced its official <code>anthropics/anthropic</code> Terraform provider in public beta in the <a href={guide.links.release}>December 3, 2026 Claude Platform release notes</a>. See the <a href={guide.links.registry}>provider registry</a> and <a href={guide.links.terraform}>Claude Terraform setup docs</a>.</p>
+    <p>The kit evaluates creates and updates, including replacements. Deletes, no-op resources and resources outside the plan are not checked. Unknown checked values block the plan unless the configuration proves an omitted field uses a documented default.</p>
+    <p class="limits">{guide.limits}</p>
+    <p>This is a kit Agent Infra Index published, not a ranking or recommendation. Review the <a href={guide.links.config}>policy configuration</a> and <a href={guide.links.coverage}>exact attribute coverage</a> for your deployment.</p>
+    <p><a href={guide.source_url}>Read the same checks and limitations as JSON</a> · <a href={`${guide.url}index.md`}>Read as Markdown</a></p>
+  </section>
+  <section class="matrix" aria-labelledby="checks-title">
+    <h2 id="checks-title">The five checks</h2>
+    <p>Each rule blocks the configuration described below; a pass does not establish what an agent will do at runtime.</p>
+    <div class="table-scroll" tabindex="0" aria-label="Scrollable Terraform plan checks and provider attributes">
+      <table>
+        <thead><tr><th scope="col">ID / check</th><th scope="col">What it blocks</th><th scope="col">Provider attributes it reads</th></tr></thead>
+        <tbody>{guide.checks.map(check => <tr id={check.id}>
+          <th scope="row">{check.id}<br />{check.name}</th>
+          <td>{check.blocks}</td>
+          <td><ul>{check.attributes.map(attribute => <li><code>{attribute}</code></li>)}</ul></td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p>Built-in tools default to <code>always_allow</code>; MCP toolsets default to <code>always_ask</code>. The kit’s default human gate is <code>always_ask</code>; <code>auto</code> does not count as that gate. Custom tools run in your application and have no provider permission policy. See <a href={guide.links.permissions}>Claude permission policies</a>.</p>
+  </section>
+  <section class="content-card answer" aria-labelledby="limits-title">
+    <h2 id="limits-title">What it cannot check</h2>
+    <ul>{guide.boundaries.map(boundary => <li>{boundary}</li>)}</ul>
+  </section>
+  <section class="content-card answer" aria-labelledby="demo-title">
+    <h2 id="demo-title">Try it offline</h2>
+    <p>No Anthropic account is needed. Install Git and jq, then clone the kit and install its pinned tools with the commands below. Cloning and tool installation need internet access; <code>scripts/demo.sh</code> uses committed fixtures offline and never applies infrastructure. Terraform 1.11+ is needed only to produce new plans.</p>
+    <pre tabindex="0" aria-label="Offline demo commands"><code>{guide.demo.command}</code></pre>
+    <p>Output copied from the <a href={guide.links.repo + '#offline-demo'}>repository README</a>: the safe fixture passes and the risky fixture is blocked with CAG001–CAG005.</p>
+    <pre tabindex="0" aria-label="Offline demo output"><code>{guide.demo.output}</code></pre>
+  </section>
+  <section class="content-card answer" aria-labelledby="ci-title">
+    <h2 id="ci-title">Use it in CI</h2>
+    <p>Start with the <a href={guide.links.ci}>Terraform policy check workflow</a>. Vendor the policy and configuration or pin the kit checkout to a reviewed commit. Set allowed hosts, tool gates and spend ceilings in <a href={guide.links.config}>config/guardrails.yaml</a>.</p>
+    <p>Save a plan with <code>terraform plan -out=tfplan</code>, export it with <code>terraform show -json tfplan &gt; plan.json</code>, and run <code>conftest test --policy policy --data config plan.json</code>. After a passing check and your normal review, apply that same saved plan. Keep plan files private and remove temporary files after use.</p>
+    <p><a href={guide.links.repo}>Kit repository</a> · <a href="/docs/">Developer resources</a> · <a href="/mcp/">Query the index through MCP</a></p>
+  </section>
+</Base>
+<style>
+  .page-heading > p { max-width: 900px; }
+  .page-heading a, .answer a, .matrix a { text-decoration: underline; text-underline-offset: 3px; }
+  .answer { display: grid; gap: 14px; min-width: 0; }
+  .answer ul { padding-left: 22px; }
+  .answer li { margin: 8px 0; }
+  .limits { padding-left: 14px; border-left: 3px solid var(--accent); }
+  .matrix { margin: 34px 0; min-width: 0; }
+  .matrix > p { max-width: 920px; margin: 10px 0 18px; }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  table { min-width: 850px; width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 14px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+  thead th { background: var(--paper); }
+  tbody th { width: 150px; }
+  td { max-width: 500px; }
+  td ul { padding-left: 18px; }
+  td li + li { margin-top: 12px; }
+  code { overflow-wrap: anywhere; }
+  pre { max-width: 100%; overflow-x: auto; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); font-size: 13px; }
+  pre code { overflow-wrap: normal; }
+  @media (max-width: 600px) { .answer { padding: 20px; } }
+</style>
