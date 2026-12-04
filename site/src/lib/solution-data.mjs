@@ -1,3 +1,5 @@
+import { claudeAgentGuardrails } from './claude-agent-guardrails.mjs';
+import { mcpServers } from './mcp-servers.mjs';
 import { agentEmailInboxes } from './agent-email-inboxes.mjs';
 import { sandboxSecrets } from './sandbox-secrets.mjs';
 import { sharedAgentMemory } from './shared-agent-memory.mjs';
@@ -19,7 +21,7 @@ export function solutionDataset(providers, categories, snapshots, boards) {
     schema_version: 1,
     categories: directory.categories,
     jobs: decisionDataset(providers, snapshots),
-    referenceGuides: [agentEmailInboxes, browserAgentBlocks, sharedAgentMemory, sandboxSecrets],
+    referenceGuides: [claudeAgentGuardrails, mcpServers, agentEmailInboxes, browserAgentBlocks, sharedAgentMemory, sandboxSecrets],
     providers: directory.providers.map((provider) => {
       const original = providers.find((item) => item.id === provider.id);
       const row = picker.rows.find((item) => item.id === provider.id);

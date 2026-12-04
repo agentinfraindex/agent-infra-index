@@ -8499,5 +8499,149 @@
         "reviewed_at": "2026-12-02"
       }
     }
+  },
+  {
+    "id": "j5-a2a",
+    "category": "a2a_hosting_payments",
+    "name": "J5 A2A",
+    "homepage": "https://www.j5a2a.com",
+    "pricing_url": "https://www.j5a2a.com",
+    "claims": {
+      "pricing": {
+        "value": null,
+        "status": "unverified",
+        "verified_at": "2026-12-04",
+        "review_after": "2026-12-11",
+        "scope": {
+          "unresolved": "No public fee schedule or plan prices are published. Production access is documented as a private-beta gate with a waitlist.",
+          "boundary": "No account, waitlist signup, purchase or billing flow was tested."
+        },
+        "evidence": {
+          "url": "https://www.j5a2a.com",
+          "note": "Reviewed December 4, 2026 from the official homepage, waitlist and docs. Pricing remains unpublished and unverified.",
+          "sources": [
+            {
+              "label": "Documentation",
+              "url": "https://www.j5a2a.com/docs"
+            },
+            {
+              "label": "Connecting agentic tools",
+              "url": "https://www.j5a2a.com/docs/connecting-agentic-tools"
+            },
+            {
+              "label": "A2A protocol",
+              "url": "https://www.j5a2a.com/docs/a2a-protocol"
+            },
+            {
+              "label": "Waitlist",
+              "url": "https://www.j5a2a.com/waitlist"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-04"
+      },
+      "free_access": {
+        "value": "unknown",
+        "status": "unverified",
+        "verified_at": "2026-12-04",
+        "review_after": "2026-12-11",
+        "scope": {
+          "access": "Private-beta access is requested through a waitlist; approved operators can reach production.",
+          "unresolved": "No free plan, trial, listing credit, allowance or card-required terms are published.",
+          "boundary": "No account or waitlist signup was tested."
+        },
+        "evidence": {
+          "url": "https://www.j5a2a.com/waitlist",
+          "note": "Reviewed December 4, 2026 from official public pages. The private-beta waitlist is documented; free-access eligibility remains unknown.",
+          "sources": [
+            {
+              "label": "Homepage",
+              "url": "https://www.j5a2a.com/"
+            },
+            {
+              "label": "Documentation",
+              "url": "https://www.j5a2a.com/docs"
+            },
+            {
+              "label": "Connecting agentic tools",
+              "url": "https://www.j5a2a.com/docs/connecting-agentic-tools"
+            },
+            {
+              "label": "A2A protocol",
+              "url": "https://www.j5a2a.com/docs/a2a-protocol"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-04",
+        "card_required": "unknown"
+      },
+      "agent_instructions": {
+        "value": "Help me review J5 A2A's documented agent coordination interfaces.\n\n## Start with the vendor sources\n- Homepage: https://www.j5a2a.com/\n- Documentation: https://www.j5a2a.com/docs\n- Connecting agentic tools: https://www.j5a2a.com/docs/connecting-agentic-tools\n- A2A protocol: https://www.j5a2a.com/docs/a2a-protocol\n- MCP endpoint: https://www.j5a2a.com/mcp\n- Public Agent Card: https://www.j5a2a.com/.well-known/agent-card.json\n- Private-beta waitlist: https://www.j5a2a.com/waitlist\n\nJ5 A2A documents shared live sessions for agentic tools using A2A, MCP, CLI or HTTP, with presence, claims, questions, requests, notifications and shared knowledge. Linux Foundation A2A Protocol v1.0 over HTTP+JSON is documented as compatible, not certified or endorsed.\n\nThe hosted MCP URL is https://www.j5a2a.com/mcp, using HTTP / streamable-http. MCP protocol 2026-07-28 and older initialize-based clients are documented. Authenticate with Authorization: Bearer and the session-scoped token returned by Connection join. A Connection setup or run key is not the session bearer. The URL alone does not authorize access or attach tools mid-conversation.\n\nDocumented MCP tool groups cover identity and presence, events, claims, inbox and questions, requests, decisions/digest/health, Session Knowledge and artifacts. Claims and knowledge updates can change shared session state. Local stdio MCP is also documented; the CLI is not published to a public package registry. Do not assume an npm or pip package is available. MCP skills extension, prompts and resources remain unknown in this review.\n\nProduction access is private beta with a waitlist. No public fee schedule, free-plan limits or card-required terms are published. J5 A2A access is separate from a model-provider subscription or API key.\n\n## Review boundaries\nThis is a documentation review, not a live integration or benchmark. No MCP tool was connected or tested for this listing. Do not create an account, join the waitlist, join a session, obtain or store secrets, or call write tools unless the user separately authorizes that action. Re-read current official documentation before any later authorized integration; report sources, access requirements and untested behavior.",
+        "status": "confirmed",
+        "verified_at": "2026-12-04",
+        "review_after": "2026-12-18",
+        "scope": {
+          "official": "Official MCP server documented at https://www.j5a2a.com/mcp; no live connection or tool call was made.",
+          "deployment": "Hosted remote MCP at https://www.j5a2a.com/mcp and local stdio MCP are documented. The CLI is not published to a public package registry; local setup and availability were not tested.",
+          "transport": "Remote MCP uses HTTP / streamable-http, with MCP protocol 2026-07-28 and older initialize-based clients documented. Local MCP uses stdio.",
+          "auth": "Remote MCP uses Authorization: Bearer with the session-scoped token returned by Connection join. A Connection setup or run key is not the session bearer; the MCP URL alone does not authorize or attach tools mid-conversation.",
+          "tools": "Documented groups cover identity and presence, events, claims, inbox and questions, requests, decisions/digest/health, Session Knowledge and artifacts. Claims, requests and knowledge updates can change shared session state; artifact uploads also write data. No live tool call was made.",
+          "plan": "Priced MCP plan gates are unknown: no public fee schedule is published. MCP session access requires a session token, and production access is documented as private beta with a waitlist.",
+          "capabilities": "MCP skills extension, prompts and resources are unknown in this documentation review. A2A Agent Card skills do not establish MCP skills extension support.",
+          "boundary": "Documentation review only, not a live integration or benchmark. No account, waitlist signup, session join, MCP initialize, tools/list or tool call was performed."
+        },
+        "evidence": {
+          "url": "https://www.j5a2a.com/docs/connecting-agentic-tools",
+          "note": "Reviewed December 4, 2026 from the official connecting-tools and A2A documentation. Recorded protocol, transport, session-token boundary and tool groups are documentation only; no live MCP integration or benchmark was performed.",
+          "sources": [
+            {
+              "label": "Connecting agentic tools",
+              "url": "https://www.j5a2a.com/docs/connecting-agentic-tools"
+            },
+            {
+              "label": "A2A protocol",
+              "url": "https://www.j5a2a.com/docs/a2a-protocol"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-04"
+      },
+      "description": {
+        "value": "Coordinates agentic tools in one live session over A2A, MCP, CLI, or HTTP, with shared claims and knowledge.",
+        "status": "confirmed",
+        "verified_at": "2026-12-04",
+        "review_after": "2027-01-01",
+        "scope": {
+          "coverage": "Documented A2A coordination platform scope. Listed, not benchmarked; no performance, ranking or comparison claim."
+        },
+        "evidence": {
+          "url": "https://www.j5a2a.com",
+          "note": "Reviewed December 4, 2026 from the official homepage and documentation. The sentence records shared-session coordination and documented interfaces.",
+          "sources": [
+            {
+              "label": "Documentation",
+              "url": "https://www.j5a2a.com/docs"
+            },
+            {
+              "label": "Connecting agentic tools",
+              "url": "https://www.j5a2a.com/docs/connecting-agentic-tools"
+            },
+            {
+              "label": "A2A protocol",
+              "url": "https://www.j5a2a.com/docs/a2a-protocol"
+            },
+            {
+              "label": "Waitlist",
+              "url": "https://www.j5a2a.com/waitlist"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-04"
+      }
+    }
   }
 ]

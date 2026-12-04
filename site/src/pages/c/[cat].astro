@@ -36,6 +36,7 @@ const reviewedDate = new Date(`${reviewedAt}T00:00:00Z`).toLocaleDateString("en-
     <p class="eyebrow">THE BUILDING BLOCKS · {providerCount(count).toUpperCase()}</p>
     <h1>{category.title}.</h1>
     <JobLinks category={cat} />
+    <p><a href={`/guides/mcp-servers/#${cat}`}>Official MCP servers: availability, connection methods and plan unknowns</a></p>
     {cat === 'inbox' && <p><a href="/guides/agent-email-inboxes/">Email inboxes for agents: plans, mail flow, MCP and setup unknowns</a></p>}
     {cat === 'memory' && <p><a href="/guides/shared-agent-memory/">Shared memory for multi-agent teams: scopes, permissions, plans and unknowns</a></p>}
     {cat === 'browser' && <p><a href="/guides/browser-agent-blocks/">Browser agents and site blocks: saved feature claims, plan limits and unknowns</a></p>}
