@@ -20,7 +20,6 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - run: scripts/check-public.sh
       - name: Determine whether the product changed
         id: scope
         if: github.event_name == 'pull_request'
@@ -47,6 +46,7 @@ jobs:
       - run: bun run build
         if: steps.scope.outputs.docs_only != 'true'
         working-directory: site
+      - run: scripts/check-public.sh
       - run: bun install --frozen-lockfile
         if: steps.scope.outputs.docs_only != 'true'
         working-directory: harness
