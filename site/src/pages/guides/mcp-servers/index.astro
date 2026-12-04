@@ -1,0 +1,93 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { listed, CATS } from '../../../lib/data';
+import { mcpServersDataset } from '../../../lib/mcp-servers.mjs';
+import { jobArticleSchema } from '../../../lib/seo.mjs';
+const guide = mcpServersDataset(listed);
+const documented = guide.rows.filter(row => row.facts.official.value === 'yes');
+const modes = ['hosted', 'local', 'self_hosted'];
+const counts = Object.fromEntries(modes.map(mode => [mode, documented.filter(row => Array.isArray(row.facts.deployment.value) && row.facts.deployment.value.includes(mode)).length]));
+const unknownMode = documented.filter(row => row.facts.deployment.value === 'unknown').length;
+const planExamples = ['zep', 'deed-page', 'hindsight'].map(id => guide.rows.find(row => row.id === id)).filter(row => row?.facts.plan.state !== 'unknown');
+---
+<Base title={`${guide.title} | Agent Infra Index`} description={guide.description} structuredData={jobArticleSchema(guide)}>
+  <div class="page-heading">
+    <a class="breadcrumb" href="/docs/">← Developer resources</a>
+    <p class="eyebrow">OFFICIAL MCP · DATED CLAIMS · CONNECTIONS UNTESTED</p>
+    <h1>{guide.title}</h1>
+    <p class="lead">{documented.length} of {guide.rows.length} listed providers have saved evidence of an official MCP offering, including archived software where labelled. {counts.hosted} document hosted access, {counts.local} local processes and {counts.self_hosted} operator-hosted servers. Modes overlap; {unknownMode} documented offerings have an unknown deployment model.</p>
+    <p>Guide updated <time datetime={guide.updated}>{guide.updated} UTC</time>. Counts describe this bounded evidence set, not the whole MCP ecosystem. Every fact retains its own review date. No evidence of a server is recorded as unknown, never as “no.”</p>
+  </div>
+  <section class="content-card answer">
+    <h2>Check the connection model and the plan</h2>
+    <p>Hosted means the provider operates the MCP server. Local means a process on your machine; its tools can still use paid cloud infrastructure. Self-hosted means you operate the server, including any HTTP endpoint. A documented mode does not rule out other modes. An archived official server is evidence of provenance, not a recommendation to connect.</p>
+    <ul>{planExamples.map(row => <li><a href={`#${row.categories[0]}-${row.id}`}>{row.name}</a>: {row.facts.plan.display}</li>)}</ul>
+    <p>Plan gates not established by MCP-specific evidence remain unknown; a provider’s general free tier does not prove MCP entitlement.</p>
+    <p class="limits"><strong>Limits:</strong> {guide.limits}</p>
+    <p>{guide.skills_context.display} <a href={guide.skills_context.source_url}>Official MCP specification</a> · reviewed {guide.skills_context.reviewed_at}.</p>
+    <p><a href={guide.source_url}>Download the same facts as JSON</a> · <a href="/mcp/">Query this data through our MCP server</a></p>
+  </section>
+  <section class="matrix" aria-labelledby="coverage">
+    <h2 id="coverage">Coverage by category</h2>
+    <p>Yes means official documentation exists, including explicitly labelled archived offerings. No requires an explicit official statement; this review has none. Unknown is not a claim of absence. Providers in multiple categories count in each category.</p>
+    <div class="table-scroll" tabindex="0" aria-label="Scrollable category coverage">
+      <table class="summary"><thead><tr><th scope="col">Category</th><th scope="col">Listed</th><th scope="col">Yes</th><th scope="col">No</th><th scope="col">Unknown</th><th scope="col">Hosted</th><th scope="col">Local</th><th scope="col">Self-hosted</th></tr></thead>
+        <tbody>{guide.categories.map(cat => <tr><th scope="row"><a href={`#${cat.id}`}>{CATS[cat.id]?.title ?? cat.id}</a></th><td>{cat.total}</td><td>{cat.yes}</td><td>{cat.no}</td><td>{cat.unknown}</td><td>{cat.hosted}</td><td>{cat.local}</td><td>{cat.self_hosted}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+  {guide.categories.map(cat => <section class="matrix" aria-labelledby={cat.id}>
+    <h2 id={cat.id}>{CATS[cat.id]?.title ?? cat.id}</h2>
+    <p>All {cat.total} listed providers in this category, alphabetically. Scroll horizontally for every field. Stated cells can contain partial evidence; unresolved details remain unknown. <a href={`/c/${cat.id}/`}>Category directory</a>.</p>
+    <div class="table-scroll" tabindex="0" aria-label={`Scrollable ${CATS[cat.id]?.title ?? cat.id} MCP comparison`}>
+      <table><thead><tr><th scope="col">Provider</th>{Object.values(guide.fields).map(label => <th scope="col">{label}</th>)}</tr></thead>
+        <tbody>{guide.rows.filter(row => row.categories.includes(cat.id)).map(row => <tr id={`${cat.id}-${row.id}`}>
+          <th scope="row"><a href={row.url}>{row.name}</a></th>
+          {Object.values(row.facts).map(fact => <td class:list={{unknown: fact.state === 'unknown'}}>
+            <p>{fact.display}</p>
+            {fact.evidence.map(evidence => <div class="evidence">
+              <p><a href={evidence.source_url}>Source</a> · checked <time datetime={evidence.verified_at}>{evidence.verified_at}</time>{evidence.review_after && <> · review by <time datetime={evidence.review_after}>{evidence.review_after}</time></>}</p>
+              <p>{evidence.review_label}</p>
+              {evidence.sources.filter(source => source.url !== evidence.source_url).map(source => <p><a href={source.url}>{source.label}</a></p>)}
+            </div>)}
+          </td>)}
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p><a href="#coverage">Back to category overview ↑</a></p>
+  </section>)}
+  <section class="content-card answer">
+    <h2>What to check before connecting an agent</h2>
+    <ul>
+      <li>Official status: does the provider own or endorse the server, and is that version still maintained?</li>
+      <li>Deployment and transport: who operates the server, and does your client support its documented connection method?</li>
+      <li>Authentication and scope: which account, project, mailbox or memory bank can the credentials reach? Can permissions be narrowed and revoked?</li>
+      <li>Tool effects: can the tools execute code, send mail, publish sites, delete data or prepare financial actions? Review the actual tool permissions before enabling writes.</li>
+      <li>Skills, prompts and resources: are they advertised as MCP capabilities? A standalone skill file or tools-only example does not establish support.</li>
+      <li>Cost and plan: is MCP included, which underlying operations are billed, and who stops or cleans up resources after a task?</li>
+    </ul>
+    <p>Resolve unknowns in current official documentation before separately authorized connection testing. This page has no install button and makes no claim that a listed connection works.</p>
+  </section>
+</Base>
+<style>
+  .page-heading > p { max-width: 940px; }
+  .answer { display: grid; gap: 14px; }
+  .answer a, .matrix a { text-decoration: underline; text-underline-offset: 3px; }
+  .answer ul { padding-left: 22px; }
+  .answer li { margin: 8px 0; }
+  .limits { padding-left: 14px; border-left: 3px solid var(--accent); }
+  .matrix { margin: 34px 0; min-width: 0; }
+  .matrix > p { max-width: 920px; margin: 10px 0 18px; }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  table { min-width: 2500px; width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 14px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+  thead th { background: var(--paper); }
+  tbody th { min-width: 165px; font-size: 15px; }
+  td { min-width: 240px; }
+  .summary { min-width: 800px; }
+  .summary td { min-width: 70px; }
+  .evidence { margin-top: 12px; font-size: 11px; line-height: 1.5; color: var(--muted); }
+  .evidence p + p { margin-top: 8px; }
+  .unknown { color: var(--muted); }
+  @media (max-width: 600px) { .answer { padding: 20px; } }
+</style>
