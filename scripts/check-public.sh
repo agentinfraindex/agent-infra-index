@@ -133,7 +133,7 @@ for relative in files:
     if b'\0' in data:
         failures.add((path, 1, 'binary-file'))
         continue
-    if path == 'site/wrangler.toml' and re.search(rb'^\s*(?:id|database_id)\s*=\s*"[^"]+"', data, re.M):
+    if path == 'site/wrangler.toml' and re.search(rb'^\s*(?:id|database_id)\s*=', data, re.M):
         failures.add((path, 1, 'deployment-binding-in-template'))
     patterns = {**privacy, **keys}
     if path in {'scripts/check-public.sh', 'scripts/check-public.allow'}:

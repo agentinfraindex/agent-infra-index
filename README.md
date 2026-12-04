@@ -65,8 +65,9 @@ If you extend the site with inquiry handling, supply your KV namespace ID, D1 da
 ```sh
 cd site
 umask 077
-node ../scripts/render-pages-config.mjs YOUR_PROJECT > .wrangler-release.tmp && mv .wrangler-release.tmp wrangler.toml
-npx wrangler pages deploy dist --project-name YOUR_PROJECT --branch main
+node ../scripts/render-pages-config.mjs YOUR_PROJECT > .wrangler-release.tmp &&
+  mv .wrangler-release.tmp wrangler.toml &&
+  npx wrangler pages deploy dist --project-name YOUR_PROJECT --branch main
 ```
 
 Use `PAGES_KV_NAMESPACE_ID`, `PAGES_D1_DATABASE_ID`, and `PAGES_D1_DATABASE_NAME`. Keep the generated configuration out of commits.
