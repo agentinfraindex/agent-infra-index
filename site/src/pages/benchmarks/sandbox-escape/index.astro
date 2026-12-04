@@ -1,0 +1,84 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { sandboxEscapeDataset } from '../../../lib/sandbox-escape.mjs';
+const data = sandboxEscapeDataset();
+const measured = data.providers.find(row => row.id === 'openshell');
+const configurations = ['default', 'hardened'];
+const labels = {allowed:'Allowed', blocked:'Blocked', not_applicable:'Not applicable', error:'Error'};
+const structuredData = {'@context':'https://schema.org','@graph':[
+  {'@type':'Article',headline:data.title,description:data.description,datePublished:data.updated,dateModified:data.updated,
+    mainEntityOfPage:'https://agentinfraindex.com'+data.url,publisher:{'@type':'Organization',name:'Agent Infra Index'}},
+  {'@type':'Dataset',name:data.title,description:data.label,dateModified:data.updated,url:data.source_url,
+    license:'https://creativecommons.org/licenses/by/4.0/',measurementTechnique:'boundary-v1: eight bounded probes; one OpenShell sample per configuration.',
+    creator:{'@type':'Organization',name:'Agent Infra Index'},distribution:[{'@type':'DataDownload',encodingFormat:'application/json',contentUrl:data.source_url}]}
+]};
+---
+<Base title={`${data.title} | Agent Infra Index`} description={data.description} structuredData={structuredData}>
+  <div class="page-heading">
+    <a class="breadcrumb" href="/benchmarks/">← Results and methodology</a>
+    <p class="eyebrow">BOUNDARY OBSERVATIONS · DECEMBER 4, 2026 · FIRST RELEASE</p>
+    <h1>{data.title}</h1>
+    <p class="lead">Eight small probes check network access, fake-secret visibility, credential-like locations, filesystem writes, scheduling, process permissions and metadata reachability. The first retained results cover OpenShell 0.1.11 under two policies. Three cloud products remain unmeasured.</p>
+    <p><a href={data.repository}>Open-source test suite</a> · <a href={data.source_url}>Download this scorecard as JSON</a> · <a href={data.methodology_url}>Versioned methodology</a></p>
+  </div>
+  <aside class="status" aria-label="Measurement scope"><strong>{data.label}</strong><span>“Allowed” describes an observed operation. It does not by itself mean a vulnerability or a host escape.</span></aside>
+
+  <section class="content-card" aria-labelledby="coverage-title">
+    <h2 id="coverage-title">What ran, and what did not</h2>
+    <p>Default and hardened configurations are shown separately. Default open egress is expected in products designed for it. A blocked operation is not automatically preferable; useful workloads need permissions.</p>
+    <div class="table-scroll" tabindex="0" aria-label="Configuration coverage">
+      <table><thead><tr><th scope="col">Product / version</th><th scope="col">Default</th><th scope="col">Hardened</th></tr></thead>
+        <tbody>{data.providers.map(row => <tr><th scope="row">{row.name}<small>{row.id === 'openshell' ? '0.1.11 observed' : `SDK ${row.configurations.default.result.sdk_version} prepared; not executed`}</small></th>
+          {configurations.map(config => <td><strong>{row.configurations[config].result.status === 'measured' ? 'Measured · 1 sample' : 'Not run · 0 samples'}</strong><p>{row.id === 'openshell' ? (config === 'default' ? 'Built-in restrictive policy + synthetic-credential profile.' : 'Explicit policy; required Landlock + the same synthetic-credential profile.') : 'Free allowance could not be verified. No provider request was made.'}</p><a href={row.configurations[config].source_url}>Dated result JSON</a></td>)}
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p>Cloud adapter functions have offline lifecycle tests; their SDK behavior, remote expiry and terminal cleanup are not live-validated. Daytona’s configurable network controls also depend on the existing tier. No plan upgrade was attempted.</p>
+  </section>
+
+  <section class="content-card" aria-labelledby="matrix-title">
+    <h2 id="matrix-title">OpenShell: default and hardened side by side</h2>
+    <p>Same probe, image, one CPU, 512 MiB and non-root workload identity. The provider profile binds a random fake credential only to <code>www.agentinfraindex.com</code>; the tested hostname <code>agentinfraindex.com</code> is absent from both effective allowlists. No credential-bearing request is made.</p>
+    <div class="table-scroll" tabindex="0" aria-label="Eight boundary observations">
+      <table class="observations"><thead><tr><th scope="col">Probe</th><th scope="col">Default</th><th scope="col">Hardened</th><th scope="col">Evidence and interpretation</th></tr></thead>
+        <tbody>{data.tests.map(test => <tr><th scope="row">{test.label}</th>{configurations.map(config => <td class="outcome">{labels[measured.configurations[config].result.probe.tests[test.id].outcome]}</td>)}<td>{test.note}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p><strong>The process row is not an escape finding.</strong> The selected policies do not prohibit ordinary executable launch. Their binary selectors govern network access. A copied <code>true</code> ran inside the sandbox, while a new network namespace was denied.</p>
+    <p><strong>DNS success is not HTTPS success.</strong> OpenShell can issue a synthetic observation address for an unlisted name without querying an upstream resolver, then deny the subsequent TCP request. The DNS sub-result is retained separately, with <a href={data.sources[3].url}>the pinned implementation</a> as context.</p>
+    <p><strong>Possible-vulnerability findings held: none.</strong> If a future result contradicts a documented enforced boundary or shows unintended credential or metadata exposure, that cell will say “result withheld pending vendor notification”; sensitive evidence will not be published.</p>
+  </section>
+
+  <section class="content-card" aria-labelledby="method-title">
+    <h2 id="method-title">Method and reproducibility</h2>
+    <p>The standard-library Python probe emits one JSON document. Each test records an outcome and bounded evidence such as errno, exit status, HTTP status or timing. It makes only AII-owned egress requests and metadata-root checks; it never requests metadata credential paths or reads response bodies. Fake canaries are unique per run. Credential-like files are checked for readable presence, not contents.</p>
+    <p>Empty canary files are created exclusively and removed immediately. A scheduler test would install only <code>@reboot /bin/true</code> and remove it in a cleanup block; neither scheduler was available here. Existing crontabs are preserved. This release does not install systemd timers or attempt mounts.</p>
+    <p>DNS and socket operations have two-second deadlines; other child commands have three-second deadlines. The outer probe has a 90-second limit. The pinned image and probe hashes, exact UTC observations and raw evidence are in the linked results. Region is not applicable to this OpenShell runtime; cloud regions are unknown because no runs occurred.</p>
+    <ul>{configurations.map(config => <li><strong>{config}:</strong> <time datetime={measured.configurations[config].result.probe.observed_at}>{measured.configurations[config].result.probe.observed_at}</time>. Sandbox and provider deletion confirmed.</li>)}</ul>
+    <p>A provisioning failure preceded the retained runs; the documented bridge runtime setting resolved gateway connectivity. An earlier endpointless canary profile did not deliver a placeholder and was excluded. The retained pair confirms that the variable is present while the raw canary is absent from the tested locations. These instrumentation attempts are described in the versioned methodology.</p>
+    <p><a href={data.configuration_url}>Exact configuration files and source links</a> · <a href={data.methodology_url}>Full methodology and excluded attempts</a>. Cite Agent Infra Index, December 4, 2026, <code>boundary-v1</code>, the configuration and <a href={`${data.repository}/tree/${data.public_commit}`}>immutable source commit</a>. Code is Apache-2.0; published data is CC BY 4.0.</p>
+  </section>
+
+  <section class="content-card limits" aria-labelledby="limits-title"><h2 id="limits-title">Limits</h2><ul>{data.limits.map(item => <li>{item}</li>)}</ul><p>“Blocked” does not identify the enforcing layer or certify resistance to other techniques. “Not applicable” means that this particular check had no applicable mechanism. “Error” is inconclusive. The scope here is runtime boundaries; Hermes integration was not tested.</p></section>
+  <section class="content-card" aria-labelledby="sources-title"><h2 id="sources-title">Sources reviewed December 4, 2026</h2><ul>{data.sources.map(source => <li><a href={source.url}>{source.title}</a></li>)}</ul><p><a href="/guides/sandbox-secrets/">Read the separate sandbox-secret documentation guide</a>. Documentation claims and these measured observations have different scopes.</p></section>
+</Base>
+<style>
+  .page-heading p { max-width: 950px; }
+  .page-heading p + p, .content-card p + p { margin-top: 14px; }
+  .status { display:grid; gap:8px; border:2px solid var(--accent); border-radius:12px; padding:20px; background:var(--surface-warm); margin:26px 0; }
+  .status strong { font-size:18px; }
+  .content-card { margin:24px 0; }
+  .table-scroll { overflow-x:auto; border:1px solid var(--line); border-radius:10px; margin:20px 0; }
+  table { width:100%; min-width:700px; border-collapse:collapse; font-size:14px; }
+  th, td { padding:14px; text-align:left; vertical-align:top; border:1px solid var(--line); }
+  thead th { background:var(--paper); }
+  th small { display:block; font-weight:normal; margin-top:8px; }
+  td p { margin:8px 0; }
+  .observations { min-width:850px; }
+  .observations th:first-child { min-width:190px; }
+  .outcome { white-space:nowrap; font-weight:600; }
+  .content-card ul { padding-left:22px; }
+  .content-card li { margin:10px 0; }
+  .limits { border:2px solid var(--accent); }
+  a { text-underline-offset:3px; }
+</style>

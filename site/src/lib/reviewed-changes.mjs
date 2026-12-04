@@ -41,6 +41,18 @@ export function reviewedChanges(entries, asOf = new Date()) {
   };
 }
 
+// Routine directory additions use the coverage pipeline's fixed publication text.
+// Match the saved provider identity; do not promote arbitrary unreviewed notes.
+export function directoryAdditions(entries, providers, asOf = new Date()) {
+  const today = asOf.toISOString().slice(0, 10);
+  const addition = 'Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.';
+  return entries.flatMap(entry => {
+    if (entry.kind !== undefined || !day(entry.date) || entry.date > today || entry.change !== addition) return [];
+    const provider = providers.find(p => entry.id === `${entry.date}-${p.id}` && entry.provider === p.name);
+    return provider ? [{ ...entry, kind: 'directory_addition', title: `${provider.name} added to the directory`, url: `/p/${provider.id}/` }] : [];
+  }).sort((a, b) => b.date.localeCompare(a.date));
+}
+
 export const changeLabel = kind => kind === 'provider_change' ? 'Provider change' : 'Pricing clarification';
 export const formatDate = date => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', {
   month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
