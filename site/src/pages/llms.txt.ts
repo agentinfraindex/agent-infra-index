@@ -40,6 +40,9 @@ ${vendorSection}
 ${Object.entries(CATS).map(([id, cat]) => `- [${cat.short} free access](${SITE}/free-tier/${id}/index.md)`).join('\n')}
 
 ## Research and data
+- [Sandbox boundary scorecard](${SITE}/benchmarks/sandbox-escape/index.md): eight safe probes, OpenShell default and hardened observations, three cloud products not run, no scores or ranking. [JSON](${SITE}/data/sandbox-escape.json).
+- [Claude Managed Agents Terraform guardrails](${SITE}/guides/claude-agent-guardrails/index.md): five OPA/Rego and Conftest plan checks, an offline demo and provider v0.1.0 limitations. Published by Agent Infra Index; not affiliated with or endorsed by Anthropic. [JSON](${SITE}/data/claude-agent-guardrails.json).
+- [Official MCP servers](${SITE}/guides/mcp-servers/index.md): every listed provider across every category, independently dated official availability, deployment, transport, auth, tools, skills/prompts/resources and plan unknowns. No vendor MCP connection tested for this guide. [JSON](${SITE}/data/mcp-servers.json).
 - [Email inboxes for agents](${SITE}/guides/agent-email-inboxes/index.md): all listed inbox providers, dated pricing, free access, mail flow, domains, MCP, events, threads, limits and authentication setup. Deliverability unmeasured. [JSON](${SITE}/data/agent-email-inboxes.json).
 - [Sandbox secrets](${SITE}/guides/sandbox-secrets/index.md): dated claims for secret injection, external brokering, egress, isolation, image pinning and audit logs; plan unknowns and no tested security verdict. [JSON](${SITE}/data/sandbox-secrets.json).
 - [Shared memory for multi-agent teams](${SITE}/guides/shared-agent-memory/index.md): dated scopes, shared reads/writes, permissions, MCP access, deployment and plan unknowns. Recall quality, conflicts and latency are unmeasured. [JSON](${SITE}/data/shared-agent-memory.json).

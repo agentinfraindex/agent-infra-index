@@ -124,6 +124,9 @@ export function interpretRequest(query, filters = {}, providerWords = []) {
   if (requirements.category === "inbox" && /\b(own|deliverability|inboxes|inbox)\b/.test(text)) {
     unresolved.push("Mailbox provisioning, delivery and plan entitlement need verification. Inspect the agent-email-inboxes guide for dated mailbox, routing and setup claims; deliverability is unmeasured.");
   }
+  if (/\bmcp\b/.test(text)) {
+    unresolved.push("MCP connectivity, authentication and plan entitlement are untested. Inspect the mcp-servers guide for dated official-server claims; no provider is confirmed for this requirement.");
+  }
   const supportedWords = new Set([
     ...providerWords,
     ...words(

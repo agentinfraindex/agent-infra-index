@@ -3,3 +3,13 @@
 site/package-lock.json:^\s*"integrity": "sha512-[A-Za-z0-9+/]{86}==",?\s*$
 harness/package-lock.json:^\s*"integrity": "sha512-[A-Za-z0-9+/]{86}==",?\s*$
 harness/bun.lock:sha512-[A-Za-z0-9+/]{86}==(?="\],?$)
+# The J5 A2A listing is a public directory entry. Only its exact name or id is allowed, and only in
+# listing data and the tests that read it. The bare term stays blocked everywhere else.
+providers.json:(?:(?<![A-Za-z0-9])|(?<=\\n))J5[ -]A2A(?![A-Za-z0-9])
+site/src/data/providers.json:(?:(?<![A-Za-z0-9])|(?<=\\n))J5[ -]A2A(?![A-Za-z0-9])
+data/coverage/registry.json:(?:(?<![A-Za-z0-9])|(?<=\\n))J5[ -]A2A(?![A-Za-z0-9])
+site/src/data/changes.json:(?:(?<![A-Za-z0-9])|(?<=\\n))J5[ -]A2A(?![A-Za-z0-9])
+site/src/data/mcp-servers-claims.json:(?:(?<![A-Za-z0-9])|(?<=\\n))J5[ -]A2A(?![A-Za-z0-9])
+scripts/tests/mcp-servers.test.mjs:(?:(?<![A-Za-z0-9])|(?<=\\n))J5[ -]A2A(?![A-Za-z0-9])
+# These are count properties named "local" (hosted/local/self-hosted deployment modes), not hostnames.
+site/src/pages/guides/mcp-servers/index.astro:\b(?:counts|cat)\.local\b

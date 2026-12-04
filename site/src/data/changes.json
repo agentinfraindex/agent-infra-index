@@ -1,5 +1,38 @@
 [
   {
+    "date": "2026-12-04",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Guardrails for Claude Managed Agents Terraform plans",
+    "url": "/guides/claude-agent-guardrails/",
+    "change": "New guide to a free, open-source set of five plan checks for Anthropic's Terraform provider for Claude Managed Agents: spend limits per workspace, allowed sites, risky tools, code-commit access and secret reads. Includes an offline demo and the checks the provider's attributes cannot support. Published by Agent Infra Index; not affiliated with Anthropic.",
+    "id": "2026-12-04-claude-agent-guardrails"
+  },
+  {
+    "date": "2026-12-04",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Open-source sandbox boundary tests and first scorecard",
+    "url": "/benchmarks/sandbox-escape/",
+    "change": "Eight safe probes with an OpenShell 0.1.11 default and hardened policy pair, raw JSON and a public reproduction repository. E2B, Daytona and Modal were not run because free allowance could not be verified. One sample per measured configuration; no scores or ranking.",
+    "id": "2026-12-04-sandbox-escape"
+  },
+  {
+    "date": "2026-12-04",
+    "provider": "J5 A2A",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-04-j5-a2a"
+  },
+  {
+    "date": "2026-12-04",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Official MCP servers across agent infrastructure",
+    "url": "/guides/mcp-servers/",
+    "change": "Every listed provider appears with dated official-server availability, deployment, transport, authentication, tool groups, skills/prompts/resources and plan evidence or explicit unknowns. Includes archived-server caveats and task/MCP discovery. No provider MCP server connected or tested for this guide.",
+    "id": "2026-12-04-mcp-servers"
+  },
+  {
     "date": "2026-12-03",
     "provider": "(all)",
     "kind": "index_update",

@@ -56,9 +56,12 @@ import hashlib
 def private_terms(line):
     """Yield (start, end) spans of tokens or token pairs whose digest is listed."""
     spaced = re.sub(r'(?<=[a-z0-9])(?=[A-Z])', ' ', line)
+    # Inserted spaces shift offsets. Map spans back to the original line so an allow rule
+    # is compared with the text it actually covers.
+    inserted = [m.start() for m in re.finditer(r'(?<=[a-z0-9])(?=[A-Z])', line)]
     candidates = []
-    for text in (line, spaced):
-        words = [(m.group().lower(), m.start(), m.end()) for m in re.finditer(r'[A-Za-z0-9]+', text)]
+    for text, back in ((line, lambda i: i), (spaced, lambda i: i - sum(1 for n, b in enumerate(inserted) if b + n < i))):
+        words = [(m.group().lower(), back(m.start()), back(m.end())) for m in re.finditer(r'[A-Za-z0-9]+', text)]
         candidates += [(w, a, b) for w, a, b in words]
         candidates += [(f'{w1} {w2}', a, b) for (w1, a, _), (w2, _, b) in zip(words, words[1:])]
     for value, start, end in candidates:
