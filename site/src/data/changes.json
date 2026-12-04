@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-04",
+    "provider": "You.com",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-04-you-com"
+  },
+  {
     "date": "2026-12-03",
     "provider": "(all)",
     "kind": "index_update",
