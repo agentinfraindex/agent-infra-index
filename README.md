@@ -60,6 +60,17 @@ Open the local address printed by Astro. The build generates the Markdown, JSON,
 
 Serve the generated `site/dist/` on a static host. On Cloudflare Pages, the included Functions also handle MCP, Markdown negotiation, and query-driven search. For your own project, run `npx wrangler pages deploy dist --project-name YOUR_PROJECT --branch main` from `site/` after building. The public configuration serves read-only requests without KV or D1. Hosted newsletter signup, inquiry collection, and analytics are specific to the official site.
 
+If you extend the site with inquiry handling, supply your KV namespace ID, D1 database ID, and D1 database name through the environment. In a disposable release checkout, render `site/wrangler.toml` before deployment. The command validates all three settings before replacing the template.
+
+```sh
+cd site
+umask 077
+node ../scripts/render-pages-config.mjs YOUR_PROJECT > .wrangler-release.tmp && mv .wrangler-release.tmp wrangler.toml
+npx wrangler pages deploy dist --project-name YOUR_PROJECT --branch main
+```
+
+Use `PAGES_KV_NAMESPACE_ID`, `PAGES_D1_DATABASE_ID`, and `PAGES_D1_DATABASE_NAME`. Keep the generated configuration out of commits.
+
 ### Reuse and attribution
 
 Code is available under [Apache 2.0](LICENSE). The catalog and published datasets are available under [CC BY 4.0](LICENSE-DATA.md). When reusing a result, credit **Agent Infra Index**, link to the dated batch, and keep the workload and sample size with the number.
