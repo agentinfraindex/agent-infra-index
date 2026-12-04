@@ -5247,6 +5247,114 @@
     }
   },
   {
+    "category": "web-data",
+    "name": "You.com",
+    "homepage": "https://you.com/api",
+    "pricing_url": "https://you.com/pricing",
+    "id": "you-com",
+    "claims": {
+      "pricing": {
+        "value": "Free allowance available",
+        "status": "confirmed",
+        "verified_at": "2026-12-04",
+        "review_after": "2026-12-11",
+        "reviewed_at": "2026-12-04",
+        "scope": {
+          "offer": "The keyless MCP endpoint at https://api.you.com/mcp/free allows you-search, you-extract, and you-discover, up to 100 queries per day, with no API key, account, or credit card. New accounts also get $10 in free API credit at signup, plus $90 more when you verify the account. Web Search is $5.00 per 1,000 calls; Extract is $0.90 per 1,000 URLs, plus $0.50 per 1,000 PDF pages at the default standard parse effort; Research is $12, $50, $100, $450, or $1,200 per 1,000 tasks by effort tier."
+        },
+        "evidence": {
+          "url": "https://you.com/pricing",
+          "note": "Documentation checked December 4, 2026. The keyless MCP endpoint at https://api.you.com/mcp/free allows you-search, you-extract, and you-discover, up to 100 queries per day, with no API key, account, or credit card. New accounts also get $10 in free API credit at signup, plus $90 more when you verify the account. Web Search is $5.00 per 1,000 calls; Extract is $0.90 per 1,000 URLs, plus $0.50 per 1,000 PDF pages at the default standard parse effort; Research is $12, $50, $100, $450, or $1,200 per 1,000 tasks by effort tier.",
+          "sources": [
+            {
+              "label": "You.com pricing",
+              "url": "https://you.com/pricing"
+            },
+            {
+              "label": "You.com billing documentation",
+              "url": "https://you.com/docs/administration/billing"
+            },
+            {
+              "label": "You.com MCP Server documentation",
+              "url": "https://you.com/docs/agents/mcp-server"
+            }
+          ]
+        },
+        "origin": "primary_source_review"
+      },
+      "free_access": {
+        "value": "recurring_allowance",
+        "status": "confirmed",
+        "verified_at": "2026-12-04",
+        "review_after": "2026-12-11",
+        "reviewed_at": "2026-12-04",
+        "scope": {
+          "included": "The keyless MCP endpoint at https://api.you.com/mcp/free allows you-search, you-extract, and you-discover, up to 100 queries per day, with no API key, account, or credit card. New accounts also get $10 in free API credit at signup, plus $90 more when you verify the account. Web Search is $5.00 per 1,000 calls; Extract is $0.90 per 1,000 URLs, plus $0.50 per 1,000 PDF pages at the default standard parse effort; Research is $12, $50, $100, $450, or $1,200 per 1,000 tasks by effort tier."
+        },
+        "evidence": {
+          "url": "https://you.com/docs/agents/mcp-server",
+          "note": "Documentation checked December 4, 2026. The keyless MCP endpoint at https://api.you.com/mcp/free allows you-search, you-extract, and you-discover, up to 100 queries per day, with no API key, account, or credit card. New accounts also get $10 in free API credit at signup, plus $90 more when you verify the account. Web Search is $5.00 per 1,000 calls; Extract is $0.90 per 1,000 URLs, plus $0.50 per 1,000 PDF pages at the default standard parse effort; Research is $12, $50, $100, $450, or $1,200 per 1,000 tasks by effort tier.",
+          "sources": [
+            {
+              "label": "You.com MCP Server documentation",
+              "url": "https://you.com/docs/agents/mcp-server"
+            },
+            {
+              "label": "You.com pricing",
+              "url": "https://you.com/pricing"
+            },
+            {
+              "label": "You.com billing documentation",
+              "url": "https://you.com/docs/administration/billing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with the vendor sources\n- You.com MCP Server documentation: https://you.com/docs/agents/mcp-server\n- Offer and limits: https://you.com/pricing\n\n## Plan a first check\nConnect to https://api.you.com/mcp/free with no API key, then search a public topic or extract a page you control. Research and the full tool set require an API key or OAuth sign-in. The Extract API replaces the deprecated Contents API. Use the documentation to identify the required permissions and the unit of usage before starting.\n\n## Included access\nThe keyless MCP endpoint at https://api.you.com/mcp/free allows you-search, you-extract, and you-discover, up to 100 queries per day, with no API key, account, or credit card. New accounts also get $10 in free API credit at signup, plus $90 more when you verify the account. Web Search is $5.00 per 1,000 calls; Extract is $0.90 per 1,000 URLs, plus $0.50 per 1,000 PDF pages at the default standard parse effort; Research is $12, $50, $100, $450, or $1,200 per 1,000 tasks by effort tier.",
+        "status": "confirmed",
+        "verified_at": "2026-12-04",
+        "review_after": "2027-01-01",
+        "reviewed_at": "2026-12-04",
+        "scope": {
+          "coverage": "Documentation only."
+        },
+        "evidence": {
+          "url": "https://you.com/docs/agents/mcp-server",
+          "note": "The official documentation describes the product and its integration path. This listing has no live setup test.",
+          "sources": [
+            {
+              "label": "You.com MCP Server documentation",
+              "url": "https://you.com/docs/agents/mcp-server"
+            },
+            {
+              "label": "You.com pricing",
+              "url": "https://you.com/pricing"
+            }
+          ]
+        },
+        "origin": "primary_source_review"
+      },
+      "description": {
+        "value": "Search the web, extract page or PDF content, and run cited research through APIs and a hosted MCP server.",
+        "status": "confirmed",
+        "verified_at": "2026-12-04",
+        "review_after": "2027-01-01",
+        "reviewed_at": "2026-12-04",
+        "scope": {
+          "coverage": "Directory listing."
+        },
+        "evidence": {
+          "url": "https://you.com/docs/agents/mcp-server",
+          "note": "Product purpose from the official documentation."
+        },
+        "origin": "primary_source_review"
+      }
+    }
+  },
+  {
     "category": "tools-mcp",
     "name": "Composio",
     "homepage": "https://composio.dev",
