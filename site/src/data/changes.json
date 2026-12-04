@@ -3,6 +3,15 @@
     "date": "2026-12-03",
     "provider": "(all)",
     "kind": "index_update",
+    "title": "Agent Infra Index is open source",
+    "url": "/changes/",
+    "change": "The public repository is https://github.com/agentinfraindex/agent-infra-index. Code is licensed under Apache-2.0, and the catalog and published datasets are licensed under CC BY 4.0. Contributions are welcome through pull requests; see CONTRIBUTING.md.",
+    "id": "2026-12-03-open-source"
+  },
+  {
+    "date": "2026-12-03",
+    "provider": "(all)",
+    "kind": "index_update",
     "title": "Email inboxes for agents: plans, access and setup",
     "url": "/guides/agent-email-inboxes/",
     "change": "A guide and matching JSON compare all six listed inbox providers using dated public pricing, free-access, mail-flow, MCP, event and authentication claims. Unknowns and plan boundaries remain explicit; deliverability and provider workflows were not tested for this guide. Includes official Google Workspace access-policy context and task/MCP discovery.",
