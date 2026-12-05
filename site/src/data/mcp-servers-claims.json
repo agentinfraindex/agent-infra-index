@@ -1239,6 +1239,83 @@
         }
       ],
       "value": "unknown"
+    },
+    {
+      "provider": "you-com",
+      "field": "official",
+      "display": "You.com documents and maintains an official MCP server.",
+      "saved_refs": [
+        {
+          "field": "agent_instructions",
+          "path": "scope.official",
+          "quote": "You.com documents and maintains an official MCP server."
+        }
+      ],
+      "value": "yes"
+    },
+    {
+      "provider": "you-com",
+      "field": "deployment",
+      "display": "You.com hosts a remote server and distributes a local npm package.",
+      "saved_refs": [
+        {
+          "field": "agent_instructions",
+          "path": "scope.deployment",
+          "quote": "You.com hosts a remote server and distributes a local npm package."
+        }
+      ],
+      "value": [
+        "hosted",
+        "local"
+      ]
+    },
+    {
+      "provider": "you-com",
+      "field": "transport",
+      "display": "The hosted server uses HTTP. The local package uses standard input and output (stdio).",
+      "saved_refs": [
+        {
+          "field": "agent_instructions",
+          "path": "scope.transport",
+          "quote": "The hosted server uses HTTP. The local package uses standard input and output (stdio)."
+        }
+      ]
+    },
+    {
+      "provider": "you-com",
+      "field": "auth",
+      "display": "The free endpoint needs no credentials. The hosted service supports an API key or OAuth 2.1. Selected tools, including Research, also accept machine payments. Local clients can use an API key or the free profile.",
+      "saved_refs": [
+        {
+          "field": "agent_instructions",
+          "path": "scope.auth",
+          "quote": "The free endpoint needs no credentials. The hosted service supports an API key or OAuth 2.1. Selected tools, including Research, also accept machine payments. Local clients can use an API key or the free profile."
+        }
+      ]
+    },
+    {
+      "provider": "you-com",
+      "field": "tools",
+      "display": "The free endpoint offers search, URL extraction and tool discovery. Other documented tools include Research, Finance Research and account balance.",
+      "saved_refs": [
+        {
+          "field": "agent_instructions",
+          "path": "scope.tools",
+          "quote": "The free endpoint offers search, URL extraction and tool discovery. Other documented tools include Research, Finance Research and account balance."
+        }
+      ]
+    },
+    {
+      "provider": "you-com",
+      "field": "plan",
+      "display": "The keyless MCP endpoint allows up to 100 queries per day across search, extraction and tool discovery. No account, API key or credit card is required.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "The keyless MCP endpoint allows up to 100 queries per day across search, extraction and tool discovery. No account, API key or credit card is required."
+        }
+      ]
     }
   ]
 }
