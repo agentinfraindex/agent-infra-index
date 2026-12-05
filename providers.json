@@ -5254,29 +5254,27 @@
     "id": "you-com",
     "claims": {
       "pricing": {
-        "value": "Free allowance available",
+        "value": "Web Search from $5 per 1,000 calls with API credits",
         "status": "confirmed",
-        "verified_at": "2026-12-04",
-        "review_after": "2026-12-11",
-        "reviewed_at": "2026-12-04",
+        "verified_at": "2026-12-05",
+        "review_after": "2026-12-12",
+        "reviewed_at": "2026-12-05",
         "scope": {
-          "offer": "The keyless MCP endpoint at https://api.you.com/mcp/free allows you-search, you-extract, and you-discover, up to 100 queries per day, with no API key, account, or credit card. New accounts also get $10 in free API credit at signup, plus $90 more when you verify the account. Web Search is $5.00 per 1,000 calls; Extract is $0.90 per 1,000 URLs, plus $0.50 per 1,000 PDF pages at the default standard parse effort; Research is $12, $50, $100, $450, or $1,200 per 1,000 tasks by effort tier."
+          "web_search": "Base search costs $5 per 1,000 calls with API credits. Pay-per-request search costs $0.005 per call with x402 or $0.01 with MPP.",
+          "extract": "Extract costs $0.90 per 1,000 URLs plus $0.50 per 1,000 PDF pages at the default standard parsing level.",
+          "research": "Per 1,000 Research tasks: $12 for lite, $50 for standard, $100 for deep, $450 for exhaustive, and $1,200 for frontier."
         },
         "evidence": {
-          "url": "https://you.com/pricing",
-          "note": "Documentation checked December 4, 2026. The keyless MCP endpoint at https://api.you.com/mcp/free allows you-search, you-extract, and you-discover, up to 100 queries per day, with no API key, account, or credit card. New accounts also get $10 in free API credit at signup, plus $90 more when you verify the account. Web Search is $5.00 per 1,000 calls; Extract is $0.90 per 1,000 URLs, plus $0.50 per 1,000 PDF pages at the default standard parse effort; Research is $12, $50, $100, $450, or $1,200 per 1,000 tasks by effort tier.",
+          "url": "https://you.com/docs/administration/billing",
+          "note": "Billing lists the credit rates for Search, Extract and Research. The machine payments guide documents separate pay-per-request search rates.",
           "sources": [
             {
-              "label": "You.com pricing",
+              "label": "API pricing",
               "url": "https://you.com/pricing"
             },
             {
-              "label": "You.com billing documentation",
-              "url": "https://you.com/docs/administration/billing"
-            },
-            {
-              "label": "You.com MCP Server documentation",
-              "url": "https://you.com/docs/agents/mcp-server"
+              "label": "Machine payments",
+              "url": "https://you.com/docs/administration/machine-payments"
             }
           ]
         },
@@ -5285,27 +5283,24 @@
       "free_access": {
         "value": "recurring_allowance",
         "status": "confirmed",
-        "verified_at": "2026-12-04",
-        "review_after": "2026-12-11",
-        "reviewed_at": "2026-12-04",
+        "verified_at": "2026-12-05",
+        "review_after": "2026-12-12",
+        "reviewed_at": "2026-12-05",
         "scope": {
-          "included": "The keyless MCP endpoint at https://api.you.com/mcp/free allows you-search, you-extract, and you-discover, up to 100 queries per day, with no API key, account, or credit card. New accounts also get $10 in free API credit at signup, plus $90 more when you verify the account. Web Search is $5.00 per 1,000 calls; Extract is $0.90 per 1,000 URLs, plus $0.50 per 1,000 PDF pages at the default standard parse effort; Research is $12, $50, $100, $450, or $1,200 per 1,000 tasks by effort tier."
+          "included": "The keyless MCP endpoint allows up to 100 queries per day across search, extraction and tool discovery. No account, API key or credit card is required.",
+          "signup_credits": "New accounts receive $10 in API credits at signup and another $90 after verification. These are one-time credits."
         },
         "evidence": {
           "url": "https://you.com/docs/agents/mcp-server",
-          "note": "Documentation checked December 4, 2026. The keyless MCP endpoint at https://api.you.com/mcp/free allows you-search, you-extract, and you-discover, up to 100 queries per day, with no API key, account, or credit card. New accounts also get $10 in free API credit at signup, plus $90 more when you verify the account. Web Search is $5.00 per 1,000 calls; Extract is $0.90 per 1,000 URLs, plus $0.50 per 1,000 PDF pages at the default standard parse effort; Research is $12, $50, $100, $450, or $1,200 per 1,000 tasks by effort tier.",
+          "note": "The MCP documentation lists the keyless tools and daily allowance. The billing guide explains signup credits and verification.",
           "sources": [
             {
-              "label": "You.com MCP Server documentation",
-              "url": "https://you.com/docs/agents/mcp-server"
-            },
-            {
-              "label": "You.com pricing",
-              "url": "https://you.com/pricing"
-            },
-            {
-              "label": "You.com billing documentation",
+              "label": "API billing and credits",
               "url": "https://you.com/docs/administration/billing"
+            },
+            {
+              "label": "API pricing",
+              "url": "https://you.com/pricing"
             }
           ]
         },
@@ -5313,25 +5308,30 @@
         "card_required": "no"
       },
       "agent_instructions": {
-        "value": "## Start with the vendor sources\n- You.com MCP Server documentation: https://you.com/docs/agents/mcp-server\n- Offer and limits: https://you.com/pricing\n\n## Plan a first check\nConnect to https://api.you.com/mcp/free with no API key, then search a public topic or extract a page you control. Research and the full tool set require an API key or OAuth sign-in. The Extract API replaces the deprecated Contents API. Use the documentation to identify the required permissions and the unit of usage before starting.\n\n## Included access\nThe keyless MCP endpoint at https://api.you.com/mcp/free allows you-search, you-extract, and you-discover, up to 100 queries per day, with no API key, account, or credit card. New accounts also get $10 in free API credit at signup, plus $90 more when you verify the account. Web Search is $5.00 per 1,000 calls; Extract is $0.90 per 1,000 URLs, plus $0.50 per 1,000 PDF pages at the default standard parse effort; Research is $12, $50, $100, $450, or $1,200 per 1,000 tasks by effort tier.",
+        "value": "## Get started\nConnect an HTTP MCP client to https://api.you.com/mcp/free without credentials. Try you-search on a public topic or pass a public URL to you-extract. On the keyless endpoint, extraction accepts only the URL.\n\n## When you need Research\nResearch is outside the free allowance. For hosted MCP, You.com documents API key and OAuth sign-in, plus pay-per-call authorization for supported tools including Research. Check costs and obtain approval before making a paid call.\n\n## Documentation and current prices\n- MCP setup, tool scopes and authentication: https://you.com/docs/agents/mcp-server\n- Current prices and free allowances: https://agentinfraindex.com/p/you-com/pricing/\n- Extract migration from the deprecated Contents API: https://you.com/docs/guides/extract",
         "status": "confirmed",
-        "verified_at": "2026-12-04",
-        "review_after": "2027-01-01",
-        "reviewed_at": "2026-12-04",
+        "verified_at": "2026-12-05",
+        "review_after": "2027-01-02",
+        "reviewed_at": "2026-12-05",
         "scope": {
-          "coverage": "Documentation only."
+          "official": "You.com documents and maintains an official MCP server.",
+          "deployment": "You.com hosts a remote server and distributes a local npm package.",
+          "transport": "The hosted server uses HTTP. The local package uses standard input and output (stdio).",
+          "auth": "The free endpoint needs no credentials. The hosted service supports an API key or OAuth 2.1. Selected tools, including Research, also accept machine payments. Local clients can use an API key or the free profile.",
+          "tools": "The free endpoint offers search, URL extraction and tool discovery. Other documented tools include Research, Finance Research and account balance.",
+          "coverage": "Documentation reviewed. No live setup test."
         },
         "evidence": {
           "url": "https://you.com/docs/agents/mcp-server",
-          "note": "The official documentation describes the product and its integration path. This listing has no live setup test.",
+          "note": "The MCP guide documents hosted and local setup, authentication and available tools. Extract is the recommended replacement for Contents.",
           "sources": [
             {
-              "label": "You.com MCP Server documentation",
+              "label": "You.com MCP server",
               "url": "https://you.com/docs/agents/mcp-server"
             },
             {
-              "label": "You.com pricing",
-              "url": "https://you.com/pricing"
+              "label": "Extract and Contents migration",
+              "url": "https://you.com/docs/guides/extract"
             }
           ]
         },
