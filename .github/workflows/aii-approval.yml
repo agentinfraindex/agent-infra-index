@@ -1,24 +1,29 @@
 name: aii-approval
-# Required check. Runs from the base branch (pull_request_target) and never checks out PR code.
-# Passes for (1) internal changes made entirely by the AII app, or (2) an exact head SHA approved
-# in the private ledger. Edits to this file or other protected paths always need ledger approval.
+# Posts two required commit statuses on the PR's exact head SHA:
+#   aii-privacy  - commit metadata has no personal identifiers. Never waived by approval.
+#   aii-approval - the exact revision matches a private record written when the AII pipeline
+#                  produced it, or was privately approved. A new commit needs a new approval.
+# Runs from the base branch (pull_request_target) and never checks out or runs PR code.
 on:
   pull_request_target:
     types: [opened, synchronize, reopened, ready_for_review, labeled]
 permissions:
   contents: read
   pull-requests: read
+  statuses: write
+  id-token: write
 concurrency:
-  group: aii-approval-${{ github.event.pull_request.number }}
+  group: aii-approval-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
   cancel-in-progress: true
 jobs:
-  aii-approval:
+  gate:
+    name: aii-gate-run
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
           sparse-checkout: .github/aii-gate
       - uses: actions/setup-node@v4
@@ -27,5 +32,4 @@ jobs:
       - run: node .github/aii-gate/run.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          AII_LEDGER_URL: ${{ vars.AII_LEDGER_URL }}
-          AII_LEDGER_TOKEN: ${{ secrets.AII_LEDGER_READ_TOKEN }}
+          AII_LEDGER_URL: ${{ vars.AII_LEDGER_URL || 'https://ledger.agentinfraindex.com' }}

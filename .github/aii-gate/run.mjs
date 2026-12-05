@@ -1,48 +1,70 @@
-// Runs in pull_request_target from the BASE branch copy. Never checks out or executes PR code.
+// aii-approval gate. Runs on pull_request_target from the base branch copy and never checks out
+// or executes PR code: it only reads git objects. Every read uses ONE pinned head SHA, and both
+// verdicts are posted as commit statuses on that SHA.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import { decide, BOT_LOGIN } from './decide.mjs';
+import { decide, internalBlockers, parseLog } from './decide.mjs';
 
-const { GITHUB_TOKEN, GITHUB_REPOSITORY: REPO, GITHUB_EVENT_PATH, AII_LEDGER_URL, AII_LEDGER_TOKEN } = process.env;
-const ev = JSON.parse(fs.readFileSync(GITHUB_EVENT_PATH, 'utf8'));
-const prN = ev.pull_request.number;
-const api = async (p, accept = 'application/vnd.github+json') => {
-  const r = await fetch(`https://api.github.com${p}`, { headers: { authorization: `Bearer ${GITHUB_TOKEN}`, accept, 'user-agent': 'aii-gate' } });
-  if (!r.ok) throw new Error(`${p} -> ${r.status}`);
-  return accept.includes('json') ? r.json() : r.text();
+const env = process.env;
+const REPO = env.GITHUB_REPOSITORY;
+const ev = JSON.parse(fs.readFileSync(env.GITHUB_EVENT_PATH, 'utf8'));
+const pr = ev.pull_request;
+const SHA = pr.head.sha; // pinned once
+const runUrl = `${env.GITHUB_SERVER_URL}/${REPO}/actions/runs/${env.GITHUB_RUN_ID}`;
+const gh = async (method, p, body) => {
+  const r = await fetch(`https://api.github.com${p}`, {
+    method, headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'aii-gate', ...(body ? { 'content-type': 'application/json' } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!r.ok) throw new Error(`${method} ${p.split('?')[0]} -> ${r.status}`);
+  return r.json();
 };
-const patchId = (patch) => {
-  const out = execFileSync('git', ['patch-id', '--stable'], { input: patch }).toString().trim();
-  return out.split(/\s+/)[0] || null;
-};
+const post = (context, s) => gh('POST', `/repos/${REPO}/statuses/${SHA}`, { context, state: s.state, description: s.description.slice(0, 140), target_url: runUrl });
+const git = (...a) => execFileSync('git', ['-C', '/tmp/aii-pr', ...a], { maxBuffer: 256 * 1024 * 1024 }).toString();
 
-const pr = await api(`/repos/${REPO}/pulls/${prN}`);
-const raw = await api(`/repos/${REPO}/pulls/${prN}/commits?per_page=100`);
-const commits = [];
-for (const c of raw) {
-  const patch = await api(`/repos/${REPO}/commits/${c.sha}`, 'application/vnd.github.patch');
-  commits.push({ sha: c.sha, author_email: c.commit.author.email, committer_email: c.commit.committer.email, message: c.commit.message, patch_id: patchId(patch) });
-}
-const files = (await api(`/repos/${REPO}/pulls/${prN}/files?per_page=100`)).map((f) => f.filename);
+await post('aii-privacy', { state: 'pending', description: `checking ${SHA.slice(0, 7)}` });
+await post('aii-approval', { state: 'pending', description: `checking ${SHA.slice(0, 7)}` });
 
-// Patch-ids of every commit in recent PRs NOT opened by the app (open or closed).
-const outsidePatchIds = new Set();
-const others = await api(`/repos/${REPO}/pulls?state=all&per_page=50&sort=updated&direction=desc`);
-for (const o of others) {
-  if (o.number === prN || o.user.login === BOT_LOGIN) continue;
-  for (const c of await api(`/repos/${REPO}/pulls/${o.number}/commits?per_page=100`)) {
-    const id = patchId(await api(`/repos/${REPO}/commits/${c.sha}`, 'application/vnd.github.patch'));
-    if (id) outsidePatchIds.add(id);
-  }
+let commits = [], files = [], tree = null, base = null, complete = false;
+try {
+  execFileSync('git', ['init', '-q', '/tmp/aii-pr']);
+  git('fetch', '-q', '--no-tags', '--filter=blob:none', `${env.GITHUB_SERVER_URL}/${REPO}.git`,
+    `+refs/heads/${pr.base.ref}:refs/aii/base`, `+refs/pull/${pr.number}/head:refs/aii/head`);
+  git('cat-file', '-e', `${SHA}^{commit}`); // pinned revision must be present
+  base = git('merge-base', 'refs/aii/base', SHA).trim();
+  tree = git('rev-parse', `${SHA}^{tree}`).trim();
+  commits = parseLog(git('log', '--no-color', '--format=%H%x00%ae%x00%ce%x00%B%x1e', `${base}..${SHA}`));
+  files = git('diff', '--no-renames', '--name-only', '-z', base, SHA).split('\0').filter(Boolean);
+  const count = Number(git('rev-list', '--count', `${base}..${SHA}`).trim());
+  complete = count === commits.length;
+} catch (e) {
+  console.log('could not read the change completely:', e.message.split('\n')[0]);
 }
 
-let approval = null;
-if (AII_LEDGER_URL && AII_LEDGER_TOKEN) {
-  const r = await fetch(`${AII_LEDGER_URL}/approved?pr=${prN}&sha=${pr.head.sha}`, { headers: { authorization: `Bearer ${AII_LEDGER_TOKEN}` } });
-  if (r.ok) { const j = await r.json(); if (j.approved) approval = { pr: prN, sha: pr.head.sha }; }
+const blockers = internalBlockers({ repo: REPO, prUser: pr.user.login, headRepo: pr.head.repo && pr.head.repo.full_name, commits, files, complete });
+
+let ledger = null;
+try {
+  const oidc = await (await fetch(`${env.ACTIONS_ID_TOKEN_REQUEST_URL}&audience=aii-ledger`, { headers: { authorization: `Bearer ${env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}` } })).json();
+  const identities = [pr.user.login];
+  for (const c of commits) identities.push(c.authorEmail, c.committerEmail, ...c.coAuthors);
+  const names = complete ? git('log', '--no-color', '--format=%an%x00%cn', `${base}..${SHA}`).split('\n').flatMap((l) => l.split('\0')) : [];
+  const r = await fetch(`${env.AII_LEDGER_URL}/gate`, {
+    method: 'POST', headers: { authorization: `Bearer ${oidc.value}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ repo: REPO, pr: pr.number, sha: SHA, tree, base, complete, identities: [...identities, ...names].filter(Boolean), blockers }),
+  });
+  if (r.ok) ledger = await r.json(); else console.log('approval service returned', r.status);
+} catch (e) {
+  console.log('approval service unreachable');
 }
 
-const d = decide({ pr, commits, files, outsidePatchIds, approval });
-console.log(d.summary); (d.why || []).forEach((w) => console.log(' - ' + w));
-fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY || '/dev/null', `${d.ok ? '✅' : '⛔'} ${d.summary}\n${(d.why || []).map((w) => `- ${w}`).join('\n')}\n`);
-process.exit(d.ok ? 0 : 1);
+let headAtEnd = null;
+try { headAtEnd = (await gh('GET', `/repos/${REPO}/pulls/${pr.number}`)).head.sha; } catch {}
+
+const d = decide({ sha: SHA, tree, headAtEnd, blockers, ledger });
+await post('aii-privacy', d.privacy);
+await post('aii-approval', d.approval);
+const lines = [`revision ${SHA.slice(0, 7)}`, `aii-privacy: ${d.privacy.state} (${d.privacy.description})`, `aii-approval: ${d.approval.state} (${d.approval.description})`, ...blockers.map((b) => `- ${b}`)];
+console.log(lines.join('\n'));
+if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, lines.join('\n\n') + '\n');
+process.exit(d.privacy.state === 'success' && d.approval.state === 'success' ? 0 : 1);
