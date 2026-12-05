@@ -1,33 +1,68 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { decide, BOT_LOGIN, BOT_EMAIL } from '../decide.mjs';
+import { decide, internalBlockers, parseLog, LIMITS, BOT_LOGIN } from '../decide.mjs';
 
-const R = { full_name: 'agentinfraindex/agent-infra-index' };
-const pr = (o = {}) => ({ number: 9, user: { login: BOT_LOGIN }, head: { sha: 'a'.repeat(40), repo: R }, base: { repo: R }, ...o });
-const c = (o = {}) => ({ sha: 'b'.repeat(40), author_email: BOT_EMAIL, committer_email: BOT_EMAIL, message: 'Fix typo', patch_id: 'p1', ...o });
+const REPO = 'agentinfraindex/agent-infra-index';
+const BOT = '365122332+agent-infra-index[bot]@users.noreply.github.com';
+const SHA = 'a'.repeat(40), OLD = 'c'.repeat(40), TREE = 't'.repeat(40);
+const c = (o = {}) => ({ sha: 'b'.repeat(40), authorEmail: BOT, committerEmail: BOT, coAuthors: [], ...o });
+const facts = (o = {}) => ({ repo: REPO, prUser: BOT_LOGIN, headRepo: REPO, commits: [c()], files: ['data/x.json'], complete: true, ...o });
+const ledger = (o = {}) => ({ privacyClean: true, recordTree: TREE, approvedSha: null, ...o });
+const run = (blk, l, o = {}) => decide({ sha: SHA, tree: TREE, headAtEnd: SHA, blockers: internalBlockers(blk), ledger: l, ...o });
 
-test('internal app PR passes', () => assert.equal(decide({ pr: pr(), commits: [c()], files: ['data/x.json'] }).path, 'internal'));
-test('fork PR blocked', () => assert.equal(decide({ pr: pr({ head: { sha: 'a'.repeat(40), repo: { full_name: 'x/fork' } } }), commits: [c()], files: ['a'] }).ok, false));
-test('human-opened PR blocked', () => assert.equal(decide({ pr: pr({ user: { login: 'someone' } }), commits: [c()], files: ['a'] }).ok, false));
-test('foreign commit author blocked', () => assert.equal(decide({ pr: pr(), commits: [c({ author_email: 'outside@example.invalid' })], files: ['a'] }).ok, false));
-test('foreign committer blocked', () => assert.equal(decide({ pr: pr(), commits: [c({ committer_email: 'noreply@github.com' })], files: ['a'] }).ok, false));
-test('co-author line blocked', () => assert.equal(decide({ pr: pr(), commits: [c({ message: 'x\n\nCo-authored-by: A <a@b.c>' })], files: ['a'] }).ok, false));
-test('re-authored outside work blocked', () => assert.equal(decide({ pr: pr(), commits: [c()], files: ['a'], outsidePatchIds: new Set(['p1']) }).ok, false));
-for (const f of ['.github/workflows/ci.yml', '.github/aii-gate/decide.mjs', '.gitleaks.toml', 'scripts/check-public.sh', 'scripts/check-public.allow'])
-  test(`protected path ${f} blocked`, () => assert.equal(decide({ pr: pr(), commits: [c()], files: [f] }).ok, false));
-test('outside PR approved for exact SHA passes', () => {
-  const p = pr({ user: { login: 'someone' } });
-  assert.equal(decide({ pr: p, commits: [c({ author_email: 'o@x' })], files: ['a'], approval: { pr: 9, sha: p.head.sha } }).path, 'approved');
+// Internal path
+test('internal: recorded revision passes both', () => {
+  const d = run(facts(), ledger());
+  assert.equal(d.approval.state, 'success'); assert.equal(d.privacy.state, 'success');
 });
-test('approval for an older SHA does not pass', () => {
-  const p = pr({ user: { login: 'someone' } });
-  assert.equal(decide({ pr: p, commits: [c({ author_email: 'o@x' })], files: ['a'], approval: { pr: 9, sha: 'c'.repeat(40) } }).ok, false);
+test('internal: no private record waits', () => assert.equal(run(facts(), ledger({ recordTree: null })).approval.state, 'failure'));
+test('internal: record for a different tree waits', () => assert.equal(run(facts(), ledger({ recordTree: 'x'.repeat(40) })).approval.state, 'failure'));
+test('internal: bot copying outside work (no record) waits', () => assert.equal(run(facts(), ledger({ recordTree: null })).approval.state, 'failure'));
+for (const [name, o] of [
+  ['fork', { headRepo: 'someone/fork' }], ['human-opened', { prUser: 'someone' }],
+  ['foreign author', { commits: [c({ authorEmail: 'outside-test@example.invalid' })] }],
+  ['foreign committer', { commits: [c({ committerEmail: 'noreply@github.com' })] }],
+  ['co-author line', { commits: [c({ coAuthors: ['A <a@example.invalid>'] })] }],
+  ['no commits', { commits: [] }],
+  ['protected workflow', { files: ['.github/workflows/ci.yml'] }], ['protected gate', { files: ['.github/aii-gate/run.mjs'] }],
+  ['protected gitleaks', { files: ['.gitleaks.toml'] }], ['protected scanner', { files: ['scripts/check-public.sh'] }],
+  ['protected allowlist', { files: ['scripts/check-public.allow'] }],
+]) test(`internal path refused even with a record: ${name}`, () => assert.equal(run(facts(o), ledger()).approval.state, 'failure'));
+
+// SHA pinning
+test('pin: head moved mid-run errors both statuses', () => {
+  const d = run(facts(), ledger({ approvedSha: SHA }), { headAtEnd: OLD });
+  assert.equal(d.approval.state, 'error'); assert.equal(d.privacy.state, 'error');
 });
-test('approval for another PR does not pass', () => {
-  const p = pr({ user: { login: 'someone' } });
-  assert.equal(decide({ pr: p, commits: [c({ author_email: 'o@x' })], files: ['a'], approval: { pr: 10, sha: p.head.sha } }).ok, false);
+test('pin: unknown head errors', () => assert.equal(run(facts(), ledger(), { headAtEnd: null }).approval.state, 'error'));
+test('pin: approval for an older SHA does not pass', () => assert.equal(run(facts({ prUser: 'someone' }), ledger({ approvedSha: OLD })).approval.state, 'failure'));
+test('pin: approval for the exact SHA passes', () => assert.equal(run(facts({ prUser: 'someone' }), ledger({ approvedSha: SHA })).approval.state, 'success'));
+test('pin: description names only the short SHA', () => assert.match(run(facts({ prUser: 'someone' }), ledger()).approval.description, /aaaaaaa$/));
+
+// Fail closed on incomplete reads
+test('closed: incomplete read refuses the internal path', () => assert.equal(run(facts({ complete: false }), ledger()).approval.state, 'failure'));
+test('closed: incomplete read can still be privately approved', () => assert.equal(run(facts({ complete: false }), ledger({ approvedSha: SHA })).approval.state, 'success'));
+test('closed: too many commits', () => assert.equal(run(facts({ commits: Array.from({ length: LIMITS.commits + 1 }, () => c()) }), ledger()).approval.state, 'failure'));
+test('closed: too many files', () => assert.equal(run(facts({ files: Array.from({ length: LIMITS.files + 1 }, (_, i) => `f${i}`) }), ledger()).approval.state, 'failure'));
+test('closed: approval service unavailable fails both', () => {
+  const d = run(facts(), null); assert.equal(d.approval.state, 'failure'); assert.equal(d.privacy.state, 'failure');
 });
-test('bot PR touching the gate passes only with approval', () => {
-  const p = pr();
-  assert.equal(decide({ pr: p, commits: [c()], files: ['.github/workflows/aii-approval.yml'], approval: { pr: 9, sha: p.head.sha } }).path, 'approved');
+test('closed: missing privacy verdict fails privacy', () => assert.equal(run(facts(), ledger({ privacyClean: undefined })).privacy.state, 'failure'));
+
+// Privacy is never waived
+test('privacy: approved outside change with personal metadata still fails privacy', () => {
+  const d = run(facts({ prUser: 'someone' }), ledger({ privacyClean: false, approvedSha: SHA }));
+  assert.equal(d.approval.state, 'success'); assert.equal(d.privacy.state, 'failure');
+});
+test('privacy: internal recorded change with personal metadata still fails privacy', () => {
+  const d = run(facts(), ledger({ privacyClean: false }));
+  assert.equal(d.privacy.state, 'failure');
+  assert.doesNotMatch(d.privacy.description, /@/);
+});
+
+// git log parsing
+test('parseLog reads emails and co-author trailers', () => {
+  const out = `${SHA}\0${BOT}\0${BOT}\0Subject\n\nCo-authored-by: X <x@example.invalid>\n\x1e\n${OLD}\0a@example.invalid\0b@example.invalid\0Two\n\x1e`;
+  const r = parseLog(out);
+  assert.equal(r.length, 2); assert.deepEqual(r[0].coAuthors, ['X <x@example.invalid>']); assert.equal(r[1].authorEmail, 'a@example.invalid');
 });
