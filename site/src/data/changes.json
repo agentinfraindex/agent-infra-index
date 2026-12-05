@@ -1,6 +1,12 @@
 [
   {
     "date": "2026-12-04",
+    "provider": "Hamster OSS",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-04-hamster"
+  },
+  {
+    "date": "2026-12-04",
     "provider": "(all)",
     "kind": "index_update",
     "title": "Guardrails for Claude Managed Agents Terraform plans",

@@ -802,6 +802,14 @@
       "source_refresh_days": 7,
       "recorded_at": "2026-12-04T15:49:43Z",
       "reason": "Owner-directed source-reviewed listing; benchmarks remain separate and unenrolled."
+    },
+    {
+      "provider_id": "hamster",
+      "categories": [
+        "agent-ops"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
     }
   ]
 }
