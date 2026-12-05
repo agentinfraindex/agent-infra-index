@@ -26,14 +26,17 @@ export function internalBlockers({ repo, prUser, headRepo, commits, files, compl
   return why;
 }
 
-// facts: { sha, tree, headAtEnd, blockers, ledger: null | { privacyClean, recordTree, approvedSha } }
+// facts: { sha, tree, headAtEnd, complete, blockers, ledger: null | { privacyClean, recordTree, approvedSha } }
+// An incomplete read is a hard privacy failure: nothing was screened, and no approval can clear it.
 // Returns two independent statuses for the pinned sha. Approval never affects privacy.
-export function decide({ sha, tree, headAtEnd, blockers, ledger }) {
+export function decide({ sha, tree, headAtEnd, complete, blockers, ledger }) {
   if (!sha || headAtEnd !== sha) {
     const d = { state: 'error', description: 'PR head moved during the check; it will rerun' };
     return { privacy: d, approval: d };
   }
-  const privacy = !ledger || typeof ledger.privacyClean !== 'boolean'
+  const privacy = complete !== true
+    ? { state: 'failure', description: 'commit metadata could not be read completely' }
+    : !ledger || typeof ledger.privacyClean !== 'boolean'
     ? { state: 'failure', description: 'privacy check unavailable' }
     : ledger.privacyClean
       ? { state: 'success', description: 'no personal identifiers in commit metadata' }
@@ -53,6 +56,6 @@ export function parseLog(out) {
   return out.split('\x1e').map((r) => r.replace(/^\n/, '')).filter(Boolean).map((r) => {
     const [sha, authorEmail, committerEmail, body = ''] = r.split('\x00');
     const coAuthors = [...body.matchAll(/^co-authored-by:\s*(.+)$/gim)].map((m) => m[1].trim());
-    return { sha, authorEmail, committerEmail, coAuthors };
+    return { sha, authorEmail, committerEmail, coAuthors, message: body };
   });
 }
