@@ -1,0 +1,31 @@
+name: aii-approval
+# Required check. Runs from the base branch (pull_request_target) and never checks out PR code.
+# Passes for (1) internal changes made entirely by the AII app, or (2) an exact head SHA approved
+# in the private ledger. Edits to this file or other protected paths always need ledger approval.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: aii-approval-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  aii-approval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          sparse-checkout: .github/aii-gate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node .github/aii-gate/run.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AII_LEDGER_URL: ${{ vars.AII_LEDGER_URL }}
+          AII_LEDGER_TOKEN: ${{ secrets.AII_LEDGER_READ_TOKEN }}
