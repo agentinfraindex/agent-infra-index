@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-06",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Fresh official MCP reviews for browsers and memory",
+    "url": "/guides/mcp-servers/",
+    "change": "Reviewed all 11 browser and seven memory listings with unknown MCP availability. Official sources now document an offering for each, with the deployment mode and product scope stated per listing. Across 101 listings, documented offerings rose from 37 to 55 and availability unknowns fell from 64 to 46. Provider connections remain untested.",
+    "id": "2026-12-06-mcp-browser-memory-reviews"
+  },
+  {
     "date": "2026-12-05",
     "provider": "(all)",
     "kind": "index_update",
@@ -7,6 +16,15 @@
     "url": "/changes/",
     "change": "Added optional helpers for hosted provider and sponsor forms. They validate requests, reserve daily storage capacity, retain flagged inquiries for review and limit digest sends.",
     "id": "2026-12-05-inquiry-intake"
+  },
+  {
+    "date": "2026-12-05",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Fresh official MCP reviews for every sandbox unknown",
+    "url": "/guides/mcp-servers/",
+    "change": "Reviewed all 15 sandbox providers whose official MCP availability was unknown. Ten now have documented offerings, with product and connection scope explicit; five remain unknown with dated pages checked. Across 101 listed providers, documented offerings rose from 27 to 37 and availability unknowns fell from 74 to 64. No provider MCP server connected or tested.",
+    "id": "2026-12-05-mcp-sandbox-reviews"
   },
   {
     "date": "2026-12-04",

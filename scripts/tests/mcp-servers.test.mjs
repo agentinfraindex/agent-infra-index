@@ -6,7 +6,7 @@ import {mcpServers, mcpServersDataset, mcpServersRecords, mcpServersFields} from
 import {findSolutions} from '../../site/src/lib/solutions.mjs';
 import {callTool} from '../../site/src/lib/mcp.mjs';
 const providers=readCatalog(JSON.parse(fs.readFileSync(new URL('../../providers.json',import.meta.url)))).providers;
-const now=new Date('2026-12-05T15:00:00Z');
+const now=new Date('2026-12-06T15:00:00Z');
 const data=mcpServersDataset(providers,{items:[]},now);
 const rows=Object.fromEntries(data.rows.map(r=>[r.id,r]));
 
@@ -17,7 +17,7 @@ test('MCP inventory covers every listed provider and category with explicit fiel
   assert.deepEqual(Object.keys(row.facts),Object.keys(mcpServersFields));
   for(const [field,fact] of Object.entries(row.facts)){
    const record=mcpServersRecords.find(r=>r.provider===row.id&&r.field===field);
-   assert.equal(fact.state,record?'partial':'unknown',`${row.id}.${field}`);
+   assert.equal(fact.state,record && record.review_outcome !== 'unknown'?'partial':'unknown',`${row.id}.${field}`);
    if(!record){assert.equal(fact.value,'unknown');assert.deepEqual(fact.evidence,[]);}
    for(const e of fact.evidence)assert.ok(e.verified_at&&e.review_after&&e.source_url.startsWith('https://'));
   }
@@ -88,7 +88,12 @@ test('archived offerings, local cloud access, auth and feature gates remain qual
 
 test('skills context does not turn ordinary skill files into extension support or invent usage figures',()=>{
  assert.equal(new URL(data.skills_context.source_url).hostname,'skills.extensions.modelcontextprotocol.io');
- for(const row of data.rows)for(const field of ['skills','prompts','resources'])assert.equal(row.facts[field].value,'unknown');
+ assert.equal(rows['browser-use-cloud'].facts.skills.value,'unknown');
+ assert.equal(rows['bright-data-browser-api'].facts.skills.value,'unknown');
+ assert.match(rows['scrapfly-cloud-browser'].facts.skills.display,/beta Skills over MCP extension/);
+ assert.match(rows['scrapfly-cloud-browser'].facts.resources.display,/MCP resources/);
+ assert.match(rows.kernel.facts.prompts.display,/browser-session debugging/);
+ assert.match(rows.hyperbrowser.facts.resources.display,/Hyperbrowser documentation/);
  assert.match(data.limits,/have not connected to or tested any provider MCP server for this guide/);
  assert.doesNotMatch(JSON.stringify(data),/\b(best|fastest|winner|cheapest|most reliable|billion)\b/i);
 });
@@ -121,4 +126,62 @@ test('J5 A2A MCP facts preserve documented modes, session auth and unknown price
   assert.equal(e.review_after,'2026-12-18');
   assert.equal(new URL(e.source_url).hostname,'www.j5a2a.com');
  }
+});
+
+test('dated inconclusive reviews retain checked pages without becoming yes or no',()=>{
+ for(const id of ['codesandbox-sdk','freestyle','modal','sandbox0','tensorlake']){
+  const fact=rows[id].facts.official;
+  assert.equal(fact.state,'unknown');assert.equal(fact.value,'unknown');
+  assert.equal(fact.evidence[0].verified_at,'2026-12-05');
+  assert.ok(fact.evidence[0].sources.length>=2);
+  const record=mcpServersRecords.find(r=>r.provider===id&&r.field==='official');
+  // An inconclusive review cannot accidentally qualify through a stale value.
+  const guarded=mcpServersDataset(providers,{items:[]},now,[{...record,value:'yes'}]);
+  assert.equal(guarded.rows.find(r=>r.id===id).facts.official.value,'unknown');
+  for(const patch of [{verified_at:'2027-01-01'},{status:'needs_review'},{source_url:'javascript:invalid'}]){
+   const invalid=mcpServersDataset(providers,{items:[]},now,[{...record,...patch}]).rows.find(r=>r.id===id).facts.official;
+   assert.equal(invalid.value,'unknown');assert.deepEqual(invalid.evidence,[]);
+  }
+ }
+ assert.match(rows.modal.facts.official.display,/custom date\/time tool/);
+ assert.match(rows['codesandbox-sdk'].facts.official.display,/HTTP 403/);
+});
+
+test('sandbox reviews distinguish hosted bridges, platform scope and paid operations',()=>{
+ for(const id of ['adf','blaxel','cloudflare-sandbox','digitalocean-harness-runtime','fly-sprites','northflank-sandboxes','runloop','sandbase','upstash-box','vercel-sandbox']){
+  assert.equal(rows[id].facts.official.value,'yes');
+  assert.equal(rows[id].facts.official.evidence[0].verified_at,'2026-12-05');
+ }
+ assert.deepEqual(rows['fly-sprites'].facts.deployment.value,['hosted']);
+ assert.deepEqual(rows['northflank-sandboxes'].facts.deployment.value,['hosted']);
+ assert.deepEqual(rows.runloop.facts.deployment.value,['local','self_hosted']);
+ assert.match(rows.runloop.facts.transport.display,/SSE/);
+ assert.match(rows.runloop.facts.auth.display,/HTTP listener is not established/);
+ assert.match(rows['vercel-sandbox'].facts.tools.display,/Sandbox create\/exec\/delete coverage remains unknown/);
+ assert.match(rows['vercel-sandbox'].facts.plan.display,/does not grant free Sandbox compute/);
+ assert.match(rows.sandbase.facts.plan.display,/external MCP endpoint is unknown/);
+ assert.match(rows['cloudflare-sandbox'].facts.tools.display,/not a Sandbox SDK lifecycle guarantee/);
+ assert.equal(rows['fly-sprites'].facts.plan.value,'unknown');
+});
+
+test('browser and memory reviews cover each previous availability unknown without broadening product scope',()=>{
+ const previous=mcpServersDataset(providers,{items:[]},new Date('2026-12-05T15:00:00Z'));
+ for(const category of ['browser','memory']){
+  const previouslyUnknown=previous.rows.filter(row=>row.categories.includes(category)&&row.facts.official.value==='unknown');
+  assert.equal(previouslyUnknown.length,category==='browser'?11:7);
+  for(const {id} of previouslyUnknown){
+   const fact=rows[id].facts.official;
+   assert.equal(fact.value,'yes',id);
+   assert.equal(fact.evidence[0].verified_at,'2026-12-06',id);
+  }
+ }
+ assert.deepEqual(rows['browser-use-cloud'].facts.deployment.value,['hosted']);
+ assert.match(rows['browser-use-cloud'].facts.tools.display,/scopes these tools to V3/);
+ assert.deepEqual(rows['cloudflare-browser-rendering'].facts.deployment.value,['self_hosted']);
+ assert.match(rows.cloudbrowser.facts.tools.display,/navigation to cloudbrowser\.tv/);
+ assert.deepEqual(rows.chroma.facts.deployment.value,['local']);
+ assert.deepEqual(rows['upstash-vector'].facts.deployment.value,['hosted']);
+ assert.match(rows.qdrant.facts.tools.display,/Collection data storage and semantic retrieval use the open-source server/);
+ assert.match(rows['langmem-langgraph-platform'].facts.tools.display,/to the extent its graph implements them/);
+ assert.match(rows.weaviate.facts.tools.display,/switch enables upserts/);
 });

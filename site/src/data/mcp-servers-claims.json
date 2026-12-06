@@ -1316,6 +1316,2498 @@
           "quote": "The keyless MCP endpoint allows up to 100 queries per day across search, extraction and tool discovery. No account, API key or credit card is required."
         }
       ]
+    },
+    {
+      "provider": "adf",
+      "field": "official",
+      "display": "Yes — official adf desktop MCP server documented.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://github.com/CodeGeek04/agent-desktop-fleet",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "adf",
+      "field": "deployment",
+      "display": "Local adf process or an operator-run HTTP endpoint; no vendor-hosted offering established.",
+      "value": [
+        "local",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://github.com/CodeGeek04/agent-desktop-fleet",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "adf",
+      "field": "transport",
+      "display": "Streamable HTTP for remote clients; local command configuration is shown without naming its transport.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://github.com/CodeGeek04/agent-desktop-fleet",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "adf",
+      "field": "auth",
+      "display": "HTTP mode uses a bearer token supplied through ADF_MCP_TOKEN; local authentication is not stated.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://github.com/CodeGeek04/agent-desktop-fleet",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "adf",
+      "field": "tools",
+      "display": "Create, list, start, pause and delete desktops; screenshots, mouse and keyboard actions, fleet status and command execution. Commands and desktop deletion change state.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://github.com/CodeGeek04/agent-desktop-fleet",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "blaxel",
+      "field": "official",
+      "display": "Yes — official resource-management MCP server and separate documentation server documented.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://docs.blaxel.ai/skills-mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/blaxel-ai/blaxel-mcp-server"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "blaxel",
+      "field": "deployment",
+      "display": "Hosted resource-management server; a local build is also documented.",
+      "value": [
+        "hosted",
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://docs.blaxel.ai/skills-mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/blaxel-ai/blaxel-mcp-server"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "blaxel",
+      "field": "transport",
+      "display": "Hosted Streamable HTTP; the reviewed local setup does not name its transport.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://docs.blaxel.ai/skills-mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/blaxel-ai/blaxel-mcp-server"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "blaxel",
+      "field": "auth",
+      "display": "Hosted OAuth 2.1 or API key; workspace selection and workspace-role permissions apply. Service-account management needs admin or owner access. Local setup uses an API key and workspace.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://docs.blaxel.ai/skills-mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/blaxel-ai/blaxel-mcp-server"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "blaxel",
+      "field": "tools",
+      "display": "List, create and remove sandboxes, agents, MCP services, jobs and models; manage users and service accounts. Separate documentation search is also offered.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://docs.blaxel.ai/skills-mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/blaxel-ai/blaxel-mcp-server"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "blaxel",
+      "field": "plan",
+      "display": "A Blaxel account and workspace access are required. The reviewed setup does not establish a priced MCP tier or free usage entitlement.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://docs.blaxel.ai/skills-mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/blaxel-ai/blaxel-mcp-server"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "cloudflare-sandbox",
+      "field": "official",
+      "display": "Yes — official Container Sandbox MCP server documented as a work in progress; this does not establish parity with every Sandbox SDK feature.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://github.com/cloudflare/mcp-server-cloudflare/tree/main/apps/sandbox-container",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "cloudflare-sandbox",
+      "field": "deployment",
+      "display": "Cloudflare-hosted Container Sandbox endpoint.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://github.com/cloudflare/mcp-server-cloudflare/tree/main/apps/sandbox-container",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "cloudflare-sandbox",
+      "field": "transport",
+      "display": "Streamable HTTP at /mcp; the Container Sandbox README says the retired /sse route returns 410.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://github.com/cloudflare/mcp-server-cloudflare/tree/main/apps/sandbox-container",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "cloudflare-sandbox",
+      "field": "auth",
+      "display": "Cloudflare OAuth for the Container Sandbox server; effective account permissions need review before connecting.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://github.com/cloudflare/mcp-server-cloudflare/tree/main/apps/sandbox-container",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "cloudflare-sandbox",
+      "field": "tools",
+      "display": "Initialize and ping a container, read/write/list/delete files and execute shell commands. The README describes ephemeral state and a roughly ten-minute guaranteed lifetime; this is not a Sandbox SDK lifecycle guarantee.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://github.com/cloudflare/mcp-server-cloudflare/tree/main/apps/sandbox-container",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "digitalocean-harness-runtime",
+      "field": "official",
+      "display": "Yes — official Harness Runtime MCP service documented.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://docs.digitalocean.com/reference/mcp/harness-runtime-mcp-tools/",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.digitalocean.com/reference/mcp/configure-mcp/"
+        },
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.digitalocean.com/reference/mcp/use-local-mcp/"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "digitalocean-harness-runtime",
+      "field": "deployment",
+      "display": "Hosted Harness Runtime endpoint and shared remote router; a local DigitalOcean MCP process can select the harness-runtime service.",
+      "value": [
+        "hosted",
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://docs.digitalocean.com/reference/mcp/harness-runtime-mcp-tools/",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.digitalocean.com/reference/mcp/configure-mcp/"
+        },
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.digitalocean.com/reference/mcp/use-local-mcp/"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "digitalocean-harness-runtime",
+      "field": "transport",
+      "display": "Remote HTTP connection documented; the reviewed local setup does not explicitly name its transport.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://docs.digitalocean.com/reference/mcp/harness-runtime-mcp-tools/",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.digitalocean.com/reference/mcp/configure-mcp/"
+        },
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.digitalocean.com/reference/mcp/use-local-mcp/"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "digitalocean-harness-runtime",
+      "field": "auth",
+      "display": "Remote OAuth or scoped DigitalOcean API token; local setup uses DIGITALOCEAN_API_TOKEN. Token permissions must cover the selected services.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://docs.digitalocean.com/reference/mcp/harness-runtime-mcp-tools/",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.digitalocean.com/reference/mcp/configure-mcp/"
+        },
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.digitalocean.com/reference/mcp/use-local-mcp/"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "digitalocean-harness-runtime",
+      "field": "tools",
+      "display": "Create and manage agent environments, sessions, checkpoints, templates and workspaces; execute sandbox commands, pause/resume and perform destructive deletion. Tool availability is not account entitlement.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://docs.digitalocean.com/reference/mcp/harness-runtime-mcp-tools/",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.digitalocean.com/reference/mcp/configure-mcp/"
+        },
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.digitalocean.com/reference/mcp/use-local-mcp/"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "fly-sprites",
+      "field": "official",
+      "display": "Yes — official Sprites MCP server documented.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://docs.fly.io/sprites/integrations/remote-mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/superfly/sprites-mcp"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "fly-sprites",
+      "field": "deployment",
+      "display": "Fly.io-hosted remote server; the published repository contains documentation and metadata, not a local server. A third-party stdio bridge is not a separate official local offering.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://docs.fly.io/sprites/integrations/remote-mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/superfly/sprites-mcp"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "fly-sprites",
+      "field": "transport",
+      "display": "Streamable HTTP.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://docs.fly.io/sprites/integrations/remote-mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/superfly/sprites-mcp"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "fly-sprites",
+      "field": "auth",
+      "display": "OAuth 2.1 with sprites:read and sprites:write scopes for a selected organization. Consent can restrict name prefix, creation count, labels or expiry; the current guide describes restricted access by default.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://docs.fly.io/sprites/integrations/remote-mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/superfly/sprites-mcp"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "fly-sprites",
+      "field": "tools",
+      "display": "Create/list/destroy Sprites; run commands, manage files, checkpoints, services and outbound network policy. Restore and deletion can discard data; the tool list can vary with the Sprite environment version.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://docs.fly.io/sprites/integrations/remote-mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/superfly/sprites-mcp"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "northflank-sandboxes",
+      "field": "official",
+      "display": "Yes — official Northflank platform MCP server documented; sandbox-specific tool coverage is not established by this setup page.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://northflank.com/docs/v1/application/ai-agents/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "northflank-sandboxes",
+      "field": "deployment",
+      "display": "Hosted server, with an optional local CLI credential bridge. The bridge is not a separate local implementation of the service.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://northflank.com/docs/v1/application/ai-agents/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "northflank-sandboxes",
+      "field": "transport",
+      "display": "Streamable HTTP for direct connections; local bridge transport is not named on the reviewed page.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://northflank.com/docs/v1/application/ai-agents/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "northflank-sandboxes",
+      "field": "auth",
+      "display": "OAuth authorizes one team with the user’s permissions, or use a team API token. The CLI bridge reuses a saved team login; personal and organization-scoped bridge logins are unsupported.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://northflank.com/docs/v1/application/ai-agents/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "northflank-sandboxes",
+      "field": "tools",
+      "display": "Deploy applications; manage jobs, databases and existing platform resources. Inspect the connection’s tool catalog for sandbox-specific actions.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://northflank.com/docs/v1/application/ai-agents/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "northflank-sandboxes",
+      "field": "plan",
+      "display": "The setup guide explicitly says deployment creates billable resources. MCP-specific plan gates and free entitlement remain unknown.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://northflank.com/docs/v1/application/ai-agents/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "runloop",
+      "field": "official",
+      "display": "Yes — official Runloop CLI MCP server documented.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://github.com/runloopai/rl-cli/blob/main/MCP_README.md",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.runloop.ai/llms.txt"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "runloop",
+      "field": "deployment",
+      "display": "Local CLI process or operator-run HTTP server; no vendor-hosted endpoint established by these pages.",
+      "value": [
+        "local",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://github.com/runloopai/rl-cli/blob/main/MCP_README.md",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.runloop.ai/llms.txt"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "runloop",
+      "field": "transport",
+      "display": "Local stdio, or HTTP with SSE at /sse and a separate /message endpoint, as documented in the CLI MCP README.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://github.com/runloopai/rl-cli/blob/main/MCP_README.md",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.runloop.ai/llms.txt"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "runloop",
+      "field": "auth",
+      "display": "RUNLOOP_API_KEY supplies the CLI’s upstream API authentication. Protection of the operator-run HTTP listener is not established by this README.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://github.com/runloopai/rl-cli/blob/main/MCP_README.md",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.runloop.ai/llms.txt"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "runloop",
+      "field": "tools",
+      "display": "List/get/create/shutdown/suspend/resume Devboxes, execute commands, list blueprints and list/create snapshots. Creation and execution can consume cloud resources.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://github.com/runloopai/rl-cli/blob/main/MCP_README.md",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.runloop.ai/llms.txt"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "sandbase",
+      "field": "official",
+      "display": "Yes — official SandBase catalog MCP server documented; this does not establish sandbox lifecycle tools.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://www.sandbase.ai/llms.txt",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://www.sandbase.ai/docs/agents/mcp-tools"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "sandbase",
+      "field": "deployment",
+      "display": "Hosted remote SandBase MCP endpoint.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://www.sandbase.ai/llms.txt",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://www.sandbase.ai/docs/agents/mcp-tools"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "sandbase",
+      "field": "transport",
+      "display": "Streamable HTTP JSON-RPC, explicitly identified in the official documentation index.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://www.sandbase.ai/llms.txt",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://www.sandbase.ai/docs/agents/mcp-tools"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "sandbase",
+      "field": "auth",
+      "display": "API key sent as a bearer token to the documented remote server; narrower credential scope is not established here.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://www.sandbase.ai/llms.txt",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://www.sandbase.ai/docs/agents/mcp-tools"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "sandbase",
+      "field": "tools",
+      "display": "The Agent guide documents built-in catalog discovery, schema/price inspection and model/API execution tools. It does not establish that all built-in tools or sandbox operations are exposed on the external MCP endpoint.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://www.sandbase.ai/llms.txt",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://www.sandbase.ai/docs/agents/mcp-tools"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "sandbase",
+      "field": "plan",
+      "display": "The Agent guide says its built-in SandBase tools are free while invoked models/APIs are paid. Separate pricing or entitlement for the external MCP endpoint is unknown.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://www.sandbase.ai/llms.txt",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://www.sandbase.ai/docs/agents/mcp-tools"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "upstash-box",
+      "field": "official",
+      "display": "Yes — official Upstash MCP server explicitly includes Box.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://upstash.com/docs/box/overall/quickstart"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "upstash-box",
+      "field": "deployment",
+      "display": "Hosted remote server and local @upstash/mcp-server process; their product coverage differs, but both include Box.",
+      "value": [
+        "hosted",
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://upstash.com/docs/box/overall/quickstart"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "upstash-box",
+      "field": "transport",
+      "display": "Hosted Streamable HTTP; local stdio.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://upstash.com/docs/box/overall/quickstart"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "upstash-box",
+      "field": "auth",
+      "display": "Hosted OAuth selects personal/team scope and optional read-only access, or use an email/API-key bearer credential. Local setup uses account email and API key. Read-only grants disable state-changing tools.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://upstash.com/docs/box/overall/quickstart"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "upstash-box",
+      "field": "tools",
+      "display": "Box lifecycle, shell execution, filesystem-related workflows, git, browser, configuration, previews, runs and snapshots. Box API-key creation and account-level environment tools can affect future access and boxes; feature groups narrow visible tools.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://upstash.com/docs/box/overall/quickstart"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "vercel-sandbox",
+      "field": "official",
+      "display": "Yes — official Vercel platform MCP server documented; this page does not establish Sandbox lifecycle tools.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://vercel.com/docs/agent-resources/vercel-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "vercel-sandbox",
+      "field": "deployment",
+      "display": "Vercel-hosted remote server.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://vercel.com/docs/agent-resources/vercel-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "vercel-sandbox",
+      "field": "transport",
+      "display": "Streamable HTTP.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://vercel.com/docs/agent-resources/vercel-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "vercel-sandbox",
+      "field": "auth",
+      "display": "OAuth; client identification or approval, the OAuth grant, team permissions and server configuration affect access.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://vercel.com/docs/agent-resources/vercel-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "vercel-sandbox",
+      "field": "tools",
+      "display": "Search documentation, manage projects, inspect deployments/logs and query Web Analytics. Sandbox create/exec/delete coverage remains unknown from this page.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://vercel.com/docs/agent-resources/vercel-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "vercel-sandbox",
+      "field": "plan",
+      "display": "Vercel MCP is documented as available on all plans, subject to Vercel’s AI Product Terms. This does not grant free Sandbox compute.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://vercel.com/docs/agent-resources/vercel-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "codesandbox-sdk",
+      "field": "official",
+      "display": "Unknown — the official SDK README and organization repository page did not establish an official MCP offering. The SDK docs URL returned HTTP 403 during this review; absence is not established.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://github.com/codesandbox/codesandbox-sdk",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/orgs/codesandbox/repositories"
+        },
+        {
+          "label": "Additional page checked",
+          "url": "https://codesandbox.io/docs/sdk"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "freestyle",
+      "field": "official",
+      "display": "Unknown — reviewed VM documentation, the docs index and the organization repository page. CLI/SDK guidance and hosting a custom server do not establish a current official provider MCP offering.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://www.freestyle.sh/docs/vms",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://www.freestyle.sh/docs/llms.txt"
+        },
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/orgs/freestyle-sh/repositories"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "modal",
+      "field": "official",
+      "display": "Unknown — reviewed the guide, official stateless MCP example and organization repository page. The example hosts a custom date/time tool; it does not establish an official Modal resource-management server.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://modal.com/docs/guide",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://modal.com/docs/examples/mcp_server_stateless"
+        },
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/orgs/modal-labs/repositories"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "sandbox0",
+      "field": "official",
+      "display": "Unknown — the documentation index, integrations guide and organization repository page document CLI/SDK integrations but did not establish an official MCP server. This is not an explicit denial.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://sandbox0.ai/llms.txt",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://sandbox0.ai/docs/sandbox/integrations"
+        },
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/orgs/sandbox0-ai/repositories"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "tensorlake",
+      "field": "official",
+      "display": "Unknown — reviewed the docs index, agent-skills guide, SDK repository and organization repository page. Skills for using the Sandbox SDK do not establish an MCP server.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-05",
+      "review_after": "2027-01-02",
+      "source_url": "https://docs.tensorlake.ai/llms.txt",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.tensorlake.ai/agent-skills"
+        },
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/tensorlakeai/tensorlake"
+        },
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/orgs/tensorlakeai/repositories"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned repository pages reviewed December 5, 2026; no installation, account access, vendor API call or MCP connection.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "anchor-browser",
+      "field": "official",
+      "display": "Yes. Anchor documents its hosted MCP servers and an open-source server backed by Anchor cloud browsers.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.anchorbrowser.io/advanced/mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.anchorbrowser.io/advanced/mcp-open-source"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "anchor-browser",
+      "field": "deployment",
+      "display": "Vendor-hosted endpoints, a local CLI process and an operator-hosted deployment. The browser runs in Anchor’s cloud in both implementations.",
+      "value": [
+        "hosted",
+        "local",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.anchorbrowser.io/advanced/mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.anchorbrowser.io/advanced/mcp-open-source"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "anchor-browser",
+      "field": "transport",
+      "display": "Hosted Streamable HTTP. The open-source guide shows a local subprocess and an HTTP server mode.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.anchorbrowser.io/advanced/mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.anchorbrowser.io/advanced/mcp-open-source"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "anchor-browser",
+      "field": "auth",
+      "display": "Hosted OAuth connects the default project. An Anchor API key can select another project or support unattended use. The open-source server uses an Anchor key for the upstream browser API.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.anchorbrowser.io/advanced/mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.anchorbrowser.io/advanced/mcp-open-source"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "anchor-browser",
+      "field": "tools",
+      "display": "Hosted endpoints cover web tasks, saved actions, managed logins, browser sessions and direct browser interaction. The open-source tools operate browsers through Playwright.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.anchorbrowser.io/advanced/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "anchor-browser",
+      "field": "plan",
+      "display": "The hosted guide says open sessions continue billing until ended. Separate MCP entitlement by plan remains unknown.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.anchorbrowser.io/advanced/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "bright-data-browser-api",
+      "field": "official",
+      "display": "Yes. Bright Data’s official MCP server includes Scraping Browser tools.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/brightdata/brightdata-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "bright-data-browser-api",
+      "field": "deployment",
+      "display": "Bright Data’s managed remote server or a local MCP process backed by Bright Data services.",
+      "value": [
+        "hosted",
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/brightdata/brightdata-mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.brightdata.com/products/mcp-server/local/quickstart"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "bright-data-browser-api",
+      "field": "transport",
+      "display": "Hosted Streamable HTTP and legacy SSE. The local guide shows a client-launched process.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.brightdata.com/products/mcp-server/remote/quickstart",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.brightdata.com/products/mcp-server/local/quickstart"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "bright-data-browser-api",
+      "field": "auth",
+      "display": "Hosted connections use the Bright Data API token in the documented URL parameter. The local process uses the upstream API token in its environment.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.brightdata.com/products/mcp-server/remote/quickstart",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.brightdata.com/products/mcp-server/local/quickstart"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "bright-data-browser-api",
+      "field": "tools",
+      "display": "Browser tools cover page navigation, interaction and inspection. Search, scraping and data extraction are separate parts of the broader Bright Data server.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/brightdata/brightdata-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "bright-data-browser-api",
+      "field": "plan",
+      "display": "The official README includes browser automation in the shared monthly free allowance and lists pay-as-you-go browser navigation by data volume beyond it.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.brightdata.com/products/mcp-server/overview",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/brightdata/brightdata-mcp"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "browser-use-cloud",
+      "field": "official",
+      "display": "Yes. Browser Use Cloud documents a hosted MCP server for Cloud V3 sessions.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.browser-use.com/cloud/guides/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "browser-use-cloud",
+      "field": "deployment",
+      "display": "Browser Use hosts the Cloud V3 server. The local stdio bridge connects to that hosted service. Browser Use’s open-source browser MCP is documented separately.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.browser-use.com/cloud/guides/mcp-server",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.browser-use.com/open-source/mcp"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "browser-use-cloud",
+      "field": "transport",
+      "display": "Remote HTTP for the Cloud V3 endpoint. A client-side stdio bridge is available for clients that need one.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.browser-use.com/cloud/guides/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "browser-use-cloud",
+      "field": "auth",
+      "display": "Browser Use Cloud API key as a bearer token. The MCP guide also documents backward compatibility with the legacy API-key header.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.browser-use.com/cloud/guides/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "browser-use-cloud",
+      "field": "tools",
+      "display": "Start and stop Cloud V3 sessions, send follow-up tasks, read results and messages, and list sessions and browser profiles. The MCP guide scopes these tools to V3.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.browser-use.com/cloud/guides/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "browser-use-cloud",
+      "field": "plan",
+      "display": "Cloud uses pay-as-you-go funding and signup credits are a one-time grant. An MCP-specific access tier is undocumented in the reviewed guide.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.browser-use.com/cloud/guides/mcp-server",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.browser-use.com/cloud/guides/billing"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "browserless",
+      "field": "official",
+      "display": "Yes. Browserless documents its browser MCP server and a separate documentation MCP server.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.browserless.io/mcp/overview",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "browserless",
+      "field": "deployment",
+      "display": "Browserless-hosted access, a local package and an operator-hosted HTTP server. A local server can use Browserless Cloud or an operator’s Browserless instance for browser work.",
+      "value": [
+        "hosted",
+        "local",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.browserless.io/mcp/browserless-mcp-server/setup",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/browserless/browserless-mcp"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "browserless",
+      "field": "transport",
+      "display": "Streamable HTTP for hosted and operator-hosted remote servers. Local subprocesses use stdio by default.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.browserless.io/mcp/browserless-mcp-server/setup",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/browserless/browserless-mcp"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "browserless",
+      "field": "auth",
+      "display": "Hosted browser tools use Browserless OAuth or an API token. Local browser access uses a Browserless token. The separate documentation server requires no Browserless token.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.browserless.io/mcp/browserless-mcp-server/setup",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.browserless.io/mcp/overview"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "browserless",
+      "field": "tools",
+      "display": "Browser sessions and live view, page interaction, screenshots, scraping and human handoff. A separate MCP surface searches documentation.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/browserless/browserless-mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.browserless.io/mcp/overview"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "browserless",
+      "field": "prompts",
+      "display": "The browser MCP README lists prompts for summarizing a page and extracting content.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/browserless/browserless-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "browserless",
+      "field": "resources",
+      "display": "The browser MCP README lists service-status and API-documentation resources.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/browserless/browserless-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "browserless",
+      "field": "plan",
+      "display": "The README describes a Browserless free tier for obtaining an API token. That does not establish free access to every browser tool or connector feature.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/browserless/browserless-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "cloudbrowser",
+      "field": "official",
+      "display": "Yes. Cloudbrowser documents a hosted MCP server for persistent Chrome workspaces.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://cloudbrowser.tv/docs/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "cloudbrowser",
+      "field": "deployment",
+      "display": "Cloudbrowser-hosted server attaches to an existing workspace browser and its existing Chrome profile.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://cloudbrowser.tv/docs/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "cloudbrowser",
+      "field": "transport",
+      "display": "Streamable HTTP.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://cloudbrowser.tv/docs/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "cloudbrowser",
+      "field": "auth",
+      "display": "A scoped API token as a bearer credential or a registered Cloudbrowser OAuth client. Separate scopes cover reading browsers, operating them and managing their lifecycle.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://cloudbrowser.tv/docs/mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://cloudbrowser.tv/docs/api-tokens"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "cloudbrowser",
+      "field": "tools",
+      "display": "List and select workspace browsers, inspect and interact with tabs, or pause, resume, fork and restart browsers. The docs limit hosted Playwright navigation to cloudbrowser.tv.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://cloudbrowser.tv/docs/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "cloudflare-browser-rendering",
+      "field": "official",
+      "display": "Yes. Cloudflare publishes a Playwright MCP fork for Browser Run. Its separate CDP guide describes the Chrome DevTools MCP integration.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://developers.cloudflare.com/browser-run/playwright/playwright-mcp/",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://developers.cloudflare.com/browser-run/cdp/mcp-clients/"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "cloudflare-browser-rendering",
+      "field": "deployment",
+      "display": "The documented Cloudflare fork runs in a Worker deployed by the operator.",
+      "value": [
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://developers.cloudflare.com/browser-run/playwright/playwright-mcp/",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "cloudflare-browser-rendering",
+      "field": "transport",
+      "display": "The Worker example documents an HTTP endpoint using SSE.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://developers.cloudflare.com/browser-run/playwright/playwright-mcp/",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "cloudflare-browser-rendering",
+      "field": "tools",
+      "display": "Browser navigation and interaction based on accessibility snapshots. The Worker uses a Browser Run binding for the browser.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://developers.cloudflare.com/browser-run/playwright/playwright-mcp/",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "hyperbrowser",
+      "field": "official",
+      "display": "Yes. Hyperbrowser publishes its own MCP server in its GitHub organization.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/hyperbrowserai/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "hyperbrowser",
+      "field": "deployment",
+      "display": "Local package connects to Hyperbrowser’s cloud APIs. The repository’s Smithery installer is a client setup option.",
+      "value": [
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/hyperbrowserai/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "hyperbrowser",
+      "field": "transport",
+      "display": "The official README shows client-launched subprocess configuration.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/hyperbrowserai/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "hyperbrowser",
+      "field": "auth",
+      "display": "The local server uses a Hyperbrowser API key for the upstream service.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/hyperbrowserai/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "hyperbrowser",
+      "field": "tools",
+      "display": "Scrape, crawl and extract web content, run browser-agent tasks, and create, list or delete persistent browser profiles.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/hyperbrowserai/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "hyperbrowser",
+      "field": "resources",
+      "display": "The server exposes Hyperbrowser documentation through MCP resources.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/hyperbrowserai/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "kernel",
+      "field": "official",
+      "display": "Yes. Kernel documents its hosted cloud-browser MCP server and publishes the source.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/kernel/kernel-mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "kernel",
+      "field": "deployment",
+      "display": "Kernel-hosted endpoint. The stdio compatibility bridge connects to the same hosted server. The repository also describes a developer setup using internal configuration.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/kernel/kernel-mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "kernel",
+      "field": "transport",
+      "display": "Hosted Streamable HTTP. Stdio is documented for the client-side bridge.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/kernel/kernel-mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "kernel",
+      "field": "auth",
+      "display": "Hosted OAuth authorizes access to Kernel. The browser-login and managed-profile tools have separate credential handling.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/kernel/kernel-mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "kernel",
+      "field": "tools",
+      "display": "Manage browser sessions, profiles, browser recordings and deployed apps. Browser automation tools can interact with live sessions.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/kernel/kernel-mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "kernel",
+      "field": "prompts",
+      "display": "The README documents MCP prompts for Kernel concepts and browser-session debugging.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/kernel/kernel-mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "kernel",
+      "field": "resources",
+      "display": "The README lists resources for browser pools, profiles and deployed apps.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/kernel/kernel-mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "kernel",
+      "field": "plan",
+      "display": "The README requires a paid Kernel plan for replay tools and flags a separate limitation for connecting from Claude Free.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/kernel/kernel-mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "scrapfly-cloud-browser",
+      "field": "official",
+      "display": "Yes. Scrapfly’s official MCP server includes Cloud Browser session and interaction tools.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/scrapfly/scrapfly-mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://scrapfly.io/docs/mcp/tools"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "scrapfly-cloud-browser",
+      "field": "deployment",
+      "display": "Scrapfly-hosted remote server, local Go subprocess and an operator-hosted server. The hosted endpoint’s stdio bridge is separate from the local implementation.",
+      "value": [
+        "hosted",
+        "local",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/scrapfly/scrapfly-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "scrapfly-cloud-browser",
+      "field": "transport",
+      "display": "Hosted Streamable HTTP. The standalone binary supports stdio and HTTP.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/scrapfly/scrapfly-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "scrapfly-cloud-browser",
+      "field": "auth",
+      "display": "Hosted OAuth or a Scrapfly API key. An operator-run HTTP instance can authenticate callers individually or use a shared server key in a protected deployment.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/scrapfly/scrapfly-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "scrapfly-cloud-browser",
+      "field": "tools",
+      "display": "Cloud Browser sessions, navigation and interaction, plus scraping, extraction, account and documentation tools. Browser interaction and credential-vault operations can change state.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/scrapfly/scrapfly-mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://scrapfly.io/docs/mcp/tools"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "scrapfly-cloud-browser",
+      "field": "skills",
+      "display": "The repository documents beta Skills over MCP extension support on the hosted and self-hosted servers.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/scrapfly/scrapfly-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "scrapfly-cloud-browser",
+      "field": "resources",
+      "display": "Skill files are exposed as MCP resources alongside the extension’s discovery methods.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/scrapfly/scrapfly-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "scrapfly-cloud-browser",
+      "field": "plan",
+      "display": "The MCP FAQ documents credits on the Free plan. Browser sessions and traffic draw from the plan’s API credits under Cloud Browser billing rules.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://scrapfly.io/docs/mcp/faq",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://scrapfly.io/docs/cloud-browser-api/billing"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "solari",
+      "field": "official",
+      "display": "Yes. Solari documents its MCP server for browsers, sandboxes and desktops.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.getsolari.com/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "solari",
+      "field": "deployment",
+      "display": "Solari-hosted remote connector, local package and operator-run HTTP mode shipped in the package.",
+      "value": [
+        "hosted",
+        "local",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.getsolari.com/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "solari",
+      "field": "transport",
+      "display": "Streamable HTTP for remote modes. The local setup is documented as an npx subprocess.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.getsolari.com/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "solari",
+      "field": "auth",
+      "display": "Static Solari API key as a bearer token for hosted HTTP and as an environment variable for the local process. The local process can also use a separate browser API key.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.getsolari.com/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "solari",
+      "field": "tools",
+      "display": "Create, drive and close browser sessions, select profiles, and manage sandbox and desktop operations. The server can create billable resources and delete stored snapshots.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.getsolari.com/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "solari",
+      "field": "plan",
+      "display": "Session creation is billable and plan concurrency applies. The guide flags plan gates and additional cost for certain browser creation defaults.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.getsolari.com/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "steel",
+      "field": "official",
+      "display": "Yes. Steel documents its hosted browser MCP server and publishes a standalone implementation.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://steel.dev/docs/control/mcp-server",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/steel-dev/steel-mcp-server"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "steel",
+      "field": "deployment",
+      "display": "Steel-hosted endpoint, a local subprocess and an operator-hosted HTTP server. The repository also documents running against self-hosted Steel Browser with a smaller tool surface.",
+      "value": [
+        "hosted",
+        "local",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://steel.dev/docs/control/mcp-server",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/steel-dev/steel-mcp-server"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "steel",
+      "field": "transport",
+      "display": "Hosted and operator-hosted Streamable HTTP, plus local stdio.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://steel.dev/docs/control/mcp-server",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/steel-dev/steel-mcp-server"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "steel",
+      "field": "auth",
+      "display": "Hosted OAuth or Steel API key. The local process uses a Steel key for cloud browsers. The repository documents keyless local mode with self-hosted Steel Browser.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://steel.dev/docs/control/mcp-server",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/steel-dev/steel-mcp-server"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "steel",
+      "field": "tools",
+      "display": "Read pages, create and release browser sessions, interact with tabs, inspect screenshots and hand off to a human. Hosted feature filters can narrow the tool surface.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://steel.dev/docs/control/mcp-server",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://github.com/steel-dev/steel-mcp-server"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "steel",
+      "field": "plan",
+      "display": "The standalone server README says the Steel free tier is enough to try it. Billed browser sessions and hosted feature access depend on Steel usage and plan.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/steel-dev/steel-mcp-server",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://steel.dev/docs/control/mcp-server"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "chroma",
+      "field": "official",
+      "display": "Yes. Chroma publishes an MCP server for database operations.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/chroma-core/chroma-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "chroma",
+      "field": "deployment",
+      "display": "Client-launched local MCP server. Database backends include in-memory, persistent local, self-hosted HTTP and Chroma Cloud.",
+      "value": [
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/chroma-core/chroma-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "chroma",
+      "field": "transport",
+      "display": "The README shows a local subprocess. Its HTTP and cloud client modes describe the connection to the database.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/chroma-core/chroma-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "chroma",
+      "field": "auth",
+      "display": "Chroma Cloud mode uses a database API key and tenant and database selection. External embedding providers may need their own credentials.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/chroma-core/chroma-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "chroma",
+      "field": "tools",
+      "display": "List, create and modify collections, add or update documents, and retrieve or query data with filters.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://github.com/chroma-core/chroma-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "langmem-langgraph-platform",
+      "field": "official",
+      "display": "Yes for LangGraph Agent Server. It exposes deployed LangGraph agents as MCP tools. The LangMem SDK pages describe memory tools for use inside agents.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.langchain.com/langsmith/server-mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://langchain-ai.github.io/langmem/"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "langmem-langgraph-platform",
+      "field": "deployment",
+      "display": "MCP is built into Agent Server, which can run managed by LangChain or in operator infrastructure.",
+      "value": [
+        "hosted",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.langchain.com/langsmith/server-mcp",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.langchain.com/langsmith/deploy-overview"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "langmem-langgraph-platform",
+      "field": "transport",
+      "display": "Streamable HTTP through the Agent Server MCP endpoint.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.langchain.com/langsmith/server-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "langmem-langgraph-platform",
+      "field": "auth",
+      "display": "The MCP endpoint uses the deployment’s existing LangGraph API authentication and allowed-origin configuration.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.langchain.com/langsmith/server-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "langmem-langgraph-platform",
+      "field": "tools",
+      "display": "Calls run deployed LangGraph agents. Memory operations are available through an agent only to the extent its graph implements them.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.langchain.com/langsmith/server-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "langmem-langgraph-platform",
+      "field": "plan",
+      "display": "Managed Agent Server hosting requires Plus or Enterprise. LangChain’s self-hosted control-plane option requires Enterprise with Agent Server hosting enabled.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.langchain.com/langsmith/deploy-overview",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://docs.langchain.com/langsmith/server-mcp"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "letta",
+      "field": "official",
+      "display": "Yes. Letta documents a hosted server that works with stateful Letta agents.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.letta.com/platform/hosted-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "letta",
+      "field": "deployment",
+      "display": "Letta-hosted endpoint. The tools run agent messages on Letta Cloud.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.letta.com/platform/hosted-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "letta",
+      "field": "transport",
+      "display": "Remote HTTP, as documented in the client configuration.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.letta.com/platform/hosted-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "letta",
+      "field": "auth",
+      "display": "Letta API key as a bearer token. The guide requires a client that can send custom bearer headers.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.letta.com/platform/hosted-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "letta",
+      "field": "tools",
+      "display": "Create a stateful agent, send messages and retrieve run state or replies. The guide says hosted agent messages run without permission prompts.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.letta.com/platform/hosted-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "mem0",
+      "field": "official",
+      "display": "Yes. Mem0 documents a hosted MCP server for its memory platform.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.mem0.ai/platform/mem0-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "mem0",
+      "field": "deployment",
+      "display": "Mem0-hosted remote server. The configuration helper writes client settings.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.mem0.ai/platform/mem0-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "mem0",
+      "field": "transport",
+      "display": "Remote Streamable HTTP.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.mem0.ai/platform/mem0-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "mem0",
+      "field": "auth",
+      "display": "Interactive Mem0 account authorization or a Mem0 API key as a bearer token.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.mem0.ai/platform/mem0-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "mem0",
+      "field": "tools",
+      "display": "Add, search, list, retrieve and update memories. The server also documents single and bulk deletion, entity removal and operation-event inspection.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.mem0.ai/platform/mem0-mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "qdrant",
+      "field": "official",
+      "display": "Yes. Qdrant documents separate hosted Cloud infrastructure and open-source data MCP servers.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://qdrant.tech/documentation/qdrant-mcp/cloud/",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://qdrant.tech/documentation/qdrant-mcp/oss/"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "qdrant",
+      "field": "deployment",
+      "display": "Qdrant hosts the Cloud management server. Run the open-source data server locally or host it as an operator-run endpoint.",
+      "value": [
+        "hosted",
+        "local",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://qdrant.tech/documentation/qdrant-mcp/cloud/",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://qdrant.tech/documentation/qdrant-mcp/oss/"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "qdrant",
+      "field": "transport",
+      "display": "Cloud management uses Streamable HTTP. The open-source server supports stdio, legacy SSE and Streamable HTTP.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://qdrant.tech/documentation/qdrant-mcp/cloud/",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://qdrant.tech/documentation/qdrant-mcp/oss/"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "qdrant",
+      "field": "auth",
+      "display": "Cloud management uses OAuth with read-only or management access. The open-source server can use an upstream Qdrant database API key or a local database path.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://qdrant.tech/documentation/qdrant-mcp/cloud/",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://qdrant.tech/documentation/qdrant-mcp/oss/"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "qdrant",
+      "field": "tools",
+      "display": "The hosted Cloud server manages infrastructure and account operations. Collection data storage and semantic retrieval use the open-source server.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://qdrant.tech/documentation/qdrant-mcp/cloud/",
+      "sources": [
+        {
+          "label": "Additional page checked",
+          "url": "https://qdrant.tech/documentation/qdrant-mcp/oss/"
+        }
+      ],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "qdrant",
+      "field": "plan",
+      "display": "The Cloud MCP guide includes free-cluster creation and lists inactivity suspension and deletion limits. Other operations may create persistent resources.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://qdrant.tech/documentation/qdrant-mcp/cloud/",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "upstash-vector",
+      "field": "official",
+      "display": "Yes. Upstash’s hosted MCP server explicitly includes Vector.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "upstash-vector",
+      "field": "deployment",
+      "display": "Upstash Vector tools are documented on the hosted server. The separate local Upstash server’s documented scope covers other products.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "upstash-vector",
+      "field": "transport",
+      "display": "Remote HTTP.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "upstash-vector",
+      "field": "auth",
+      "display": "Hosted OAuth or an Upstash Developer API key. The feature filter can expose the Vector and Search tool group.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "upstash-vector",
+      "field": "tools",
+      "display": "Manage indexes and namespaces, search and write vector data, view usage, reset credentials and change paid index plans.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "upstash-vector",
+      "field": "plan",
+      "display": "The documented plan-change tool operates on paid indexes. That action’s gate is separate from general MCP availability.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "weaviate",
+      "field": "official",
+      "display": "Yes. Weaviate documents an MCP server built into its database.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.weaviate.io/weaviate/configuration/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "weaviate",
+      "field": "deployment",
+      "display": "Built in and enabled on Weaviate Cloud. An operator can enable it on a self-hosted Weaviate instance.",
+      "value": [
+        "hosted",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.weaviate.io/weaviate/configuration/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "weaviate",
+      "field": "transport",
+      "display": "Streamable HTTP on the database’s REST port. A client-side stdio proxy is a bridge to that endpoint.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.weaviate.io/weaviate/configuration/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "weaviate",
+      "field": "auth",
+      "display": "Database API key as a bearer token. Weaviate permissions apply to each operation, including a viewer role for read-only credentials.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.weaviate.io/weaviate/configuration/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "weaviate",
+      "field": "tools",
+      "display": "Inspect schemas and search objects. A database-wide switch enables upserts, subject to the credential’s permissions.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-06",
+      "review_after": "2027-01-03",
+      "source_url": "https://docs.weaviate.io/weaviate/configuration/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
     }
   ]
 }
