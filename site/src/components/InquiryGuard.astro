@@ -1,0 +1,22 @@
+---
+interface Props {
+  sitekey?: string;
+  action: 'submit' | 'sponsor';
+}
+const { sitekey, action } = Astro.props;
+---
+<div aria-hidden="true" hidden>
+  <input type="text" name="company_website" tabindex="-1" autocomplete="off" />
+</div>
+<input type="hidden" name="fill_ms" />
+{sitekey && <div class="cf-turnstile" data-sitekey={sitekey} data-action={action} data-refresh-expired="auto"></div>}
+<script is:inline>
+  (() => {
+    const form = document.currentScript.closest('form');
+    if (!form) return;
+    const start = performance.now();
+    form.addEventListener('submit', () => {
+      form.elements.namedItem('fill_ms').value = String(Math.floor(performance.now() - start));
+    });
+  })();
+</script>
