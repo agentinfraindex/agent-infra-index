@@ -6,7 +6,7 @@ import { claimPresentation, day, sourceContext, utcDay } from './claims.mjs';
 
 export const mcpServers = {
   id: 'mcp-servers', title: 'Official MCP servers across agent infrastructure',
-  url: '/guides/mcp-servers/', updated: '2026-12-05',
+  url: '/guides/mcp-servers/', updated: '2026-12-06',
   source_url: 'https://agentinfraindex.com/data/mcp-servers.json',
   description: 'Every listed provider, with dated official MCP availability, deployment, transport, authentication, tools, skills, prompts, resources and plan claims. Missing evidence stays unknown.',
   limits: 'Saved, independently dated official public claims only. We have not connected to or tested any provider MCP server for this guide. Availability is documentation evidence, not a working integration, maintenance guarantee or account entitlement. Unknown means not established by this bounded review, not unsupported. Older claims keep their original dates; overdue evidence needs rechecking. Community servers are outside scope. No ranking.',
@@ -51,6 +51,9 @@ function factFor(provider, record, contexts, now) {
     if (record.status !== 'confirmed' || !day(record.verified_at) || record.verified_at > utcDay(now) || !day(record.review_after) || record.review_after <= record.verified_at || !validUrl(record.source_url)) return unknown(true);
     evidence.push(evidenceFor({...record, evidence: {url: record.source_url, sources: record.sources ?? []}}, {}, now, { review_method: record.review_method }));
   }
+  // A bounded source review can remain inconclusive. Preserve its date and
+  // checked pages without counting it as an affirmative or negative fact.
+  if (record.review_outcome === 'unknown') return { state: 'unknown', value: 'unknown', display: record.display, evidence };
   return { state: 'partial', value: record.value ?? 'documented', display: record.display, evidence };
 }
 export function mcpServersDataset(providers, queue = {items: []}, now = new Date(), records = mcpServersRecords) {
