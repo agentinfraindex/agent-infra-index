@@ -27,13 +27,13 @@
     {
       "provider": "agentmail",
       "field": "free",
-      "display": "Free plan: three inboxes, 3,000 emails/month on pricing; welcome docs additionally state 100 emails/day. No credit card required. Daily and monthly statements must not be converted into a larger entitlement; actual remaining allowance and enforcement are not measured.",
+      "display": "Three inboxes, up to 3,000 emails per month and up to 100 per day on Free. No credit card required. Daily and monthly statements must not be converted into a larger entitlement; actual remaining allowance and enforcement are not measured.",
       "plan": "Published free access only; actual remaining account allowance unmeasured.",
       "saved_refs": [
         {
           "field": "free_access",
           "path": "scope.included",
-          "quote": "Free plan: three inboxes, 3,000 emails/month on pricing; welcome docs additionally state 100 emails/day."
+          "quote": "Three inboxes, up to 3,000 emails per month and up to 100 per day on Free."
         },
         {
           "field": "free_access",
@@ -301,7 +301,7 @@
         {
           "field": "description",
           "path": "evidence.note",
-          "quote": "Reviewed November 23, 2026: Welcome describes dedicated agent inboxes for sending and receiving, with message/thread and attachment documentation in the same navigation."
+          "quote": "Reviewed December 7, 2026. The welcome guide describes giving agents their own inboxes for sending and receiving email. The quickstart documents inbound events and threaded replies."
         },
         {
           "field": "pricing",
@@ -319,7 +319,7 @@
         {
           "field": "description",
           "path": "evidence.note",
-          "quote": "Reviewed November 23, 2026: Welcome describes dedicated agent inboxes for sending and receiving, with message/thread and attachment documentation in the same navigation."
+          "quote": "Reviewed December 7, 2026. The welcome guide describes giving agents their own inboxes for sending and receiving email. The quickstart documents inbound events and threaded replies."
         },
         {
           "field": "pricing",
@@ -337,7 +337,7 @@
         {
           "field": "free_access",
           "path": "scope.included",
-          "quote": "Free plan: three inboxes, 3,000 emails/month on pricing; welcome docs additionally state 100 emails/day."
+          "quote": "Three inboxes, up to 3,000 emails per month and up to 100 per day on Free."
         }
       ]
     },
