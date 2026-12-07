@@ -3910,6 +3910,537 @@
         }
       ],
       "review_method": "Official public documentation only, reviewed December 7, 2026. No installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "inngest",
+      "field": "official",
+      "display": "Yes — Inngest documents Cloud and local Dev Server MCP servers.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://www.inngest.com/docs/ai-dev-tools/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "inngest",
+      "field": "deployment",
+      "display": "Inngest Cloud hosts a remote MCP server. The Inngest Dev Server starts its own local MCP endpoint.",
+      "value": [
+        "hosted",
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://www.inngest.com/docs/ai-dev-tools/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "inngest",
+      "field": "transport",
+      "display": "HTTP MCP for both modes: HTTPS for Cloud and loopback HTTP for the Dev Server. The setup page labels both as HTTP.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://www.inngest.com/docs/ai-dev-tools/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "inngest",
+      "field": "auth",
+      "display": "Cloud accepts OAuth or an Inngest API key as a bearer credential. OAuth access depends on session permissions, account role and selected environments. The local Dev Server endpoint has no authentication.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://www.inngest.com/docs/ai-dev-tools/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "inngest",
+      "field": "tools",
+      "display": "Both modes inspect apps, functions, events and runs, and can send events, invoke functions, and rerun or cancel runs. Cloud adds environment, webhook and Insights operations. The Dev Server adds embedded documentation search tools.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://www.inngest.com/docs/ai-dev-tools/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "trigger-dev",
+      "field": "official",
+      "display": "Yes — Trigger.dev documents its local CLI MCP and a remote MCP server.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://trigger.dev/docs/mcp-introduction",
+      "sources": [
+        {
+          "label": "Hosted MCP release notes",
+          "url": "https://trigger.dev/changelog/v4-8-6"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "trigger-dev",
+      "field": "deployment",
+      "display": "The CLI runs locally. Trigger.dev documents a Cloud remote MCP and a deployment-level opt-in in the server release notes for self-hosted deployments.",
+      "value": [
+        "hosted",
+        "local",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://trigger.dev/changelog/v4-8-6",
+      "sources": [
+        {
+          "label": "Remote OAuth scopes",
+          "url": "https://trigger.dev/changelog/v4-8-8"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "trigger-dev",
+      "field": "transport",
+      "display": "The local CLI manifest specifies stdio. The remote release notes do not specify the wire transport.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://github.com/triggerdotdev/trigger.dev/blob/main/server.json",
+      "sources": [
+        {
+          "label": "Hosted MCP release notes",
+          "url": "https://trigger.dev/changelog/v4-8-6"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "trigger-dev",
+      "field": "auth",
+      "display": "The CLI uses Trigger.dev login for project operations. Documentation search and a few local commands work before login. Remote MCP uses scoped OAuth, including separate scopes for deployments, queues and project settings.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://trigger.dev/docs/mcp-introduction",
+      "sources": [
+        {
+          "label": "Remote OAuth scopes",
+          "url": "https://trigger.dev/changelog/v4-8-8"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "trigger-dev",
+      "field": "tools",
+      "display": "The CLI can search docs, inspect and trigger tasks, query runs and deploy projects. The remote toolset includes run and queue operations, schedules, deployments and project settings. CLI read-only mode hides tools that write to the account.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://trigger.dev/docs/mcp-introduction",
+      "sources": [
+        {
+          "label": "Remote MCP tool release notes",
+          "url": "https://trigger.dev/changelog/v4-9-0"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "trigger-dev",
+      "field": "prompts",
+      "display": "Trigger.dev documents an MCP health-report prompt for hosts that support MCP prompts. The product’s prompt-management tools manage a separate set of project prompts.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://trigger.dev/changelog/mcp-server-2-1",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "temporal",
+      "field": "official",
+      "display": "Yes — Temporal publishes a read-only MCP server in pre-release and says it is not ready for production use.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://github.com/temporalio/temporal-mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "temporal",
+      "field": "deployment",
+      "display": "Run the server locally for one developer or self-host a shared server. Either setup can target configured Temporal namespaces, including Cloud namespaces.",
+      "value": [
+        "local",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://github.com/temporalio/temporal-mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "temporal",
+      "field": "transport",
+      "display": "Local stdio and operator-hosted Streamable HTTP.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://github.com/temporalio/temporal-mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "temporal",
+      "field": "auth",
+      "display": "Shared HTTP uses OIDC bearer tokens and can restrict tools and namespace targets by identity. Local stdio has no client token check. The server connects to Temporal Cloud separately using a configured API key.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://github.com/temporalio/temporal-mcp/blob/main/docs/config.md",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "temporal",
+      "field": "tools",
+      "display": "Read-only inspection of workflow history and status, Visibility searches and counts, namespace connectivity, search attributes, and task queue pollers and backlog.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://github.com/temporalio/temporal-mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "restate",
+      "field": "official",
+      "display": "Yes — Restate documents an official documentation-search MCP server. Runtime administration through MCP remains unknown.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://github.com/restatedev/skills/blob/main/README.md",
+      "sources": [
+        {
+          "label": "Restate documentation launch notes",
+          "url": "https://restate.dev/blog/announcing-restate-1-5"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "restate",
+      "field": "deployment",
+      "display": "Restate hosts the documentation MCP on its docs domain. Restate’s coding-agent plugin configures the remote server.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://github.com/restatedev/skills/blob/main/README.md",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "restate",
+      "field": "transport",
+      "display": "Remote HTTP for the documentation server.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://restate.dev/blog/announcing-restate-1-5",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "restate",
+      "field": "tools",
+      "display": "Search Restate concepts, deployment guides and server configuration documentation. Triggering or administering workflow runs through this MCP server is not documented.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://github.com/restatedev/skills/blob/main/README.md",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "hatchet",
+      "field": "official",
+      "display": "Yes — Hatchet documents an official MCP server in its CLI.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.hatchet.run/reference/cli/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "hatchet",
+      "field": "deployment",
+      "display": "The agent starts the CLI server locally. It connects to a running Hatchet deployment, including Hatchet Cloud through a CLI profile.",
+      "value": [
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.hatchet.run/reference/cli/mcp",
+      "sources": [
+        {
+          "label": "CLI profile token setup",
+          "url": "https://docs.hatchet.run/v1/quickstart"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "hatchet",
+      "field": "transport",
+      "display": "Local stdio.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.hatchet.run/reference/cli/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "hatchet",
+      "field": "auth",
+      "display": "The MCP server can use only explicitly granted CLI profiles, with an exception for a verified running local embedded engine. Hatchet Cloud profiles use a tenant API token.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.hatchet.run/reference/cli/mcp",
+      "sources": [
+        {
+          "label": "CLI profile token setup",
+          "url": "https://docs.hatchet.run/v1/quickstart"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "hatchet",
+      "field": "tools",
+      "display": "Trigger and replay workflow runs, inspect run status and events, list workers, check engine status and submit product feedback.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.hatchet.run/reference/cli/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "openrouter",
+      "field": "official",
+      "display": "Yes — OpenRouter documents an official MCP server for its model catalog and development tools.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://openrouter.ai/docs/guides/overview/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "openrouter",
+      "field": "deployment",
+      "display": "OpenRouter hosts the remote server. The setup requires no locally installed server.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://openrouter.ai/docs/guides/overview/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "openrouter",
+      "field": "transport",
+      "display": "Remote HTTP over HTTPS as shown in the official client setup.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://openrouter.ai/docs/guides/overview/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "openrouter",
+      "field": "auth",
+      "display": "Browser OAuth approves a dedicated revocable key. The lifetime is up to seven days, subject to a shorter account policy. The consent screen starts with an editable $10 spend cap.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://openrouter.ai/docs/guides/overview/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "openrouter",
+      "field": "tools",
+      "display": "Look up models, providers, pricing, credits, rankings and docs. Test messages and image generation can incur inference charges. A feedback tool writes to a generation owned by the account.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://openrouter.ai/docs/guides/overview/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "openrouter",
+      "field": "plan",
+      "display": "Test messages and image generation are billable inference. The editable $10 default is a key spending limit. The docs do not identify a separate MCP plan or fee.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://openrouter.ai/docs/guides/overview/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "litellm",
+      "field": "official",
+      "display": "Yes — LiteLLM documents LiteAdmin MCP for managing a LiteLLM gateway.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.litellm.ai/docs/proxy/liteadmin_mcp",
+      "sources": [
+        {
+          "label": "Embedded Enterprise deployment",
+          "url": "https://docs.litellm.ai/docs/proxy/liteadmin_mcp_enterprise"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "litellm",
+      "field": "deployment",
+      "display": "Run the standalone server locally or host it over HTTP. LiteLLM also documents an embedded server for operator-hosted Enterprise deployments.",
+      "value": [
+        "local",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.litellm.ai/docs/proxy/liteadmin_mcp",
+      "sources": [
+        {
+          "label": "Embedded Enterprise deployment",
+          "url": "https://docs.litellm.ai/docs/proxy/liteadmin_mcp_enterprise"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "litellm",
+      "field": "transport",
+      "display": "The standalone server supports stdio and Streamable HTTP. The embedded server exposes an HTTPS MCP endpoint.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.litellm.ai/docs/proxy/liteadmin_mcp",
+      "sources": [
+        {
+          "label": "Embedded Enterprise deployment",
+          "url": "https://docs.litellm.ai/docs/proxy/liteadmin_mcp_enterprise"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "litellm",
+      "field": "auth",
+      "display": "The standalone server uses a gateway virtual key or accepted JWT. The embedded endpoint accepts those credentials as bearer tokens and filters tools by route permissions on supported builds.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.litellm.ai/docs/proxy/liteadmin_mcp",
+      "sources": [
+        {
+          "label": "Embedded Enterprise deployment",
+          "url": "https://docs.litellm.ai/docs/proxy/liteadmin_mcp_enterprise"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "litellm",
+      "field": "tools",
+      "display": "Inspect spend and request logs and manage virtual keys, model deployments, teams, members and budgets within the gateway credential’s permissions. Read-only mode is documented.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.litellm.ai/docs/proxy/liteadmin_mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "litellm",
+      "field": "plan",
+      "display": "The embedded server requires a LiteLLM Enterprise license. The standalone setup requires a running gateway and credentials. Its docs give no separate MCP price.",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.litellm.ai/docs/proxy/liteadmin_mcp_enterprise",
+      "sources": [
+        {
+          "label": "Standalone setup",
+          "url": "https://docs.litellm.ai/docs/proxy/liteadmin_mcp"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "portkey",
+      "field": "official",
+      "display": "Unknown — reviewed pages document Portkey’s gateway for routing upstream MCP servers. They did not establish a dedicated official server exposing Portkey’s own product capabilities.",
+      "value": "unknown",
+      "review_outcome": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://github.com/Portkey-AI/docs-core/blob/main/product/mcp-gateway/external-mcp-servers.mdx",
+      "sources": [
+        {
+          "label": "Official AI Gateway repository",
+          "url": "https://github.com/Portkey-AI/gateway"
+        },
+        {
+          "label": "Official documentation index",
+          "url": "https://github.com/Portkey-AI/docs-core/blob/main/docs.json"
+        },
+        {
+          "label": "MCP Gateway authentication docs",
+          "url": "https://github.com/Portkey-AI/docs-core/blob/main/product/mcp-gateway/authentication/oauth.mdx"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
     }
   ]
 }

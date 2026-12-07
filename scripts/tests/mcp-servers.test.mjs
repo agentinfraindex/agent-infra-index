@@ -191,3 +191,36 @@ test('browser and memory reviews cover each previous availability unknown withou
  assert.match(rows['langmem-langgraph-platform'].facts.tools.display,/to the extent its graph implements them/);
  assert.match(rows.weaviate.facts.tools.display,/switch enables upserts/);
 });
+
+test('workflow and gateway reviews retain official scope, plan boundaries and inconclusive evidence', () => {
+ const previous = mcpServersDataset(providers, {items: []}, new Date('2026-12-06T15:00:00Z'));
+ const cohorts = [
+  ['durable-workflows', ['inngest', 'trigger-dev', 'temporal', 'restate', 'hatchet'], 5],
+  ['llm-gateways', ['openrouter', 'litellm', 'portkey'], 2],
+ ];
+ for (const [category, reviewed, documented] of cohorts) {
+  for (const id of reviewed) {
+   const before = previous.rows.find(row => row.id === id);
+   assert.ok(before.categories.includes(category), id);
+   assert.equal(before.facts.official.value, 'unknown', id);
+   assert.equal(rows[id].facts.official.evidence[0].verified_at, '2026-12-07', id);
+  }
+  const beforeCount = previous.categories.find(row => row.id === category).unknown;
+  const afterCount = data.categories.find(row => row.id === category).unknown;
+  assert.equal(beforeCount - afterCount, documented);
+ }
+ assert.deepEqual(rows.inngest.facts.deployment.value, ['hosted', 'local']);
+ assert.match(rows.inngest.facts.auth.display, /Dev Server endpoint has no authentication/);
+ assert.deepEqual(rows['trigger-dev'].facts.deployment.value, ['hosted', 'local', 'self_hosted']);
+ assert.match(rows['trigger-dev'].facts.prompts.display, /MCP health-report prompt/);
+ assert.equal(rows['trigger-dev'].facts.skills.value, 'unknown');
+ assert.match(rows.temporal.facts.official.display, /read-only MCP server in pre-release/);
+ assert.match(rows.restate.facts.official.display, /documentation-search MCP server/);
+ assert.match(rows.hatchet.facts.auth.display, /explicitly granted CLI profiles/);
+ assert.match(rows.openrouter.facts.plan.display, /billable inference/);
+ assert.match(rows.litellm.facts.plan.display, /embedded server requires a LiteLLM Enterprise license/);
+ assert.equal(rows.portkey.facts.official.value, 'unknown');
+ assert.equal(rows.portkey.facts.official.state, 'unknown');
+ assert.ok(rows.portkey.facts.official.evidence[0].sources.length >= 2);
+ assert.equal(rows.portkey.facts.deployment.value, 'unknown');
+});
