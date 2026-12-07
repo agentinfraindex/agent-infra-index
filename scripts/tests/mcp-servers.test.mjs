@@ -6,7 +6,7 @@ import {mcpServers, mcpServersDataset, mcpServersRecords, mcpServersFields} from
 import {findSolutions} from '../../site/src/lib/solutions.mjs';
 import {callTool} from '../../site/src/lib/mcp.mjs';
 const providers=readCatalog(JSON.parse(fs.readFileSync(new URL('../../providers.json',import.meta.url)))).providers;
-const now=new Date('2026-12-06T15:00:00Z');
+const now=new Date('2026-12-07T15:00:00Z');
 const data=mcpServersDataset(providers,{items:[]},now);
 const rows=Object.fromEntries(data.rows.map(r=>[r.id,r]));
 
@@ -33,6 +33,7 @@ test('category totals use multi-category membership and mode overlap without inv
   assert.equal(cat.total,members.length);assert.equal(cat.yes+cat.no+cat.unknown,cat.total);
   for(const mode of ['hosted','local','self_hosted'])assert.equal(cat[mode],members.filter(r=>Array.isArray(r.facts.deployment.value)&&r.facts.deployment.value.includes(mode)).length);
  }
+ assert.deepEqual(rows.aside.facts.deployment.value,['local']);
  assert.deepEqual(rows['easi-run'].facts.deployment.value,['local','self_hosted']);
  assert.deepEqual(rows.sandscale.facts.deployment.value,['hosted','local']);
  const p={...providers[0],coverage:{categories:['one','two']}};
@@ -88,6 +89,7 @@ test('archived offerings, local cloud access, auth and feature gates remain qual
 
 test('skills context does not turn ordinary skill files into extension support or invent usage figures',()=>{
  assert.equal(new URL(data.skills_context.source_url).hostname,'skills.extensions.modelcontextprotocol.io');
+ assert.equal(rows.aside.facts.skills.value,'unknown');
  assert.equal(rows['browser-use-cloud'].facts.skills.value,'unknown');
  assert.equal(rows['bright-data-browser-api'].facts.skills.value,'unknown');
  assert.match(rows['scrapfly-cloud-browser'].facts.skills.display,/beta Skills over MCP extension/);
@@ -165,15 +167,19 @@ test('sandbox reviews distinguish hosted bridges, platform scope and paid operat
 });
 
 test('browser and memory reviews cover each previous availability unknown without broadening product scope',()=>{
+ // Keep the December 6 review cohort fixed as new providers join the catalog.
+ const reviewed={
+  browser:['anchor-browser','bright-data-browser-api','browser-use-cloud','browserless','cloudbrowser','cloudflare-browser-rendering','hyperbrowser','kernel','scrapfly-cloud-browser','solari','steel'],
+  memory:['chroma','langmem-langgraph-platform','letta','mem0','qdrant','upstash-vector','weaviate'],
+ };
  const previous=mcpServersDataset(providers,{items:[]},new Date('2026-12-05T15:00:00Z'));
- for(const category of ['browser','memory']){
-  const previouslyUnknown=previous.rows.filter(row=>row.categories.includes(category)&&row.facts.official.value==='unknown');
-  assert.equal(previouslyUnknown.length,category==='browser'?11:7);
-  for(const {id} of previouslyUnknown){
-   const fact=rows[id].facts.official;
-   assert.equal(fact.value,'yes',id);
-   assert.equal(fact.evidence[0].verified_at,'2026-12-06',id);
-  }
+ for(const [category,ids] of Object.entries(reviewed))for(const id of ids){
+  const before=previous.rows.find(row=>row.id===id);
+  assert.ok(before.categories.includes(category),id);
+  assert.equal(before.facts.official.value,'unknown',id);
+  const fact=rows[id].facts.official;
+  assert.equal(fact.value,'yes',id);
+  assert.equal(fact.evidence[0].verified_at,'2026-12-06',id);
  }
  assert.deepEqual(rows['browser-use-cloud'].facts.deployment.value,['hosted']);
  assert.match(rows['browser-use-cloud'].facts.tools.display,/scopes these tools to V3/);

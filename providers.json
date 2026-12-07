@@ -8863,5 +8863,112 @@
         "origin": "primary_source_review"
       }
     }
+  },
+  {
+    "id": "aside",
+    "category": "browser",
+    "name": "Aside",
+    "homepage": "https://aside.com",
+    "pricing_url": "https://aside.com/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Free $0, Pro $20/month or $200/year, Max $200/month or $2,000/year.",
+        "status": "confirmed",
+        "verified_at": "2026-12-07",
+        "review_after": "2026-12-14",
+        "scope": {
+          "usage": "Pro includes 3× Free usage and Max includes 40×. Credit use varies with the model, reasoning effort and conversation length.",
+          "paid_features": "Pro includes all Aside frontier models, Ultrabrowse, unlimited active routines, Channels and Remote Control. Max includes Pro features and seven-day Pro guest passes.",
+          "billing": "Add-on credits are available on Free, Pro and Max and do not expire. Calls routed to a connected AI subscription, API key or local model do not spend Aside credits. Background work routed to an Aside model can still use credits.",
+          "enterprise": "Enterprise pricing is unpublished."
+        },
+        "evidence": {
+          "url": "https://aside.com/pricing",
+          "note": "Reviewed 2026-12-07. The pricing page lists the plan prices. The subscription guide explains weekly usage, model billing and add-on credits.",
+          "sources": [
+            {
+              "label": "Plans, credits, and billing",
+              "url": "https://docs.aside.com/help/subscription.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-07"
+      },
+      "free_access": {
+        "value": "free_plan",
+        "status": "confirmed",
+        "verified_at": "2026-12-07",
+        "review_after": "2026-12-14",
+        "scope": {
+          "included": "The $0 plan includes 125 credits per week, Normal and Instant models, up to three active routines, Vault, Memory and support for a connected AI subscription or API keys.",
+          "renewal": "Plan credits refill weekly. Unused weekly credits do not roll over.",
+          "eligibility": "The card requirement is unknown. Signup and checkout were not tested."
+        },
+        "evidence": {
+          "url": "https://docs.aside.com/help/subscription.md",
+          "note": "Reviewed 2026-12-07. The subscription guide documents the recurring Free allowance and weekly reset. The pricing page publishes the $0 plan.",
+          "sources": [
+            {
+              "label": "Aside pricing",
+              "url": "https://aside.com/pricing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-07",
+        "card_required": "unknown"
+      },
+      "agent_instructions": {
+        "value": "## Start with Aside’s public documentation\n- Agent documentation index: https://aside.com/llms.txt\n- Developer overview: https://aside.com/developers.md\n- CLI, MCP, and REPL: https://docs.aside.com/help/developers.md\n- Vault autofill: https://docs.aside.com/help/passwords.md\n- Plans and credits: https://docs.aside.com/help/subscription.md\n\nReview how an agent can work with a signed-in Aside browser profile. Trace a natural-language task through `aside exec`, direct page automation through `aside repl`, and session inspection or resumption through the CLI. The public HTTP API covers installer downloads only.\n\nFor MCP, read the client configuration for command `aside` with args `[\"mcp\"]`. The client starts a local stdio server. Browser mode operates on signed-in profiles, Memory mode is read-only, and Computer Use mode requires enabling native app control. The bundled `aside-browser` skill is installed separately through `aside skills install`.\n\nDistinguish local access from Remote Control. Remote Control requires Pro or Max and an open host with remote sessions enabled. The profile, cookies and Vault stay on the host. Aside documents domain checks for Vault autofill, approval for saved payment cards and exclusion of saved passwords from model context.\n\nFor ordinary review, use the public pages only. Do not sign up, install software, connect MCP, call an API or test checkout. Report the sources and any unknown access requirements. This documentation review includes no live integration or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-07",
+        "review_after": "2026-12-21",
+        "scope": {
+          "coverage": "Public documentation for the CLI, MCP modes, REPL, remote sessions, Vault autofill and plan requirements."
+        },
+        "evidence": {
+          "url": "https://docs.aside.com/help/developers.md",
+          "note": "Reviewed 2026-12-07. The developer guide describes MCP modes and remote sessions. The linked Vault and plan guides in the prompt cover autofill approvals and subscription limits.",
+          "sources": [
+            {
+              "label": "CLI, MCP, and REPL",
+              "url": "https://docs.aside.com/help/developers.md"
+            },
+            {
+              "label": "Autofill and agent access",
+              "url": "https://docs.aside.com/help/passwords.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-07"
+      },
+      "description": {
+        "value": "Aside is a macOS and Windows browser that lets agents use signed-in sites and local apps through a CLI and local stdio MCP server, with Vault autofill for saved logins.",
+        "status": "confirmed",
+        "verified_at": "2026-12-07",
+        "review_after": "2027-01-04",
+        "scope": {
+          "platforms": "macOS 15.0 or later, Windows 10 version 22H2 or later, or Windows 11. Windows installers support x64 and ARM64."
+        },
+        "evidence": {
+          "url": "https://aside.com/developers.md",
+          "note": "Reviewed 2026-12-07. Aside documents the desktop platforms and developer interfaces. The Help Center describes native app control and Vault autofill.",
+          "sources": [
+            {
+              "label": "CLI, MCP, and REPL",
+              "url": "https://docs.aside.com/help/developers.md"
+            },
+            {
+              "label": "Autofill and agent access",
+              "url": "https://docs.aside.com/help/passwords.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-07"
+      }
+    }
   }
 ]

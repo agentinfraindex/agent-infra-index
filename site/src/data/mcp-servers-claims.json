@@ -3808,6 +3808,108 @@
       "source_url": "https://docs.weaviate.io/weaviate/configuration/mcp-server",
       "sources": [],
       "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "aside",
+      "field": "official",
+      "display": "Yes. The Aside CLI provides an MCP server with Browser, Memory and Computer Use modes.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.aside.com/help/developers.md",
+      "sources": [],
+      "review_method": "Official public documentation only, reviewed December 7, 2026. No installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "aside",
+      "field": "deployment",
+      "display": "The MCP client launches the CLI locally. With Remote Control, the CLI can target a separate computer running Aside. The reviewed guides publish no hosted MCP URL.",
+      "value": [
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.aside.com/help/developers.md",
+      "sources": [
+        {
+          "label": "Developer overview",
+          "url": "https://aside.com/developers.md"
+        }
+      ],
+      "review_method": "Official public documentation only, reviewed December 7, 2026. No installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "aside",
+      "field": "transport",
+      "display": "Standard input/output (stdio). The client runs command \"aside\" with args [\"mcp\"].",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://aside.com/developers.md",
+      "sources": [],
+      "review_method": "Official public documentation only, reviewed December 7, 2026. No installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "aside",
+      "field": "auth",
+      "display": "Browser mode uses the selected signed-in profile. Remote CLI sign-in requires device approval and the host must allow remote sessions. Browser cookies and Vault credentials stay on the host.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.aside.com/help/developers.md",
+      "sources": [
+        {
+          "label": "CLI authentication",
+          "url": "https://aside.com/developers.md"
+        }
+      ],
+      "review_method": "Official public documentation only, reviewed December 7, 2026. No installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "aside",
+      "field": "tools",
+      "display": "Browser mode exposes browser_profiles, repl (Playwright-style JavaScript, 120-second timeout), exec (returns a session_id) and memory_search. Read-only Memory mode offers memory_search, memory_read, history_search and history_read. History requires Context Awareness. Computer Use mode exposes one repl with a computer global for native apps. It requires Computer Use to be enabled, supports app scoping and excludes shell, filesystem, network and browser APIs.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.aside.com/help/developers.md",
+      "sources": [],
+      "review_method": "Official public documentation only, reviewed December 7, 2026. No installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "aside",
+      "field": "skills",
+      "display": "The CLI installs a bundled aside-browser skill for external agents. Support for the MCP Skills extension is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.aside.com/help/developers.md",
+      "sources": [],
+      "review_method": "Official public documentation only, reviewed December 7, 2026. No installation, account access, API call or MCP connection.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "aside",
+      "field": "plan",
+      "display": "Remote Control requires Pro or Max. Aside must stay open on the host with remote sessions enabled. A plan requirement for local stdio MCP is unknown.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.aside.com/help/developers.md",
+      "sources": [
+        {
+          "label": "Plans, credits, and billing",
+          "url": "https://docs.aside.com/help/subscription.md"
+        }
+      ],
+      "review_method": "Official public documentation only, reviewed December 7, 2026. No installation, account access, API call or MCP connection."
     }
   ]
 }
