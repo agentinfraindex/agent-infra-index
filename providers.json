@@ -8991,5 +8991,239 @@
         "reviewed_at": "2026-12-07"
       }
     }
+  },
+  {
+    "id": "canter",
+    "category": "sandboxes",
+    "name": "Canter",
+    "homepage": "https://canter.dev",
+    "pricing_url": "https://canter.dev/pricing/infra",
+    "claims": {
+      "pricing": {
+        "value": "Pay as you go has a $0 monthly subscription fee plus resource charges. Pro is $20/month and includes $20 of eligible usage each month.",
+        "status": "confirmed",
+        "verified_at": "2026-12-07",
+        "review_after": "2026-12-14",
+        "scope": {
+          "units": "Units = max(vCPUs, GiB RAM). Sandbox sizes in vCPU × GiB are 1×2 (2 units), 2×4 (4 units), 2×8 (8 units) and 4×16 (16 units).",
+          "compute": "Sandbox compute is metered per minute while awake. The documented default is $3.00 per unit per 720 awake hours. The $2.50 rate applies only where the lower sandbox tariff is enabled. The homepage estimator labels the live rate unconfirmed. Which tariff applies to a given account is unknown.",
+          "example": "At the documented rates, a 2 vCPU, 4 GiB sandbox awake for 500 hours costs $6.94–$8.33 for compute. Sleeping sandboxes incur no compute charge.",
+          "billing": "Retained storage, transfer, plan fees and taxes are separate from sandbox compute. The coding agent or model provider bills separately.",
+          "other_resources": "VPS hosting is $3 per unit per month. CI runners cost $0.002 per paid minute for 2 vCPU and 8 GiB or $0.004 for 4 vCPU and 16 GiB. Object storage is $0.014/GB/month."
+        },
+        "evidence": {
+          "url": "https://canter.dev/docs/sandboxes/sizes-and-billing",
+          "note": "Reviewed 2026-12-07. The sandbox guide gives the size table, both tariffs and the 500-hour example. The billing and pricing pages cover the other resources and subscription terms.",
+          "sources": [
+            {
+              "label": "Plans and eligible usage",
+              "url": "https://canter.dev/pricing"
+            },
+            {
+              "label": "Units and billing",
+              "url": "https://canter.dev/docs/general/billing"
+            },
+            {
+              "label": "Infrastructure pricing",
+              "url": "https://canter.dev/pricing/infra"
+            },
+            {
+              "label": "Homepage estimator",
+              "url": "https://canter.dev"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-07"
+      },
+      "free_access": {
+        "value": "paid_only",
+        "status": "confirmed",
+        "verified_at": "2026-12-07",
+        "review_after": "2026-12-14",
+        "scope": {
+          "included": "No free allowance, free plan, trial or starter credit was found on the reviewed pages. Pay as you go has no subscription fee and charges for resources used.",
+          "eligibility": "The organization owner must add a card through Stripe before deploying paid resources or subscribing to Pro."
+        },
+        "evidence": {
+          "url": "https://canter.dev/pricing",
+          "note": "Reviewed 2026-12-07. The pricing FAQ explains pay-as-you-go resource charges and when the organization owner must add a card.",
+          "sources": [
+            {
+              "label": "Infrastructure pricing",
+              "url": "https://canter.dev/pricing/infra"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-07",
+        "card_required": "yes"
+      },
+      "agent_instructions": {
+        "value": "## Start with Canter’s public documentation\n- Agent documentation index: https://canter.dev/llms.txt\n- Full agent protocol: https://canter.dev/llms-full.txt\n- CLI, Go SDK and MCP endpoint: https://canter.dev/docs/get-started/installation\n- Protocol and discovery: https://canter.dev/docs/general/protocol\n- Machine contract: https://canter.dev/.well-known/canter\n- Sandbox lifecycle: https://canter.dev/docs/sandboxes\n- Sizes and billing: https://canter.dev/docs/sandboxes/sizes-and-billing\n\nTrace the device authorization flow in the canter.discovery/v1alpha1 contract. After a human authorizes the installation, the client receives a bearer access token for the hosted Streamable HTTP MCP endpoint. The installation guide lists the CLI command `go install github.com/canter0/canter-cli/cmd/canter@latest` and the Go SDK package `github.com/canter0/canter-sdk-go`.\n\nReview the authority boundary. Agents can inspect Systems and draft immutable Changes. Applying a Change requires human approval or a matching human-authored Standing Policy.\n\nTrace creation, command execution, stop and wake in the sandbox guide. These operations disclose costs through MCP. A human approves the size and cost before the sandbox runs. Check the size in units and the awake minutes against the documented tariff. A sleeping sandbox incurs no compute charge, and retained storage is billed separately.\n\nFor ordinary review, use the public pages only. Do not sign up, connect MCP, call an API or create resources. This documentation review includes no live integration or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-07",
+        "review_after": "2026-12-21",
+        "scope": {
+          "coverage": "Public documentation for client installation, device authorization, approval of Changes, sandbox lifecycle and awake-time billing."
+        },
+        "evidence": {
+          "url": "https://canter.dev/docs/general/protocol",
+          "note": "Reviewed 2026-12-07. The protocol guide and machine contract describe agent authority. The sandbox guides document lifecycle operations and metering.",
+          "sources": [
+            {
+              "label": "Protocol and discovery",
+              "url": "https://canter.dev/docs/general/protocol"
+            },
+            {
+              "label": "Sandboxes",
+              "url": "https://canter.dev/docs/sandboxes"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-07"
+      },
+      "description": {
+        "value": "Canter provides Linux sandboxes that agents operate through a CLI, Go SDK or hosted MCP server. Compute is billed per minute while a sandbox is awake.",
+        "status": "confirmed",
+        "verified_at": "2026-12-07",
+        "review_after": "2027-01-04",
+        "scope": {
+          "sandboxes": "Computers are individual Linux sandboxes. Super Sandboxes distribute independent tasks across workers. Saved Environments are reusable snapshots.",
+          "other_products": "Canter also documents VPS app hosting and managed GitHub Actions runners."
+        },
+        "evidence": {
+          "url": "https://canter.dev/docs/sandboxes",
+          "note": "Reviewed 2026-12-07. The sandbox overview describes the three sandbox products, sleep and wake. The installation guide lists the supported clients.",
+          "sources": [
+            {
+              "label": "Installation",
+              "url": "https://canter.dev/docs/get-started/installation"
+            },
+            {
+              "label": "Full agent protocol",
+              "url": "https://canter.dev/llms-full.txt"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-07"
+      }
+    }
+  },
+  {
+    "id": "routemux",
+    "category": "llm-gateways",
+    "name": "RouteMux",
+    "homepage": "https://routemux.com",
+    "pricing_url": "https://routemux.com/pricing",
+    "claims": {
+      "pricing": {
+        "value": "RouteMux bills successful requests from a prepaid wallet. Token prices vary by model, service tier and input length. The minimum payable top-up is $3.",
+        "status": "confirmed",
+        "verified_at": "2026-12-07",
+        "review_after": "2026-12-14",
+        "scope": {
+          "examples": "Standard-tier rates on 2026-12-07, in USD per 1 million tokens (input / output): openai/gpt-6.2-sol $0.20 / $1.00, anthropic/claude-sonnet-5-5 $0.56 / $2.80 and google/gemini-4-neon $1.50 / $7.50.",
+          "tiers": "The public feed lists standard-tier rates. The pricing table also shows priority and input-length tiers where they apply.",
+          "billing": "Wallet top-ups use Stripe checkout. Unspent purchased credit does not expire and is refundable. The refund fee is 5% of the refundable amount plus $0.30. Promotional credit may expire, cannot be cashed out and is clawed back on refund."
+        },
+        "evidence": {
+          "url": "https://routemux.com/pricing",
+          "note": "Reviewed 2026-12-07. The pricing table lists model and tier rates. The public feed contained 58 rows at its 05:45:58 UTC update. The billing guide and refund policy document wallet terms.",
+          "sources": [
+            {
+              "label": "Public pricing feed",
+              "url": "https://api.routemux.com/public/pricing"
+            },
+            {
+              "label": "Pricing feed documentation",
+              "url": "https://routemux.com/docs/pricing-feed"
+            },
+            {
+              "label": "Billing",
+              "url": "https://routemux.com/docs/billing"
+            },
+            {
+              "label": "Refund policy",
+              "url": "https://routemux.com/refund"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-07"
+      },
+      "free_access": {
+        "value": "intro_credit",
+        "status": "confirmed",
+        "verified_at": "2026-12-07",
+        "review_after": "2026-12-14",
+        "scope": {
+          "included": "New accounts receive $0.10 in trial credit without a card. The trial covers 24 models.",
+          "eligibility": "The homepage says the other 54 models unlock with the first top-up of any amount. The billing guide lists a $3 minimum payable top-up.",
+          "expiry": "Signup bonuses may expire. The expiry of the $0.10 trial credit is unknown."
+        },
+        "evidence": {
+          "url": "https://routemux.com",
+          "note": "Reviewed 2026-12-07. The homepage gives the trial amount, card requirement and model limits. The billing guide describes signup bonuses and top-up rules.",
+          "sources": [
+            {
+              "label": "Wallet and credit types",
+              "url": "https://routemux.com/docs/billing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-07",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with RouteMux’s public documentation\n- Agent documentation index: https://routemux.com/llms.txt\n- Gateway API specification: https://routemux.com/docs/openapi.json\n- Client integrations and agent skills: https://routemux.com/docs\n- Public pricing feed: https://api.routemux.com/public/pricing\n\nMatch the client protocol to its base URL and send exactly one authentication header:\n- OpenAI-compatible clients use https://api.routemux.com/v1 with an Authorization bearer token.\n- Anthropic-compatible clients use https://api.routemux.com/anthropic and can send the key in x-api-key.\n- Google GenAI or Vertex clients use https://api.routemux.com/vertex-ai and can send the key in x-goog-api-key.\n\nRouteMux lists https://console.routemux.com/keys for key creation. The OpenAPI specification covers chat completions, Responses, Messages, Vertex generateContent, images, video, audio and embeddings. GET /v1/models requires a key. The public pricing feed requires no authentication.\n\nOn an HTTP error, inspect X-RouteMux-Billed for the billing outcome. RouteMux says failed requests are not billed. Official MCP server availability is unknown from the reviewed documentation.",
+        "status": "confirmed",
+        "verified_at": "2026-12-07",
+        "review_after": "2026-12-21",
+        "scope": {
+          "coverage": "Documented protocol endpoints, authentication, model discovery and billing on HTTP errors."
+        },
+        "evidence": {
+          "url": "https://routemux.com/llms.txt",
+          "note": "Reviewed 2026-12-07. The agent index lists protocol base URLs and authentication headers. The OpenAPI 3.1 specification describes the gateway endpoints and billing header.",
+          "sources": [
+            {
+              "label": "Agent documentation index",
+              "url": "https://routemux.com/llms.txt"
+            },
+            {
+              "label": "Gateway API specification",
+              "url": "https://routemux.com/docs/openapi.json"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-07"
+      },
+      "description": {
+        "value": "RouteMux routes text, image and video requests to multiple model providers through OpenAI-, Anthropic- and Vertex-compatible protocols and bills usage from a prepaid wallet.",
+        "status": "confirmed",
+        "verified_at": "2026-12-07",
+        "review_after": "2027-01-04",
+        "scope": {
+          "service": "Hosted gateway for model inference."
+        },
+        "evidence": {
+          "url": "https://routemux.com",
+          "note": "Reviewed 2026-12-07. The homepage describes the gateway and supported workloads. The agent index lists the three protocols and the prepaid wallet.",
+          "sources": [
+            {
+              "label": "Agent documentation index",
+              "url": "https://routemux.com/llms.txt"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-07"
+      }
+    }
   }
 ]

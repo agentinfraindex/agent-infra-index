@@ -818,6 +818,22 @@
       ],
       "state": "active",
       "source_refresh_days": 7
+    },
+    {
+      "provider_id": "canter",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "routemux",
+      "categories": [
+        "llm-gateways"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
     }
   ]
 }

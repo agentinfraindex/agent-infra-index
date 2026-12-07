@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-07",
+    "provider": "RouteMux",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-07-routemux"
+  },
+  {
+    "date": "2026-12-07",
+    "provider": "Canter",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-07-canter"
+  },
+  {
+    "date": "2026-12-07",
     "provider": "(all)",
     "kind": "index_update",
     "title": "Fresh official MCP reviews for observability and evals",
