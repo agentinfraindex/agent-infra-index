@@ -4954,6 +4954,123 @@
       "source_url": "https://www.promptfoo.dev/docs/integrations/mcp-server/",
       "sources": [],
       "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "canter",
+      "field": "official",
+      "display": "Yes. Canter publishes an MCP endpoint in its machine contract.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://canter.dev/.well-known/canter",
+      "sources": [
+        {
+          "label": "Protocol and discovery",
+          "url": "https://canter.dev/docs/general/protocol"
+        }
+      ],
+      "review_method": "Official public documentation only, reviewed December 7, 2026. No account access, API call or MCP connection."
+    },
+    {
+      "provider": "canter",
+      "field": "deployment",
+      "display": "Canter hosts the MCP server. MCP clients can connect directly to its published endpoint.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://canter.dev/docs/get-started/installation",
+      "sources": [],
+      "review_method": "Official public documentation only, reviewed December 7, 2026. No account access, API call or MCP connection."
+    },
+    {
+      "provider": "canter",
+      "field": "transport",
+      "display": "The machine contract specifies Streamable HTTP at https://canter.dev/api/canter/mcp.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://canter.dev/.well-known/canter",
+      "sources": [],
+      "review_method": "Official public documentation only, reviewed December 7, 2026. No account access, API call or MCP connection."
+    },
+    {
+      "provider": "canter",
+      "field": "auth",
+      "display": "The client uses a bearer access token issued after human device authorization. Applying a Change requires human approval or a matching human-authored Standing Policy.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://canter.dev/.well-known/canter",
+      "sources": [
+        {
+          "label": "Full agent protocol",
+          "url": "https://canter.dev/llms-full.txt"
+        }
+      ],
+      "review_method": "Official public documentation only, reviewed December 7, 2026. No account access, API call or MCP connection."
+    },
+    {
+      "provider": "canter",
+      "field": "tools",
+      "display": "Agents can inspect Systems, draft Changes, evaluate Standing Policies, request approval, upload artifacts and draft or inspect initial deployments. The sandbox guide describes creation, execution, stop and wake. Exact MCP tool names for those sandbox operations are unknown from the reviewed pages.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://canter.dev/docs/general/protocol",
+      "sources": [
+        {
+          "label": "Machine contract",
+          "url": "https://canter.dev/.well-known/canter"
+        },
+        {
+          "label": "Sandboxes",
+          "url": "https://canter.dev/docs/sandboxes"
+        }
+      ],
+      "review_method": "Official public documentation only, reviewed December 7, 2026. No account access, API call or MCP connection."
+    },
+    {
+      "provider": "canter",
+      "field": "skills",
+      "display": "Support for the MCP Skills extension is unknown from the reviewed pages.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://canter.dev/docs/general/protocol",
+      "sources": [
+        {
+          "label": "Machine contract",
+          "url": "https://canter.dev/.well-known/canter"
+        }
+      ],
+      "review_method": "Official public documentation only, reviewed December 7, 2026. No account access, API call or MCP connection.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "canter",
+      "field": "plan",
+      "display": "Whether MCP access requires a subscription is unknown. The organization owner must add a card before deploying paid resources or subscribing to Pro.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://canter.dev/pricing",
+      "sources": [
+        {
+          "label": "Installation",
+          "url": "https://canter.dev/docs/get-started/installation"
+        }
+      ],
+      "review_method": "Official public documentation only, reviewed December 7, 2026. No account access, API call or MCP connection.",
+      "review_outcome": "unknown"
     }
   ]
 }
