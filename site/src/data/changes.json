@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-07",
+    "provider": "Aside",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-07-aside"
+  },
+  {
     "date": "2026-12-06",
     "provider": "(all)",
     "kind": "index_update",
