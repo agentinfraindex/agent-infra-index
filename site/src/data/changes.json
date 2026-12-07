@@ -3,6 +3,15 @@
     "date": "2026-12-07",
     "provider": "(all)",
     "kind": "index_update",
+    "title": "Fresh official MCP reviews for observability and evals",
+    "url": "/guides/mcp-servers/",
+    "change": "Reviewed all six observability and evals listings with unknown MCP availability. All six document an official server. Across 102 listings, documented offerings rose from 63 to 69 and availability unknowns fell from 39 to 33. The review records server scope, deployment modes and documented access limits. Provider connections remain untested.",
+    "id": "2026-12-07-mcp-observability-evals-reviews"
+  },
+  {
+    "date": "2026-12-07",
+    "provider": "(all)",
+    "kind": "index_update",
     "title": "Fresh official MCP reviews for durable workflows and LLM gateways",
     "url": "/guides/mcp-servers/",
     "change": "Reviewed all five durable workflow and three LLM gateway listings with unknown MCP availability. Seven have documented official servers. Portkey remains unknown with dated sources. Across 102 listings, documented offerings rose from 56 to 63 and availability unknowns fell from 46 to 39. Provider connections remain untested.",

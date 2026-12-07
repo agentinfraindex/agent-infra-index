@@ -224,3 +224,25 @@ test('workflow and gateway reviews retain official scope, plan boundaries and in
  assert.ok(rows.portkey.facts.official.evidence[0].sources.length >= 2);
  assert.equal(rows.portkey.facts.deployment.value, 'unknown');
 });
+
+test('observability reviews distinguish product access, documentation servers and deployment limits',()=>{
+ const ids=['phoenix','braintrust','langfuse','langsmith','opik','promptfoo'];
+ const previous=mcpServersDataset(providers,{items:[]},new Date('2026-12-06T15:00:00Z'));
+ for(const id of ids){
+  assert.equal(previous.rows.find(row=>row.id===id).facts.official.value,'unknown',id);
+  assert.equal(rows[id].facts.official.value,'yes',id);
+  assert.equal(rows[id].facts.official.evidence[0].verified_at,'2026-12-07',id);
+ }
+ const category=data.categories.find(cat=>cat.id==='observability-evals');
+ assert.equal(category.unknown,category.total-category.yes-category.no);
+ assert.match(rows.phoenix.facts.deployment.display,/hosted server for documentation search/);
+ assert.match(rows.phoenix.facts.skills.display,/MCP Skills extension/);
+ assert.match(rows.braintrust.facts.plan.display,/Loop or Patterns consumes credits/);
+ assert.match(rows.langfuse.facts.auth.display,/project-scoped.*docs server is unauthenticated/);
+ assert.match(rows.langsmith.facts.official.display,/standalone project is archived/);
+ assert.match(rows.opik.facts.plan.display,/free, open-source platform.*Hosted availability depends/);
+ assert.equal(rows.opik.facts.skills.value,'unknown');
+ assert.deepEqual(rows.promptfoo.facts.deployment.value,['local','self_hosted']);
+ assert.equal(rows.promptfoo.facts.auth.value,'unknown');
+ assert.equal(rows.promptfoo.facts.auth.evidence[0].verified_at,'2026-12-07');
+});
