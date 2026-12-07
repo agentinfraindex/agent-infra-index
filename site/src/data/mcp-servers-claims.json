@@ -4441,6 +4441,519 @@
         }
       ],
       "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+    },
+    {
+      "provider": "phoenix",
+      "field": "official",
+      "display": "Yes. Phoenix documents a built-in beta MCP server and a separate hosted documentation search server.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://arize.com/docs/phoenix/integrations/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "phoenix",
+      "field": "deployment",
+      "display": "The data server runs inside Phoenix, including local and self-hosted instances. Phoenix also documents a hosted server for documentation search.",
+      "value": [
+        "hosted",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://arize.com/docs/phoenix/integrations/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "phoenix",
+      "field": "transport",
+      "display": "Streamable HTTP for the built-in data server. The hosted documentation server is documented as HTTP.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://arize.com/docs/phoenix/integrations/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "phoenix",
+      "field": "auth",
+      "display": "The data server supports browser OAuth or a Phoenix API key as a bearer token when authentication is enabled. An unauthenticated Phoenix instance needs no header. The documentation server needs no login.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://arize.com/docs/phoenix/integrations/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "phoenix",
+      "field": "tools",
+      "display": "The data server exposes operations for projects, spans and datasets, read-only SQL and GraphQL queries, and GraphQL mutations on deployments that can write. The separate hosted docs server searches documentation.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://arize.com/docs/phoenix/integrations/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "phoenix",
+      "field": "skills",
+      "display": "The data server declares the MCP Skills extension on protocol 2026-07-28 and provides fallback tools to read skills and their references.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://arize.com/docs/phoenix/integrations/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "phoenix",
+      "field": "resources",
+      "display": "The MCP Skills extension serves skill files and their references as skill:// resources.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://arize.com/docs/phoenix/integrations/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "phoenix",
+      "field": "plan",
+      "display": "The built-in beta server requires Phoenix 19.0.0 or later and can be disabled by the operator. A named plan requirement for the data server is unknown.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://arize.com/docs/phoenix/integrations/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "braintrust",
+      "field": "official",
+      "display": "Yes. Braintrust documents a remote MCP server for its observability and evaluation platform.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.braintrust.dev/integrations/developer-tools/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "braintrust",
+      "field": "deployment",
+      "display": "Braintrust hosts regional US and EU endpoints. Bring-your-own-cloud organizations use the endpoint on their own data plane.",
+      "value": [
+        "hosted",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.braintrust.dev/integrations/developer-tools/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "braintrust",
+      "field": "transport",
+      "display": "Streamable HTTP.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.braintrust.dev/integrations/developer-tools/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "braintrust",
+      "field": "auth",
+      "display": "OAuth 2.0 or a bearer API key. Tools act with the permissions of the authenticated Braintrust account.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.braintrust.dev/integrations/developer-tools/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "braintrust",
+      "field": "tools",
+      "display": "Query logs, traces and experiments, and access prompts, scores and datasets. Write tools can save evaluators, edit datasets, start evals and configure monitoring.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.braintrust.dev/integrations/developer-tools/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "braintrust",
+      "field": "resources",
+      "display": "The server documents MCP resources for SDK setup and other Braintrust guidance.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.braintrust.dev/integrations/developer-tools/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "braintrust",
+      "field": "plan",
+      "display": "Braintrust says MCP itself does not consume credits. Work that runs Loop or Patterns consumes credits from December 7, 2026, including Loop work using a customer-supplied provider key.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.braintrust.dev/integrations/developer-tools/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "langfuse",
+      "field": "official",
+      "display": "Yes. Langfuse documents an authenticated project MCP server and a separate public documentation search server.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://langfuse.com/docs/api-and-data-platform/features/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "langfuse",
+      "field": "deployment",
+      "display": "The project server is built into Langfuse Cloud and self-hosted Langfuse. Langfuse also hosts a public documentation server.",
+      "value": [
+        "hosted",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://langfuse.com/docs/api-and-data-platform/features/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "langfuse",
+      "field": "transport",
+      "display": "Streamable HTTP for the project server.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://langfuse.com/docs/api-and-data-platform/features/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "langfuse",
+      "field": "auth",
+      "display": "The project server uses HTTP Basic authentication with a project-scoped Langfuse public and secret API key pair. The separate docs server is unauthenticated.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://langfuse.com/docs/api-and-data-platform/features/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "langfuse",
+      "field": "tools",
+      "display": "Project tools can read traces, observations and metrics, and manage evals, scores, datasets, experiments, annotation queues and prompts. The separate docs server searches and retrieves documentation.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://langfuse.com/docs/api-and-data-platform/features/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "langfuse",
+      "field": "skills",
+      "display": "The project server bundles the Langfuse Agent Skill and migration skill via the MCP Skills extension.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://langfuse.com/docs/api-and-data-platform/features/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "langfuse",
+      "field": "plan",
+      "display": "Langfuse lists MCP for Hobby, Core, Pro and Enterprise cloud plans. Self-hosted plan details are separate.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://github.com/langfuse/langfuse-docs/blob/main/md-override/pricing.md",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "langsmith",
+      "field": "official",
+      "display": "Yes. LangSmith documents a current first-party Remote MCP server. Its older standalone project is archived on GitHub.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.langchain.com/langsmith/langsmith-remote-mcp",
+      "sources": [
+        {
+          "label": "Archived standalone repository",
+          "url": "https://github.com/langchain-ai/langsmith-mcp-server"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "langsmith",
+      "field": "deployment",
+      "display": "Remote MCP has LangSmith Cloud endpoints and can run on bring-your-own-cloud or eligible self-hosted LangSmith deployments. The archived standalone server has separate local and Docker instructions.",
+      "value": [
+        "hosted",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.langchain.com/langsmith/langsmith-remote-mcp",
+      "sources": [
+        {
+          "label": "Archived standalone server",
+          "url": "https://github.com/langchain-ai/langsmith-mcp-server"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "langsmith",
+      "field": "transport",
+      "display": "Current Remote MCP uses Streamable HTTP. Archived standalone setup documents stdio and Streamable HTTP.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.langchain.com/langsmith/langsmith-remote-mcp",
+      "sources": [
+        {
+          "label": "Archived standalone server",
+          "url": "https://github.com/langchain-ai/langsmith-mcp-server"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "langsmith",
+      "field": "auth",
+      "display": "Remote MCP supports OAuth 2.1 or the LangSmith API key header and uses the authenticated account or key permissions. The archived standalone server uses a different HTTP header.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.langchain.com/langsmith/langsmith-remote-mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "langsmith",
+      "field": "tools",
+      "display": "Fetch conversations, traces, runs, experiments and billing. Write tools include publishing prompts, creating datasets, updating examples and running experiments. Sandbox tool availability depends on the deployment and release.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.langchain.com/langsmith/langsmith-remote-mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "langsmith",
+      "field": "plan",
+      "display": "Built-in Remote MCP on self-hosted LangSmith requires v0.16 or later and a signing JWKS. A named Cloud plan requirement is unknown.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://docs.langchain.com/langsmith/langsmith-remote-mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "opik",
+      "field": "official",
+      "display": "Yes. Comet documents hosted and local MCP servers for Opik.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://www.comet.com/docs/opik/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "opik",
+      "field": "deployment",
+      "display": "Hosted on Opik Cloud and on dedicated or self-hosted Comet deployments that run it. The local server can also connect to open-source Opik.",
+      "value": [
+        "hosted",
+        "local",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://www.comet.com/docs/opik/mcp-server/advanced-setup",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "opik",
+      "field": "transport",
+      "display": "Streamable HTTP for hosted service and stdio for the local process.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://www.comet.com/docs/opik/mcp-server/advanced-setup",
+      "sources": [
+        {
+          "label": "MCP troubleshooting",
+          "url": "https://www.comet.com/docs/opik/mcp-server/faq"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "opik",
+      "field": "auth",
+      "display": "The hosted server uses browser OAuth and a selected workspace. The local server uses an API key and workspace for cloud or dedicated Opik. Local open-source Opik without authentication needs no key.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://www.comet.com/docs/opik/mcp-server/advanced-setup",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "opik",
+      "field": "tools",
+      "display": "Query traces, threads, metrics, projects, experiments and prompts. Write tools can record traces, scores, comments and prompt versions. The SDK runs end-to-end evaluations.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://www.comet.com/docs/opik/mcp-server/tools",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "opik",
+      "field": "plan",
+      "display": "The free, open-source platform can use the local MCP server. Hosted availability depends on the Comet deployment. Named Cloud plan gates are unknown.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://www.comet.com/docs/opik/mcp-server/advanced-setup",
+      "sources": [
+        {
+          "label": "Open-source Opik licensing",
+          "url": "https://github.com/comet-ml/opik/blob/main/README.md"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "promptfoo",
+      "field": "official",
+      "display": "Yes. Promptfoo documents an MCP server that exposes its evaluation tools.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://www.promptfoo.dev/docs/integrations/mcp-server/",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "promptfoo",
+      "field": "deployment",
+      "display": "The CLI starts a local stdio process or an HTTP server run by the user. A Promptfoo-hosted endpoint is unknown.",
+      "value": [
+        "local",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://www.promptfoo.dev/docs/integrations/mcp-server/",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "promptfoo",
+      "field": "transport",
+      "display": "Stdio and HTTP are documented for the CLI server.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://www.promptfoo.dev/docs/integrations/mcp-server/",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
+    },
+    {
+      "provider": "promptfoo",
+      "field": "auth",
+      "display": "Tool calls can use the configured model-provider credentials. The reviewed server guide does not state how clients authenticate to the HTTP listener.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://www.promptfoo.dev/docs/integrations/mcp-server/",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "promptfoo",
+      "field": "tools",
+      "display": "Validate configuration, list and inspect evaluations, run tests with configured providers, and generate evaluation datasets. Running tools can make model-provider calls.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-07",
+      "review_after": "2027-01-04",
+      "source_url": "https://www.promptfoo.dev/docs/integrations/mcp-server/",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 7, 2026. No installation, account access, vendor API call or MCP connection."
     }
   ]
 }
