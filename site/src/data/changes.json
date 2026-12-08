@@ -3,6 +3,15 @@
     "date": "2026-12-08",
     "provider": "(all)",
     "kind": "index_update",
+    "title": "Official MCP reviews for payments, messaging, voice and developer tools",
+    "url": "/guides/mcp-servers/",
+    "change": "Reviewed 22 listings across seven categories. Eighteen document an official MCP offering, bringing the total from 70 to 88 across 104 listings. Availability remains unknown for 16, including four with new dated reviews. The guide distinguishes documentation access, platform-wide tools and product-specific operations. Provider connections remain untested.",
+    "id": "2026-12-08-mcp-official-server-reviews"
+  },
+  {
+    "date": "2026-12-08",
+    "provider": "(all)",
+    "kind": "index_update",
     "title": "Find tools and compare the evidence faster",
     "url": "/",
     "change": "The homepage puts task search, a dated benchmark and the Tuesday brief in the first screen on small phones. Common comparisons are one tap away. Breadcrumbs show where you are on provider, guide and benchmark pages and link back to their sections.",

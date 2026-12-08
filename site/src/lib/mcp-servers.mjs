@@ -6,7 +6,7 @@ import { claimPresentation, day, sourceContext, utcDay } from './claims.mjs';
 
 export const mcpServers = {
   id: 'mcp-servers', title: 'Official MCP servers across agent infrastructure',
-  url: '/guides/mcp-servers/', updated: '2026-12-07',
+  url: '/guides/mcp-servers/', updated: '2026-12-08',
   source_url: 'https://agentinfraindex.com/data/mcp-servers.json',
   description: 'Every listed provider, with dated official MCP availability, deployment, transport, authentication, tools, skills, prompts, resources and plan claims. Missing evidence stays unknown.',
   limits: 'Saved, independently dated official public claims only. We have not connected to or tested any provider MCP server for this guide. Availability is documentation evidence, not a working integration, maintenance guarantee or account entitlement. Unknown means not established by this bounded review, not unsupported. Older claims keep their original dates; overdue evidence needs rechecking. Community servers are outside scope. No ranking.',

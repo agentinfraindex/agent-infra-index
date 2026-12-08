@@ -5071,6 +5071,1745 @@
       ],
       "review_method": "Official public documentation only, reviewed December 7, 2026. No account access, API call or MCP connection.",
       "review_outcome": "unknown"
+    },
+    {
+      "provider": "routemux",
+      "field": "official",
+      "display": "Unknown. The documentation index, overview and FAQ describe model routing, SDKs and agent skills. An official RouteMux MCP server remains unconfirmed.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://routemux.com/llms.txt",
+      "sources": [
+        {
+          "label": "Documentation overview",
+          "url": "https://routemux.com/docs"
+        },
+        {
+          "label": "Integration FAQ",
+          "url": "https://routemux.com/docs/faqs/features"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "a2a-registry",
+      "field": "official",
+      "display": "Unknown. The registry indexes MCP manifests and documents an A2A meta-agent and REST search. These pages leave an MCP server for the registry itself unconfirmed.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://www.a2a-registry.org/resources/guide/api",
+      "sources": [
+        {
+          "label": "Registry usage guide",
+          "url": "https://www.a2a-registry.org/resources/guide"
+        },
+        {
+          "label": "Agent manifest discovery",
+          "url": "https://www.a2a-registry.org/resources/a2a-guide"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "aws-bedrock-agentcore",
+      "field": "official",
+      "display": "Yes. AWS publishes a management server for Bedrock AgentCore.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://awslabs.github.io/mcp/servers/amazon-bedrock-agentcore-mcp-server",
+      "sources": [
+        {
+          "label": "AWS server transport documentation",
+          "url": "https://github.com/awslabs/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "aws-bedrock-agentcore",
+      "field": "deployment",
+      "display": "The MCP client launches the AWS package locally. Its tools can operate on cloud resources.",
+      "value": [
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://awslabs.github.io/mcp/servers/amazon-bedrock-agentcore-mcp-server",
+      "sources": [
+        {
+          "label": "AWS server transport documentation",
+          "url": "https://github.com/awslabs/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "aws-bedrock-agentcore",
+      "field": "transport",
+      "display": "stdio for the AWS Labs server.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://awslabs.github.io/mcp/servers/amazon-bedrock-agentcore-mcp-server",
+      "sources": [
+        {
+          "label": "AWS server transport documentation",
+          "url": "https://github.com/awslabs/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "aws-bedrock-agentcore",
+      "field": "auth",
+      "display": "AWS SDK credentials from the local environment, a configured profile or an IAM role.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://awslabs.github.io/mcp/servers/amazon-bedrock-agentcore-mcp-server",
+      "sources": [
+        {
+          "label": "AWS server transport documentation",
+          "url": "https://github.com/awslabs/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "aws-bedrock-agentcore",
+      "field": "tools",
+      "display": "Manage runtimes and endpoints, memory, identities, gateways and policies. Tools can create, invoke and delete AWS resources.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://awslabs.github.io/mcp/servers/amazon-bedrock-agentcore-mcp-server",
+      "sources": [
+        {
+          "label": "AWS server transport documentation",
+          "url": "https://github.com/awslabs/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "aws-bedrock-agentcore",
+      "field": "plan",
+      "display": "AWS identifies get, list and guide operations as free and flags operations that provision resources or invoke compute as billable.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://awslabs.github.io/mcp/servers/amazon-bedrock-agentcore-mcp-server",
+      "sources": [
+        {
+          "label": "AWS server transport documentation",
+          "url": "https://github.com/awslabs/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "coinbase-x402",
+      "field": "official",
+      "display": "Yes. Coinbase Wallet MCP lets a wallet discover and pay for x402 APIs.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/wallet-mcp",
+      "sources": [
+        {
+          "label": "Wallet tool scope",
+          "url": "https://github.com/coinbase/agents/blob/main/skills/wallet-mcp/SKILL.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "coinbase-x402",
+      "field": "deployment",
+      "display": "Hosted Coinbase Wallet server. The separate local-wallet helper does not provide this MCP server.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/wallet-mcp",
+      "sources": [
+        {
+          "label": "Wallet tool scope",
+          "url": "https://github.com/coinbase/agents/blob/main/skills/wallet-mcp/SKILL.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "coinbase-x402",
+      "field": "transport",
+      "display": "Remote HTTP.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/wallet-mcp",
+      "sources": [
+        {
+          "label": "Wallet tool scope",
+          "url": "https://github.com/coinbase/agents/blob/main/skills/wallet-mcp/SKILL.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "coinbase-x402",
+      "field": "auth",
+      "display": "OAuth with wallet approval. Autonomous wallet spending requires separate authorization and a saved limit.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/wallet-mcp",
+      "sources": [
+        {
+          "label": "Wallet tool scope",
+          "url": "https://github.com/coinbase/agents/blob/main/skills/wallet-mcp/SKILL.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "coinbase-x402",
+      "field": "tools",
+      "display": "Find paid APIs and make x402 payments on Base or Base Sepolia. Other wallet tools can sign, send or swap assets, subject to wallet mode.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/wallet-mcp",
+      "sources": [
+        {
+          "label": "Wallet tool scope",
+          "url": "https://github.com/coinbase/agents/blob/main/skills/wallet-mcp/SKILL.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "coinbase-x402",
+      "field": "plan",
+      "display": "Paid API requests can spend wallet funds. Autonomous x402 payments count toward the wallet spending limit. An MCP subscription requirement is unknown.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/wallet-mcp",
+      "sources": [
+        {
+          "label": "Wallet tool scope",
+          "url": "https://github.com/coinbase/agents/blob/main/skills/wallet-mcp/SKILL.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "google-vertex-ai-agent-engine",
+      "field": "official",
+      "display": "Yes. Google documents an Agent Platform MCP server. Agent Engine runtime deployment and management through this server remain unconfirmed.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/mcp",
+      "sources": [
+        {
+          "label": "Agent Runtime and related services",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale"
+        },
+        {
+          "label": "Platform MCP setup",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/use-agent-platform-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "google-vertex-ai-agent-engine",
+      "field": "deployment",
+      "display": "Google hosts the platform server and its toolset endpoints.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/mcp",
+      "sources": [
+        {
+          "label": "Agent Runtime and related services",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale"
+        },
+        {
+          "label": "Platform MCP setup",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/use-agent-platform-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "google-vertex-ai-agent-engine",
+      "field": "transport",
+      "display": "Streamable HTTP.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/mcp",
+      "sources": [
+        {
+          "label": "Agent Runtime and related services",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale"
+        },
+        {
+          "label": "Platform MCP setup",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/use-agent-platform-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "google-vertex-ai-agent-engine",
+      "field": "auth",
+      "display": "OAuth 2.0 with Google Cloud IAM. Tool access depends on the identity, OAuth scopes and project roles.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/mcp",
+      "sources": [
+        {
+          "label": "Agent Runtime and related services",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale"
+        },
+        {
+          "label": "Platform MCP setup",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/use-agent-platform-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "google-vertex-ai-agent-engine",
+      "field": "tools",
+      "display": "The platform lists toolsets for evaluation, models, prediction and other services. Its MCP tool reference does not establish tools to deploy Agent Engine runtimes.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/mcp",
+      "sources": [
+        {
+          "label": "Agent Runtime and related services",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale"
+        },
+        {
+          "label": "Platform MCP setup",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/use-agent-platform-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "google-vertex-ai-agent-engine",
+      "field": "plan",
+      "display": "The connection guide requires a Google Cloud project with billing enabled. A separate MCP charge is unknown.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/mcp",
+      "sources": [
+        {
+          "label": "Agent Runtime and related services",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale"
+        },
+        {
+          "label": "Platform MCP setup",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/use-agent-platform-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "payman",
+      "field": "official",
+      "display": "Yes. Payman publishes the Genie payments MCP server and an official bridge for local clients.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://github.com/PaymanAI/genie-mcp-stdio",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "payman",
+      "field": "deployment",
+      "display": "Payman hosts Genie. The local bridge forwards calls to that hosted service.",
+      "value": [
+        "hosted",
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://github.com/PaymanAI/genie-mcp-stdio",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "payman",
+      "field": "transport",
+      "display": "Streamable HTTP to Genie and stdio between a local client and the bridge.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://github.com/PaymanAI/genie-mcp-stdio",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "payman",
+      "field": "auth",
+      "display": "Direct OAuth requires a client registered by Payman. The preregistered bridge uses browser sign-in with PKCE.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://github.com/PaymanAI/genie-mcp-stdio",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "payman",
+      "field": "tools",
+      "display": "The ask_genie tool sends a natural-language request to the payments agent.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://github.com/PaymanAI/genie-mcp-stdio",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "skyfire",
+      "field": "official",
+      "display": "Yes. Skyfire documents an Identity and Payment MCP server for buyers.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.skyfire.xyz/docs/using-the-skyfire-mcp-server.md",
+      "sources": [
+        {
+          "label": "Official buyer example",
+          "url": "https://github.com/skyfire-xyz/skyfire-solutions-demo"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "skyfire",
+      "field": "deployment",
+      "display": "Skyfire hosts separate production and sandbox endpoints.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.skyfire.xyz/docs/using-the-skyfire-mcp-server.md",
+      "sources": [
+        {
+          "label": "Official buyer example",
+          "url": "https://github.com/skyfire-xyz/skyfire-solutions-demo"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "skyfire",
+      "field": "transport",
+      "display": "Streamable HTTP.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.skyfire.xyz/docs/using-the-skyfire-mcp-server.md",
+      "sources": [
+        {
+          "label": "Official buyer example",
+          "url": "https://github.com/skyfire-xyz/skyfire-solutions-demo"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "skyfire",
+      "field": "auth",
+      "display": "Both endpoints require a Skyfire API key in the skyfire-api-key header.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.skyfire.xyz/docs/using-the-skyfire-mcp-server.md",
+      "sources": [
+        {
+          "label": "Official buyer example",
+          "url": "https://github.com/skyfire-xyz/skyfire-solutions-demo"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "skyfire",
+      "field": "tools",
+      "display": "The demo uses Skyfire tools to find sellers and create identity and payment tokens. The seller handles its own account, pricing and delivery operations.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.skyfire.xyz/docs/using-the-skyfire-mcp-server.md",
+      "sources": [
+        {
+          "label": "Official buyer example",
+          "url": "https://github.com/skyfire-xyz/skyfire-solutions-demo"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "ably",
+      "field": "official",
+      "display": "Unknown. The AI Transport and Pub/Sub guides describe sending agent output over channels. The reviewed guides and CLI documentation leave an official Ably MCP server unconfirmed.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://ably.com/docs/ai-transport",
+      "sources": [
+        {
+          "label": "Pub/Sub documentation",
+          "url": "https://ably.com/docs/pub-sub"
+        },
+        {
+          "label": "Ably CLI",
+          "url": "https://github.com/ably/ably-cli"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "pusher",
+      "field": "official",
+      "display": "Unknown. The Channels docs describe publishing and subscribing via SDKs and HTTP. The docs and Pusher organization page did not establish an official Channels MCP server.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://pusher.com/docs/channels/",
+      "sources": [
+        {
+          "label": "Channels HTTP API guide",
+          "url": "https://pusher.com/docs/channels/server_api/http-api/"
+        },
+        {
+          "label": "Pusher GitHub organization",
+          "url": "https://github.com/pusher"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "liveblocks",
+      "field": "official",
+      "display": "Yes. Liveblocks documents MCP access to an individual project.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://liveblocks.io/docs/tools/mcp-server",
+      "sources": [
+        {
+          "label": "Official server repository",
+          "url": "https://github.com/liveblocks/liveblocks-mcp-server"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "liveblocks",
+      "field": "deployment",
+      "display": "Hosted service or a local server launched by the client.",
+      "value": [
+        "hosted",
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://liveblocks.io/docs/tools/mcp-server",
+      "sources": [
+        {
+          "label": "Official server repository",
+          "url": "https://github.com/liveblocks/liveblocks-mcp-server"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "liveblocks",
+      "field": "transport",
+      "display": "HTTP for the hosted service. The local setup launches a client subprocess.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://liveblocks.io/docs/tools/mcp-server",
+      "sources": [
+        {
+          "label": "Official server repository",
+          "url": "https://github.com/liveblocks/liveblocks-mcp-server"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "liveblocks",
+      "field": "auth",
+      "display": "OAuth grants read-only or read/write access to one project. A project secret key grants full project access.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://liveblocks.io/docs/tools/mcp-server",
+      "sources": [
+        {
+          "label": "Official server repository",
+          "url": "https://github.com/liveblocks/liveblocks-mcp-server"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "liveblocks",
+      "field": "tools",
+      "display": "Read shared Storage and Yjs values, broadcast events, and create or change rooms, threads, comments and notifications.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://liveblocks.io/docs/tools/mcp-server",
+      "sources": [
+        {
+          "label": "Official server repository",
+          "url": "https://github.com/liveblocks/liveblocks-mcp-server"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "liveblocks",
+      "field": "plan",
+      "display": "Each OAuth grant is limited to one project and 300 requests per minute. A subscription gate is unknown.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://liveblocks.io/docs/tools/mcp-server",
+      "sources": [
+        {
+          "label": "Official server repository",
+          "url": "https://github.com/liveblocks/liveblocks-mcp-server"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "pubnub",
+      "field": "official",
+      "display": "Yes. PubNub documents hosted and local servers for the same account tools.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://www.pubnub.com/docs/ai-development/mcp-server",
+      "sources": [
+        {
+          "label": "Connection and transport setup",
+          "url": "https://www.pubnub.com/docs/ai-development/set-up-mcp-server"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "pubnub",
+      "field": "deployment",
+      "display": "PubNub hosts a remote endpoint and provides a locally launched package.",
+      "value": [
+        "hosted",
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://www.pubnub.com/docs/ai-development/mcp-server",
+      "sources": [
+        {
+          "label": "Connection and transport setup",
+          "url": "https://www.pubnub.com/docs/ai-development/set-up-mcp-server"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "pubnub",
+      "field": "transport",
+      "display": "Hosted Streamable HTTP or local stdio.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://www.pubnub.com/docs/ai-development/mcp-server",
+      "sources": [
+        {
+          "label": "Connection and transport setup",
+          "url": "https://www.pubnub.com/docs/ai-development/set-up-mcp-server"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "pubnub",
+      "field": "auth",
+      "display": "Hosted OAuth inherits user permissions in the selected organization. The local server uses a PubNub API key.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://www.pubnub.com/docs/ai-development/mcp-server",
+      "sources": [
+        {
+          "label": "Connection and transport setup",
+          "url": "https://www.pubnub.com/docs/ai-development/set-up-mcp-server"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "pubnub",
+      "field": "tools",
+      "display": "Create keysets, publish messages and look up channel presence.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://www.pubnub.com/docs/ai-development/mcp-server",
+      "sources": [
+        {
+          "label": "Connection and transport setup",
+          "url": "https://www.pubnub.com/docs/ai-development/set-up-mcp-server"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "pubnub",
+      "field": "plan",
+      "display": "Account billing limits apply to tool calls in both modes. A separate MCP plan requirement is unknown.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://www.pubnub.com/docs/ai-development/mcp-server",
+      "sources": [
+        {
+          "label": "Connection and transport setup",
+          "url": "https://www.pubnub.com/docs/ai-development/set-up-mcp-server"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "supabase-realtime",
+      "field": "official",
+      "display": "Yes. The Supabase platform MCP server searches product documentation and exposes project tools. Direct Realtime broadcasts and presence operations remain unconfirmed.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://supabase.com/docs/guides/ai-tools/mcp",
+      "sources": [
+        {
+          "label": "Local and self-hosted limitations",
+          "url": "https://github.com/supabase/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "supabase-realtime",
+      "field": "deployment",
+      "display": "Hosted service, local Supabase CLI instance or self-hosted Studio. Local and self-hosted versions expose fewer tools.",
+      "value": [
+        "hosted",
+        "local",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://supabase.com/docs/guides/ai-tools/mcp",
+      "sources": [
+        {
+          "label": "Local and self-hosted limitations",
+          "url": "https://github.com/supabase/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "supabase-realtime",
+      "field": "transport",
+      "display": "HTTP endpoints on the hosted service and local CLI instance.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://supabase.com/docs/guides/ai-tools/mcp",
+      "sources": [
+        {
+          "label": "Local and self-hosted limitations",
+          "url": "https://github.com/supabase/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "supabase-realtime",
+      "field": "auth",
+      "display": "Hosted access uses browser authorization or a scoped personal access token. Local and self-hosted Studio lack the hosted OAuth flow.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://supabase.com/docs/guides/ai-tools/mcp",
+      "sources": [
+        {
+          "label": "Local and self-hosted limitations",
+          "url": "https://github.com/supabase/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "supabase-realtime",
+      "field": "tools",
+      "display": "Search docs, query project logs and manage database resources. Additional tool groups depend on the connection and its permissions.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://supabase.com/docs/guides/ai-tools/mcp",
+      "sources": [
+        {
+          "label": "Local and self-hosted limitations",
+          "url": "https://github.com/supabase/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "supabase-realtime",
+      "field": "plan",
+      "display": "Experimental database branching tools require a paid plan. This gate applies to branching.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://supabase.com/docs/guides/ai-tools/mcp",
+      "sources": [
+        {
+          "label": "Local and self-hosted limitations",
+          "url": "https://github.com/supabase/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "elevenlabs-agents",
+      "field": "official",
+      "display": "Yes. ElevenLabs documents hosted workspace and agent management. Its earlier local audio MCP package is deprecated and archived.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp",
+      "sources": [
+        {
+          "label": "Workspace actions and credits",
+          "url": "https://elevenlabs.io/docs/eleven-api/resources/mcp-server"
+        },
+        {
+          "label": "Archived local package",
+          "url": "https://github.com/elevenlabs/elevenlabs-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "elevenlabs-agents",
+      "field": "deployment",
+      "display": "Hosted service for current agent management. The archived local package covered audio tools.",
+      "value": [
+        "hosted",
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp",
+      "sources": [
+        {
+          "label": "Workspace actions and credits",
+          "url": "https://elevenlabs.io/docs/eleven-api/resources/mcp-server"
+        },
+        {
+          "label": "Archived local package",
+          "url": "https://github.com/elevenlabs/elevenlabs-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "elevenlabs-agents",
+      "field": "transport",
+      "display": "Hosted HTTPS endpoint. The archived package used a local client process.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp",
+      "sources": [
+        {
+          "label": "Workspace actions and credits",
+          "url": "https://elevenlabs.io/docs/eleven-api/resources/mcp-server"
+        },
+        {
+          "label": "Archived local package",
+          "url": "https://github.com/elevenlabs/elevenlabs-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "elevenlabs-agents",
+      "field": "auth",
+      "display": "Hosted OAuth grants permissions in a selected workspace, within the user’s role. The archived package used an ElevenLabs API key.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp",
+      "sources": [
+        {
+          "label": "Workspace actions and credits",
+          "url": "https://elevenlabs.io/docs/eleven-api/resources/mcp-server"
+        },
+        {
+          "label": "Archived local package",
+          "url": "https://github.com/elevenlabs/elevenlabs-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "elevenlabs-agents",
+      "field": "tools",
+      "display": "Create and configure agents, tools and knowledge bases. Agent edits publish directly to the target branch. The workspace server can also generate audio and other media.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp",
+      "sources": [
+        {
+          "label": "Workspace actions and credits",
+          "url": "https://elevenlabs.io/docs/eleven-api/resources/mcp-server"
+        },
+        {
+          "label": "Archived local package",
+          "url": "https://github.com/elevenlabs/elevenlabs-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "elevenlabs-agents",
+      "field": "plan",
+      "display": "Generations use the connected workspace’s credits. Retrying a generation starts another chargeable generation.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp",
+      "sources": [
+        {
+          "label": "Workspace actions and credits",
+          "url": "https://elevenlabs.io/docs/eleven-api/resources/mcp-server"
+        },
+        {
+          "label": "Archived local package",
+          "url": "https://github.com/elevenlabs/elevenlabs-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "livekit",
+      "field": "official",
+      "display": "Yes. LiveKit publishes a docs MCP server for its SDKs and voice-agent framework.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.livekit.io/reference/developer-tools/docs-mcp/",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "livekit",
+      "field": "deployment",
+      "display": "LiveKit hosts the documentation server.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.livekit.io/reference/developer-tools/docs-mcp/",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "livekit",
+      "field": "transport",
+      "display": "Streamable HTTP.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.livekit.io/reference/developer-tools/docs-mcp/",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "livekit",
+      "field": "tools",
+      "display": "Look up documentation, examples, code, changelogs and pricing, or submit documentation feedback. Dispatching voice agents through this server remains unconfirmed.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.livekit.io/reference/developer-tools/docs-mcp/",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "livekit",
+      "field": "resources",
+      "display": "MCP resources list SDK repositories and provide the documentation table of contents.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.livekit.io/reference/developer-tools/docs-mcp/",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "pipecat",
+      "field": "official",
+      "display": "Yes. Pipecat publishes an MCP server for voice and screen capture.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://github.com/pipecat-ai/pipecat-mcp-server",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "pipecat",
+      "field": "deployment",
+      "display": "The documented process exposes an HTTP endpoint on the local machine.",
+      "value": [
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://github.com/pipecat-ai/pipecat-mcp-server",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "pipecat",
+      "field": "transport",
+      "display": "HTTP on localhost for MCP. Audio and video use a separate connection.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://github.com/pipecat-ai/pipecat-mcp-server",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "pipecat",
+      "field": "tools",
+      "display": "Give an MCP client voice interaction and screen capture through a configured media transport.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://github.com/pipecat-ai/pipecat-mcp-server",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "pipecat",
+      "field": "plan",
+      "display": "Default speech recognition and synthesis use local models without provider API keys. The guide also describes optional external services. A paid MCP plan is unknown.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://github.com/pipecat-ai/pipecat-mcp-server",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "retell-ai",
+      "field": "official",
+      "display": "Yes. Retell publishes its own server for managing voice agents and calls.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.retellai.com/get-started/mcp-server",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "retell-ai",
+      "field": "deployment",
+      "display": "Retell hosts a remote management endpoint.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.retellai.com/get-started/mcp-server",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "retell-ai",
+      "field": "transport",
+      "display": "Streamable HTTP.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.retellai.com/get-started/mcp-server",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "retell-ai",
+      "field": "auth",
+      "display": "The general remote endpoint uses a Retell API key with bearer authentication. Retell separately documents a Claude connector using account sign-in.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.retellai.com/get-started/mcp-server",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "retell-ai",
+      "field": "tools",
+      "display": "Discover endpoints, inspect their schemas and invoke permitted Retell API operations, including publishing agent versions, creating calls and deleting call records.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.retellai.com/get-started/mcp-server",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "vapi",
+      "field": "official",
+      "display": "Yes. Vapi documents a hosted management server and publishes a local version.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.vapi.ai/sdk/mcp-server",
+      "sources": [
+        {
+          "label": "Local server documentation",
+          "url": "https://github.com/VapiAI/mcp-server"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "vapi",
+      "field": "deployment",
+      "display": "Hosted Vapi server or a local client subprocess.",
+      "value": [
+        "hosted",
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.vapi.ai/sdk/mcp-server",
+      "sources": [
+        {
+          "label": "Local server documentation",
+          "url": "https://github.com/VapiAI/mcp-server"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "vapi",
+      "field": "transport",
+      "display": "Streamable HTTP for hosted access and stdio for the local server.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.vapi.ai/sdk/mcp-server",
+      "sources": [
+        {
+          "label": "Local server documentation",
+          "url": "https://github.com/VapiAI/mcp-server"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "vapi",
+      "field": "auth",
+      "display": "The current hosted guide requires browser OAuth for one organization and applies the user’s role. The local package uses a Vapi API key.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.vapi.ai/sdk/mcp-server",
+      "sources": [
+        {
+          "label": "Local server documentation",
+          "url": "https://github.com/VapiAI/mcp-server"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "vapi",
+      "field": "tools",
+      "display": "Manage assistants and calls and run simulations. The hosted Claude integration asks for approval before an outbound call.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.vapi.ai/sdk/mcp-server",
+      "sources": [
+        {
+          "label": "Local server documentation",
+          "url": "https://github.com/VapiAI/mcp-server"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "vapi",
+      "field": "plan",
+      "display": "Each run_simulations call starts a billed simulation. A separate MCP subscription gate is unknown.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.vapi.ai/sdk/mcp-server",
+      "sources": [
+        {
+          "label": "Local server documentation",
+          "url": "https://github.com/VapiAI/mcp-server"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "arcade",
+      "field": "official",
+      "display": "Yes. Arcade exposes its own hosted toolkits through configurable MCP gateways.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.arcade.dev/en/get-started/mcp-clients",
+      "sources": [
+        {
+          "label": "Gateway authentication and tool selection",
+          "url": "https://docs.arcade.dev/en/operate/governance/mcp-gateways"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "arcade",
+      "field": "deployment",
+      "display": "Clients connect to a hosted Arcade gateway configured for their project.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.arcade.dev/en/get-started/mcp-clients",
+      "sources": [
+        {
+          "label": "Gateway authentication and tool selection",
+          "url": "https://docs.arcade.dev/en/operate/governance/mcp-gateways"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "arcade",
+      "field": "transport",
+      "display": "Streamable HTTP.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.arcade.dev/en/get-started/mcp-clients",
+      "sources": [
+        {
+          "label": "Gateway authentication and tool selection",
+          "url": "https://docs.arcade.dev/en/operate/governance/mcp-gateways"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "arcade",
+      "field": "auth",
+      "display": "Choose Arcade sign-in, an OIDC identity provider, or a project API key plus an end-user ID. The fallback key has project-wide authority.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.arcade.dev/en/get-started/mcp-clients",
+      "sources": [
+        {
+          "label": "Gateway authentication and tool selection",
+          "url": "https://docs.arcade.dev/en/operate/governance/mcp-gateways"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "arcade",
+      "field": "tools",
+      "display": "Expose selected tools from Arcade-hosted integrations such as Slack, GitHub or Google Calendar. Operators can add other upstream servers separately.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.arcade.dev/en/get-started/mcp-clients",
+      "sources": [
+        {
+          "label": "Gateway authentication and tool selection",
+          "url": "https://docs.arcade.dev/en/operate/governance/mcp-gateways"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "composio",
+      "field": "official",
+      "display": "Yes. Composio documents a shared Connect server and hosted endpoints for individual app sessions.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.composio.dev/docs/composio-connect",
+      "sources": [
+        {
+          "label": "Application session endpoints and credentials",
+          "url": "https://docs.composio.dev/docs/sessions-via-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "composio",
+      "field": "deployment",
+      "display": "Hosted shared URL or a hosted per-user application session.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.composio.dev/docs/composio-connect",
+      "sources": [
+        {
+          "label": "Application session endpoints and credentials",
+          "url": "https://docs.composio.dev/docs/sessions-via-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "composio",
+      "field": "transport",
+      "display": "Remote HTTPS endpoints for Connect and SDK sessions.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.composio.dev/docs/composio-connect",
+      "sources": [
+        {
+          "label": "Application session endpoints and credentials",
+          "url": "https://docs.composio.dev/docs/sessions-via-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "composio",
+      "field": "auth",
+      "display": "Connect manages OAuth grants to upstream apps. Session endpoints use project or user API-key headers. A user key can reach multiple projects.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.composio.dev/docs/composio-connect",
+      "sources": [
+        {
+          "label": "Application session endpoints and credentials",
+          "url": "https://docs.composio.dev/docs/sessions-via-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "composio",
+      "field": "tools",
+      "display": "Discover tools, authorize app connections and execute actions in connected apps. Session toolkits and connected accounts determine which actions a session exposes.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.composio.dev/docs/composio-connect",
+      "sources": [
+        {
+          "label": "Application session endpoints and credentials",
+          "url": "https://docs.composio.dev/docs/sessions-via-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "workos",
+      "field": "official",
+      "display": "Yes. WorkOS publishes a workspace management server alongside AuthKit’s support for authenticating other servers.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://workos.com/docs/mcp",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "workos",
+      "field": "deployment",
+      "display": "WorkOS hosts the management endpoint.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://workos.com/docs/mcp",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "workos",
+      "field": "transport",
+      "display": "Streamable HTTP.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://workos.com/docs/mcp",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "workos",
+      "field": "auth",
+      "display": "OAuth inherits the dashboard user’s role. Admins can restrict production and writes or disable MCP entirely.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://workos.com/docs/mcp",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "workos",
+      "field": "tools",
+      "display": "Manage users, organizations, connections and branding in the selected environment. Destructive operations require an explicit confirmation.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://workos.com/docs/mcp",
+      "sources": [],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "cloudflare-email-routing-workers",
+      "field": "official",
+      "display": "Yes. Cloudflare documents a general API MCP server covering its Email Routing API. A dedicated inbox MCP server remains unconfirmed.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+      "sources": [
+        {
+          "label": "Email Routing API scope",
+          "url": "https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "cloudflare-email-routing-workers",
+      "field": "deployment",
+      "display": "Cloudflare hosts its platform API server.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+      "sources": [
+        {
+          "label": "Email Routing API scope",
+          "url": "https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "cloudflare-email-routing-workers",
+      "field": "transport",
+      "display": "Remote HTTPS endpoint.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+      "sources": [
+        {
+          "label": "Email Routing API scope",
+          "url": "https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "cloudflare-email-routing-workers",
+      "field": "auth",
+      "display": "OAuth grants or Cloudflare API tokens limit which operations can run. Endpoints without OAuth support require an appropriately permissioned token.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+      "sources": [
+        {
+          "label": "Email Routing API scope",
+          "url": "https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "cloudflare-email-routing-workers",
+      "field": "tools",
+      "display": "Discover API operations and execute authorized requests. The Email Routing API manages routing rules and destination addresses. Mailbox contents and message retrieval remain unconfirmed.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+      "sources": [
+        {
+          "label": "Email Routing API scope",
+          "url": "https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "hamster",
+      "field": "official",
+      "display": "Yes. Hamster documents separate account and project MCP servers.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://tryhamster.dev/docs/mcp",
+      "sources": [
+        {
+          "label": "Self-hosted instance and license",
+          "url": "https://github.com/gethamster/hamster"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "hamster",
+      "field": "deployment",
+      "display": "Connect to a hosted project instance or run an instance locally or on your own infrastructure.",
+      "value": [
+        "hosted",
+        "local",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://tryhamster.dev/docs/mcp",
+      "sources": [
+        {
+          "label": "Self-hosted instance and license",
+          "url": "https://github.com/gethamster/hamster"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "hamster",
+      "field": "transport",
+      "display": "Streamable HTTP. The project server authenticates each request.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://tryhamster.dev/docs/mcp",
+      "sources": [
+        {
+          "label": "Self-hosted instance and license",
+          "url": "https://github.com/gethamster/hamster"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "hamster",
+      "field": "auth",
+      "display": "Project OAuth or an expiring project bearer token inherits the approving member’s permissions. The account server separately exposes limited onboarding tools before sign-in.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://tryhamster.dev/docs/mcp",
+      "sources": [
+        {
+          "label": "Self-hosted instance and license",
+          "url": "https://github.com/gethamster/hamster"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "hamster",
+      "field": "tools",
+      "display": "Read and search project work, create or update records, and message a conversation. The account server handles instance management and funding.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://tryhamster.dev/docs/mcp",
+      "sources": [
+        {
+          "label": "Self-hosted instance and license",
+          "url": "https://github.com/gethamster/hamster"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "hamster",
+      "field": "plan",
+      "display": "Hosted onboarding documents funding for setup and conditional starter credit. The self-hosted repository applies the Commons Clause to its license.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://tryhamster.dev/docs/mcp",
+      "sources": [
+        {
+          "label": "Self-hosted instance and license",
+          "url": "https://github.com/gethamster/hamster"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
     }
   ]
 }
