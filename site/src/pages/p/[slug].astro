@@ -32,7 +32,6 @@ const related = relatedLink(p, all);
 ---
 <Base newsletterInPage title={`${p.name} pricing & benchmarks | Agent Infra Index`} description={p.claims.description.value} structuredData={providerSchema(p)}>
   <div class="page-heading">
-    <a class="breadcrumb" href={`/c/${p.category}/`}><Icon size={14} /> {CATS[p.category].title}</a>
     <div class="provider-title"><h1>{p.name}</h1><FeaturedBadge provider={p} /></div>
     <p class="lead">{p.claims.description.value}</p>
   </div>

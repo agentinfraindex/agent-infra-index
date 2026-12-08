@@ -30,9 +30,6 @@ const reviewedDate = new Date(`${reviewedAt}T00:00:00Z`).toLocaleDateString("en-
 
 <Base newsletterInPage title={`${category.title} compared | Agent Infra Index`} description={introduction?.purpose ?? category.blurb} structuredData={collectionSchema(cat, category.title, all.filter(p => p.coverage.categories.includes(cat)))}>
   <div class="page-heading">
-    <a href="/#directory" class="breadcrumb">
-      <Icon size={14} /> Back to the index
-    </a>
     <p class="eyebrow">THE BUILDING BLOCKS · {providerCount(count).toUpperCase()}</p>
     <h1>{category.title}.</h1>
     <JobLinks category={cat} />

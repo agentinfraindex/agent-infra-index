@@ -9,7 +9,7 @@ export function getStaticPaths() {
 const { sheet } = Astro.props;
 ---
 <Base newsletterInPage title={sheet.category + ' free-tier cheat sheet | Agent Infra Index'} description={`Free plans, credits, trials and card requirements for ${sheet.category.toLowerCase()}, with official sources and check dates.`}>
-  <header class="page-heading"><a href="/free-tier/">← All free-tier cheat sheets</a><h1>{sheet.category} free-tier cheat sheet</h1>
+  <header class="page-heading"><h1>{sheet.category} free-tier cheat sheet</h1>
     <p class="lead">Compare free access for {sheet.offers.length} {sheet.offers.length === 1 ? 'listing' : 'listings'}. Unknown means the published terms leave the answer open.</p>
     <a href={`/free-tier/${sheet.id}/index.md`}>Read as Markdown</a> · <a href="/data/free-tier.json">All offers as JSON</a>
     {sheet.id === 'sandboxes' && <> · <a href="/sandboxes/picker/">Filter sandbox terms and measurements</a></>}

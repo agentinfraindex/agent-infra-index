@@ -17,7 +17,6 @@ const raw = `/data/benchmarks/snapshots/${slug}.json`;
 ---
 <Base newsletterInPage title={`${snapshot.provider.name} · ${snapshot.week} benchmark result | Agent Infra Index`} description={`Dated ${result.kind} measurements for ${snapshot.provider.name}, measured ${result.date}. Method, limits and raw samples.`}>
   <div class="page-heading">
-    <a class="breadcrumb" href="/benchmarks/">← All benchmark results</a>
     <p class="eyebrow">DATED MEASUREMENT · {snapshot.week} · {result.kind}</p>
     <h1>{snapshot.provider.name}.</h1>
     <p class="lead">A saved measurement batch. New runs do not replace this page.</p>

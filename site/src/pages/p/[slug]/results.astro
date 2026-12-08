@@ -21,7 +21,6 @@ const { provider, result, method, week } = snapshot;
   description={`${provider.name}: ${page.completed} of ${page.recorded} samples completed, measured ${result.date.slice(0, 10)} UTC. Saved ${result.kind} timings, method, limits, raw data and a vendor share kit.`}
   socialImage={page.preview}>
   <div class="page-heading">
-    <a class="breadcrumb" href={`/p/${page.slug}/`}>← {provider.name} pricing &amp; documentation</a>
     <p class="eyebrow">INDEPENDENT BENCHMARK · {result.kind} workflow</p>
     <h1>{provider.name} results.</h1>
     <p class="lead">The latest saved measurement, with its method and evidence. This link updates when a new public batch is saved.</p>
