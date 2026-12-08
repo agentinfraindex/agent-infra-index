@@ -1,26 +1,20 @@
 ---
-import Newsletter from './Newsletter.astro';
 import { boardLimits } from '../lib/category-results.mjs';
 const { boards } = Astro.props;
 ---
 <section class="latest-field" aria-labelledby="latest-field-heading">
   <div class="field-heading">
-    <h2 id="latest-field-heading">Latest measured field</h2>
-    <p>One latest saved batch per provider, in alphabetical order. Open a board for the full table, sources and ways to share it.</p>
+    <h2 id="latest-field-heading">Browser and sandbox results</h2>
+    <p>Each chart shows the most recent saved test for each provider. Open a chart for timings, dates and raw samples.</p>
   </div>
-  <div class="field-layout">
-    <div class="field-boards">
-      {boards.map(board => <figure data-home-board={board.slug}>
-        <h3><a href={board.path}>{board.kind === 'browser' ? 'Cloud browsers' : 'Sandboxes'} <span aria-hidden="true">↗</span></a></h3>
-        <p class="field-dates">{board.dateNote}</p>
-        <a href={board.path}><img src={board.chartUrl} width="1200" height="675" alt={board.alt} loading="lazy" decoding="async" fetchpriority="low" /></a>
-        <figcaption>{boardLimits} <a href={`${board.path}#board-limits`}>See limits</a>.</figcaption>
-        <a class="field-link" href={board.path}>Open {board.kind === 'browser' ? 'browser' : 'sandbox'} board →</a>
-      </figure>)}
-    </div>
-    <div id="newsletter" class="field-signup">
-      <Newsletter freeTier variant="compact" heading="Get the boards by email when a new batch lands" />
-    </div>
+  <div class="field-boards">
+    {boards.map(board => <figure data-home-board={board.slug}>
+      <h3><a href={board.path}>{board.kind === 'browser' ? 'Cloud browsers' : 'Sandboxes'} <span aria-hidden="true">↗</span></a></h3>
+      <p class="field-dates">{board.dateNote}</p>
+      <a href={board.path}><img src={board.chartUrl} width="1200" height="675" alt={board.alt} loading="lazy" decoding="async" fetchpriority="low" /></a>
+      <figcaption>{boardLimits} <a href={`${board.path}#board-limits`}>See limits</a>.</figcaption>
+      <a class="field-link" href={board.path}>Open {board.kind === 'browser' ? 'browser' : 'sandbox'} board →</a>
+    </figure>)}
   </div>
 </section>
 <style>
@@ -28,7 +22,6 @@ const { boards } = Astro.props;
   .field-heading { margin-bottom:24px; }
   h2 { font-size:30px; line-height:1.2; letter-spacing:-.025em; margin:0 0 10px; }
   .field-heading p { max-width:680px; font-size:16px; line-height:1.6; color:var(--muted); }
-  .field-layout { display:grid; grid-template-columns:minmax(0,2.3fr) minmax(270px,1fr); gap:28px; align-items:start; }
   .field-boards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
   figure { margin:0; min-width:0; }
   h3 { font-size:21px; line-height:1.3; margin:0 0 9px; }
@@ -39,8 +32,6 @@ const { boards } = Astro.props;
   figcaption { font-size:12px; line-height:1.6; color:var(--muted); margin-top:12px; }
   figcaption a { text-decoration:underline; text-underline-offset:3px; }
   .field-link { display:inline-flex; align-items:center; min-height:44px; font-size:14px; font-weight:550; }
-  .field-signup { min-width:0; scroll-margin-top:90px; }
-  @media(max-width:1000px) { .field-layout { grid-template-columns:minmax(0,1fr); } }
   @media(max-width:600px) {
     .latest-field { padding:27px 0; }
     h2 { font-size:26px; }

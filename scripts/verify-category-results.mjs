@@ -93,9 +93,12 @@ const home = read('/index.html');
 const field = home.match(/<section class="latest-field"[\s\S]*?<\/section>/)?.[0];
 assert.ok(field);
 assert.equal((home.match(/data-public-subscribe-link/g) ?? []).length, 1, 'Home must retain a single signup');
-assert.equal((field.match(/data-public-subscribe-link/g) ?? []).length, 1, 'Signup must sit beside the boards');
+assert.ok(home.includes('id="home-task"'));
+assert.ok(home.indexOf('id="home-task"') < home.indexOf('id="newsletter"'));
+assert.ok(home.indexOf('id="newsletter"') < home.indexOf('id="shortcuts-heading"'));
+assert.ok(home.indexOf('id="shortcuts-heading"') < home.indexOf('class="latest-field"'));
 assert.match(home, /Agent Infra Free-Tier Cheat Sheet/);
-assert.match(field, /Get the boards by email when a new batch lands/);
+assert.match(home, /Get the Tuesday brief/);
 assert.doesNotMatch(field, /\b(?:fastest|best|winner|outperforms|rank|ranked)\b/i);
 for (const board of boards) {
   assert.ok(field.includes(`src="${board.chartUrl}"`));

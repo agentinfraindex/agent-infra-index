@@ -5,13 +5,13 @@ const hero = variant === "hero";
 ---
 
 <aside
-  class:list={["newsletter-signup", { "newsletter-signup-hero": hero, "newsletter-signup-compact": variant === "compact" }]}
+  class:list={["newsletter-signup", { "newsletter-signup-hero": hero, "newsletter-signup-home": variant === "home", "newsletter-signup-compact": variant === "compact" }]}
   aria-label="Agent Infra Weekly newsletter"
 >
   <div class="signup-editorial">
     <h2>{heading ?? (freeTier ? "Agent Infra Free-Tier Cheat Sheet" : hero ? "Get the weekly brief." : "Get weekly agent infrastructure updates")}</h2>
     <p class="signup-description">
-      {freeTier ? <><a href="/free-tier/">Read the cheat sheet</a> for free allowances, card requirements and trial limits. Subscribe to save a copy and get pricing changes in the Tuesday brief.</> : "New tools, pricing changes, and benchmark updates. Delivered on Tuesdays."}
+      {variant === "home" ? <>Pricing changes, new tools and fresh benchmark results. Preview the <a href="/free-tier/" aria-label="Agent Infra Free-Tier Cheat Sheet">free-tier cheat sheet</a>.</> : freeTier ? <><a href="/free-tier/">Read the cheat sheet</a> for free allowances, card requirements and trial limits. Subscribe to save a copy and get pricing changes in the Tuesday brief.</> : "New tools, pricing changes, and benchmark updates. Delivered on Tuesdays."}
     </p>
   </div>
   {hero && (
@@ -24,7 +24,7 @@ const hero = variant === "hero";
       fetchpriority="high"
     />
   )}
-  <BeehiivForm lazy={variant === "compact"} source={freeTier ? "free-tier" : ""} campaign={freeTier ? "free-tier" : campaign} />
+  <BeehiivForm label={variant === "home" ? "Subscribe to Agent Infra Weekly" : undefined} lazy={variant === "compact"} source={freeTier ? "free-tier" : ""} campaign={freeTier ? "free-tier" : campaign} />
 </aside>
 
 <style>
@@ -35,6 +35,15 @@ const hero = variant === "hero";
   .newsletter-signup-hero h2 { font-size: 22px; }
   .newsletter-signup-hero .signup-description { font-size: 15px; line-height: 1.5; margin-top: 9px; max-width: 350px; }
   .newsletter-signup-hero :global(.signup-form) { margin-top: 15px; max-width: 400px; }
+  .newsletter-signup-home { margin:0; grid-template-columns:minmax(0,1fr) minmax(0,400px); padding:22px 26px; }
+  .newsletter-signup-home .signup-description { max-width:48ch; margin-top:5px; }
+  .newsletter-signup-home :global([data-public-subscribe-link]) { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 20px; border-radius:9px; background:var(--navy); color:white; font-weight:600; }
+  .newsletter-signup-home .signup-description a { text-decoration:underline; text-underline-offset:3px; }
+  @media (max-width:760px) {
+    .newsletter-signup.newsletter-signup-home { padding:16px 18px; gap:12px; }
+    .newsletter-signup-home h2 { font-size:22px; }
+    .newsletter-signup-home .signup-description { font-size:14px; }
+  }
   .signup-jive { display: none; }
   .newsletter-signup-compact { display:block; margin:0; padding:24px; }
   .newsletter-signup-compact h2 { font-size:23px; }
