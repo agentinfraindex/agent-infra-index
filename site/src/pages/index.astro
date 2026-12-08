@@ -19,6 +19,8 @@ import { loadBenchmarks } from "../lib/benchmarks.mjs";
 import { loadSnapshots } from "../lib/benchmark-snapshots.mjs";
 import { categoryResultsBoards } from "../lib/category-results.mjs";
 const boards = categoryResultsBoards(loadSnapshots());
+const latestBatch = boards.flatMap(board => board.rows.map(row => ({ row, kind: board.kind })))
+  .sort((a, b) => b.row.measured_at.localeCompare(a.row.measured_at) || a.row.provider.localeCompare(b.row.provider))[0];
 const latestBenchmarks = loadBenchmarks();
 const indexUpdates = reviewedChanges(changes).index;
 const measuredCount = latestBenchmarks?.coverage_measured ?? latestBenchmarks?.results.length ?? 0;
@@ -29,29 +31,43 @@ const pausedCount = latestBenchmarks?.unmeasured?.length ?? 0;
   <div class="home-page">
     <section class="home-hero" aria-labelledby="home-heading">
       <div class="home-intro">
-        <h1 id="home-heading">Find the tools<br /><span>for your agent.</span></h1>
-        <p class="home-description">Turn a task into a shortlist, with sources, tradeoffs and a path to get started.</p>
+        <h1 id="home-heading">Find tools for<br /><span>your AI agent.</span></h1>
+        <p class="home-description">Compare {providerCount(all.length)} by price, free limits and setup. Start with the job you need done.</p>
         <SolutionSearch hero />
-        <div class="home-task-examples"><a href="/find/?q=run+Python+without+a+credit+card">Run Python</a><a href="/find/?q=Playwright+browser">Browse the web</a><a href="/find/?q=remember+customers+across+conversations">Remember context</a></div>
-        {boards.length ? <a class="home-free-tier" href="/free-tier/"><strong>Agent Infra Free-Tier Cheat Sheet</strong><span>Free allowances, card requirements and trial limits →</span></a> : <div id="newsletter" class="home-signup"><Newsletter freeTier variant="hero" /></div>}
-        <a href="/jobs/" class="home-explore">Find tools by task <Icon name="arrow" size={17} /></a>
-        <a href="#directory" class="home-explore">Explore all {providerCount(all.length)} <Icon name="arrow" size={17} /></a>
+        <nav class="home-task-examples" aria-label="Example searches">
+          <a href="/find/?q=run+Python+without+a+credit+card">Run Python</a>
+          <a href="/find/?q=Playwright+browser">Use a browser</a>
+          <a href="/find/?q=remember+customers+across+conversations">Add memory</a>
+        </nav>
+        {latestBatch && <a class="home-sample" href={new URL(latestBatch.row.batch_url).pathname}>
+          <span class="sample-date">From the test bench · <time datetime={latestBatch.row.measured_at}>{new Date(latestBatch.row.measured_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}</time></span>
+          <strong>{latestBatch.row.name} completed {latestBatch.row.completed} of {latestBatch.row.recorded} recorded {latestBatch.kind === "browser" ? "browser" : "sandbox"} runs. <span aria-hidden="true">→</span></strong>
+        </a>}
       </div>
 
     </section>
+    <div id="newsletter" class="home-signup"><Newsletter freeTier variant="home" heading="Get the Tuesday brief" /></div>
+    <section class="home-shortcuts" aria-labelledby="shortcuts-heading">
+      <h2 id="shortcuts-heading">Start with a comparison</h2>
+      <div class="shortcut-grid">
+        <a href="/free-tier/"><strong>Free tiers <span aria-hidden="true">↗</span></strong><span>Which tools need a card? When do trial credits expire?</span></a>
+        <a href="/guides/mcp-servers/"><strong>MCP servers <span aria-hidden="true">↗</span></strong><span>Find official servers, supported tools and sign-in requirements.</span></a>
+        <a href="/benchmarks/"><strong>Benchmark results <span aria-hidden="true">↗</span></strong><span>Compare sandbox and browser timings with the raw samples.</span></a>
+      </div>
+      <nav aria-label="Explore the index"><a href="/jobs/">All task guides →</a><a href="#directory">Browse all {providerCount(all.length)} →</a></nav>
+    </section>
     <p class="home-principle">Independent research. Source-linked pricing. Listings cannot be bought. <a href="/about/">How we work <Icon name="arrow" size={15} /></a></p>
-    <McpEntry />
     {boards.length > 0 && <LatestMeasuredField boards={boards} />}
     <section class="home-evidence" aria-labelledby="evidence-heading">
       <div class="evidence-copy"><h2 id="evidence-heading">Published benchmarks</h2><p>See the workloads, dates, raw results, and limits of each comparison.</p></div>
-      {latestBenchmarks && <div class="evidence-coverage"><span>{latestBenchmarks.coverage_week ?? latestBenchmarks.week} coverage</span><strong>{measuredCount} measured <i>·</i> {pausedCount} not measured</strong><small>Measurement dates stay with each result.</small></div>}
+      {latestBenchmarks && <div class="evidence-coverage"><span>{latestBenchmarks.coverage_week ?? latestBenchmarks.week} coverage</span><strong>{measuredCount ? `${measuredCount} measured` : "No new measurements"}{pausedCount > 0 && ` · ${pausedCount} without results`}</strong><small>Measurement dates stay with each result.</small></div>}
       <a href="/benchmarks/" class="evidence-link" aria-label="Explore benchmark results and methodology"><span>Explore results</span><Icon name="arrow" size={20} /></a>
     </section>
     <section class="home-discovery" aria-labelledby="discovery-heading">
       <div class="evidence-copy"><h2 id="discovery-heading">What’s new</h2><p>Follow official releases and see what’s gaining attention. <a href="/discover/weeks/">Browse saved weeks</a>.</p></div>
       <a href="/discover/" class="evidence-link"><span>Explore Discovery</span><Icon name="arrow" size={20} /></a>
     </section>
-    <InfrastructureMap categories={CATS} providers={all} />
+    <McpEntry />
     <section class="categories-section" aria-labelledby="category-heading">
       <div class="section-heading">
         <div>
@@ -92,6 +108,7 @@ const pausedCount = latestBenchmarks?.unmeasured?.length ?? 0;
       </div>
       <ProviderDirectory compact />
     </section>
+    <InfrastructureMap categories={CATS} providers={all} />
     <ReviewedNotes />
     <Downloads />
     <section class="home-updates" aria-labelledby="updates-heading">

@@ -4,14 +4,9 @@
 .home-intro h1 { color: var(--navy); font-size: clamp(50px, 5.4vw, 72px); line-height: 1.04; letter-spacing: -.035em; font-weight: 650; margin: 0 0 20px; }
 .home-intro h1 span { color: var(--accent); }
 .home-description { font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 440px; text-wrap: pretty; }
-.home-signup { margin-top: 24px; min-width: 0; scroll-margin-top: 90px; }
-.home-explore { display: inline-flex; align-items: center; gap: 20px; min-height: 44px; margin-top: 12px; color: var(--navy); font-size: 15px; font-weight: 550; }
-.home-explore:hover { color: var(--accent); }
+.home-signup { margin: 0 0 20px; min-width: 0; scroll-margin-top: 90px; }
 .hero-art { position: relative; align-self: stretch; min-height: 340px; border-radius: 16px; background: var(--navy); overflow: hidden; }
 .hero-mascot { position: absolute; width: 470px; max-width: 110%; left: 50%; top: 50%; transform: translate(-50%,-50%); }
-.home-free-tier { display:block; margin-top:24px; padding:18px 20px; border:1px solid var(--line-warm); border-radius:12px; background:var(--surface-warm); }
-.home-free-tier strong { display:block; font-size:17px; line-height:1.4; }
-.home-free-tier span { display:block; margin-top:7px; font-size:14px; line-height:1.5; color:var(--muted); }
 .home-principle { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; padding: 4px 0 27px; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.6; color: var(--muted); }
 .home-principle a { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .home-evidence { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 28px; padding: 32px 0; border-bottom: 1px solid var(--line); }
@@ -64,8 +59,7 @@
   .hero-art { display: none; }
   .home-intro h1 { font-size: clamp(40px, 10.5vw, 59px); letter-spacing: -.03em; line-height: 1.05; margin-bottom: 15px; }
   .home-description { font-size: 16px; line-height: 1.55; max-width: 470px; }
-  .home-signup { margin-top: 19px; }
-  .home-explore { font-size: 15px; margin-top: 10px; width: 100%; justify-content: space-between; }
+  .home-signup { margin-bottom: 12px; }
   .home-principle { padding-bottom: 20px; font-size: 13px; gap: 0 16px; }
   .home-evidence { grid-template-columns: 1fr; gap: 16px; padding: 27px 0; }
   .home-discovery { grid-template-columns: 1fr; gap: 6px; }
@@ -103,6 +97,25 @@
   .home-page .category-grid { gap: 18px; }
 }
 
-.home-task-examples { display:flex; gap:18px; flex-wrap:wrap; margin:0 0 24px; font-size:14px; }
+.home-task-examples, .home-shortcuts nav { display:flex; flex-wrap:wrap; gap:0 18px; }
+.home-task-examples a, .home-shortcuts nav a { display:inline-flex; align-items:center; min-height:44px; font-size:14px; color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+.home-sample { display:grid; gap:4px; margin-top:8px; padding:4px 0 4px 14px; border-left:3px solid var(--accent); }
+.sample-date { font-size:13px; color:var(--muted); }
+.home-sample strong { font-size:16px; line-height:1.4; color:var(--navy); }
+.home-sample strong span, .shortcut-grid strong span { color:var(--accent); }
+.home-shortcuts { padding:22px 0 16px; }
+.home-shortcuts h2 { font-size:clamp(24px,3vw,32px); letter-spacing:-.03em; }
+.shortcut-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin:14px 0 4px; }
+.shortcut-grid a { display:grid; align-content:start; gap:5px; padding:12px 0; border-top:1px solid var(--line); }
+.shortcut-grid strong { display:flex; justify-content:space-between; font-size:18px; }
+.shortcut-grid a > span { font-size:15px; line-height:1.5; color:var(--muted); }
+.shortcut-grid a:hover strong, .home-sample:hover strong { text-decoration:underline; }
+@media(min-width:761px) {
+  .home-hero:not(:has(.hero-art)) { grid-template-columns:minmax(0,700px); }
+}
+@media(max-width:650px) {
+  .shortcut-grid { grid-template-columns:minmax(0,1fr); gap:0; }
+  .home-hero:not(:has(.hero-art)) h1 { padding-right:0; }
+}
 
 @media (max-width:760px) { .home-hero {position:relative;} .hero-art {display:block;position:absolute;right:0;top:22px;width:70px;height:70px;min-height:0;border-radius:18px;} .hero-mascot {width:95px;max-width:none;} .home-intro h1 {padding-right:72px;font-size:clamp(34px,9vw,48px);} }

@@ -170,12 +170,14 @@ test('home and provider share kits render both boards and a single signup per pa
     const home = await container.renderToString(Home, { request:new Request('https://agentinfraindex.com/') });
     assert.equal((home.match(/data-public-subscribe-link/g) ?? []).length, 1);
     assert.equal((home.match(/id="newsletter"/g) ?? []).length, 1);
-    assert.match(home, /Latest measured field/);
-    assert.match(home, /Get the boards by email when a new batch lands/);
+    assert.match(home, /Browser and sandbox results/);
+    assert.match(home, /Get the Tuesday brief/);
     assert.match(home, /Agent Infra Free-Tier Cheat Sheet/);
     const field = home.match(/<section class="latest-field"[\s\S]*?<\/section>/)?.[0];
     assert.ok(field);
-    assert.equal((field.match(/data-public-subscribe-link/g) ?? []).length, 1);
+    assert.ok(home.indexOf('id="home-task"') < home.indexOf('id="newsletter"'));
+    assert.ok(home.indexOf('id="newsletter"') < home.indexOf('id="shortcuts-heading"'));
+    assert.ok(home.indexOf('id="shortcuts-heading"') < home.indexOf('class="latest-field"'));
     assert.doesNotMatch(field, /\b(?:fastest|best|winner|outperforms|rank|ranked)\b/i);
     for (const board of categoryResultsBoards(snapshots)) {
       assert.ok(field.includes(board.chartUrl)); assert.ok(field.includes(board.dateNote));
