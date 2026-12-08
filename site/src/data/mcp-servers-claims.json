@@ -6810,6 +6810,101 @@
         }
       ],
       "review_method": "Official documentation reviewed December 8, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "keenable",
+      "field": "official",
+      "display": "Yes. Keenable publishes a hosted MCP server for web search and page fetch, maintained in its keenable-mcp repository.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.keenable.ai/mcp-server",
+      "sources": [
+        {
+          "label": "Keenable MCP repository",
+          "url": "https://github.com/keenableai/keenable-mcp"
+        }
+      ],
+      "review_method": "Official public documentation only, reviewed December 8, 2026. No account access, API call or MCP connection."
+    },
+    {
+      "provider": "keenable",
+      "field": "deployment",
+      "display": "Keenable hosts the MCP server at api.keenable.ai. For clients that only start a local stdio command, a thin npm wrapper, @keenable/mcp, forwards requests to the same endpoint.",
+      "value": [
+        "hosted",
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.keenable.ai/mcp-server",
+      "sources": [
+        {
+          "label": "Keenable MCP repository",
+          "url": "https://github.com/keenableai/keenable-mcp"
+        }
+      ],
+      "review_method": "Official public documentation only, reviewed December 8, 2026. No account access, API call or MCP connection."
+    },
+    {
+      "provider": "keenable",
+      "field": "transport",
+      "display": "The hosted endpoints use Streamable HTTP: https://api.keenable.ai/mcp by default, https://api.keenable.ai/mcp-oauth for browser sign-in, and https://api.keenable.ai/mcp-public for clients that fail on OAuth discovery. The local bridge runs with `npx -y @keenable/mcp` over stdio.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.keenable.ai/mcp-server",
+      "sources": [
+        {
+          "label": "Keenable MCP repository",
+          "url": "https://github.com/keenableai/keenable-mcp"
+        }
+      ],
+      "review_method": "Official public documentation only, reviewed December 8, 2026. No account access, API call or MCP connection."
+    },
+    {
+      "provider": "keenable",
+      "field": "auth",
+      "display": "No API key is needed. An optional API key is sent in an X-API-Key header to raise rate limits, remove the hourly cap and add monitor tools. /mcp-oauth supports browser sign-in.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.keenable.ai/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation only, reviewed December 8, 2026. No account access, API call or MCP connection."
+    },
+    {
+      "provider": "keenable",
+      "field": "tools",
+      "display": "Documented tools are search_web_pages for web search, fetch_page_content to read pages as markdown, and get_billing. Monitor tools are added when a key is used.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://docs.keenable.ai/mcp-server",
+      "sources": [],
+      "review_method": "Official public documentation only, reviewed December 8, 2026. No account access, API call or MCP connection."
+    },
+    {
+      "provider": "keenable",
+      "field": "plan",
+      "display": "The MCP server uses the same credits and price as the HTTP API. The pricing FAQ says no credit card is needed to start and every organization gets 100K requests per month. Without a key, MCP calls use a shared public pool of 1,000 requests per hour per IP on each endpoint.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-08",
+      "review_after": "2027-01-05",
+      "source_url": "https://keenable.ai/pricing",
+      "sources": [
+        {
+          "label": "Keenable MCP server",
+          "url": "https://docs.keenable.ai/mcp-server"
+        }
+      ],
+      "review_method": "Official public documentation only, reviewed December 8, 2026. No account access, API call or MCP connection."
     }
   ]
 }
