@@ -6,7 +6,7 @@ import {mcpServers, mcpServersDataset, mcpServersRecords, mcpServersFields} from
 import {findSolutions} from '../../site/src/lib/solutions.mjs';
 import {callTool} from '../../site/src/lib/mcp.mjs';
 const providers=readCatalog(JSON.parse(fs.readFileSync(new URL('../../providers.json',import.meta.url)))).providers;
-const now=new Date('2026-12-07T15:00:00Z');
+const now=new Date('2026-12-08T15:00:00Z');
 const data=mcpServersDataset(providers,{items:[]},now);
 const rows=Object.fromEntries(data.rows.map(r=>[r.id,r]));
 
@@ -82,9 +82,9 @@ test('archived offerings, local cloud access, auth and feature gates remain qual
  assert.match(rows.sandscale.facts.deployment.display,/coming soon/);
  assert.match(rows.zep.facts.plan.display,/1 Context MCP Server seat/);
  assert.match(rows['deed-page'].facts.plan.display,/passwords and forms require Hobby or Pro/);
- assert.equal(rows.workos.facts.official.value,'unknown'); // Auth for servers does not prove a provider server.
+ assert.match(rows.workos.facts.official.display, /workspace management server/);
  assert.equal(rows.daytona.facts.transport.value,'unknown'); // CLI configuration does not explicitly establish transport.
- assert.equal(rows['cloudflare-email-routing-workers'].facts.official.value,'unknown');
+ assert.match(rows['cloudflare-email-routing-workers'].facts.tools.display, /Mailbox contents and message retrieval remain unconfirmed/);
 });
 
 test('skills context does not turn ordinary skill files into extension support or invent usage figures',()=>{
@@ -245,4 +245,20 @@ test('observability reviews distinguish product access, documentation servers an
  assert.deepEqual(rows.promptfoo.facts.deployment.value,['local','self_hosted']);
  assert.equal(rows.promptfoo.facts.auth.value,'unknown');
  assert.equal(rows.promptfoo.facts.auth.evidence[0].verified_at,'2026-12-07');
+});
+
+
+test('December 8 source reviews preserve product scope and evidence for inconclusive searches', () => {
+ const reviewed = data.rows.filter(row => row.facts.official.evidence[0]?.verified_at === '2026-12-08');
+ const inconclusive = reviewed.filter(row => row.facts.official.value === 'unknown');
+ assert.equal(reviewed.length, 22);
+ assert.deepEqual(inconclusive.map(row => row.id).sort(), ['a2a-registry', 'ably', 'pusher', 'routemux']);
+ for (const row of inconclusive) {
+  assert.equal(row.facts.official.state, 'unknown');
+  assert.ok(row.facts.official.evidence[0].sources.length >= 2);
+ }
+ assert.match(rows['google-vertex-ai-agent-engine'].facts.official.display, /runtime deployment and management through this server remain unconfirmed/);
+ assert.match(rows['elevenlabs-agents'].facts.deployment.display, /archived local package covered audio/);
+ assert.deepEqual(rows.payman.facts.deployment.value, ['hosted', 'local']);
+ assert.equal(rows.pipecat.facts.skills.value, 'unknown');
 });
