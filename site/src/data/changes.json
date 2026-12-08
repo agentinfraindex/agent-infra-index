@@ -1,6 +1,12 @@
 [
   {
     "date": "2026-12-08",
+    "provider": "Keenable",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-08-keenable"
+  },
+  {
+    "date": "2026-12-08",
     "provider": "(all)",
     "kind": "index_update",
     "title": "Official MCP reviews for payments, messaging, voice and developer tools",

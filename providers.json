@@ -5376,6 +5376,97 @@
     }
   },
   {
+    "id": "keenable",
+    "category": "web-data",
+    "name": "Keenable",
+    "homepage": "https://keenable.ai",
+    "pricing_url": "https://keenable.ai/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Pay as you go costs $4 per 1,000 requests after 100K free requests per month. Dedicated capacity at 100+ RPS costs $1 per 1,000 requests.",
+        "status": "confirmed",
+        "verified_at": "2026-12-08",
+        "review_after": "2026-12-15",
+        "scope": {
+          "pay_as_you_go": "Pay as you go costs $4 per 1,000 requests after the monthly free allowance, cloud only.",
+          "dedicated": "Dedicated capacity for AI labs and inference platforms costs $1 per 1,000 requests at 100+ RPS, in the cloud or on-premises. Prices between $4 and $1 are quoted per organization.",
+          "per_call": "Agents without an account can pay $0.01 per search or fetch in USDC on Base over x402, with no key and no sign-up.",
+          "billing_unit": "One search or one fetch with an API key or while signed in counts as one billable request. Search, indexed fetch and live fetch each draw one credit per call. Keyless calls and pay-per-request calls do not use credits."
+        },
+        "evidence": {
+          "url": "https://keenable.ai/pricing",
+          "note": "Reviewed 2026-12-08. The pricing page lists pay-as-you-go and dedicated-capacity rates. The FAQ covers billable requests and per-call payment over x402.",
+          "sources": [
+            {
+              "label": "Agent documentation index",
+              "url": "https://docs.keenable.ai/llms.txt"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-08"
+      },
+      "free_access": {
+        "value": "recurring_allowance",
+        "status": "confirmed",
+        "verified_at": "2026-12-08",
+        "review_after": "2026-12-15",
+        "scope": {
+          "included": "Every organization gets 100K requests per month at no cost. The allowance resets monthly on the organization's creation day, and free requests are spent before purchased ones.",
+          "keyless": "Without an account or key, calls draw on a shared public pool of 1,000 requests per hour and 10 RPS per IP address on each endpoint.",
+          "card": "The pricing FAQ says no credit card is needed to start and the 100K monthly requests are available immediately. A card is needed only to buy credits or turn on auto top-up."
+        },
+        "evidence": {
+          "url": "https://keenable.ai/pricing",
+          "note": "Reviewed 2026-12-08. The pricing FAQ states that every organization gets 100K requests per month at no cost, that no credit card is needed to start, and that keyless calls use a shared public pool."
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-08",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with Keenable’s public documentation\n- Agent documentation index and keyless quickstart: https://docs.keenable.ai/llms.txt\n- MCP server setup and tools: https://docs.keenable.ai/mcp-server\n- Offer and limits: https://keenable.ai/pricing\n\nSearch, then read. A search returns ranked results with title, URL, snippet and publish date when known. A fetch reads pages as markdown, or returns an answer written from the page when given a prompt.\n\nKeyless use needs no account or API key. Keyless HTTP calls go to /v1/search/public and /v1/fetch/public with an X-Keenable-Title header that names the app. With a key, call /v1/search and /v1/fetch and send the key in an X-API-Key header.\n\nThe hosted Streamable HTTP MCP server is at https://api.keenable.ai/mcp, with or without an X-API-Key header. https://api.keenable.ai/mcp-oauth supports OAuth sign-in, and https://api.keenable.ai/mcp-public is for clients that fail on OAuth discovery. Documented tools include search_web_pages, fetch_page_content and get_billing, plus monitor tools when a key is used. For stdio-only clients, the bridge runs with `npx -y @keenable/mcp`.\n\nSDKs are published for Python, TypeScript, Go and Rust (`pip install keenable`, `npm install keenable`, `cargo add keenable`). A CLI is published at https://github.com/keenableai/keenable-cli.\n\nThis listing is based on public documentation. No account was created, and no API or MCP call was made.",
+        "status": "confirmed",
+        "verified_at": "2026-12-08",
+        "review_after": "2026-12-22",
+        "scope": {
+          "coverage": "Public documentation for keyless and keyed REST access, the hosted MCP server, SDKs and the CLI."
+        },
+        "evidence": {
+          "url": "https://docs.keenable.ai/llms.txt",
+          "note": "Reviewed 2026-12-08. The agent documentation index covers keyless and keyed REST calls, the SDKs and the CLI. The MCP guide lists the hosted endpoints, authentication and tools.",
+          "sources": [
+            {
+              "label": "Agent documentation index",
+              "url": "https://docs.keenable.ai/llms.txt"
+            },
+            {
+              "label": "Keenable MCP server",
+              "url": "https://docs.keenable.ai/mcp-server"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-08"
+      },
+      "description": {
+        "value": "Keenable provides web search and page fetch for AI agents through a REST API, SDKs, a CLI and a hosted MCP server.",
+        "status": "confirmed",
+        "verified_at": "2026-12-08",
+        "review_after": "2027-01-05",
+        "scope": {
+          "coverage": "Directory listing."
+        },
+        "evidence": {
+          "url": "https://docs.keenable.ai/llms.txt",
+          "note": "Reviewed 2026-12-08. The agent documentation index describes search and fetch for AI agents and the available clients."
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-08"
+      }
+    }
+  },
+  {
     "category": "tools-mcp",
     "name": "Composio",
     "homepage": "https://composio.dev",
