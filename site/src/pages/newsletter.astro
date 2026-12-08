@@ -44,8 +44,11 @@ import BeehiivForm from "../components/BeehiivForm.astro";
     </section>
     <section class="content-card">
       <p class="eyebrow">THE ARCHIVE</p>
-      <h2>October 29, 2026</h2>
-      <p><a href="https://agentinfraweekly.beehiiv.com/p/we-timed-8-agent-infrastructure-providers-here-s-the-first-baseline">We timed 8 agent infrastructure providers. Here’s the first baseline.</a></p>
+      <h2>Past issues</h2>
+      <ul class="archive-list">
+        <li><span class="archive-week">2026-W50</span> <a href="/newsletter/2026-W50/">Which agent infra tools now have an official MCP server?</a></li>
+        <li><span class="archive-week">October 29, 2026</span> <a href="https://agentinfraweekly.beehiiv.com/p/we-timed-8-agent-infrastructure-providers-here-s-the-first-baseline">We timed 8 agent infrastructure providers. Here’s the first baseline.</a></li>
+      </ul>
     </section>
   </div>
 </Base>
@@ -59,6 +62,9 @@ import BeehiivForm from "../components/BeehiivForm.astro";
     border: 1px solid #dfd4c1;
     border-radius: 13px;
   }
+  .archive-list { list-style: none; padding: 0; margin-top: 12px; }
+  .archive-list li { margin-top: 10px; }
+  .archive-week { display: inline-block; min-width: 9em; font-variant-numeric: tabular-nums; }
   @media (max-width: 600px) {
     .newsletter-page {
       margin-top: 30px;
