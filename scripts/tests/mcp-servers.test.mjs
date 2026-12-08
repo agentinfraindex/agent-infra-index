@@ -251,7 +251,7 @@ test('observability reviews distinguish product access, documentation servers an
 test('December 8 source reviews preserve product scope and evidence for inconclusive searches', () => {
  const reviewed = data.rows.filter(row => row.facts.official.evidence[0]?.verified_at === '2026-12-08');
  const inconclusive = reviewed.filter(row => row.facts.official.value === 'unknown');
- assert.equal(reviewed.length, 22);
+ assert.equal(reviewed.length, 23); // includes the Keenable listing review
  assert.deepEqual(inconclusive.map(row => row.id).sort(), ['a2a-registry', 'ably', 'pusher', 'routemux']);
  for (const row of inconclusive) {
   assert.equal(row.facts.official.state, 'unknown');
