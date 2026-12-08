@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-08",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Find tools and compare the evidence faster",
+    "url": "/",
+    "change": "The homepage puts task search, a dated benchmark and the Tuesday brief in the first screen on small phones. Common comparisons are one tap away. Breadcrumbs show where you are on provider, guide and benchmark pages and link back to their sections.",
+    "id": "2026-12-08-homepage-and-navigation"
+  },
+  {
     "date": "2026-12-07",
     "provider": "RouteMux",
     "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",

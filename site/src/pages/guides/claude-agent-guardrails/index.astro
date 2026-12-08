@@ -6,7 +6,6 @@ const guide = claudeAgentGuardrailsDataset();
 ---
 <Base title={`${guide.title} | Agent Infra Index`} description={guide.description} structuredData={jobArticleSchema(guide)}>
   <div class="page-heading">
-    <a class="breadcrumb" href="/docs/">← Developer resources</a>
     <p class="eyebrow">TERRAFORM PLAN CHECKS · PROVIDER BETA</p>
     <h1>{guide.title}</h1>
     <p class="lead">Agents get tools, spend capacity and network reach from Terraform configuration. <a href={guide.links.repo}>claude-agent-guardrails</a> is a free, open-source Apache-2.0 kit that checks <code>terraform plan</code> JSON before <code>terraform apply</code>, using OPA/Rego and Conftest.</p>

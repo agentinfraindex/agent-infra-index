@@ -16,7 +16,6 @@ const { board } = Astro.props;
   description={`${board.dateNote} Latest saved ${board.kind} batches, readable timing percentiles, sample counts, methods, source data and limits.`}
   socialImage={board.preview} structuredData={board.dataset}>
   <div class="page-heading">
-    <a class="breadcrumb" href="/benchmarks/">← All benchmark weeks &amp; methods</a>
     <p class="eyebrow">SAVED MEASUREMENTS · {board.kind} workflow</p>
     <h1>{board.title}.</h1>
     <p class="lead">One latest saved public batch per provider, in alphabetical order. Each row keeps its original measurement date and method.</p>

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import JobLinks from '../../components/JobLinks.astro';
 import Newsletter from '../../components/Newsletter.astro';
 import ClaimStatus from '../../components/ClaimStatus.astro';
-import { CATS, listed } from '../../lib/data';
+import { listed } from '../../lib/data';
 import { ACCESS, formatDay } from '../../lib/claims.mjs';
 import { seconds } from '../../lib/benchmarks.mjs';
 import { loadSnapshots } from '../../lib/benchmark-snapshots.mjs';
@@ -29,7 +29,6 @@ const rows = [
 ---
 <Base newsletterInPage title={pair.title} description={pair.description} structuredData={comparisonSchema(pair)}>
   <div class="page-heading">
-    <a class="breadcrumb" href={`/c/${pair.category}/`}>{CATS[pair.category].title}</a>
     <p class="eyebrow">SAVED BENCHMARK COMPARISON</p>
     <h1>{pair.name}</h1>
     <p class="lead">{pair.summary}</p>

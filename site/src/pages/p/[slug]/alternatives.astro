@@ -18,7 +18,6 @@ const { provider, coverage } = page;
 ---
 <Base newsletterInPage title={`${provider.name} alternatives | Agent Infra Index`} description={page.description} structuredData={alternativesSchema(page)}>
   <div class="page-heading">
-    <a class="breadcrumb" href={`/p/${provider.id}/`}>← {provider.name} details</a>
     <p class="eyebrow">PROVIDER ALTERNATIVES</p>
     <h1>{page.title}</h1>
     <TestDates id={provider.id} />

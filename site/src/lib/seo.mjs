@@ -77,14 +77,21 @@ export function jobListSchema(jobs) {
       name: job.title, url: SITE + '/jobs/' + job.id + '/' })) };
 }
 
+export function breadcrumbSchema(trail, canonical) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map(({ label, href }, index) => ({
+      '@type': 'ListItem', position: index + 1, name: label,
+      item: href ? new URL(href, SITE).href : canonical,
+    })),
+  };
+}
+
 export function jobArticleSchema(job) {
-  const url = SITE + job.url;
   return { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Article', headline: job.title, description: job.description, mainEntityOfPage: url, dateModified: job.updated, publisher },
-    { '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'All tasks', item: SITE + '/jobs/' },
-      { '@type': 'ListItem', position: 2, name: job.title, item: url },
-    ] },
+    { '@type': 'Article', headline: job.title, description: job.description, mainEntityOfPage: SITE + job.url,
+      dateModified: job.updated, publisher },
   ] };
 }
 
