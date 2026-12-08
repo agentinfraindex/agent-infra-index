@@ -1,0 +1,34 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BeehiivForm from '../../../components/BeehiivForm.astro';
+import body from '../../../data/newsletter/2026-W50.html?raw';
+const title = 'Which agent infra tools now have an official MCP server?';
+const description = 'Agent Infra Weekly, 2026-W50: 89 of 105 listed tools now have saved evidence of an official MCP server, plus a first sandbox boundary scorecard, free-tier fine print and new listings.';
+---
+<Base newsletterInPage title={`${title} | Agent Infra Weekly 2026-W50`} description={description}>
+  <article class="newsletter-issue narrow-content">
+    <header class="page-heading">
+      <p class="eyebrow">AGENT INFRA WEEKLY · 2026-W50 · WEB ARCHIVE</p>
+      <h1>{title}</h1>
+      <p class="issue-byline">By Agent Infra Index</p>
+    </header>
+    <div class="issue-body" set:html={body} />
+    <aside class="issue-signup" aria-label="Subscribe to Agent Infra Weekly">
+      <h2>Get the next issue</h2>
+      <p>Agent Infra Weekly covers dated benchmark results, pricing changes and new providers, once a week.</p>
+      <BeehiivForm />
+    </aside>
+    <p class="issue-back"><a href="/newsletter/">← All Agent Infra Weekly issues</a></p>
+  </article>
+</Base>
+
+<style>
+  .newsletter-issue { max-width: 760px; }
+  .issue-byline { margin-top: 10px; color: var(--muted, #5b564c); }
+  .issue-body :global(h2) { margin-top: 40px; }
+  .issue-body :global(p), .issue-body :global(li) { margin-top: 14px; }
+  .issue-body :global(ul) { padding-left: 22px; }
+  .issue-signup { margin-top: 48px; padding: 22px; background: #f2ebde; border: 1px solid #dfd4c1; border-radius: 13px; }
+  .issue-signup p { margin-top: 10px; }
+  .issue-back { margin-top: 28px; }
+</style>

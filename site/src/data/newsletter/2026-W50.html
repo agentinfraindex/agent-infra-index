@@ -1,0 +1,61 @@
+<p>If you're wiring an agent into a sandbox, browser or memory store, the first question is usually "is there an official MCP server, or am I writing glue code?" Vendor docs make that surprisingly hard to answer, so this week we went through every tool in the index and wrote down what each one's own pages say.</p>
+<h2>The number of the week: 27 → 89</h2>
+<p>On Thursday, Dec 4, <strong>27 of 101</strong> listed tools had saved evidence of an official MCP offering. After four days of reviews, <strong>89 of 105</strong> do. The other <strong>16</strong> are still unknown: we checked their pages and couldn't find a clear answer. Unknown means not established, not "no".</p>
+<p>Where it stands by category:</p>
+<ul>
+<li><strong>Fully covered:</strong> browsers (14 of 14), memory (13 of 13), observability and evals (6 of 6), durable workflows (5 of 5), inboxes (6 of 6), voice agents (6 of 6).</li>
+<li><strong>Mostly covered:</strong> sandboxes (14 of 19), real-time messaging (3 of 5).</li>
+<li><strong>Lagging:</strong> LLM gateways (2 of 4), web search and crawling (3 of 9).</li>
+</ul>
+<p>How you connect varies: 66 tools document hosted servers, 39 local processes and 24 servers you run yourself. Many offer more than one, and 7 don't say.</p>
+<p>One honest limit: this is documentation evidence only. We haven't connected to or tested any of these servers, and a free tier doesn't prove MCP is included on it. Check the plan before you build on one.</p>
+<p><a href="https://agentinfraindex.com/guides/mcp-servers/">Read the MCP guide →</a> · <a href="https://agentinfraindex.com/data/mcp-servers.json">Get it as JSON →</a></p>
+<h2>Sandbox boundary tests: a first scorecard</h2>
+<p>We published an open-source set of eight small, safe probes that check what an agent can reach from inside a sandbox: unlisted hosts, raw IP egress, a fake secret, credential-like files, writes outside the workspace, scheduled jobs, process permissions and the cloud metadata endpoint.</p>
+<p>The first results cover <strong>OpenShell 0.1.11</strong> under its default policy and a hardened one, <strong>one sample each</strong>. Six of the eight checks were blocked under both policies. Scheduled persistence didn't apply because there was no scheduler installed. Ordinary process launch was allowed, which the policies don't prohibit, so that isn't an escape. No possible-vulnerability findings were held back.</p>
+<p>E2B, Daytona and Modal are prepared but <strong>not run</strong>, because we couldn't verify a free allowance and we don't upgrade plans to test. No scores and no ranking.</p>
+<p><a href="https://agentinfraindex.com/benchmarks/sandbox-escape/">See the scorecard →</a> · <a href="https://github.com/agentinfraindex/sandbox-escape-tests">Run the tests yourself →</a></p>
+<h2>Movers: no new tests this week</h2>
+<p>The weekly run happened, but under our schedule every tested tool is re-tested quarterly unless something big changes, and none of the 10 was due. So there are <strong>no new speed measurements and no week-over-week comparison</strong>. Every result on the site keeps its real test date. The newest saved result is still Browser Use Cloud from Nov 23. <a href="https://agentinfraindex.com/benchmarks/">Benchmarks →</a></p>
+<h2>Free tiers: the fine print we re-read</h2>
+<p>On Dec 7 we re-read the pricing and free-access pages for nine tools: 25 claims in total. 24 held up and one is still unresolved. What you actually get for free:</p>
+<ul>
+<li><strong>Browserbase:</strong> one browser hour on Free, with a 15-minute session limit. Its pricing page says 3 concurrent browsers, but the setup guide says one session at a time.</li>
+<li><strong>Browserless:</strong> 1,000 units a month, 2 concurrent browsers, 2-minute sessions. No card.</li>
+<li><strong>Steel:</strong> $30 of one-time credit that expires after 90 days. Proxies and CAPTCHA solving need at least $10 in paid credits first, and Launch sessions are capped at 15 minutes.</li>
+<li><strong>Kernel:</strong> $5 a month in usage credits on Free. No card to start.</li>
+<li><strong>Modal:</strong> $30 a month of included compute on Starter, but a payment method is required, and model API tokens are billed from the first request.</li>
+<li><strong>E2B:</strong> a $100 one-time credit. Some accounts must verify with a non-refundable $5 card payment, which is added as credit.</li>
+<li><strong>Daytona:</strong> $200 in free compute, no card, but not for GPU sandboxes.</li>
+<li><strong>AgentMail:</strong> 3 inboxes, up to 3,000 emails a month and 100 a day. No card.</li>
+<li><strong>Hyperbrowser (unresolved):</strong> 5,000 credits to try it. We couldn't confirm whether the free credits renew.</li>
+</ul>
+<p>Many other pricing pages changed wording this week. A changed page isn't a changed price, so we only report what we've read and confirmed. <a href="https://agentinfraindex.com/pricing/">Pricing →</a></p>
+<h2>New on the index</h2>
+<p>The index now lists <strong>105 tools</strong>. New since last time:</p>
+<ul>
+<li><strong><a href="https://agentinfraindex.com/p/aside/">Aside</a></strong> (browsers): a macOS and Windows browser that lets agents use signed-in sites and local apps through a CLI and a local MCP server. Free plan; Pro is $20 a month.</li>
+<li><strong><a href="https://agentinfraindex.com/p/canter/">Canter</a></strong> (sandboxes): Linux sandboxes agents drive through a CLI, Go SDK or hosted MCP server, billed per minute while awake. Pay as you go has no monthly fee; Pro is $20 a month with $20 of usage included.</li>
+<li><strong><a href="https://agentinfraindex.com/p/sandscale/">Sandscale</a></strong> (sandboxes): Firecracker microVMs with a separate kernel per run. Free plan with 100 awake vCPU-hours a month; Pro from $20 a month billed annually.</li>
+<li><strong><a href="https://agentinfraindex.com/p/routemux/">RouteMux</a></strong> (LLM gateways): routes text, image and video requests across model providers through OpenAI-, Anthropic- and Vertex-compatible APIs, billed from a prepaid wallet with a $3 minimum top-up.</li>
+<li><strong><a href="https://agentinfraindex.com/p/you-com/">You.com</a></strong> (web data): search, page and PDF extraction and cited research through APIs and a hosted MCP server. Web Search from $5 per 1,000 calls.</li>
+<li><strong><a href="https://agentinfraindex.com/p/keenable/">Keenable</a></strong> (web data): web search and page fetch for agents through a REST API, SDKs, a CLI and a hosted MCP server. The first 100K requests a month are free, with no card needed to start; after that it's $4 per 1,000 requests.</li>
+<li><strong><a href="https://agentinfraindex.com/p/hamster/">Hamster OSS</a></strong> (agent ops): a shared workspace where a team and its coding agents share threads, knowledge and sandboxes over MCP. Hosted from $9 a month plus usage; self-hosting has no fee.</li>
+<li><strong><a href="https://agentinfraindex.com/p/adf/">adf</a></strong> (sandboxes): free, open-source (Apache-2.0) local microVM desktops for Mac and Linux. Early development. We ran a small <a href="https://agentinfraindex.com/benchmarks/adf-first-look/">first look</a> on one local machine; it's not a cloud comparison or a ranking.</li>
+</ul>
+<p>New guides this week, every claim dated and sourced:</p>
+<ul>
+<li><strong><a href="https://agentinfraindex.com/guides/sandbox-secrets/">Sandbox secrets</a>:</strong> how each sandbox delivers credentials, brokers them and controls egress.</li>
+<li><strong><a href="https://agentinfraindex.com/guides/agent-email-inboxes/">Email inboxes for agents</a>:</strong> all six inbox providers compared on plans, free access, mail flow and MCP.</li>
+<li><strong><a href="https://agentinfraindex.com/guides/shared-agent-memory/">Shared memory for multi-agent teams</a>:</strong> read and write scopes and permissions across memory providers, plus a local two-agent starter kit.</li>
+<li><strong><a href="https://agentinfraindex.com/guides/claude-agent-guardrails/">Guardrails for Claude Managed Agents</a>:</strong> five free, open-source plan checks for Anthropic's Terraform provider: spend limits, allowed sites, risky tools, code-commit access and secret reads.</li>
+</ul>
+<p>And one more: <strong>Agent Infra Index is now open source.</strong> Code is Apache-2.0 and the data is CC BY 4.0. Spot a wrong price or a missing tool? <a href="https://github.com/agentinfraindex/agent-infra-index">Open a pull request →</a></p>
+<p>Building something agents use? <a href="https://agentinfraindex.com/submit/">Suggest it →</a></p>
+<h2>Sponsor this slot</h2>
+<p>This slot is open. Want your infra in front of people building agents? Newsletter sponsorships start at <strong>$49 an issue</strong>, and the price goes up $10 after each one sells. Featured listings are $49 a month, or $89 for both. Every price is public. Sponsors are always labeled and never affect benchmark methods or results. <a href="https://agentinfraindex.com/sponsor/">See the sponsor page →</a></p>
+<h2>Your turn</h2>
+<p>Which official MCP server have you actually connected, and did it work? Hit reply. Hands-on reports help us decide what to test next.</p>
+<p><a href="https://agentinfraindex.com/">Explore all 105 tools →</a> · <a href="https://agentinfraindex.com/guides/mcp-servers/">MCP guide →</a></p>
+<p>Independent and source-linked. Paid placements are always labeled and never change benchmark methods or results.</p>
+<p>— Agent Infra Index</p>

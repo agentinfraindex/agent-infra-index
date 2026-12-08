@@ -99,6 +99,7 @@ ${all.map(p => `- [${p.name} pricing and free tier](${SITE}/p/${p.id}/pricing/in
 - [Index changelog](${SITE}/changes/index.md)
 - [Subscribe to Agent Infra Weekly](${SITE}/subscribe/index.md): free weekly saved results with limits, new listings and pricing changes.
 - [Newsletter](${SITE}/newsletter/index.md)
+- [Agent Infra Weekly 2026-W50](${SITE}/newsletter/2026-W50/index.md): which agent infra tools now have an official MCP server, a first sandbox boundary scorecard, free-tier fine print and new listings.
 - [Sitemap](${SITE}/sitemap.xml)
 `;
   return new Response(text, {headers:{'Content-Type':'text/plain; charset=utf-8'}});

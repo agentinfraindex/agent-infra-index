@@ -22,7 +22,7 @@ export function GET() {
   const resultsPages = providerResultsPages(snapshots);
   const boards = categoryResultsBoards(snapshots);
   const weeks = [...new Set(snapshots.map(s => s.week))];
-  const paths = ['/', '/about/', '/find/', '/docs/', '/mcp/', '/contact/', '/terms/', '/privacy/', '/benchmarks/', '/changes/', '/newsletter/', '/subscribe/', '/submit/', '/sponsor/', ...Object.keys(CATS).map(c => `/c/${c}/`), ...all.map(p => `/p/${p.id}/`), ...weeks.map(week => `/benchmarks/weeks/${week}/`), ...snapshots.map(s => `/benchmarks/results/${snapshotSlug(s)}/`)];
+  const paths = ['/', '/about/', '/find/', '/docs/', '/mcp/', '/contact/', '/terms/', '/privacy/', '/benchmarks/', '/changes/', '/newsletter/', '/newsletter/2026-W50/', '/subscribe/', '/submit/', '/sponsor/', ...Object.keys(CATS).map(c => `/c/${c}/`), ...all.map(p => `/p/${p.id}/`), ...weeks.map(week => `/benchmarks/weeks/${week}/`), ...snapshots.map(s => `/benchmarks/results/${snapshotSlug(s)}/`)];
   paths.push('/free-tier/', ...Object.keys(CATS).map(id => `/free-tier/${id}/`));
   paths.push(...resultsPages.map(page => page.path));
   paths.push(...boards.map(board => board.path));
