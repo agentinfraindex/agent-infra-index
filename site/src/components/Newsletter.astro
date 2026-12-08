@@ -37,7 +37,7 @@ const hero = variant === "hero";
   .newsletter-signup-hero :global(.signup-form) { margin-top: 15px; max-width: 400px; }
   .newsletter-signup-home { margin:0; grid-template-columns:minmax(0,1fr) minmax(0,400px); padding:22px 26px; }
   .newsletter-signup-home .signup-description { max-width:48ch; margin-top:5px; }
-  .newsletter-signup-home :global([data-public-subscribe-link]) { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 20px; border-radius:9px; background:var(--navy); color:white; font-weight:600; }
+  .newsletter-signup-home > :global(p > a) { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 20px; border-radius:9px; background:var(--navy); color:white; font-weight:600; }
   .newsletter-signup-home .signup-description a { text-decoration:underline; text-underline-offset:3px; }
   @media (max-width:760px) {
     .newsletter-signup.newsletter-signup-home { padding:16px 18px; gap:12px; }

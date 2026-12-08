@@ -119,3 +119,10 @@
 }
 
 @media (max-width:760px) { .home-hero {position:relative;} .hero-art {display:block;position:absolute;right:0;top:22px;width:70px;height:70px;min-height:0;border-radius:18px;} .hero-mascot {width:95px;max-width:none;} .home-intro h1 {padding-right:72px;font-size:clamp(34px,9vw,48px);} }
+
+@media (max-width: 359px) {
+  .home-hero { padding-top: 16px; padding-bottom: 9px; }
+  .home-intro h1 { font-size: 32px; margin-bottom: 9px; }
+  .home-task-examples { gap: 0 12px; }
+  .home-sample { margin-top: 1px; padding-block: 0; }
+}
