@@ -6,7 +6,7 @@ import {mcpServers, mcpServersDataset, mcpServersRecords, mcpServersFields} from
 import {findSolutions} from '../../site/src/lib/solutions.mjs';
 import {callTool} from '../../site/src/lib/mcp.mjs';
 const providers=readCatalog(JSON.parse(fs.readFileSync(new URL('../../providers.json',import.meta.url)))).providers;
-const now=new Date('2026-12-08T15:00:00Z');
+const now=new Date('2026-12-09T15:00:00Z');
 const data=mcpServersDataset(providers,{items:[]},now);
 const rows=Object.fromEntries(data.rows.map(r=>[r.id,r]));
 
@@ -152,14 +152,14 @@ test('dated inconclusive reviews retain checked pages without becoming yes or no
 test('sandbox reviews distinguish hosted bridges, platform scope and paid operations',()=>{
  for(const id of ['adf','blaxel','cloudflare-sandbox','digitalocean-harness-runtime','fly-sprites','northflank-sandboxes','runloop','sandbase','upstash-box','vercel-sandbox']){
   assert.equal(rows[id].facts.official.value,'yes');
-  assert.equal(rows[id].facts.official.evidence[0].verified_at,'2026-12-05');
+  assert.equal(rows[id].facts.official.evidence[0].verified_at,id === 'vercel-sandbox' ? '2026-12-09' : '2026-12-05');
  }
  assert.deepEqual(rows['fly-sprites'].facts.deployment.value,['hosted']);
  assert.deepEqual(rows['northflank-sandboxes'].facts.deployment.value,['hosted']);
  assert.deepEqual(rows.runloop.facts.deployment.value,['local','self_hosted']);
  assert.match(rows.runloop.facts.transport.display,/SSE/);
  assert.match(rows.runloop.facts.auth.display,/HTTP listener is not established/);
- assert.match(rows['vercel-sandbox'].facts.tools.display,/Sandbox create\/exec\/delete coverage remains unknown/);
+ assert.match(rows['vercel-sandbox'].facts.tools.display,/sandbox creation, command execution, file writes/);
  assert.match(rows['vercel-sandbox'].facts.plan.display,/does not grant free Sandbox compute/);
  assert.match(rows.sandbase.facts.plan.display,/external MCP endpoint is unknown/);
  assert.match(rows['cloudflare-sandbox'].facts.tools.display,/not a Sandbox SDK lifecycle guarantee/);
@@ -261,4 +261,40 @@ test('December 8 source reviews preserve product scope and evidence for inconclu
  assert.match(rows['elevenlabs-agents'].facts.deployment.display, /archived local package covered audio/);
  assert.deepEqual(rows.payman.facts.deployment.value, ['hosted', 'local']);
  assert.equal(rows.pipecat.facts.skills.value, 'unknown');
+});
+
+test('December 9 sandbox permission counts distinguish read-only grants from other restrictions', () => {
+ const cohort = ['adf', 'blaxel', 'canter', 'cloudflare-sandbox', 'daytona', 'digitalocean-harness-runtime',
+  'e2b', 'fly-sprites', 'northflank-sandboxes', 'runloop', 'sandbase', 'sandscale', 'upstash-box', 'vercel-sandbox'];
+ const snapshot = mcpServersDataset(providers.filter(p => cohort.includes(p.id)), {items: []}, now);
+ assert.deepEqual(snapshot.permission_summary, {reviewed: 14, write_access: 14, read_only: 3, scoped_token: 7});
+ for (const row of snapshot.rows) {
+  assert.ok(row.categories.includes('sandboxes'));
+  for (const field of ['auth','write_access','delete_access','spend','read_only','scoped_token','token_lifetime','skills','prompts','resources']) {
+   const evidence = row.facts[field].evidence[0];
+   assert.equal(evidence.verified_at, '2026-12-09', row.id + '.' + field);
+   assert.equal(evidence.review_after, '2027-01-06');
+  }
+ }
+ assert.deepEqual(snapshot.rows.filter(r => r.facts.read_only.value === 'yes').map(r => r.id).sort(),
+  ['blaxel', 'digitalocean-harness-runtime', 'upstash-box']);
+ assert.equal(rows['vercel-sandbox'].facts.read_only.value, 'restricted');
+ assert.equal(rows.daytona.facts.read_only.value, 'unknown');
+ assert.equal(rows.canter.facts.token_lifetime.value, 'short_lived');
+ assert.equal(rows.canter.facts.scoped_token.value, 'unknown');
+ const unreviewed = mcpServersDataset(providers, {items: []}, new Date('2026-12-08T12:00:00Z'));
+ assert.equal(unreviewed.permission_summary.reviewed, 0);
+ const overlapping = {...providers.find(p => p.id === 'blaxel'), coverage: {categories: ['sandboxes','example']}};
+ assert.equal(mcpServersDataset([overlapping], {items: []}, now).permission_summary.read_only, 1);
+});
+
+test('read-only MCP task search links to the guide without assuming a working connection', () => {
+ const query = 'which MCP servers have a read-only mode';
+ const solutions = {providers: [], categories: [], jobs: [], referenceGuides: [mcpServers]};
+ const bundle = {solutions, directory: {providers: [], categories: []}, schedule: {}, referenceGuides: [{...mcpServers, providers: []}]};
+ for (const result of [findSolutions(solutions, query, {}, now), callTool('find_solutions', {query}, bundle)]) {
+  assert.equal(result.guides[0].url, mcpServers.url);
+  assert.equal(result.total_matches, 0);
+ }
+ assert.equal(callTool('search_providers', {query}, bundle).task_guides[0].url, mcpServers.url);
 });

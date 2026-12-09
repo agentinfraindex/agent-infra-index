@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-09-sandbox-mcp-permissions",
+    "date": "2026-12-09",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What sandbox MCP servers can change",
+    "url": "/guides/mcp-servers/",
+    "change": "Reviewed the official servers of 14 sandbox listings. All 14 document writes, three document a read-only mode or credential, and seven document scoped credentials. The guide and JSON identify deletion, spending, credential lifetime and MCP capability evidence for each listing. Provider connections remain untested."
+  },
+  {
     "date": "2026-12-08",
     "provider": "Keenable",
     "kind": "index_update",
