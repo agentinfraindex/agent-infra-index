@@ -6,11 +6,11 @@ import { claimPresentation, day, sourceContext, utcDay } from './claims.mjs';
 
 export const mcpServers = {
   id: 'mcp-servers', title: 'Official MCP servers across agent infrastructure',
-  url: '/guides/mcp-servers/', updated: '2026-12-08',
+  url: '/guides/mcp-servers/', updated: '2026-12-09',
   source_url: 'https://agentinfraindex.com/data/mcp-servers.json',
-  description: 'Every listed provider, with dated official MCP availability, deployment, transport, authentication, tools, skills, prompts, resources and plan claims. Missing evidence stays unknown.',
+  description: 'Every listed provider, with dated official MCP availability, deployment, transport, permissions, scoped credentials, tools, skills, prompts, resources and plan claims. Missing evidence stays unknown.',
   limits: 'Saved, independently dated official public claims only. We have not connected to or tested any provider MCP server for this guide. Availability is documentation evidence, not a working integration, maintenance guarantee or account entitlement. Unknown means not established by this bounded review, not unsupported. Older claims keep their original dates; overdue evidence needs rechecking. Community servers are outside scope. No ranking.',
-  keywords: ['mcp', 'mcp server', 'official mcp servers', 'which sandbox has an mcp server i can connect my agent to', 'hosted mcp', 'local mcp', 'mcp authentication'],
+  keywords: ['mcp', 'mcp server', 'official mcp servers', 'which sandbox has an mcp server i can connect my agent to', 'hosted mcp', 'local mcp', 'mcp authentication', 'which mcp servers have a read-only mode'],
 };
 export const skillsContext = {
   reviewed_at: '2026-12-04', source_url: 'https://skills.extensions.modelcontextprotocol.io/',
@@ -19,6 +19,8 @@ export const skillsContext = {
 export const mcpServersFields = {
   official: 'Official server: yes / no / unknown', deployment: 'Hosted / local / self-hosted',
   transport: 'Transport', auth: 'Authentication / scope', tools: 'Tool groups / changes',
+  write_access: 'Write tools', delete_access: 'Deletion', spend: 'Spend or metered usage',
+  read_only: 'Read-only mode or restrictions', scoped_token: 'Credential scope', token_lifetime: 'Credential lifetime',
   skills: 'MCP skills extension', prompts: 'MCP prompts', resources: 'MCP resources', plan: 'Plan / pricing gate',
 };
 export const mcpServersRecords = reviewed.records;
@@ -67,5 +69,12 @@ export function mcpServersDataset(providers, queue = {items: []}, now = new Date
     const members = rows.filter(row => row.categories.includes(id));
     return {id, total: members.length, yes: members.filter(row => row.facts.official.value === 'yes').length, no: members.filter(row => row.facts.official.value === 'no').length, unknown: members.filter(row => row.facts.official.value === 'unknown').length, ...Object.fromEntries(['hosted','local','self_hosted'].map(mode => [mode, members.filter(row => Array.isArray(row.facts.deployment.value) && row.facts.deployment.value.includes(mode)).length]))};
   });
-  return {schema_version: 1, ...mcpServers, skills_context: skillsContext, status_as_of_build: utcDay(now), fields: mcpServersFields, categories, rows};
+  const permissionRows = rows.filter(row =>
+    row.facts.official.value === 'yes' && row.facts.write_access.evidence.length > 0);
+  const permission_summary = {
+    reviewed: permissionRows.length,
+    ...Object.fromEntries(['write_access', 'read_only', 'scoped_token'].map(field =>
+      [field, permissionRows.filter(row => row.facts[field].value === 'yes').length])),
+  };
+  return {schema_version: 1, ...mcpServers, permission_summary, skills_context: skillsContext, status_as_of_build: utcDay(now), fields: mcpServersFields, categories, rows};
 }

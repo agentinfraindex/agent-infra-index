@@ -5,6 +5,13 @@ import { mcpServersDataset } from '../../../lib/mcp-servers.mjs';
 import { jobArticleSchema } from '../../../lib/seo.mjs';
 const guide = mcpServersDataset(listed);
 const documented = guide.rows.filter(row => row.facts.official.value === 'yes');
+const permissions = guide.permission_summary;
+const readOnly = documented.filter(row => row.facts.write_access.evidence.length && row.facts.read_only.value === 'yes');
+const columnGroups = [
+  ['official'], ['write_access', 'delete_access', 'spend'], ['read_only'], ['auth', 'scoped_token', 'token_lifetime'],
+  ['deployment', 'transport'], ['tools'], ['skills', 'prompts', 'resources'], ['plan'],
+];
+const groupLabels = ['Official server', 'What can change', 'Read-only access', 'Credentials', 'Connection', 'Tools', 'MCP capabilities', 'Plan'];
 const modes = ['hosted', 'local', 'self_hosted'];
 const counts = Object.fromEntries(modes.map(mode => [mode, documented.filter(row => Array.isArray(row.facts.deployment.value) && row.facts.deployment.value.includes(mode)).length]));
 const unknownMode = documented.filter(row => row.facts.deployment.value === 'unknown').length;
@@ -17,6 +24,12 @@ const planExamples = ['zep', 'deed-page', 'hindsight'].map(id => guide.rows.find
     <p class="lead">{documented.length} of {guide.rows.length} listed providers have saved evidence of an official MCP offering, including archived software where labelled. {counts.hosted} document hosted access, {counts.local} local processes and {counts.self_hosted} operator-hosted servers. Modes overlap; {unknownMode} documented offerings have an unknown deployment model.</p>
     <p>Guide updated <time datetime={guide.updated}>{guide.updated} UTC</time>. Counts describe this bounded evidence set, not the whole MCP ecosystem. Every fact retains its own review date. No evidence of a server is recorded as unknown, never as “no.” Dated unknowns show the pages checked in an inconclusive review; they do not establish absence. A provider-wide server does not necessarily expose the listed product’s operations.</p>
   </div>
+  <section class="content-card answer">
+    <h2 id="permissions">What can these servers change?</h2>
+    <p>Of {permissions.reviewed} documented offerings reviewed for permissions, <strong>{permissions.write_access} document write tools</strong>, <strong>{permissions.read_only} document a read-only mode or credential</strong> and <strong>{permissions.scoped_token} document scoped credentials</strong>. Each provider counts once. This first review covers sandboxes, including platform servers with tools beyond sandbox management.</p>
+    <p>Read-only access is documented for {readOnly.map((row, i) => <>{i > 0 && ', '}<a href={`#${row.categories[0]}-${row.id}`}>{row.name}</a></>)}. This count requires a documented server setting or credential that prevents writes. Client-side filters, individual read tools and approval gates are recorded separately in the table.</p>
+    <p>A scoped credential limits operations or reachable resources, such as a team or workspace. Expiry is a separate field. Spend includes metered work as well as explicit purchases. Dated unknowns link to the pages checked.</p>
+  </section>
   <section class="content-card answer">
     <h2>Check the connection model and the plan</h2>
     <p>Hosted means the provider operates the MCP server. Local means a process on your machine; its tools can still use paid cloud infrastructure. Self-hosted means you operate the server, including any HTTP endpoint. A documented mode does not rule out other modes. An archived official server is evidence of provenance, not a recommendation to connect.</p>
@@ -39,17 +52,20 @@ const planExamples = ['zep', 'deed-page', 'hindsight'].map(id => guide.rows.find
     <h2 id={cat.id}>{CATS[cat.id]?.title ?? cat.id}</h2>
     <p>All {cat.total} listed providers in this category, alphabetically. Scroll horizontally for every field. Stated cells can contain partial evidence; unresolved details remain unknown. <a href={`/c/${cat.id}/`}>Category directory</a>.</p>
     <div class="table-scroll" tabindex="0" aria-label={`Scrollable ${CATS[cat.id]?.title ?? cat.id} MCP comparison`}>
-      <table><thead><tr><th scope="col">Provider</th>{Object.values(guide.fields).map(label => <th scope="col">{label}</th>)}</tr></thead>
+      <table><thead><tr><th scope="col">Provider</th>{groupLabels.map(label => <th scope="col">{label}</th>)}</tr></thead>
         <tbody>{guide.rows.filter(row => row.categories.includes(cat.id)).map(row => <tr id={`${cat.id}-${row.id}`}>
           <th scope="row"><a href={row.url}>{row.name}</a></th>
-          {Object.values(row.facts).map(fact => <td class:list={{unknown: fact.state === 'unknown'}}>
+          {columnGroups.map(group => <td>{group.map(field => {
+            const fact = row.facts[field];
+            return <div class:list={['fact', {unknown: fact.state === 'unknown'}]}>
+            {group.length > 1 && <strong>{guide.fields[field]}</strong>}
             <p>{fact.display}</p>
             {fact.evidence.map(evidence => <div class="evidence">
               <p><a href={evidence.source_url}>Source</a> · checked <time datetime={evidence.verified_at}>{evidence.verified_at}</time>{evidence.review_after && <> · review by <time datetime={evidence.review_after}>{evidence.review_after}</time></>}</p>
               <p>{evidence.review_label}</p>
               {evidence.sources.filter(source => source.url !== evidence.source_url).map(source => <p><a href={source.url}>{source.label}</a></p>)}
             </div>)}
-          </td>)}
+          </div>})}</td>)}
         </tr>)}</tbody>
       </table>
     </div>
@@ -85,6 +101,7 @@ const planExamples = ['zep', 'deed-page', 'hindsight'].map(id => guide.rows.find
   td { min-width: 240px; }
   .summary { min-width: 800px; }
   .summary td { min-width: 70px; }
+  .fact + .fact { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
   .evidence { margin-top: 12px; font-size: 11px; line-height: 1.5; color: var(--muted); }
   .evidence p + p { margin-top: 8px; }
   .unknown { color: var(--muted); }
