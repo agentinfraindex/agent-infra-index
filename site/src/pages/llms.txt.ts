@@ -41,6 +41,7 @@ ${Object.entries(CATS).map(([id, cat]) => `- [${cat.short} free access](${SITE}/
 
 ## Research and data
 - [Sandbox boundary scorecard](${SITE}/benchmarks/sandbox-escape/index.md): eight safe probes, OpenShell default and hardened observations, three cloud products not run, no scores or ranking. [JSON](${SITE}/data/sandbox-escape.json).
+- [Who issues and accepts Workload Authorization Grants](${SITE}/guides/workload-authorization-grants/index.md): issuer status, evidence for MCP services that accept grants, and measured revocation latency. [JSON](${SITE}/data/workload-authorization-grants.json).
 - [Claude Managed Agents Terraform guardrails](${SITE}/guides/claude-agent-guardrails/index.md): five OPA/Rego and Conftest plan checks, an offline demo and provider v0.1.0 limitations. Published by Agent Infra Index; not affiliated with or endorsed by Anthropic. [JSON](${SITE}/data/claude-agent-guardrails.json).
 - [Official MCP servers](${SITE}/guides/mcp-servers/index.md): every listed provider across every category, independently dated official availability, deployment, transport, auth, tools, skills/prompts/resources and plan unknowns. No vendor MCP connection tested for this guide. [JSON](${SITE}/data/mcp-servers.json).
 - [Email inboxes for agents](${SITE}/guides/agent-email-inboxes/index.md): all listed inbox providers, dated pricing, free access, mail flow, domains, MCP, events, threads, limits and authentication setup. Deliverability unmeasured. [JSON](${SITE}/data/agent-email-inboxes.json).
