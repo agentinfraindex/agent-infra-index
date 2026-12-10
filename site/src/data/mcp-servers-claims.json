@@ -8836,6 +8836,104 @@
         }
       ],
       "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "staticbox",
+      "field": "official",
+      "display": "Yes. StaticBox documents a remote MCP server at https://staticbox.co/mcp in its agent guide and repository README.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-09",
+      "review_after": "2027-01-06",
+      "source_url": "https://staticbox.co/agents.md",
+      "sources": [
+        {
+          "label": "Repository README",
+          "url": "https://github.com/staticbox-co/staticbox"
+        }
+      ],
+      "review_method": "Official public pages reviewed December 9, 2026. An unauthenticated request to the MCP endpoint returned 401 with OAuth resource metadata. No account, key, trial or browser session was created."
+    },
+    {
+      "provider": "staticbox",
+      "field": "deployment",
+      "display": "StaticBox-hosted endpoint. No local or self-hosted MCP server is documented.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-09",
+      "review_after": "2027-01-06",
+      "source_url": "https://staticbox.co/agents.md",
+      "sources": [],
+      "review_method": "Official public pages reviewed December 9, 2026. No account, key, trial or browser session was created; browser behavior was not tested."
+    },
+    {
+      "provider": "staticbox",
+      "field": "transport",
+      "display": "Streamable HTTP.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-09",
+      "review_after": "2027-01-06",
+      "source_url": "https://staticbox.co/agents.md",
+      "sources": [
+        {
+          "label": "MCP Registry manifest",
+          "url": "https://github.com/staticbox-co/staticbox/blob/main/server.json"
+        }
+      ],
+      "review_method": "Official public pages reviewed December 9, 2026. No account, key, trial or browser session was created; browser behavior was not tested."
+    },
+    {
+      "provider": "staticbox",
+      "field": "auth",
+      "display": "OAuth approval in the browser or a StaticBox key, sent as a Bearer header or in the URL path. An unauthenticated request on 2026-12-09 returned 401 with protected-resource metadata. The published metadata lists the scope browser, authorization-code and refresh-token grants, dynamic client registration and PKCE S256.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-09",
+      "review_after": "2027-01-06",
+      "source_url": "https://staticbox.co/agents.md",
+      "sources": [
+        {
+          "label": "Protected resource metadata",
+          "url": "https://staticbox.co/.well-known/oauth-protected-resource"
+        },
+        {
+          "label": "Authorization server metadata",
+          "url": "https://staticbox.co/.well-known/oauth-authorization-server"
+        }
+      ],
+      "review_method": "Official public pages reviewed December 9, 2026. An unauthenticated request to the MCP endpoint returned 401 with OAuth resource metadata. No account, key, trial or browser session was created."
+    },
+    {
+      "provider": "staticbox",
+      "field": "tools",
+      "display": "The agent guide lists 29 tools, including navigation, snapshots, reading, clicks, typing, tabs, JavaScript evaluation, screenshots, bot-check handling (browser_captcha), page checks, saved sessions and logins, signing in with a saved login, filling a 2FA code from a saved authenticator secret, human handoff, status, stop and x402 payment (browser_pay).",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-09",
+      "review_after": "2027-01-06",
+      "source_url": "https://staticbox.co/agents.md",
+      "sources": [],
+      "review_method": "Official public pages reviewed December 9, 2026. No account, key, trial or browser session was created; browser behavior was not tested."
+    },
+    {
+      "provider": "staticbox",
+      "field": "plan",
+      "display": "The 7-day free trial needs no card. After it the box pauses unless kept for $5/month; agents can pay with x402 in USDC on Base.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-09",
+      "review_after": "2027-01-06",
+      "source_url": "https://staticbox.co/agents.md",
+      "sources": [
+        {
+          "label": "Terms of service",
+          "url": "https://staticbox.co/terms"
+        }
+      ],
+      "review_method": "Official public pages reviewed December 9, 2026. No account, key, trial or browser session was created; browser behavior was not tested."
     }
   ]
 }
