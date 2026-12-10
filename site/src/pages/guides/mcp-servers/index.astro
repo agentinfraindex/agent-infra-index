@@ -26,8 +26,9 @@ const planExamples = ['zep', 'deed-page', 'hindsight'].map(id => guide.rows.find
   </div>
   <section class="content-card answer">
     <h2 id="permissions">What can these servers change?</h2>
-    <p>Of {permissions.reviewed} documented offerings reviewed for permissions, <strong>{permissions.write_access} document write tools</strong>, <strong>{permissions.read_only} document a read-only mode or credential</strong> and <strong>{permissions.scoped_token} document scoped credentials</strong>. Each provider counts once. This first review covers sandboxes, including platform servers with tools beyond sandbox management.</p>
-    <p>Read-only access is documented for {readOnly.map((row, i) => <>{i > 0 && ', '}<a href={`#${row.categories[0]}-${row.id}`}>{row.name}</a></>)}. This count requires a documented server setting or credential that prevents writes. Client-side filters, individual read tools and approval gates are recorded separately in the table.</p>
+    <p>Of {permissions.reviewed} documented offerings reviewed for permissions, <strong>{permissions.write_access} document write tools</strong>, <strong>{permissions.read_only} document a read-only mode or credential</strong> and <strong>{permissions.scoped_token} document scoped credentials</strong>. Each provider counts once. The completed categories are sandboxes and browsers. Some platform servers also manage resources outside those categories.</p>
+    <p>Read-only access is documented for {readOnly.map((row, i) => <>{i > 0 && ', '}<a href={`#${row.categories[0]}-${row.id}`}>{row.name}</a></>)}. This count includes a read-only endpoint, server mode or credential. Check which data it can read. Client-side filters, individual read tools and approval gates are recorded separately in the table.</p>
+    <p>Read-only access can still consume credits. Steel bills scrapes even in read-only mode. Hyperbrowser’s usage-only grant reads account metrics, while Aside’s Memory mode reads local history and memory. Neither mode provides read-only browsing.</p>
     <p>A scoped credential limits operations or reachable resources, such as a team or workspace. Expiry is a separate field. Spend includes metered work as well as explicit purchases. Dated unknowns link to the pages checked.</p>
   </section>
   <section class="content-card answer">

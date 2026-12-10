@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-10-browser-mcp-permissions",
+    "date": "2026-12-10",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What browser MCP servers can change",
+    "url": "/guides/mcp-servers/",
+    "change": "Reviewed all 15 documented browser offerings. All 15 document writes, six offer read-only access for a specific surface and 11 document credentials limited by operation or resource. The guide identifies which read-only tools can still incur charges and which servers document deletion or payment. Every review links to official sources."
+  },
+  {
     "date": "2026-12-09",
     "provider": "StaticBox",
     "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
