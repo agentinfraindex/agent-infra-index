@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-09",
+    "provider": "StaticBox",
+    "change": "Added to the browser directory with source-linked documentation. Pricing, trial terms and MCP facts come from official pages; an unauthenticated MCP request returned an OAuth challenge. No trial or browser session was created.",
+    "id": "2026-12-09-staticbox"
+  },
+  {
     "id": "2026-12-09-wag-guide",
     "date": "2026-12-09",
     "provider": "(all)",

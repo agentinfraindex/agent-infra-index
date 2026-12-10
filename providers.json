@@ -9316,5 +9316,105 @@
         "reviewed_at": "2026-12-07"
       }
     }
+  },
+  {
+    "id": "staticbox",
+    "category": "browser",
+    "name": "StaticBox",
+    "homepage": "https://staticbox.co",
+    "pricing_url": "https://staticbox.co/",
+    "claims": {
+      "pricing": {
+        "value": "7-day free trial, then $5/month per box, billed monthly through Stripe.",
+        "status": "confirmed",
+        "verified_at": "2026-12-09",
+        "review_after": "2026-12-16",
+        "scope": {
+          "after_trial": "The agent guide says that after the trial the box pauses unless the owner keeps it for $5/month.",
+          "agent_payment": "Agents with an x402 wallet can pay in USDC on Base. The top-up endpoint offers 1, 3 or 12 months at $5 a month, and a wallet capped at $1 a payment gets 6 days for $1. The MCP tool browser_pay returns x402 payment details."
+        },
+        "evidence": {
+          "url": "https://staticbox.co/terms",
+          "note": "Reviewed 2026-12-09. The terms (updated December 4, 2026) state a 7-day free trial and $5 per month billed monthly through Stripe. The agent guide documents the pause after the trial and x402 payment.",
+          "sources": [
+            {
+              "label": "Agent guide: paying",
+              "url": "https://staticbox.co/agents.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-09"
+      },
+      "free_access": {
+        "value": "trial",
+        "status": "confirmed",
+        "verified_at": "2026-12-09",
+        "review_after": "2026-12-16",
+        "scope": {
+          "included": "A 7-day free trial. The agent guide says setup is one call with no sign-up, card or email.",
+          "expiry": "After the trial the box pauses; continuing costs $5/month. The guide says the human's card checkout charges nothing until the trial ends."
+        },
+        "evidence": {
+          "url": "https://staticbox.co/agents.md",
+          "note": "Reviewed 2026-12-09. The agent guide states free for 7 days with no card and no charge after the trial unless the owner keeps the box. The trial was not started.",
+          "sources": [
+            {
+              "label": "Terms of service",
+              "url": "https://staticbox.co/terms"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-09",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with StaticBox's public documentation\n- Agent guide and REST, MCP and CDP reference: https://staticbox.co/agents.md\n- Docs: https://staticbox.co/docs\n- Password and session import: https://staticbox.co/import.md\n- Security: https://staticbox.co/security\n- Terms: https://staticbox.co/terms\n\nStaticBox documents three control paths to one hosted Chrome: REST endpoints under https://staticbox.co/api/browser/, a remote MCP server at https://staticbox.co/mcp (Streamable HTTP) and CDP at wss://staticbox.co/cdp?key=... for Playwright or Puppeteer. Read the authentication options before connecting: a Bearer key, a key in the URL, or OAuth approval for MCP clients.\n\nThe box keeps cookies, saved logins and authenticator secrets between runs, and the box can type a saved password or fill a 2FA code for the agent. StaticBox says saved passwords and authenticator secrets are encrypted with AES-256-GCM and cannot be read back through the API. The import guide describes uploading password-manager CSV exports and cookie exports. Treat any credential export as a secret, and move credentials only with the account owner's authorization.\n\nThe guide documents a captcha endpoint and says navigate waits out Cloudflare, \"verify you are human\" and Press & Hold checks. It also recommends Patchright for CDP so sites do not detect an attached automation client. Whether automation is allowed depends on the terms of the sites visited; StaticBox's terms require following those terms.\n\nFor ordinary review, use the public pages only. Do not start a trial, create a key, connect MCP, import credentials or test checkout. Report the sources and any unknown terms. This documentation review includes no live integration or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-09",
+        "review_after": "2026-12-23",
+        "scope": {
+          "coverage": "Public documentation for REST, MCP, CDP, saved logins, credential import, bot checks, trial and payment."
+        },
+        "evidence": {
+          "url": "https://staticbox.co/agents.md",
+          "note": "Reviewed 2026-12-09. The agent guide lists the REST endpoints, 29 MCP tools and the CDP connection. The import and security pages describe saved logins and encryption.",
+          "sources": [
+            {
+              "label": "Agent guide",
+              "url": "https://staticbox.co/agents.md"
+            },
+            {
+              "label": "Import passwords and sessions",
+              "url": "https://staticbox.co/import.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-09"
+      },
+      "description": {
+        "value": "StaticBox is a hosted Chrome browser for AI agents on a fixed US residential (ISP) IP, controlled over REST, a remote MCP server or CDP.",
+        "status": "confirmed",
+        "verified_at": "2026-12-09",
+        "review_after": "2027-01-06",
+        "scope": {
+          "positioning": "The vendor describes the IP as a fixed US home IP. The IP type was not measured."
+        },
+        "evidence": {
+          "url": "https://staticbox.co/agents.md",
+          "note": "Reviewed 2026-12-09. The agent guide describes the hosted Chrome, the fixed US home IP and the REST, MCP and CDP access paths. The repository README describes a US residential (ISP) IP.",
+          "sources": [
+            {
+              "label": "StaticBox GitHub repository",
+              "url": "https://github.com/staticbox-co/staticbox"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-09"
+      }
+    }
   }
 ]
