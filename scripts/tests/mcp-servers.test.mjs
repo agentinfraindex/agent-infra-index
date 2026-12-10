@@ -6,7 +6,7 @@ import {mcpServers, mcpServersDataset, mcpServersRecords, mcpServersFields} from
 import {findSolutions} from '../../site/src/lib/solutions.mjs';
 import {callTool} from '../../site/src/lib/mcp.mjs';
 const providers=readCatalog(JSON.parse(fs.readFileSync(new URL('../../providers.json',import.meta.url)))).providers;
-const now=new Date('2026-12-09T15:00:00Z');
+const now=new Date('2026-12-10T15:00:00Z');
 const data=mcpServersDataset(providers,{items:[]},now);
 const rows=Object.fromEntries(data.rows.map(r=>[r.id,r]));
 
@@ -184,7 +184,7 @@ test('browser and memory reviews cover each previous availability unknown withou
  assert.deepEqual(rows['browser-use-cloud'].facts.deployment.value,['hosted']);
  assert.match(rows['browser-use-cloud'].facts.tools.display,/scopes these tools to V3/);
  assert.deepEqual(rows['cloudflare-browser-rendering'].facts.deployment.value,['self_hosted']);
- assert.match(rows.cloudbrowser.facts.tools.display,/navigation to cloudbrowser\.tv/);
+ assert.match(rows.cloudbrowser.facts.tools.display,/Personal tokens follow the browser network settings.*OAuth apps use deployment-configured destinations/);
  assert.deepEqual(rows.chroma.facts.deployment.value,['local']);
  assert.deepEqual(rows['upstash-vector'].facts.deployment.value,['hosted']);
  assert.match(rows.qdrant.facts.tools.display,/Collection data storage and semantic retrieval use the open-source server/);
@@ -297,4 +297,25 @@ test('read-only MCP task search links to the guide without assuming a working co
   assert.equal(result.total_matches, 0);
  }
  assert.equal(callTool('search_providers', {query}, bundle).task_guides[0].url, mcpServers.url);
+});
+
+test('December 10 browser reviews distinguish restricted toolsets, read-only grants and their costs', () => {
+ const ids = ['anchor-browser', 'aside', 'bright-data-browser-api', 'browser-use-cloud', 'browserbase',
+  'browserless', 'cloudbrowser', 'cloudflare-browser-rendering', 'easi-run', 'hyperbrowser', 'kernel',
+  'scrapfly-cloud-browser', 'solari', 'staticbox', 'steel'];
+ const cohort = mcpServersDataset(providers.filter(p => ids.includes(p.id)), {items: []}, now);
+ assert.deepEqual(cohort.permission_summary, {reviewed: 15, write_access: 15, read_only: 6, scoped_token: 11});
+ for (const row of cohort.rows) {
+  assert.ok(row.categories.includes('browser'));
+  for (const field of ['auth','write_access','delete_access','spend','read_only','scoped_token','token_lifetime','skills','prompts','resources']) {
+   assert.equal(row.facts[field].evidence[0]?.verified_at, '2026-12-10', row.id + '.' + field);
+  }
+ }
+ assert.equal(rows.kernel.facts.read_only.value, 'restricted');
+ assert.equal(rows['bright-data-browser-api'].facts.scoped_token.value, 'unknown');
+ assert.match(rows.steel.facts.spend.display, /charge in read-only mode/);
+ assert.match(rows['browser-use-cloud'].facts.read_only.display, /early-access projects/);
+ assert.deepEqual(rows.hyperbrowser.facts.deployment.value, ['hosted']);
+ assert.match(rows.hyperbrowser.facts.token_lifetime.display, /ten minutes/);
+ assert.equal(rows.staticbox.facts.token_lifetime.value, 'unknown');
 });

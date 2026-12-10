@@ -992,14 +992,19 @@
     {
       "provider": "easi-run",
       "field": "auth",
-      "display": "Local path uses a 0600 socket without token, port or certificate; HTTPS path requires a bearer agent token.",
-      "saved_refs": [
+      "display": "Local MCP uses an owner-only socket. HTTPS uses a bearer agent token.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://raw.githubusercontent.com/julianosig/easi.run/main/site/src/docs/messages/en/agents.json",
+      "sources": [
         {
-          "field": "agent_instructions",
-          "path": "value",
-          "quote": "Help me review easi.run's documented self-hosted browser access for an agent.\n\n## Start with the vendor sources\n- easi.run homepage: https://easi.run/\n- Features and self-host terms: https://easi.run/features/\n- Install guide: https://easi.run/install.md\n- Documentation: https://docs.easi.run/\n- Agent-access documentation: https://raw.githubusercontent.com/julianosig/easi.run/main/site/src/docs/messages/en/agents.json\n- API documentation: https://raw.githubusercontent.com/julianosig/easi.run/main/site/src/docs/messages/en/api.json\n- Repository and license: https://github.com/julianosig/easi.run\n\neasi.run documents self-hosted Google Chrome sessions on a Linux x86-64 Docker server. The installer can add local MCP access for an MCP client and an MCP client: `admin mcp` relays stdio through a local 0600 socket, with no token, port or certificate for that local path. The documented HTTPS MCP endpoint is `/mcp` on the self-hosted admin, uses Streamable HTTP and requires an agent token in `Authorization: Bearer easi_…`; token-bearing agents also use REST routes under `/api/agent/`. Do not infer a public hosted MCP endpoint.\n\nThe documented session tools include start_session, list_sessions, session_status, call_status, stop_session, list_saved_sessions, request_person, wait_for_control and inspect_page. Desktop tools documented for every session include get_window_state, navigate, close_window and type_text; run_javascript requires that session's Developer tools option. A session's watch_url and session list provide live view. While a person holds takeover control, desktop tools are refused and resume when control is returned.\n\nFor ordinary documentation review, do not install easi.run, create tokens, start sessions, call MCP or REST tools, or automate or load-test the public demo. The demo is shared and has no agent tokens or local MCP. A later authorized test needs a self-hosted Linux Docker host, one bounded MCP or REST session, a simple page check, and explicit stop/cleanup.\n\nThis is a documentation review, not a live integration or benchmark. Report the official sources, authorization boundary and untested behavior."
+          "label": "Additional official documentation",
+          "url": "https://raw.githubusercontent.com/julianosig/easi.run/main/site/src/docs/messages/en/api.json"
         }
-      ]
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "easi-run",
@@ -1145,12 +1150,19 @@
     {
       "provider": "browserbase",
       "field": "auth",
-      "display": "Browserbase API key required for tool calls; non-default model also needs a model API key. Store credential-bearing configuration privately.",
+      "display": "Tool calls use the project API key. Selecting a non-default model also requires its model API key.",
+      "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-04",
-      "review_after": "2027-01-01",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
       "source_url": "https://docs.browserbase.com/integrations/mcp/setup",
-      "review_method": "Official public documentation review only; no install, account, vendor MCP connection or API call."
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browserbase.com/account/team/roles.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "browserbase",
@@ -2359,19 +2371,19 @@
     {
       "provider": "anchor-browser",
       "field": "auth",
-      "display": "Hosted OAuth connects the default project. An Anchor API key can select another project or support unattended use. The open-source server uses an Anchor key for the upstream browser API.",
+      "display": "Hosted OAuth uses the default project. A project API key supports unattended use or a different project. The open-source server uses an Anchor key.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
       "source_url": "https://docs.anchorbrowser.io/advanced/mcp",
       "sources": [
         {
-          "label": "Additional page checked",
+          "label": "Additional official documentation",
           "url": "https://docs.anchorbrowser.io/advanced/mcp-open-source"
         }
       ],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "anchor-browser",
@@ -2449,19 +2461,23 @@
     {
       "provider": "bright-data-browser-api",
       "field": "auth",
-      "display": "Hosted connections use the Bright Data API token in the documented URL parameter. The local process uses the upstream API token in its environment.",
+      "display": "The hosted browser integration accepts an API token. The standalone implementation reads the key from its environment.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
-      "source_url": "https://docs.brightdata.com/products/mcp-server/remote/quickstart",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/brightdata/brightdata-mcp",
       "sources": [
         {
-          "label": "Additional page checked",
-          "url": "https://docs.brightdata.com/products/mcp-server/local/quickstart"
+          "label": "Additional official documentation",
+          "url": "https://docs.brightdata.com/products/mcp-server/remote/quickstart"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.brightdata.com/api-reference/authentication.md"
         }
       ],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "bright-data-browser-api",
@@ -2538,14 +2554,23 @@
     {
       "provider": "browser-use-cloud",
       "field": "auth",
-      "display": "Browser Use Cloud API key as a bearer token. The MCP guide also documents backward compatibility with the legacy API-key header.",
+      "display": "The V3 MCP endpoint accepts a Cloud API key as a bearer credential or through the legacy API-key header.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
       "source_url": "https://docs.browser-use.com/cloud/guides/mcp-server",
-      "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browser-use.com/cloud/guides/api-keys.md"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browser-use.com/cloud/guides/permissions.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "browser-use-cloud",
@@ -2629,19 +2654,23 @@
     {
       "provider": "browserless",
       "field": "auth",
-      "display": "Hosted browser tools use Browserless OAuth or an API token. Local browser access uses a Browserless token. The separate documentation server requires no Browserless token.",
+      "display": "Browser automation uses OAuth or an API token. The separate documentation server needs no token.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
-      "source_url": "https://docs.browserless.io/mcp/browserless-mcp-server/setup",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browserless.io/mcp/overview",
       "sources": [
         {
-          "label": "Additional page checked",
-          "url": "https://docs.browserless.io/mcp/overview"
+          "label": "Additional official documentation",
+          "url": "https://docs.browserless.io/mcp/browserless-mcp-server/setup"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/browserless/browserless-mcp"
         }
       ],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "browserless",
@@ -2663,26 +2692,26 @@
     {
       "provider": "browserless",
       "field": "prompts",
-      "display": "The browser MCP README lists prompts for summarizing a page and extracting content.",
+      "display": "The full server supplies page-summary and content-extraction prompt templates.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
       "source_url": "https://github.com/browserless/browserless-mcp",
       "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "browserless",
       "field": "resources",
-      "display": "The browser MCP README lists service-status and API-documentation resources.",
+      "display": "The full server lists API documentation, service status and a UI resource.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
       "source_url": "https://github.com/browserless/browserless-mcp",
       "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "browserless",
@@ -2737,31 +2766,31 @@
     {
       "provider": "cloudbrowser",
       "field": "auth",
-      "display": "A scoped API token as a bearer credential or a registered Cloudbrowser OAuth client. Separate scopes cover reading browsers, operating them and managing their lifecycle.",
+      "display": "MCP accepts a scoped bearer API token or a registered OAuth client.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
       "source_url": "https://cloudbrowser.tv/docs/mcp",
       "sources": [
         {
-          "label": "Additional page checked",
+          "label": "Additional official documentation",
           "url": "https://cloudbrowser.tv/docs/api-tokens"
         }
       ],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "cloudbrowser",
       "field": "tools",
-      "display": "List and select workspace browsers, inspect and interact with tabs, or pause, resume, fork and restart browsers. The docs limit hosted Playwright navigation to cloudbrowser.tv.",
+      "display": "Lists and operates workspace browsers and manages their lifecycle. Personal tokens follow the browser network settings. Registered OAuth apps use deployment-configured destinations, currently cloudbrowser.tv.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
       "source_url": "https://cloudbrowser.tv/docs/mcp",
       "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "cloudflare-browser-rendering",
@@ -2833,64 +2862,84 @@
     {
       "provider": "hyperbrowser",
       "field": "deployment",
-      "display": "Local package connects to Hyperbrowser’s cloud APIs. The repository’s Smithery installer is a client setup option.",
+      "display": "Hyperbrowser operates the current hbmcp service. The earlier repository describes a local process. Current migration guidance removes stdio.",
       "value": [
-        "local"
+        "hosted"
       ],
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
-      "source_url": "https://github.com/hyperbrowserai/mcp",
-      "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://www.hyperbrowser.ai/docs/mcp/authentication.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/hyperbrowserai/mcp"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "hyperbrowser",
       "field": "transport",
-      "display": "The official README shows client-launched subprocess configuration.",
+      "display": "The current service uses Streamable HTTP. The earlier local configuration used stdio.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
-      "source_url": "https://github.com/hyperbrowserai/mcp",
-      "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://www.hyperbrowser.ai/docs/mcp/authentication.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/hyperbrowserai/mcp"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "hyperbrowser",
       "field": "auth",
-      "display": "The local server uses a Hyperbrowser API key for the upstream service.",
+      "display": "Hosted hbmcp requires OAuth for a selected team and toolset path. It rejects dashboard API keys. The earlier repository used an API key.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
-      "source_url": "https://github.com/hyperbrowserai/mcp",
-      "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://www.hyperbrowser.ai/docs/mcp/authentication.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/hyperbrowserai/mcp"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "hyperbrowser",
       "field": "tools",
-      "display": "Scrape, crawl and extract web content, run browser-agent tasks, and create, list or delete persistent browser profiles.",
+      "display": "The hosted browser toolset manages sessions and persistent profiles. The usage toolset reads account and consumption data. Admin tools manage team members and API keys.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
-      "source_url": "https://github.com/hyperbrowserai/mcp",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://www.hyperbrowser.ai/docs/mcp/tools.md",
       "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "hyperbrowser",
       "field": "resources",
-      "display": "The server exposes Hyperbrowser documentation through MCP resources.",
+      "display": "The earlier server exposes Hyperbrowser documentation as MCP resources. Resource support on the current hosted service is unknown.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
       "source_url": "https://github.com/hyperbrowserai/mcp",
-      "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://www.hyperbrowser.ai/docs/mcp/tools.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "kernel",
@@ -2933,14 +2982,14 @@
     {
       "provider": "kernel",
       "field": "auth",
-      "display": "Hosted OAuth authorizes access to Kernel. The browser-login and managed-profile tools have separate credential handling.",
+      "display": "Hosted OAuth supports organization-wide access or consent for one project.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
       "source_url": "https://github.com/kernel/kernel-mcp-server",
       "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "kernel",
@@ -2957,26 +3006,26 @@
     {
       "provider": "kernel",
       "field": "prompts",
-      "display": "The README documents MCP prompts for Kernel concepts and browser-session debugging.",
+      "display": "The server provides Kernel concepts and browser-session debugging prompts.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
       "source_url": "https://github.com/kernel/kernel-mcp-server",
       "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "kernel",
       "field": "resources",
-      "display": "The README lists resources for browser pools, profiles and deployed apps.",
+      "display": "Project-qualified resources include browser sessions, pools and persistent profiles.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
       "source_url": "https://github.com/kernel/kernel-mcp-server",
       "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "kernel",
@@ -3038,14 +3087,23 @@
     {
       "provider": "scrapfly-cloud-browser",
       "field": "auth",
-      "display": "Hosted OAuth or a Scrapfly API key. An operator-run HTTP instance can authenticate callers individually or use a shared server key in a protected deployment.",
+      "display": "Hosted access supports OAuth or an API key. Self-hosted HTTP can use per-request keys or one shared server key.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
       "source_url": "https://github.com/scrapfly/scrapfly-mcp",
-      "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://scrapfly.io/docs/mcp/tools"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://scrapfly.io/docs/mcp/faq"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "scrapfly-cloud-browser",
@@ -3067,26 +3125,44 @@
     {
       "provider": "scrapfly-cloud-browser",
       "field": "skills",
-      "display": "The repository documents beta Skills over MCP extension support on the hosted and self-hosted servers.",
+      "display": "The hosted and self-hosted servers document beta Skills over MCP extension support.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
       "source_url": "https://github.com/scrapfly/scrapfly-mcp",
-      "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://scrapfly.io/docs/mcp/tools"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://scrapfly.io/docs/mcp/faq"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "scrapfly-cloud-browser",
       "field": "resources",
-      "display": "Skill files are exposed as MCP resources alongside the extension’s discovery methods.",
+      "display": "Scrapfly exposes the skill files as standard MCP resources.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
       "source_url": "https://github.com/scrapfly/scrapfly-mcp",
-      "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://scrapfly.io/docs/mcp/tools"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://scrapfly.io/docs/mcp/faq"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "scrapfly-cloud-browser",
@@ -3148,14 +3224,14 @@
     {
       "provider": "solari",
       "field": "auth",
-      "display": "Static Solari API key as a bearer token for hosted HTTP and as an environment variable for the local process. The local process can also use a separate browser API key.",
+      "display": "Hosted HTTP uses a Solari API key. The local server can use a separate browser API key.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
       "source_url": "https://docs.getsolari.com/mcp",
       "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "solari",
@@ -3239,19 +3315,19 @@
     {
       "provider": "steel",
       "field": "auth",
-      "display": "Hosted OAuth or Steel API key. The local process uses a Steel key for cloud browsers. The repository documents keyless local mode with self-hosted Steel Browser.",
+      "display": "Hosted sign-in authorizes one project. A project key also works unattended. The standalone implementation supports keyless use with self-hosted Steel Browser.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
       "source_url": "https://steel.dev/docs/control/mcp-server",
       "sources": [
         {
-          "label": "Additional page checked",
+          "label": "Additional official documentation",
           "url": "https://github.com/steel-dev/steel-mcp-server"
         }
       ],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "steel",
@@ -3847,19 +3923,14 @@
     {
       "provider": "aside",
       "field": "auth",
-      "display": "Browser mode uses the selected signed-in profile. Remote CLI sign-in requires device approval and the host must allow remote sessions. Browser cookies and Vault credentials stay on the host.",
+      "display": "Browser mode uses the host’s signed-in profile. Remote hosts require device approval or an Aside API token and enabled remote access.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-07",
-      "review_after": "2027-01-04",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
       "source_url": "https://docs.aside.com/help/developers.md",
-      "sources": [
-        {
-          "label": "CLI authentication",
-          "url": "https://aside.com/developers.md"
-        }
-      ],
-      "review_method": "Official public documentation only, reviewed December 7, 2026. No installation, account access, API call or MCP connection."
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "aside",
@@ -3876,14 +3947,14 @@
     {
       "provider": "aside",
       "field": "skills",
-      "display": "The CLI installs a bundled aside-browser skill for external agents. Support for the MCP Skills extension is unknown.",
+      "display": "Aside installs a bundled browser skill into clients. Support for the MCP Skills extension is unknown.",
       "value": "unknown",
       "status": "confirmed",
-      "verified_at": "2026-12-07",
-      "review_after": "2027-01-04",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
       "source_url": "https://docs.aside.com/help/developers.md",
       "sources": [],
-      "review_method": "Official public documentation only, reviewed December 7, 2026. No installation, account access, API call or MCP connection.",
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
       "review_outcome": "unknown"
     },
     {
@@ -8888,23 +8959,19 @@
     {
       "provider": "staticbox",
       "field": "auth",
-      "display": "OAuth approval in the browser or a StaticBox key, sent as a Bearer header or in the URL path. An unauthenticated request on 2026-12-09 returned 401 with protected-resource metadata. The published metadata lists the scope browser, authorization-code and refresh-token grants, dynamic client registration and PKCE S256.",
+      "display": "Clients can use browser approval or a key issued for the selected box. The hosted server accepts a bearer header or a key in the connection path.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-09",
-      "review_after": "2027-01-06",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
       "source_url": "https://staticbox.co/agents.md",
       "sources": [
         {
-          "label": "Protected resource metadata",
-          "url": "https://staticbox.co/.well-known/oauth-protected-resource"
-        },
-        {
-          "label": "Authorization server metadata",
-          "url": "https://staticbox.co/.well-known/oauth-authorization-server"
+          "label": "Additional official documentation",
+          "url": "https://github.com/staticbox-co/staticbox"
         }
       ],
-      "review_method": "Official public pages reviewed December 9, 2026. An unauthenticated request to the MCP endpoint returned 401 with OAuth resource metadata. No account, key, trial or browser session was created."
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
     },
     {
       "provider": "staticbox",
@@ -8934,6 +9001,2032 @@
         }
       ],
       "review_method": "Official public pages reviewed December 9, 2026. No account, key, trial or browser session was created; browser behavior was not tested."
+    },
+    {
+      "provider": "browserbase",
+      "field": "write_access",
+      "display": "Starts browser sessions and acts on pages in the session.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browserbase.com/integrations/mcp/setup",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browserbase.com/account/team/roles.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "browserbase",
+      "field": "delete_access",
+      "display": "Sessions can be closed. Deletion of stored project data is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browserbase.com/integrations/mcp/setup",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "browserbase",
+      "field": "spend",
+      "display": "Browser time and proxy traffic draw on plan allowances and can incur overages.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browserbase.com/account/billing/plans.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browserbase.com/integrations/mcp/setup"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "browserbase",
+      "field": "read_only",
+      "display": "Dashboard viewer permissions do not constrain API-key calls. A read-only MCP mode is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browserbase.com/account/team/roles.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browserbase.com/integrations/mcp/setup"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "browserbase",
+      "field": "scoped_token",
+      "display": "Each key runs requests in one Browserbase project.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browserbase.com/account/team/roles.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browserbase.com/integrations/mcp/setup"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "browserbase",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed pages do not establish a credential lifetime.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browserbase.com/integrations/mcp/setup",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browserbase.com/account/team/roles.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "browserbase",
+      "field": "skills",
+      "display": "Unknown. The reviewed pages do not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browserbase.com/integrations/mcp/setup",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browserbase.com/account/team/roles.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "browserbase",
+      "field": "prompts",
+      "display": "Unknown. The reviewed pages do not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browserbase.com/integrations/mcp/setup",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browserbase.com/account/team/roles.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "browserbase",
+      "field": "resources",
+      "display": "Unknown. The reviewed pages do not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browserbase.com/integrations/mcp/setup",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browserbase.com/account/team/roles.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "browserless",
+      "field": "write_access",
+      "display": "The full browser agent can submit forms and retain session state.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browserless.io/mcp/overview",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browserless.io/mcp/browserless-mcp-server/setup"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/browserless/browserless-mcp"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "browserless",
+      "field": "delete_access",
+      "display": "Unknown. The reviewed pages do not establish a tool that deletes a stored resource.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browserless.io/mcp/overview",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browserless.io/mcp/browserless-mcp-server/setup"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/browserless/browserless-mcp"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "browserless",
+      "field": "spend",
+      "display": "On Browserless Cloud the full server can initiate a purchase against a connected Stripe Link wallet. The buyer approves each amount.",
+      "value": "purchase",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browserless.io/mcp/agentic-checkout",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "browserless",
+      "field": "read_only",
+      "display": "The separate Connector offers five read-only web tools and has no account or saved-profile tools. The documentation-only server also supports read access.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browserless.io/mcp/browserless-mcp-server/connector",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browserless.io/mcp/overview"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "browserless",
+      "field": "scoped_token",
+      "display": "Wallet management requires owner or admin OAuth. Any valid account API token may initiate a buyer-approved checkout. A narrower browser API token is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browserless.io/mcp/agentic-checkout",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browserless.io/mcp/browserless-mcp-server/connector"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "browserless",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed pages do not establish a credential lifetime.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browserless.io/mcp/overview",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browserless.io/mcp/browserless-mcp-server/setup"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/browserless/browserless-mcp"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "browserless",
+      "field": "skills",
+      "display": "The full server loads recipes through a skill tool. MCP Skills extension support is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/browserless/browserless-mcp",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "hyperbrowser",
+      "field": "write_access",
+      "display": "The hosted service can create browser sessions and create or fork saved profiles. The admin toolset can change team API keys.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://www.hyperbrowser.ai/docs/mcp/tools.md",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "hyperbrowser",
+      "field": "delete_access",
+      "display": "The browser toolset deletes saved profiles. The admin toolset can delete team keys.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://www.hyperbrowser.ai/docs/mcp/tools.md",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "hyperbrowser",
+      "field": "spend",
+      "display": "Browser time and proxy data consume credits at separate rates.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://www.hyperbrowser.ai/docs/pricing",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://www.hyperbrowser.ai/docs/mcp/tools.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "hyperbrowser",
+      "field": "read_only",
+      "display": "Selecting the usage toolset alone exposes one account and usage read tool. Browser and admin actions require other toolsets and grants.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://www.hyperbrowser.ai/docs/mcp/tools.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://www.hyperbrowser.ai/docs/mcp/toolsets.md"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://www.hyperbrowser.ai/docs/mcp/authentication.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "hyperbrowser",
+      "field": "scoped_token",
+      "display": "Hosted OAuth grants cover a team, an endpoint path and its tool scopes. Changing paths requires authorization.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://www.hyperbrowser.ai/docs/mcp/authentication.md",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "hyperbrowser",
+      "field": "token_lifetime",
+      "display": "Hosted access tokens expire after ten minutes. Rotating refresh tokens renew access for up to 30 days.",
+      "value": "short_lived",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://www.hyperbrowser.ai/docs/mcp/authentication.md",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "hyperbrowser",
+      "field": "skills",
+      "display": "Unknown. The reviewed pages do not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://www.hyperbrowser.ai/docs/mcp/authentication.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://www.hyperbrowser.ai/docs/mcp/tools.md"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/hyperbrowserai/mcp"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "hyperbrowser",
+      "field": "prompts",
+      "display": "Unknown. The reviewed pages do not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://www.hyperbrowser.ai/docs/mcp/authentication.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://www.hyperbrowser.ai/docs/mcp/tools.md"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/hyperbrowserai/mcp"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "steel",
+      "field": "write_access",
+      "display": "Creates and releases sessions, opens tabs and acts on pages.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://steel.dev/docs/control/mcp-server",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/steel-dev/steel-mcp-server"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "steel",
+      "field": "delete_access",
+      "display": "The server can close tabs and release sessions. A tool for deleting saved profiles is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://steel.dev/docs/control/mcp-server",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/steel-dev/steel-mcp-server"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "steel",
+      "field": "spend",
+      "display": "A running session is billed until release. The scrape tool still incurs a Quick action charge in read-only mode.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://steel.dev/docs/control/mcp-server",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "steel",
+      "field": "read_only",
+      "display": "The hosted read-only setting exposes only read tools in the enabled groups. It can inspect a session but cannot start one.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://steel.dev/docs/control/mcp-server",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "steel",
+      "field": "scoped_token",
+      "display": "OAuth consent and project keys bind browser sessions to one project.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://steel.dev/docs/control/mcp-server",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "steel",
+      "field": "token_lifetime",
+      "display": "The hosted guide documents access token expiry. Its duration is unknown.",
+      "value": "expiring",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://steel.dev/docs/control/mcp-server",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "steel",
+      "field": "skills",
+      "display": "Steel distributes skills to agent clients separately. MCP Skills extension support is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://steel.dev/docs/control/mcp-server",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/steel-dev/steel-mcp-server"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "steel",
+      "field": "prompts",
+      "display": "Unknown. The reviewed pages do not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://steel.dev/docs/control/mcp-server",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/steel-dev/steel-mcp-server"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "steel",
+      "field": "resources",
+      "display": "Unknown. The reviewed pages do not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://steel.dev/docs/control/mcp-server",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/steel-dev/steel-mcp-server"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "browser-use-cloud",
+      "field": "write_access",
+      "display": "Creates V3 sessions and sends tasks and follow-up instructions to a running agent.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browser-use.com/cloud/guides/mcp-server",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browser-use.com/cloud/guides/api-keys.md"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browser-use.com/cloud/guides/permissions.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "browser-use-cloud",
+      "field": "delete_access",
+      "display": "Stopping with the session strategy destroys the sandbox. Stopping only the task leaves the session in place.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browser-use.com/cloud/guides/mcp-server",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "browser-use-cloud",
+      "field": "spend",
+      "display": "V3 session results report costs. The tools can start new work in a session.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browser-use.com/cloud/guides/mcp-server",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "browser-use-cloud",
+      "field": "read_only",
+      "display": "In early-access projects, keys accepted by MCP can use the Read only permission set. New keys default to full access.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browser-use.com/cloud/guides/api-keys.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browser-use.com/cloud/guides/permissions.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "browser-use-cloud",
+      "field": "scoped_token",
+      "display": "Early-access keys can select named permissions. The V3 permissions distinguish session reads from writes.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browser-use.com/cloud/guides/permissions.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browser-use.com/cloud/guides/api-keys.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "browser-use-cloud",
+      "field": "token_lifetime",
+      "display": "The early-access key form supports an end date and rotation with a bounded overlap.",
+      "value": "expiring",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browser-use.com/cloud/guides/api-keys.md",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "browser-use-cloud",
+      "field": "skills",
+      "display": "Unknown. The reviewed pages do not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browser-use.com/cloud/guides/mcp-server",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browser-use.com/cloud/guides/api-keys.md"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browser-use.com/cloud/guides/permissions.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "browser-use-cloud",
+      "field": "prompts",
+      "display": "Unknown. The reviewed pages do not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browser-use.com/cloud/guides/mcp-server",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browser-use.com/cloud/guides/api-keys.md"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browser-use.com/cloud/guides/permissions.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "browser-use-cloud",
+      "field": "resources",
+      "display": "Unknown. The reviewed pages do not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.browser-use.com/cloud/guides/mcp-server",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browser-use.com/cloud/guides/api-keys.md"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.browser-use.com/cloud/guides/permissions.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "anchor-browser",
+      "field": "write_access",
+      "display": "Creates browser sessions and managed identities, runs saved automations and exposes a general endpoint-write tool.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.anchorbrowser.io/advanced/mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.anchorbrowser.io/advanced/mcp-open-source"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "anchor-browser",
+      "field": "delete_access",
+      "display": "The guide shows session termination and a general endpoint-write tool. It does not specify which stored objects that tool can delete.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.anchorbrowser.io/advanced/mcp",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "anchor-browser",
+      "field": "spend",
+      "display": "A web task can leave a billable session running. Ending the session stops that charge.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.anchorbrowser.io/advanced/mcp",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "anchor-browser",
+      "field": "read_only",
+      "display": "Dedicated endpoints narrow tools to browser interaction or site actions. A domain-specific actions endpoint still runs actions. A read-only grant is unknown.",
+      "value": "restricted",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.anchorbrowser.io/advanced/mcp",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "anchor-browser",
+      "field": "scoped_token",
+      "display": "The hosted grant connects to a project. Operators select a different project with its API key. Finer action scopes are unknown.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.anchorbrowser.io/advanced/mcp",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "anchor-browser",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed pages do not establish a credential lifetime.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.anchorbrowser.io/advanced/mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.anchorbrowser.io/advanced/mcp-open-source"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "anchor-browser",
+      "field": "skills",
+      "display": "Unknown. The reviewed pages do not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.anchorbrowser.io/advanced/mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.anchorbrowser.io/advanced/mcp-open-source"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "anchor-browser",
+      "field": "prompts",
+      "display": "Unknown. The reviewed pages do not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.anchorbrowser.io/advanced/mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.anchorbrowser.io/advanced/mcp-open-source"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "anchor-browser",
+      "field": "resources",
+      "display": "Unknown. The reviewed pages do not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.anchorbrowser.io/advanced/mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.anchorbrowser.io/advanced/mcp-open-source"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "kernel",
+      "field": "write_access",
+      "display": "Can create browser sessions and profiles and change project settings within the grant.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/kernel/kernel-mcp-server",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "kernel",
+      "field": "delete_access",
+      "display": "Management tools can delete sessions, persistent profiles and project API keys within their authorized scope.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/kernel/kernel-mcp-server",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "kernel",
+      "field": "spend",
+      "display": "Session video recording requires a paid plan. Entitled wallet tools can prepare payment credentials for merchant checkout. Filling a form does not confirm a purchase.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/kernel/kernel-mcp-server",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "kernel",
+      "field": "read_only",
+      "display": "The server supports enabling or disabling named toolsets. A read-only grant for the browser toolset is unknown.",
+      "value": "restricted",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/kernel/kernel-mcp-server",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "kernel",
+      "field": "scoped_token",
+      "display": "A single-project grant binds access and refresh tokens to that project. Organization-wide grants can reach more resources.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/kernel/kernel-mcp-server",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "kernel",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed pages do not establish a credential lifetime.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/kernel/kernel-mcp-server",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "kernel",
+      "field": "skills",
+      "display": "Unknown. The reviewed pages do not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/kernel/kernel-mcp-server",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "bright-data-browser-api",
+      "field": "write_access",
+      "display": "Browser tools can click controls and type into a page.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/brightdata/brightdata-mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.brightdata.com/products/mcp-server/remote/quickstart"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.brightdata.com/api-reference/authentication.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "bright-data-browser-api",
+      "field": "delete_access",
+      "display": "Unknown. The reviewed pages do not establish a tool that deletes a stored resource.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/brightdata/brightdata-mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.brightdata.com/products/mcp-server/remote/quickstart"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.brightdata.com/api-reference/authentication.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "bright-data-browser-api",
+      "field": "spend",
+      "display": "The MCP service has a shared request allowance. Some operations on the broader server are billed by record.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.brightdata.com/products/mcp-server/overview",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/brightdata/brightdata-mcp"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "bright-data-browser-api",
+      "field": "read_only",
+      "display": "Hosted and local settings can limit the exposed groups or individual tools. The docs do not identify a read-only browser preset.",
+      "value": "restricted",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/brightdata/brightdata-mcp",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "bright-data-browser-api",
+      "field": "scoped_token",
+      "display": "Bright Data distinguishes regular role-based API keys from agent keys used by MCP. The documented agent-key settings establish expiry, but do not establish selectable operation scopes.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.brightdata.com/api-reference/authentication.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.brightdata.com/products/mcp-server/remote/quickstart"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "bright-data-browser-api",
+      "field": "token_lifetime",
+      "display": "The operator can set or change an agent API key’s expiration date.",
+      "value": "expiring",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.brightdata.com/api-reference/authentication.md",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "bright-data-browser-api",
+      "field": "skills",
+      "display": "Bright Data publishes a separate agent skills repository. Protocol-level Skills support is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/brightdata/brightdata-mcp",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "bright-data-browser-api",
+      "field": "prompts",
+      "display": "Unknown. The reviewed pages do not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/brightdata/brightdata-mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.brightdata.com/products/mcp-server/remote/quickstart"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.brightdata.com/api-reference/authentication.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "bright-data-browser-api",
+      "field": "resources",
+      "display": "Unknown. The reviewed pages do not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/brightdata/brightdata-mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.brightdata.com/products/mcp-server/remote/quickstart"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.brightdata.com/api-reference/authentication.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "cloudflare-browser-rendering",
+      "field": "auth",
+      "display": "The Playwright Worker uses a Browser Run binding. The guide does not establish how incoming MCP callers authenticate. The separate Chrome DevTools integration uses a Browser Rendering Edit API token.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://developers.cloudflare.com/browser-run/playwright/playwright-mcp/",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://developers.cloudflare.com/browser-run/cdp/mcp-clients/"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "cloudflare-browser-rendering",
+      "field": "write_access",
+      "display": "The Playwright fork can click, type into fields and open or close tabs.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/cloudflare/playwright-mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://developers.cloudflare.com/browser-run/playwright/playwright-mcp/"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "cloudflare-browser-rendering",
+      "field": "delete_access",
+      "display": "The fork can close pages and tabs. Deletion of persistent cloud resources is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/cloudflare/playwright-mcp",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "cloudflare-browser-rendering",
+      "field": "spend",
+      "display": "Playwright sessions count toward browser hours and concurrency. Paid-plan overages can incur charges.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://developers.cloudflare.com/browser-run/pricing/",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://developers.cloudflare.com/browser-run/playwright/playwright-mcp/"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "cloudflare-browser-rendering",
+      "field": "read_only",
+      "display": "The fork identifies individual read tools. A server-wide read-only setting is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/cloudflare/playwright-mcp",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "cloudflare-browser-rendering",
+      "field": "scoped_token",
+      "display": "The CDP integration requires a permissioned API token. The Playwright Worker guide does not establish a scoped token for its MCP callers.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://developers.cloudflare.com/browser-run/playwright/playwright-mcp/",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://developers.cloudflare.com/browser-run/cdp/mcp-clients/"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "cloudflare-browser-rendering",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed pages do not establish a credential lifetime.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://developers.cloudflare.com/browser-run/playwright/playwright-mcp/",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/cloudflare/playwright-mcp"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "cloudflare-browser-rendering",
+      "field": "skills",
+      "display": "Unknown. The reviewed pages do not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://developers.cloudflare.com/browser-run/playwright/playwright-mcp/",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/cloudflare/playwright-mcp"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "cloudflare-browser-rendering",
+      "field": "prompts",
+      "display": "Unknown. The reviewed pages do not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://developers.cloudflare.com/browser-run/playwright/playwright-mcp/",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/cloudflare/playwright-mcp"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "cloudflare-browser-rendering",
+      "field": "resources",
+      "display": "Unknown. The reviewed pages do not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://developers.cloudflare.com/browser-run/playwright/playwright-mcp/",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/cloudflare/playwright-mcp"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "cloudbrowser",
+      "field": "write_access",
+      "display": "An operate grant allows page interaction. A manage grant can fork a workspace browser or change its configuration.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://cloudbrowser.tv/docs/mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://cloudbrowser.tv/docs/api-tokens"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "cloudbrowser",
+      "field": "delete_access",
+      "display": "Deleting a workspace browser requires the manage scope and explicit confirmation.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://cloudbrowser.tv/docs/mcp",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "cloudbrowser",
+      "field": "spend",
+      "display": "Resuming a browser consumes workspace runtime. Overage billing depends on the plan. Billing management is in the console.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://cloudbrowser.tv/docs/billing",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://cloudbrowser.tv/docs/api-tokens"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "cloudbrowser",
+      "field": "read_only",
+      "display": "A token granted only browsers:read can list workspace browsers. Operating and lifecycle actions require separate grants.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://cloudbrowser.tv/docs/api-tokens",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://cloudbrowser.tv/docs/mcp"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "cloudbrowser",
+      "field": "scoped_token",
+      "display": "MCP grants distinguish listing, browser operation and lifecycle management. REST permissions are selected separately.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://cloudbrowser.tv/docs/api-tokens",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "cloudbrowser",
+      "field": "token_lifetime",
+      "display": "Token creation lets the operator select an expiry. Revocation also ends token access.",
+      "value": "expiring",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://cloudbrowser.tv/docs/api-tokens",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "cloudbrowser",
+      "field": "skills",
+      "display": "Unknown. The reviewed pages do not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://cloudbrowser.tv/docs/mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://cloudbrowser.tv/docs/api-tokens"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "cloudbrowser",
+      "field": "prompts",
+      "display": "Unknown. The reviewed pages do not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://cloudbrowser.tv/docs/mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://cloudbrowser.tv/docs/api-tokens"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "cloudbrowser",
+      "field": "resources",
+      "display": "Unknown. The reviewed pages do not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://cloudbrowser.tv/docs/mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://cloudbrowser.tv/docs/api-tokens"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "solari",
+      "field": "write_access",
+      "display": "Creates sessions and browser profiles and can roll a running sandbox back to a snapshot.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.getsolari.com/mcp",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "solari",
+      "field": "delete_access",
+      "display": "Tools can permanently delete a saved browser profile and its login state, or remove a stored snapshot.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.getsolari.com/mcp",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "solari",
+      "field": "spend",
+      "display": "Stored snapshots accrue charges until deleted. Abandoned sessions can continue consuming a concurrency slot.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.getsolari.com/mcp",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "solari",
+      "field": "read_only",
+      "display": "Unknown. The reviewed pages do not establish a read-only grant or restricted tool mode.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.getsolari.com/mcp",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "solari",
+      "field": "scoped_token",
+      "display": "The API key identifies the tenant. Browser profiles are shared among clients using that organization’s key. A per-profile grant is unknown.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.getsolari.com/mcp",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "solari",
+      "field": "token_lifetime",
+      "display": "The guide describes a static API key. The maximum session duration does not establish a key expiry.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.getsolari.com/mcp",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "solari",
+      "field": "skills",
+      "display": "Unknown. The reviewed pages do not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.getsolari.com/mcp",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "solari",
+      "field": "prompts",
+      "display": "Unknown. The reviewed pages do not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.getsolari.com/mcp",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "solari",
+      "field": "resources",
+      "display": "Unknown. The reviewed pages do not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.getsolari.com/mcp",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "scrapfly-cloud-browser",
+      "field": "write_access",
+      "display": "Browser tools start sessions and interact with pages. Vault operations can change stored data.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/scrapfly/scrapfly-mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://scrapfly.io/docs/mcp/tools"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://scrapfly.io/docs/mcp/faq"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "scrapfly-cloud-browser",
+      "field": "delete_access",
+      "display": "The self-hosted tool list includes deletion of vaults and vault items.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/scrapfly/scrapfly-mcp",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "scrapfly-cloud-browser",
+      "field": "spend",
+      "display": "Open cloud-browser sessions consume credits until closure or timeout. Bandwidth is also metered.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://scrapfly.io/docs/mcp/tools",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://scrapfly.io/docs/cloud-browser-api/billing"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "scrapfly-cloud-browser",
+      "field": "read_only",
+      "display": "Monitoring inspectors are read-only. A setting that disables writes across the browser server is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://scrapfly.io/docs/mcp/tools",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/scrapfly/scrapfly-mcp"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "scrapfly-cloud-browser",
+      "field": "scoped_token",
+      "display": "Alert management tools bind creates to the API key’s project and reject another project. Browser-specific operation scopes are unknown.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://scrapfly.io/docs/mcp/tools",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "scrapfly-cloud-browser",
+      "field": "token_lifetime",
+      "display": "Hosted OAuth tokens refresh before expiration. The reviewed FAQ does not give a duration.",
+      "value": "expiring",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://scrapfly.io/docs/mcp/faq",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "scrapfly-cloud-browser",
+      "field": "prompts",
+      "display": "Unknown. The reviewed pages do not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/scrapfly/scrapfly-mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://scrapfly.io/docs/mcp/tools"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://scrapfly.io/docs/mcp/faq"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "easi-run",
+      "field": "write_access",
+      "display": "Starts sessions and interacts with pages in sessions the agent can reach.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://raw.githubusercontent.com/julianosig/easi.run/main/site/src/docs/messages/en/agents.json",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://raw.githubusercontent.com/julianosig/easi.run/main/site/src/docs/messages/en/api.json"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "easi-run",
+      "field": "delete_access",
+      "display": "The agent can stop a session. Stopping a resumed persistent session saves it again. Deletion of saved sessions through MCP is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://raw.githubusercontent.com/julianosig/easi.run/main/site/src/docs/messages/en/agents.json",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "easi-run",
+      "field": "spend",
+      "display": "Unknown. The reviewed pages do not establish a metered operation or purchase through this server.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://raw.githubusercontent.com/julianosig/easi.run/main/site/src/docs/messages/en/agents.json",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://raw.githubusercontent.com/julianosig/easi.run/main/site/src/docs/messages/en/api.json"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "easi-run",
+      "field": "read_only",
+      "display": "The administrator controls session access and whether an agent may request developer tools. Allowed sessions still permit interaction.",
+      "value": "restricted",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://raw.githubusercontent.com/julianosig/easi.run/main/site/src/docs/messages/en/agents.json",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "easi-run",
+      "field": "scoped_token",
+      "display": "An agent token reaches sessions it starts and sessions explicitly allowed by the administrator. Settings, token management and other sessions stay outside the grant.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://raw.githubusercontent.com/julianosig/easi.run/main/site/src/docs/messages/en/agents.json",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "easi-run",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed pages do not establish a credential lifetime.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://raw.githubusercontent.com/julianosig/easi.run/main/site/src/docs/messages/en/agents.json",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://raw.githubusercontent.com/julianosig/easi.run/main/site/src/docs/messages/en/api.json"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "easi-run",
+      "field": "skills",
+      "display": "Unknown. The reviewed pages do not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://raw.githubusercontent.com/julianosig/easi.run/main/site/src/docs/messages/en/agents.json",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://raw.githubusercontent.com/julianosig/easi.run/main/site/src/docs/messages/en/api.json"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "easi-run",
+      "field": "prompts",
+      "display": "Unknown. The reviewed pages do not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://raw.githubusercontent.com/julianosig/easi.run/main/site/src/docs/messages/en/agents.json",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://raw.githubusercontent.com/julianosig/easi.run/main/site/src/docs/messages/en/api.json"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "easi-run",
+      "field": "resources",
+      "display": "Unknown. The reviewed pages do not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://raw.githubusercontent.com/julianosig/easi.run/main/site/src/docs/messages/en/agents.json",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://raw.githubusercontent.com/julianosig/easi.run/main/site/src/docs/messages/en/api.json"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "aside",
+      "field": "write_access",
+      "display": "Browser mode can act on signed-in pages. Computer Use can interact with approved native applications.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.aside.com/help/developers.md",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "aside",
+      "field": "delete_access",
+      "display": "The CLI documents deletion of saved tasks. An MCP tool that deletes saved Aside tasks is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.aside.com/help/developers.md",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "aside",
+      "field": "spend",
+      "display": "Browser mode can launch agent tasks. Model work may consume Aside credits or use a separately connected model provider.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.aside.com/help/developers.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.aside.com/help/subscription.md"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "aside",
+      "field": "read_only",
+      "display": "Memory mode only searches and reads local memory and captured history. It exposes no browser controls. Computer Use can separately be limited to selected apps.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.aside.com/help/developers.md",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "aside",
+      "field": "scoped_token",
+      "display": "Unknown. The reviewed pages do not establish a credential with narrower operation or resource permissions.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.aside.com/help/developers.md",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "aside",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed pages do not establish a credential lifetime.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.aside.com/help/developers.md",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "aside",
+      "field": "prompts",
+      "display": "Unknown. The reviewed pages do not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.aside.com/help/developers.md",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "aside",
+      "field": "resources",
+      "display": "Unknown. The reviewed pages do not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://docs.aside.com/help/developers.md",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "staticbox",
+      "field": "write_access",
+      "display": "Can interact with signed-in pages and upload files in the selected box.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://staticbox.co/agents.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/staticbox-co/staticbox"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "staticbox",
+      "field": "delete_access",
+      "display": "Stopping the browser preserves box data. Saved-login deletion is documented in REST. An equivalent MCP tool is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://staticbox.co/agents.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/staticbox-co/staticbox"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "staticbox",
+      "field": "spend",
+      "display": "The payment tool returns x402 payment details. An agent with a funded wallet can buy more box time.",
+      "value": "purchase",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://staticbox.co/agents.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/staticbox-co/staticbox"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "staticbox",
+      "field": "read_only",
+      "display": "Unknown. The reviewed pages do not establish a read-only grant or restricted tool mode.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://staticbox.co/agents.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/staticbox-co/staticbox"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "staticbox",
+      "field": "scoped_token",
+      "display": "The operator issues a key for an existing box or approves a selected box. Finer per-tool grants are unknown.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://staticbox.co/agents.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/staticbox-co/staticbox"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test."
+    },
+    {
+      "provider": "staticbox",
+      "field": "token_lifetime",
+      "display": "The one-minute connection ticket is for direct browser control. Expiry of the MCP credential is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://staticbox.co/agents.md",
+      "sources": [],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "staticbox",
+      "field": "skills",
+      "display": "The provider distributes a standalone skill and a plugin bundling the skill and connection. Extension support is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://staticbox.co/agents.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/staticbox-co/staticbox"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "staticbox",
+      "field": "prompts",
+      "display": "Unknown. The reviewed pages do not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://staticbox.co/agents.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/staticbox-co/staticbox"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "staticbox",
+      "field": "resources",
+      "display": "Unknown. The reviewed pages do not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://staticbox.co/agents.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/staticbox-co/staticbox"
+        }
+      ],
+      "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
     }
   ]
 }
