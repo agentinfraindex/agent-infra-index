@@ -17,9 +17,11 @@ const data = {
     id, title, url, updated, limits, source_url, keywords, providers: rows.map(row => row.id),
   })),
 };
-// This published kit is a reference guide, not a provider listing.
-const { id, title, url, updated, limits, source_url, keywords } = read('data/claude-agent-guardrails.json');
-data.referenceGuides.push({ id, title, url, updated, limits, source_url, keywords, providers: [] });
+// These guides have no provider listing rows.
+for (const slug of ['claude-agent-guardrails', 'workload-authorization-grants']) {
+  const { id, title, url, updated, limits, source_url, keywords } = read(`data/${slug}.json`);
+  data.referenceGuides.push({ id, title, url, updated, limits, source_url, keywords, providers: [] });
+}
 const serialized = JSON.stringify(data);
 if (Buffer.byteLength(serialized) > 2 * 1024 * 1024) throw new Error('MCP public bundle exceeds 2 MiB');
 fs.writeFileSync(new URL('site/src/data/mcp.generated.json', root), serialized + '\n');

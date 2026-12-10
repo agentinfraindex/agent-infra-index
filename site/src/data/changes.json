@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-09-wag-guide",
+    "date": "2026-12-09",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Who issues and accepts Workload Authorization Grants",
+    "url": "/guides/workload-authorization-grants/",
+    "change": "Added a guide to WAG issuer status and evidence for three acceptors, with revocation latency from 15 trials using 10-second access tokens."
+  },
+  {
     "id": "2026-12-09-sandbox-mcp-permissions",
     "date": "2026-12-09",
     "provider": "(all)",

@@ -1,0 +1,87 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { workloadAuthorizationGrantsDataset } from '../../../lib/workload-authorization-grants.mjs';
+import { jobArticleSchema } from '../../../lib/seo.mjs';
+
+const guide = workloadAuthorizationGrantsDataset();
+const labels = new Map(guide.sources.map(source => [source.url, source.label]));
+const tables = [
+  { id: 'issuers', title: 'Issuers', columns: ['Role', 'Status as documented'],
+    rows: guide.issuers.map(row => ({ ...row, cells: [row.role, row.status] })) },
+  { id: 'acceptors', title: 'Acceptors', columns: ['What the source says', 'Evidence level'],
+    rows: guide.acceptors.map(row => ({ ...row, cells: [row.claim, row.evidence] })) },
+];
+const measurement = guide.measurement;
+const ms = (value: number) => value.toLocaleString('en-US') + ' ms';
+---
+<Base title={`${guide.title} | Agent Infra Index`} description={guide.description} structuredData={jobArticleSchema(guide)}>
+  <div class="page-heading">
+    <p class="eyebrow">OAUTH · WORKLOAD IDENTITY</p>
+    <h1>{guide.title}</h1>
+    <p class="lead">{guide.summary.text} {guide.summary.source_urls.map((url, i) => <Fragment>{i > 0 && ' · '}<a href={url}>{labels.get(url)}</a></Fragment>)}</p>
+    <p>As of <time datetime={guide.updated}>December 9, 2026</time>. {guide.disclosure}</p>
+    <p><a href="#issuers">Issuers</a> · <a href="#acceptors">Acceptors</a> · <a href="#measurement">Revocation measurements</a> · <a href={guide.source_url}>JSON dataset</a> · <a href={`${guide.url}index.md`}>Read as Markdown</a></p>
+  </div>
+  <section class="content-card answer" aria-labelledby="protocol">
+    <h2 id="protocol">What is a Workload Authorization Grant (WAG)?</h2>
+    {guide.overview.map(fact => <div>
+      <h3>{fact.label}</h3>
+      <p>{fact.text} {fact.source_urls.map((url, i) => <Fragment>{i > 0 && ' · '}<a href={url}>{labels.get(url)}</a></Fragment>)}</p>
+    </div>)}
+  </section>
+  {tables.map(table => <section class="matrix" aria-labelledby={table.id}>
+    <h2 id={table.id}>{table.title}</h2>
+    {table.id === 'acceptors' && <p>{guide.identity_providers.text} <a href={guide.identity_providers.source_url}>{labels.get(guide.identity_providers.source_url)}</a></p>}
+    <div class="table-scroll" tabindex="0" aria-label={`Scrollable WAG ${table.title.toLowerCase()} table`}>
+      <table>
+        <thead><tr>{['Name', ...table.columns, 'Source'].map(label => <th scope="col">{label}</th>)}</tr></thead>
+        <tbody>{table.rows.map(row => <tr>
+          <th scope="row">{row.name}</th>
+          {row.cells.map(cell => <td>{cell}</td>)}
+          <td><ul>{row.source_urls.map(url => <li><a href={url}>{labels.get(url)}</a></li>)}</ul></td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+  </section>)}
+  <section class="matrix" aria-labelledby="measurement">
+    <h2 id="measurement">Measured revocation latency</h2>
+    <p>Agent Infra Index measurement · <time datetime={measurement.measured_at}>December 9, 2026</time>. <a href={measurement.source_url}>{labels.get(measurement.source_url)}</a></p>
+    <p>{measurement.setup}</p>
+    <div class="table-scroll" tabindex="0" aria-label="Scrollable revocation latency measurements">
+      <table>
+        <thead><tr>{['What was revoked', 'p50', 'Max', 'Non-revoked agent B failures', 'Source'].map(label => <th scope="col">{label}</th>)}</tr></thead>
+        <tbody>{measurement.rows.map(row => <tr>
+          <th scope="row">{row.mode}</th>
+          <td>{ms(row.p50_ms)}</td><td>{ms(row.max_ms)}</td><td>{row.agent_b_failures}</td>
+          <td><a href={row.source_url}>{labels.get(row.source_url)}</a></td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p>{measurement.result}</p>
+    <h3>Assumptions and limits</h3>
+    <p>{measurement.implementation} <a href={measurement.source_url}>{labels.get(measurement.source_url)}</a></p>
+    <p class="limits">{guide.limits}</p>
+  </section>
+  <section class="content-card answer" aria-labelledby="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>{guide.sources.map(source => <li><a href={source.url}>{source.label}</a> — {source.supports}</li>)}</ul>
+  </section>
+</Base>
+<style>
+  .page-heading > p { max-width: 900px; }
+  .page-heading a, .answer a, .matrix a { text-decoration: underline; text-underline-offset: 3px; }
+  .answer { display: grid; gap: 14px; min-width: 0; }
+  .answer p { max-width: 920px; overflow-wrap: anywhere; }
+  .answer ul, td ul { padding-left: 20px; }
+  .answer li, td li + li { margin: 8px 0; }
+  .limits { padding-left: 14px; border-left: 3px solid var(--accent); }
+  .matrix { margin: 34px 0; min-width: 0; }
+  .matrix > p { max-width: 920px; margin: 10px 0 18px; }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  table { min-width: 800px; width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 14px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+  thead th { background: var(--paper); }
+  tbody th { width: 20%; }
+  td { max-width: 500px; }
+  @media (max-width: 600px) { .answer { padding: 20px; } }
+</style>
