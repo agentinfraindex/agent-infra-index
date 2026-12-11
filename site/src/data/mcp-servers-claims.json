@@ -489,17 +489,14 @@
     {
       "provider": "supermemory",
       "field": "auth",
-      "display": "OAuth selects accessible spaces; read/write permissions apply.",
+      "display": "The OAuth consent flow grants a client access to selected spaces.",
+      "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-01",
-      "review_after": "2026-12-29",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
       "source_url": "https://supermemory.ai/docs/supermemory-mcp/mcp.md",
-      "review_method": "Official public documentation only; no installation, account or vendor API execution.",
-      "review_ref": {
-        "file": "shared-agent-memory",
-        "field": "access",
-        "display": "Remote MCP lets compatible assistants search and save in authorized spaces. OAuth selects accessible spaces; read/write permissions still apply."
-      }
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
     },
     {
       "provider": "supermemory",
@@ -892,14 +889,14 @@
     {
       "provider": "vaas-x",
       "field": "auth",
-      "display": "Bearer authentication required; precise token issuance and per-agent scopes unknown.",
-      "saved_refs": [
-        {
-          "field": "agent_instructions",
-          "path": "value",
-          "quote": "Help me review VAAS-X's documented persistent-memory connection for an agent.\n\n## Start with the vendor sources\n- VAAS-X homepage: https://vaasx.com/\n- Memory connector overview: https://vaasx.com/memory.html\n- Documentation: https://vaasx.com/docs/index.html\n- MCP connector reference: https://vaasx.com/docs/mcp.html\n\nVAAS-X documents a remote MCP server at `https://mcp.vaasx.com/mcp`, its app at `https://app.vaasx.com`, and an SDK. The connector reference documents recall, remember, record_outcome, get_memory, await_pending and assess. Treat the MCP server as authenticated: unauthenticated requests return a bearer-authentication challenge, so do not assume tools/list succeeds without authorization.\n\nUse only an already authorized account and credentials. Do not sign in, create an account or key, add memories, query memory or run an evaluation without separate authorization. Keep OAuth tokens and any credentials out of source, logs and prompts. Re-read the current official MCP reference before implementation and limit data to the user's approved scope.\n\nThis is a documentation review, not a live integration or benchmark. Report the official sources, access gaps and untested behavior."
-        }
-      ]
+      "display": "The connector authorizes the account through OAuth. An existing API key can be supplied during authorization.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://vaasx.com/docs/mcp.html",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
     },
     {
       "provider": "vaas-x",
@@ -3404,14 +3401,14 @@
     {
       "provider": "chroma",
       "field": "auth",
-      "display": "Chroma Cloud mode uses a database API key and tenant and database selection. External embedding providers may need their own credentials.",
+      "display": "The local server can use a local database. Cloud mode uses an API key with tenant and database settings.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
       "source_url": "https://github.com/chroma-core/chroma-mcp",
       "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "review_method": "Official documentation review. No provider connection or runtime test."
     },
     {
       "provider": "chroma",
@@ -3477,14 +3474,14 @@
     {
       "provider": "langmem-langgraph-platform",
       "field": "auth",
-      "display": "The MCP endpoint uses the deployment’s existing LangGraph API authentication and allowed-origin configuration.",
+      "display": "Agent Server uses the deployment’s API authentication, including a LangSmith key or custom authentication.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
-      "source_url": "https://docs.langchain.com/langsmith/server-mcp",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.langchain.com/langsmith/server-mcp.md",
       "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "review_method": "Official documentation review. No provider connection or runtime test."
     },
     {
       "provider": "langmem-langgraph-platform",
@@ -3556,14 +3553,14 @@
     {
       "provider": "letta",
       "field": "auth",
-      "display": "Letta API key as a bearer token. The guide requires a client that can send custom bearer headers.",
+      "display": "The hosted server requires a Letta API key sent as a bearer token.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
       "source_url": "https://docs.letta.com/platform/hosted-mcp",
       "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "review_method": "Official documentation review. No provider connection or runtime test."
     },
     {
       "provider": "letta",
@@ -3618,14 +3615,14 @@
     {
       "provider": "mem0",
       "field": "auth",
-      "display": "Interactive Mem0 account authorization or a Mem0 API key as a bearer token.",
+      "display": "The client can authorize access through a browser or present a Mem0 API key as a bearer token.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
-      "source_url": "https://docs.mem0.ai/platform/mem0-mcp",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.mem0.ai/platform/mem0-mcp.md",
       "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "review_method": "Official documentation review. No provider connection or runtime test."
     },
     {
       "provider": "mem0",
@@ -3697,19 +3694,19 @@
     {
       "provider": "qdrant",
       "field": "auth",
-      "display": "Cloud management uses OAuth with read-only or management access. The open-source server can use an upstream Qdrant database API key or a local database path.",
+      "display": "The hosted Cloud server currently directs callers to a Cloud Management Key while OAuth login is unavailable. The open-source data server accepts a database key or local storage.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
       "source_url": "https://qdrant.tech/documentation/qdrant-mcp/cloud/",
       "sources": [
         {
-          "label": "Additional page checked",
+          "label": "Additional official documentation",
           "url": "https://qdrant.tech/documentation/qdrant-mcp/oss/"
         }
       ],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "review_method": "Official documentation review. No provider connection or runtime test."
     },
     {
       "provider": "qdrant",
@@ -3781,14 +3778,14 @@
     {
       "provider": "upstash-vector",
       "field": "auth",
-      "display": "Hosted OAuth or an Upstash Developer API key. The feature filter can expose the Vector and Search tool group.",
+      "display": "Hosted Vector tools accept a per-client OAuth grant or a Developer API key.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
-      "source_url": "https://upstash.com/docs/agent-resources/mcp",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp.md",
       "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "review_method": "Official documentation review. No provider connection or runtime test."
     },
     {
       "provider": "upstash-vector",
@@ -3856,14 +3853,14 @@
     {
       "provider": "weaviate",
       "field": "auth",
-      "display": "Database API key as a bearer token. Weaviate permissions apply to each operation, including a viewer role for read-only credentials.",
+      "display": "Uses the database API key as a bearer token when authentication is enabled.",
       "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-06",
-      "review_after": "2027-01-03",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
       "source_url": "https://docs.weaviate.io/weaviate/configuration/mcp-server",
       "sources": [],
-      "review_method": "Official public documentation and provider-owned GitHub pages reviewed December 6, 2026. No installation, account access, vendor API call or MCP connection."
+      "review_method": "Official documentation review. No provider connection or runtime test."
     },
     {
       "provider": "weaviate",
@@ -4015,13 +4012,14 @@
     {
       "provider": "inngest",
       "field": "auth",
-      "display": "Cloud accepts OAuth or an Inngest API key as a bearer credential. OAuth access depends on session permissions, account role and selected environments. The local Dev Server endpoint has no authentication.",
+      "display": "Cloud uses OAuth or an API key. The local Dev Server endpoint has no authentication.",
+      "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-07",
-      "review_after": "2027-01-04",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
       "source_url": "https://www.inngest.com/docs/ai-dev-tools/mcp",
       "sources": [],
-      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+      "review_method": "Official documentation review. No provider connection or runtime test."
     },
     {
       "provider": "inngest",
@@ -4091,18 +4089,19 @@
     {
       "provider": "trigger-dev",
       "field": "auth",
-      "display": "The CLI uses Trigger.dev login for project operations. Documentation search and a few local commands work before login. Remote MCP uses scoped OAuth, including separate scopes for deployments, queues and project settings.",
+      "display": "Local access uses a CLI login or personal access token. Remote access accepts OAuth or a personal access token.",
+      "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-07",
-      "review_after": "2027-01-04",
-      "source_url": "https://trigger.dev/docs/mcp-introduction",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://trigger.dev/docs/mcp-introduction.md",
       "sources": [
         {
-          "label": "Remote OAuth scopes",
-          "url": "https://trigger.dev/changelog/v4-8-8"
+          "label": "Additional official documentation",
+          "url": "https://trigger.dev/docs/mcp-remote.md"
         }
       ],
-      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+      "review_method": "Official documentation review. No provider connection or runtime test."
     },
     {
       "provider": "trigger-dev",
@@ -4123,25 +4122,31 @@
     {
       "provider": "trigger-dev",
       "field": "prompts",
-      "display": "Trigger.dev documents an MCP health-report prompt for hosts that support MCP prompts. The product’s prompt-management tools manage a separate set of project prompts.",
+      "display": "The MCP health-report prompt supplies an environment report in supporting clients. Project prompt-management tools operate on a separate feature.",
+      "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-07",
-      "review_after": "2027-01-04",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
       "source_url": "https://trigger.dev/changelog/mcp-server-2-1",
       "sources": [],
-      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+      "review_method": "Official documentation review. No provider connection or runtime test."
     },
     {
       "provider": "temporal",
       "field": "official",
-      "display": "Yes — Temporal publishes a read-only MCP server in pre-release and says it is not ready for production use.",
+      "display": "Yes. Temporal publishes a pre-release MCP server. The project warns that it is not ready for production.",
       "value": "yes",
       "status": "confirmed",
-      "verified_at": "2026-12-07",
-      "review_after": "2027-01-04",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
       "source_url": "https://github.com/temporalio/temporal-mcp",
-      "sources": [],
-      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/temporalio/temporal-mcp/blob/main/docs/config.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
     },
     {
       "provider": "temporal",
@@ -4172,24 +4177,36 @@
     {
       "provider": "temporal",
       "field": "auth",
-      "display": "Shared HTTP uses OIDC bearer tokens and can restrict tools and namespace targets by identity. Local stdio has no client token check. The server connects to Temporal Cloud separately using a configured API key.",
+      "display": "HTTP can use OIDC access tokens and identity-based tool and target policies. Local stdio uses configured backend credentials without a caller sign-in.",
+      "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-07",
-      "review_after": "2027-01-04",
-      "source_url": "https://github.com/temporalio/temporal-mcp/blob/main/docs/config.md",
-      "sources": [],
-      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/temporalio/temporal-mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/temporalio/temporal-mcp/blob/main/docs/config.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
     },
     {
       "provider": "temporal",
       "field": "tools",
-      "display": "Read-only inspection of workflow history and status, Visibility searches and counts, namespace connectivity, search attributes, and task queue pollers and backlog.",
+      "display": "Inspects workflow history, visibility and task queues. Operators may also permit named workflow types to start.",
+      "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-07",
-      "review_after": "2027-01-04",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
       "source_url": "https://github.com/temporalio/temporal-mcp",
-      "sources": [],
-      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/temporalio/temporal-mcp/blob/main/docs/config.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
     },
     {
       "provider": "restate",
@@ -4289,18 +4306,19 @@
     {
       "provider": "hatchet",
       "field": "auth",
-      "display": "The MCP server can use only explicitly granted CLI profiles, with an exception for a verified running local embedded engine. Hatchet Cloud profiles use a tenant API token.",
+      "display": "The server uses explicitly granted CLI profiles. A verified running local embedded engine is implicitly available. A Cloud profile uses a tenant API token.",
+      "value": "documented",
       "status": "confirmed",
-      "verified_at": "2026-12-07",
-      "review_after": "2027-01-04",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
       "source_url": "https://docs.hatchet.run/reference/cli/mcp",
       "sources": [
         {
-          "label": "CLI profile token setup",
-          "url": "https://docs.hatchet.run/v1/quickstart"
+          "label": "Additional official documentation",
+          "url": "https://docs.hatchet.run/v1/api-tokens"
         }
       ],
-      "review_method": "Official public documentation reviewed December 7, 2026 without account access, installation, MCP connection or provider API calls."
+      "review_method": "Official documentation review. No provider connection or runtime test."
     },
     {
       "provider": "hatchet",
@@ -11111,6 +11129,2401 @@
         }
       ],
       "review_method": "Official pages and the provider-owned repository reviewed December 10, 2026. No installation, account, MCP connection or purchase."
+    },
+    {
+      "provider": "mem0",
+      "field": "write_access",
+      "display": "Adds memories and updates existing memories in the connected account.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.mem0.ai/platform/mem0-mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "mem0",
+      "field": "delete_access",
+      "display": "Deletes individual memories, all memories matching a scope, or an entity and its memories.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.mem0.ai/platform/mem0-mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "mem0",
+      "field": "spend",
+      "display": "Adds and retrievals count toward plan limits. When the organization supplies its own model key, memory extraction bills its model account.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.mem0.ai/platform/pricing.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.mem0.ai/platform/mem0-mcp.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "mem0",
+      "field": "read_only",
+      "display": "Unknown. The reviewed documentation does not establish a read-only credential or a restricted tool mode.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.mem0.ai/platform/mem0-mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "mem0",
+      "field": "scoped_token",
+      "display": "Entity filters narrow a memory operation. The guide does not establish an entity-limited credential.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.mem0.ai/platform/mem0-mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "mem0",
+      "field": "token_lifetime",
+      "display": "The client refreshes its sign-in token as needed. The guide gives no duration for that token or the alternative API key.",
+      "value": "expiring",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.mem0.ai/platform/mem0-mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "mem0",
+      "field": "skills",
+      "display": "Unknown. The reviewed documentation does not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.mem0.ai/platform/mem0-mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "mem0",
+      "field": "prompts",
+      "display": "Unknown. The reviewed documentation does not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.mem0.ai/platform/mem0-mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "mem0",
+      "field": "resources",
+      "display": "Unknown. The reviewed documentation does not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.mem0.ai/platform/mem0-mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "zep",
+      "field": "auth",
+      "display": "Context MCP uses OAuth with PKCE and a user identity from the configured identity provider.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://help.getzep.com/v4/context-mcp-server.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "zep",
+      "field": "write_access",
+      "display": "When writes are enabled, clients can add memory to the user graph or an authorized shared graph.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://help.getzep.com/v4/context-mcp-server.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "zep",
+      "field": "delete_access",
+      "display": "Unknown. The reviewed documentation does not establish a tool for deleting stored data.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://help.getzep.com/v4/context-mcp-server.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "zep",
+      "field": "spend",
+      "display": "Memory ingestion consumes episode credits. Processing can stop when the allowance runs out.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://help.getzep.com/v4/faq.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://help.getzep.com/v4/context-mcp-server.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "zep",
+      "field": "read_only",
+      "display": "Disabling writes on the project connection removes write access.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://help.getzep.com/v4/context-mcp-server/authentication.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://help.getzep.com/v4/context-mcp-server.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "zep",
+      "field": "scoped_token",
+      "display": "The grant binds a user and project. The connection controls access to shared graphs and can narrow access further with group policies.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://help.getzep.com/v4/context-mcp-server.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "zep",
+      "field": "token_lifetime",
+      "display": "The access token defaults to about five minutes. Refresh is bounded by the connection’s maximum grant lifetime.",
+      "value": "short_lived",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://help.getzep.com/v4/context-mcp-server.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "zep",
+      "field": "skills",
+      "display": "The plugin installs a separate Context skill. MCP Skills extension support is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://help.getzep.com/v4/context-mcp-server.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "zep",
+      "field": "prompts",
+      "display": "Unknown. The reviewed documentation does not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://help.getzep.com/v4/context-mcp-server.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "zep",
+      "field": "resources",
+      "display": "The graph-directory resource lists accessible shared graphs when shared graph access is enabled.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://help.getzep.com/v4/context-mcp-server.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "letta",
+      "field": "write_access",
+      "display": "Creates stateful agents and sends messages that start runs on a Cloud computer. The agent can use its tools without an approval prompt.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.letta.com/platform/hosted-mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "letta",
+      "field": "delete_access",
+      "display": "The documented hosted tools create and message agents. A tool to delete an agent is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.letta.com/platform/hosted-mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "letta",
+      "field": "spend",
+      "display": "Model requests and remote sandbox runtime can consume Letta credits. A connected model provider can bill separately.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.letta.com/pricing",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.letta.com/platform/hosted-mcp"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "letta",
+      "field": "read_only",
+      "display": "Unknown. The reviewed documentation does not establish a read-only credential or a restricted tool mode.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.letta.com/platform/hosted-mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "letta",
+      "field": "scoped_token",
+      "display": "Unknown. The reviewed documentation does not establish a credential limited by operation or resource.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.letta.com/platform/hosted-mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "letta",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed documentation does not establish how long the credential lasts.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.letta.com/platform/hosted-mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "letta",
+      "field": "skills",
+      "display": "Unknown. The reviewed documentation does not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.letta.com/platform/hosted-mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "letta",
+      "field": "prompts",
+      "display": "Unknown. The reviewed documentation does not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.letta.com/platform/hosted-mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "letta",
+      "field": "resources",
+      "display": "Unknown. The reviewed documentation does not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.letta.com/platform/hosted-mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "supermemory",
+      "field": "write_access",
+      "display": "Adds memories in an authorized space and accepts source material for indexing.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://supermemory.ai/docs/supermemory-mcp/mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "supermemory",
+      "field": "delete_access",
+      "display": "Forgetting removes a memory. Its source document can still appear in retrieval.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://supermemory.ai/docs/supermemory-mcp/mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "supermemory",
+      "field": "spend",
+      "display": "Each memory search consumes one metered search, including searches that return document passages.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://supermemory.ai/docs/supermemory-mcp/mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "supermemory",
+      "field": "read_only",
+      "display": "The OAuth grant supports read-only access. The published plugin consent screen shows separate choices for permission and scope.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://supermemory.ai/changelog/plugins/",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://supermemory.ai/docs/supermemory-mcp/mcp.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "supermemory",
+      "field": "scoped_token",
+      "display": "The grant limits accessible spaces. The account holder can edit the connected app’s permission or scope.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://supermemory.ai/docs/supermemory-mcp/mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "supermemory",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed documentation does not establish how long the credential lasts.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://supermemory.ai/docs/supermemory-mcp/mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "supermemory",
+      "field": "skills",
+      "display": "Unknown. The reviewed documentation does not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://supermemory.ai/docs/supermemory-mcp/mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "supermemory",
+      "field": "prompts",
+      "display": "The context prompt returns profile context for the active space and up to three recently active spaces.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://supermemory.ai/docs/supermemory-mcp/mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "supermemory",
+      "field": "resources",
+      "display": "Profile and spaces resources expose context and the list of spaces the caller can access.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://supermemory.ai/docs/supermemory-mcp/mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "langmem-langgraph-platform",
+      "field": "write_access",
+      "display": "Calling a deployed graph starts an agent run. Memory writes depend on the graph implementation.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.langchain.com/langsmith/server-mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "langmem-langgraph-platform",
+      "field": "delete_access",
+      "display": "A deployed graph can implement its own operations. A built-in MCP memory deletion tool is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.langchain.com/langsmith/server-mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "langmem-langgraph-platform",
+      "field": "spend",
+      "display": "Hosted runs use Agent Server capacity. Additional managed servers are billed by resource time beyond the included small server on Plus.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.langchain.com/langsmith/pricing-plans.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.langchain.com/langsmith/server-mcp.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "langmem-langgraph-platform",
+      "field": "read_only",
+      "display": "Disabling runs blocks every graph tool call. A built-in mode for executing only read-only graphs is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.langchain.com/langsmith/server-mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "langmem-langgraph-platform",
+      "field": "scoped_token",
+      "display": "A LangSmith service key can be limited to selected workspaces. Custom authentication can also identify the caller.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.langchain.com/langsmith/create-account-api-key.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.langchain.com/langsmith/server-mcp.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "langmem-langgraph-platform",
+      "field": "token_lifetime",
+      "display": "LangSmith keys can have a configured expiry. The deployment’s custom authentication may use a different lifetime.",
+      "value": "expiring",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.langchain.com/langsmith/create-account-api-key.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.langchain.com/langsmith/server-mcp.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "langmem-langgraph-platform",
+      "field": "skills",
+      "display": "Unknown. The reviewed documentation does not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.langchain.com/langsmith/server-mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "langmem-langgraph-platform",
+      "field": "prompts",
+      "display": "Unknown. The reviewed documentation does not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.langchain.com/langsmith/server-mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "langmem-langgraph-platform",
+      "field": "resources",
+      "display": "Unknown. The reviewed documentation does not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.langchain.com/langsmith/server-mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "pinecone",
+      "field": "auth",
+      "display": "Both the database server and the dedicated Assistant endpoint use a Pinecone project API key.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.pinecone.io/guides/agents/mcp-server.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.pinecone.io/guides/assistant/mcp-server.md"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.pinecone.io/guides/projects/manage-api-keys.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "pinecone",
+      "field": "write_access",
+      "display": "The database server can create an integrated index and upsert records.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.pinecone.io/guides/agents/mcp-server.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "pinecone",
+      "field": "delete_access",
+      "display": "Unknown. The reviewed documentation does not establish a tool for deleting stored data.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.pinecone.io/guides/agents/mcp-server.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "pinecone",
+      "field": "spend",
+      "display": "Upserts, searches and storage can incur Pinecone usage charges depending on index type and plan.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.pinecone.io/guides/manage-cost/understanding-cost.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.pinecone.io/guides/agents/mcp-server.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "pinecone",
+      "field": "read_only",
+      "display": "The Assistant endpoint retrieves context from one assistant’s files. For the database server, a project viewer key grants read-only access. Custom key roles require Standard or Enterprise.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.pinecone.io/guides/assistant/mcp-server.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.pinecone.io/admin/projects/projects-overview.md"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.pinecone.io/guides/projects/manage-api-keys.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "pinecone",
+      "field": "scoped_token",
+      "display": "Keys belong to one project. Eligible plans can restrict the control plane or data plane separately.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.pinecone.io/guides/projects/manage-api-keys.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.pinecone.io/admin/projects/projects-overview.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "pinecone",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed documentation does not establish how long the credential lasts.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.pinecone.io/guides/agents/mcp-server.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "pinecone",
+      "field": "skills",
+      "display": "Pinecone’s coding plugins bundle agent skills alongside MCP. The database server’s MCP Skills extension status is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.pinecone.io/guides/agents/mcp-server.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "pinecone",
+      "field": "prompts",
+      "display": "Unknown. The reviewed documentation does not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.pinecone.io/guides/agents/mcp-server.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "pinecone",
+      "field": "resources",
+      "display": "Unknown. The reviewed documentation does not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.pinecone.io/guides/agents/mcp-server.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "upstash-vector",
+      "field": "write_access",
+      "display": "Creates indexes and upserts vector records, replacing an existing record with the same ID.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "upstash-vector",
+      "field": "delete_access",
+      "display": "Can delete records, a namespace and its contents, or an entire index.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "upstash-vector",
+      "field": "spend",
+      "display": "The plan tool changes an existing paid index between fixed and pay-as-you-go billing.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "upstash-vector",
+      "field": "read_only",
+      "display": "A read-only OAuth grant or Developer API key blocks state changes and withholds resource credentials.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "upstash-vector",
+      "field": "scoped_token",
+      "display": "OAuth selects a personal or team account and can grant read-only access. A separate feature filter controls visible products.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "upstash-vector",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed documentation does not establish how long the credential lasts.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "upstash-vector",
+      "field": "skills",
+      "display": "Upstash bundles client skills with its MCP connection. Protocol-level Skills support is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "upstash-vector",
+      "field": "prompts",
+      "display": "Unknown. The reviewed documentation does not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "upstash-vector",
+      "field": "resources",
+      "display": "Unknown. The reviewed documentation does not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://upstash.com/docs/agent-resources/mcp.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "cognee",
+      "field": "auth",
+      "display": "Standalone mode uses local storage. API mode can connect as one backend user with a login JWT or a server-issued API key.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.cognee.ai/cognee-mcp/mcp-local-setup.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.cognee.ai/cognee-mcp/mcp-overview.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "cognee",
+      "field": "write_access",
+      "display": "The remember tool can save a session memory or ingest data into a persistent dataset.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.cognee.ai/cognee-mcp/mcp-overview.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.cognee.ai/cognee-mcp/mcp-tools.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "cognee",
+      "field": "delete_access",
+      "display": "The forget tool can delete a data item or an entire dataset.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.cognee.ai/cognee-mcp/mcp-tools.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "cognee",
+      "field": "spend",
+      "display": "Ingestion can use a separately configured model and embedding provider. The reviewed setup does not specify a charge per MCP operation.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.cognee.ai/cognee-mcp/mcp-local-setup.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "cognee",
+      "field": "read_only",
+      "display": "Minimal tool mode changes discovery. Unlisted tools remain callable by name. A read-only MCP preset is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.cognee.ai/cognee-mcp/mcp-tools.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "cognee",
+      "field": "scoped_token",
+      "display": "In API mode each server instance uses one backend user’s credential. Dataset access follows that identity. Per-client default dataset names are configurable.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.cognee.ai/cognee-mcp/mcp-overview.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.cognee.ai/cognee-mcp/mcp-local-setup.md"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.cognee.ai/cognee-mcp/mcp-tools.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "cognee",
+      "field": "token_lifetime",
+      "display": "The self-hosted backend login JWT defaults to one hour. The MCP server does not refresh it. The alternative server-issued API key uses a different lifetime policy.",
+      "value": "short_lived",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.cognee.ai/cognee-mcp/mcp-local-setup.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "cognee",
+      "field": "skills",
+      "display": "Unknown. The reviewed documentation does not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.cognee.ai/cognee-mcp/mcp-overview.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.cognee.ai/cognee-mcp/mcp-tools.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "cognee",
+      "field": "prompts",
+      "display": "Unknown. The reviewed documentation does not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.cognee.ai/cognee-mcp/mcp-overview.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.cognee.ai/cognee-mcp/mcp-tools.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "cognee",
+      "field": "resources",
+      "display": "Unknown. The reviewed documentation does not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.cognee.ai/cognee-mcp/mcp-overview.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.cognee.ai/cognee-mcp/mcp-tools.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "hindsight",
+      "field": "auth",
+      "display": "Cloud supports browser OAuth or a bearer API key.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.hindsight.ai/cloud/mcp/",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "hindsight",
+      "field": "write_access",
+      "display": "Retains memories, edits mental models and can create banks in multi-bank mode.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.hindsight.ai/cloud/mcp/",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "hindsight",
+      "field": "delete_access",
+      "display": "Can delete a memory, a document and its linked memories, or an entire bank.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.hindsight.ai/cloud/mcp/",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "hindsight",
+      "field": "spend",
+      "display": "Cloud meters memory operations through MCP on the same basis as API and SDK use.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.hindsight.ai/cloud/mcp/",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "hindsight",
+      "field": "read_only",
+      "display": "The self-hosted configuration supports a recall-only tool list globally or for one bank.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://hindsight.ai/oss/1.1/developer/configuration",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "hindsight",
+      "field": "scoped_token",
+      "display": "Cloud API keys can be restricted to one or more banks. This restriction applies to the key independently of the bank in the connection URL.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.hindsight.ai/cloud/api-keys/",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.hindsight.ai/cloud/mcp/"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "hindsight",
+      "field": "token_lifetime",
+      "display": "Cloud keys can have an expiry. Child keys require one, up to 365 days and within the parent’s lifetime.",
+      "value": "expiring",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.hindsight.ai/cloud/api-keys/",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "hindsight",
+      "field": "skills",
+      "display": "Unknown. The reviewed documentation does not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.hindsight.ai/cloud/mcp/",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "hindsight",
+      "field": "prompts",
+      "display": "Unknown. The reviewed documentation does not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.hindsight.ai/cloud/mcp/",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "hindsight",
+      "field": "resources",
+      "display": "Unknown. The reviewed documentation does not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.hindsight.ai/cloud/mcp/",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "qdrant",
+      "field": "write_access",
+      "display": "Cloud MCP creates and changes clusters and backups. The open-source server can store data in a collection.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://qdrant.tech/documentation/qdrant-mcp/cloud/",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://qdrant.tech/documentation/qdrant-mcp/oss/"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "qdrant",
+      "field": "delete_access",
+      "display": "Cloud MCP can delete a cluster. The open-source server documents storing and finding collection data.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://qdrant.tech/documentation/qdrant-mcp/cloud/",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://qdrant.tech/documentation/qdrant-mcp/oss/"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "qdrant",
+      "field": "spend",
+      "display": "Provisioned paid clusters and backups can incur charges. Cloud MCP can create both.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://qdrant.tech/documentation/cloud-pricing-payments/",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://qdrant.tech/documentation/qdrant-mcp/cloud/"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "qdrant",
+      "field": "read_only",
+      "display": "Cloud management keys can limit management access. The open-source read-only setting removes the store tool.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://qdrant.tech/documentation/qdrant-mcp/cloud/",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://qdrant.tech/documentation/qdrant-mcp/oss/"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "qdrant",
+      "field": "scoped_token",
+      "display": "Cloud management actions depend on the key’s permissions. Database keys for the open-source server can be limited to reads or selected collections.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://qdrant.tech/documentation/qdrant-mcp/cloud/",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://qdrant.tech/documentation/qdrant-mcp/oss/"
+        },
+        {
+          "label": "Additional official documentation",
+          "url": "https://qdrant.tech/documentation/cloud/authentication/"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "qdrant",
+      "field": "token_lifetime",
+      "display": "A Cloud database key can have an expiry, defaulting to 90 days. This describes database access, separate from the Cloud Management Key.",
+      "value": "expiring",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://qdrant.tech/documentation/cloud/authentication/",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://qdrant.tech/documentation/qdrant-mcp/oss/"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "qdrant",
+      "field": "skills",
+      "display": "Unknown. The reviewed documentation does not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://qdrant.tech/documentation/qdrant-mcp/cloud/",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://qdrant.tech/documentation/qdrant-mcp/oss/"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "qdrant",
+      "field": "prompts",
+      "display": "Unknown. The reviewed documentation does not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://qdrant.tech/documentation/qdrant-mcp/cloud/",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://qdrant.tech/documentation/qdrant-mcp/oss/"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "qdrant",
+      "field": "resources",
+      "display": "Unknown. The reviewed documentation does not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://qdrant.tech/documentation/qdrant-mcp/cloud/",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://qdrant.tech/documentation/qdrant-mcp/oss/"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "weaviate",
+      "field": "write_access",
+      "display": "The upsert tool can insert or update objects when database write access and the caller’s permissions allow it.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.weaviate.io/weaviate/configuration/mcp-server",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "weaviate",
+      "field": "delete_access",
+      "display": "Unknown. The reviewed documentation does not establish a tool for deleting stored data.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.weaviate.io/weaviate/configuration/mcp-server",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "weaviate",
+      "field": "spend",
+      "display": "Storing vectors in Shared Cloud can incur dimension and storage charges on consumption-based plans.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.weaviate.io/deploy/installation-guides/weaviate-cloud",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.weaviate.io/weaviate/configuration/mcp-server"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "weaviate",
+      "field": "read_only",
+      "display": "The database can expose read tools only. A viewer-role key can separately keep one agent read-only on a writable database.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.weaviate.io/weaviate/configuration/mcp-server",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "weaviate",
+      "field": "scoped_token",
+      "display": "The key’s database role determines whether MCP calls can inspect schemas, search or upsert. Permissions are enforced on invocation.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.weaviate.io/weaviate/configuration/mcp-server",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "weaviate",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed documentation does not establish how long the credential lasts.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.weaviate.io/weaviate/configuration/mcp-server",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "weaviate",
+      "field": "skills",
+      "display": "Unknown. The reviewed documentation does not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.weaviate.io/weaviate/configuration/mcp-server",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "weaviate",
+      "field": "prompts",
+      "display": "Unknown. The reviewed documentation does not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.weaviate.io/weaviate/configuration/mcp-server",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "weaviate",
+      "field": "resources",
+      "display": "Unknown. The reviewed documentation does not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.weaviate.io/weaviate/configuration/mcp-server",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "chroma",
+      "field": "write_access",
+      "display": "Creates or changes collections and adds or updates documents.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/chroma-core/chroma-mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "chroma",
+      "field": "delete_access",
+      "display": "Deletes a collection or selected documents from it.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/chroma-core/chroma-mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "chroma",
+      "field": "spend",
+      "display": "Chroma Cloud meters writes, reads and storage. This billing applies when the local MCP process uses Cloud.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.trychroma.com/cloud/pricing.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/chroma-core/chroma-mcp"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "chroma",
+      "field": "read_only",
+      "display": "Unknown. The reviewed documentation does not establish a read-only credential or a restricted tool mode.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/chroma-core/chroma-mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "chroma",
+      "field": "scoped_token",
+      "display": "Tenant and database are connection settings. The reviewed pages do not establish that the supplied key is confined to the configured database.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/chroma-core/chroma-mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.trychroma.com/docs/cli/profile.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "chroma",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed documentation does not establish how long the credential lasts.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/chroma-core/chroma-mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "chroma",
+      "field": "skills",
+      "display": "Unknown. The reviewed documentation does not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/chroma-core/chroma-mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "chroma",
+      "field": "prompts",
+      "display": "Unknown. The reviewed documentation does not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/chroma-core/chroma-mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "chroma",
+      "field": "resources",
+      "display": "Unknown. The reviewed documentation does not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/chroma-core/chroma-mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "vaas-x",
+      "field": "write_access",
+      "display": "Saves episodes, records their outcomes and can mark an earlier memory as superseded.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://vaasx.com/docs/mcp.html",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "vaas-x",
+      "field": "delete_access",
+      "display": "Superseding a memory lowers its search priority and preserves the original. A permanent delete tool is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://vaasx.com/docs/mcp.html",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "vaas-x",
+      "field": "spend",
+      "display": "Cross-account reads require a paid plan. A purchase or metered charge through the connector is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://vaasx.com/docs/mcp.html",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "vaas-x",
+      "field": "read_only",
+      "display": "Reads from explicitly linked accounts are read-only on eligible plans. The connector can still write to its own account.",
+      "value": "restricted",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://vaasx.com/docs/mcp.html",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "vaas-x",
+      "field": "scoped_token",
+      "display": "A call can select a named store in the account. Credential-level isolation to one store is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://vaasx.com/docs/mcp.html",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "vaas-x",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed documentation does not establish how long the credential lasts.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://vaasx.com/docs/mcp.html",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "vaas-x",
+      "field": "skills",
+      "display": "Unknown. The reviewed documentation does not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://vaasx.com/docs/mcp.html",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "vaas-x",
+      "field": "prompts",
+      "display": "Unknown. The reviewed documentation does not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://vaasx.com/docs/mcp.html",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "vaas-x",
+      "field": "resources",
+      "display": "Unknown. The reviewed documentation does not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://vaasx.com/docs/mcp.html",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "inngest",
+      "field": "write_access",
+      "display": "Sends events, invokes functions and can rerun or cancel runs. Cloud can also change environments and webhooks.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://www.inngest.com/docs/ai-dev-tools/mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "inngest",
+      "field": "delete_access",
+      "display": "Cloud can archive an environment. Permanent deletion through MCP is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://www.inngest.com/docs/ai-dev-tools/mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "inngest",
+      "field": "spend",
+      "display": "Cloud counts function runs and step executions against plan allowances. Invoking or rerunning a function can consume executions.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://www.inngest.com/docs/durable-execution/limits",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://www.inngest.com/docs/ai-dev-tools/mcp"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "inngest",
+      "field": "read_only",
+      "display": "Cloud OAuth can grant read access alone. Write operations need additional grants.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://www.inngest.com/docs/ai-dev-tools/mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "inngest",
+      "field": "scoped_token",
+      "display": "Cloud checks the grant, current role and selected environments. A single-environment credential cannot access another environment.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://www.inngest.com/docs/ai-dev-tools/mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "inngest",
+      "field": "token_lifetime",
+      "display": "The operator chooses a Cloud OAuth session duration during consent. API key lifetime is unknown.",
+      "value": "expiring",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://www.inngest.com/docs/ai-dev-tools/mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "inngest",
+      "field": "skills",
+      "display": "The client plugin includes coding skills. Support for serving the MCP Skills extension is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://www.inngest.com/docs/ai-dev-tools/mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "inngest",
+      "field": "prompts",
+      "display": "Unknown. The reviewed documentation does not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://www.inngest.com/docs/ai-dev-tools/mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "inngest",
+      "field": "resources",
+      "display": "Unknown. The reviewed documentation does not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://www.inngest.com/docs/ai-dev-tools/mcp",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "trigger-dev",
+      "field": "write_access",
+      "display": "Can deploy or trigger tasks. Remote tools can replay runs and change queues, schedules and projects.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://trigger.dev/docs/mcp-introduction.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://trigger.dev/docs/mcp-remote.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "trigger-dev",
+      "field": "delete_access",
+      "display": "Authorized remote tools can delete schedules, dashboards and projects. Project deletion requires confirmation.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://trigger.dev/docs/mcp-remote.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "trigger-dev",
+      "field": "spend",
+      "display": "Triggering or replaying tasks can use billed compute when execution begins on Cloud.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://trigger.dev/docs/billing-limits.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://trigger.dev/docs/mcp-remote.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "trigger-dev",
+      "field": "read_only",
+      "display": "Remote OAuth defaults to read scopes when the client requests none. The CLI also offers a read-only tool setting.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://trigger.dev/docs/mcp-remote.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://trigger.dev/changelog/mcp-server-2-1"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "trigger-dev",
+      "field": "scoped_token",
+      "display": "Remote OAuth limits calls by consented operation scopes and the user’s organization role.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://trigger.dev/docs/mcp-remote.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "trigger-dev",
+      "field": "token_lifetime",
+      "display": "A local CLI login expires after seven idle days. Remote personal tokens have their own expiry settings.",
+      "value": "expiring",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://trigger.dev/docs/mcp-introduction.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://trigger.dev/docs/mcp-remote.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "trigger-dev",
+      "field": "skills",
+      "display": "Trigger.dev distributes portable agent skills. Support for the MCP Skills extension is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://trigger.dev/docs/mcp-introduction.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://trigger.dev/docs/mcp-remote.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "trigger-dev",
+      "field": "resources",
+      "display": "Unknown. The reviewed documentation does not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://trigger.dev/docs/mcp-introduction.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://trigger.dev/docs/mcp-remote.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "temporal",
+      "field": "write_access",
+      "display": "Can start an allowlisted workflow type when writes are enabled. The default configuration disables starts.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/temporalio/temporal-mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/temporalio/temporal-mcp/blob/main/docs/config.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "temporal",
+      "field": "delete_access",
+      "display": "Starting a workflow is the only direct write tool. Any side effects of an allowed workflow depend on its implementation.",
+      "value": "no",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/temporalio/temporal-mcp/blob/main/docs/config.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "temporal",
+      "field": "spend",
+      "display": "A workflow start is a billable Action on Temporal Cloud.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.temporal.io/evaluate/cloud/actions",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/temporalio/temporal-mcp/blob/main/docs/config.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "temporal",
+      "field": "read_only",
+      "display": "The server defaults to read-only. A write-enabled HTTP instance can still restrict named profiles to read tools.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/temporalio/temporal-mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/temporalio/temporal-mcp/blob/main/docs/config.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "temporal",
+      "field": "scoped_token",
+      "display": "In OIDC mode tokens need the configured audience and scopes. Identity claims select profiles limiting tools and namespace targets.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/temporalio/temporal-mcp/blob/main/docs/config.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "temporal",
+      "field": "token_lifetime",
+      "display": "HTTP OIDC access tokens must carry an expiration claim. The configuration does not prescribe a universal duration.",
+      "value": "expiring",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/temporalio/temporal-mcp/blob/main/docs/config.md",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "temporal",
+      "field": "skills",
+      "display": "Unknown. The reviewed documentation does not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/temporalio/temporal-mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/temporalio/temporal-mcp/blob/main/docs/config.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "temporal",
+      "field": "prompts",
+      "display": "Unknown. The reviewed documentation does not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/temporalio/temporal-mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/temporalio/temporal-mcp/blob/main/docs/config.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "temporal",
+      "field": "resources",
+      "display": "Unknown. The reviewed documentation does not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/temporalio/temporal-mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/temporalio/temporal-mcp/blob/main/docs/config.md"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "restate",
+      "field": "auth",
+      "display": "The plugin’s documentation-server connection specifies an HTTPS URL without a credential. Runtime credentials belong to the separate CLI.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/restatedev/skills/blob/main/README.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/restatedev/skills/blob/main/plugins/restatedev/.mcp.json"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "restate",
+      "field": "write_access",
+      "display": "The documented MCP service searches manuals. Writes to deployed services are described for the separate CLI.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/restatedev/skills/blob/main/README.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/restatedev/skills/blob/main/plugins/restatedev/.mcp.json"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "restate",
+      "field": "delete_access",
+      "display": "Unknown. The reviewed documentation does not establish a tool for deleting stored data.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/restatedev/skills/blob/main/README.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/restatedev/skills/blob/main/plugins/restatedev/.mcp.json"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "restate",
+      "field": "spend",
+      "display": "Unknown. The reviewed documentation does not establish metered usage or a purchase through this server.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/restatedev/skills/blob/main/README.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/restatedev/skills/blob/main/plugins/restatedev/.mcp.json"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "restate",
+      "field": "read_only",
+      "display": "The plugin’s MCP endpoint searches Restate documentation. Workflow administration is performed through a separate CLI.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/restatedev/skills/blob/main/README.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/restatedev/skills/blob/main/plugins/restatedev/.mcp.json"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "restate",
+      "field": "scoped_token",
+      "display": "Unknown. The reviewed documentation does not establish a credential limited by operation or resource.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/restatedev/skills/blob/main/README.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/restatedev/skills/blob/main/plugins/restatedev/.mcp.json"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "restate",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed documentation does not establish how long the credential lasts.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/restatedev/skills/blob/main/README.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/restatedev/skills/blob/main/plugins/restatedev/.mcp.json"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "restate",
+      "field": "skills",
+      "display": "The plugin installs SDK-specific skills alongside the documentation server. Support for serving skills over MCP is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/restatedev/skills/blob/main/README.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/restatedev/skills/blob/main/plugins/restatedev/.mcp.json"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "restate",
+      "field": "prompts",
+      "display": "Unknown. The reviewed documentation does not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/restatedev/skills/blob/main/README.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/restatedev/skills/blob/main/plugins/restatedev/.mcp.json"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "restate",
+      "field": "resources",
+      "display": "Unknown. The reviewed documentation does not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/restatedev/skills/blob/main/README.md",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://github.com/restatedev/skills/blob/main/plugins/restatedev/.mcp.json"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "hatchet",
+      "field": "write_access",
+      "display": "Can trigger a workflow run and replay an existing run.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.hatchet.run/reference/cli/mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.hatchet.run/v1/api-tokens"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "hatchet",
+      "field": "delete_access",
+      "display": "Unknown. The reviewed documentation does not establish a tool for deleting stored data.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.hatchet.run/reference/cli/mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.hatchet.run/v1/api-tokens"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "hatchet",
+      "field": "spend",
+      "display": "Replaying can repeat a workflow’s own billable actions. The reviewed CLI and retry guides do not specify a Hatchet charge per MCP call.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.hatchet.run/v1/retry-policies",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.hatchet.run/reference/cli/mcp"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "hatchet",
+      "field": "read_only",
+      "display": "A profile using a read-only tenant token can inspect permitted resources. Triggering and replay require run-write access. Profile grants separately determine which deployments MCP can reach.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.hatchet.run/v1/api-tokens",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.hatchet.run/reference/cli/mcp"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "hatchet",
+      "field": "scoped_token",
+      "display": "A Hatchet API token belongs to one tenant. Its capabilities can restrict run reads and writes independently.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.hatchet.run/v1/api-tokens",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "hatchet",
+      "field": "token_lifetime",
+      "display": "Tenant tokens offer 7-, 30- or 90-day expiry or one year. The default is one year.",
+      "value": "expiring",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.hatchet.run/v1/api-tokens",
+      "sources": [],
+      "review_method": "Official documentation review. No provider connection or runtime test."
+    },
+    {
+      "provider": "hatchet",
+      "field": "skills",
+      "display": "Unknown. The reviewed documentation does not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.hatchet.run/reference/cli/mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.hatchet.run/v1/api-tokens"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "hatchet",
+      "field": "prompts",
+      "display": "Unknown. The reviewed documentation does not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.hatchet.run/reference/cli/mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.hatchet.run/v1/api-tokens"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "hatchet",
+      "field": "resources",
+      "display": "Unknown. The reviewed documentation does not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://docs.hatchet.run/reference/cli/mcp",
+      "sources": [
+        {
+          "label": "Additional official documentation",
+          "url": "https://docs.hatchet.run/v1/api-tokens"
+        }
+      ],
+      "review_method": "Official documentation review. No provider connection or runtime test.",
+      "review_outcome": "unknown"
     }
   ]
 }
