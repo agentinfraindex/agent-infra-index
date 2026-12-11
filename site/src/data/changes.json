@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-10",
+    "provider": "HOL Guard",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-10-hol-guard"
+  },
+  {
     "id": "2026-12-10-browser-mcp-permissions",
     "date": "2026-12-10",
     "provider": "(all)",

@@ -9416,5 +9416,117 @@
         "reviewed_at": "2026-12-09"
       }
     }
+  },
+  {
+    "id": "hol-guard",
+    "category": "agent-ops",
+    "name": "HOL Guard",
+    "homepage": "https://hol.org/guard",
+    "pricing_url": "https://hol.org/guard/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Local Guard is free and open source (Apache-2.0). Optional Guard Cloud: Solo $4.99/month, Pro $15/month, Team $30 per seat/month.",
+        "status": "confirmed",
+        "verified_at": "2026-12-10",
+        "review_after": "2026-12-17",
+        "scope": {
+          "annual": "The pricing page offers annual billing with two months free. Its plan data lists annual prices per month of $4.17 for Solo, $12 for Pro and $24 per seat for Team.",
+          "cloud": "Solo syncs Cloud receipts and decision memory for two Cloud-connected devices, with 30 days of history and 1 GB of storage. Pro lists 5 devices, 180 days and 5 GB. Team lists up to 25 devices, 365 days and 25 GB plus 5 GB per seat, and adds shared policy.",
+          "local": "The billing guide says local protection does not depend on a plan, trial, payment state or Cloud availability.",
+          "trial": "The pricing page says Guard Cloud trial and payment terms are shown at checkout. Plan data on the page lists 3 trial days for Solo, Pro and Team.",
+          "enterprise": "Enterprise terms are set per deployment."
+        },
+        "evidence": {
+          "url": "https://hol.org/guard/pricing",
+          "note": "Reviewed 2026-12-10. The pricing page lists Free at $0, Solo $4.99/month, Pro $15/month and Team $30 per seat/month, plus Cloud device, retention and storage limits. The repository license is Apache-2.0.",
+          "sources": [
+            {
+              "label": "Billing, credits, and plans",
+              "url": "https://hol.org/guard/docs/guard/billing-credits-and-plans"
+            },
+            {
+              "label": "Repository license",
+              "url": "https://github.com/hashgraph-online/hol-guard/blob/main/LICENSE"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-10"
+      },
+      "free_access": {
+        "value": "free_software",
+        "status": "confirmed",
+        "verified_at": "2026-12-10",
+        "review_after": "2026-12-17",
+        "scope": {
+          "included": "Local protection, approvals and receipts run without an account or cloud connection. The pricing FAQ says the free plan needs no credit card.",
+          "license": "The repository LICENSE file is the Apache License 2.0, and the PyPI package hol-guard declares Apache-2.0.",
+          "exclusions": "Guard Cloud sync, history and team features are paid plans."
+        },
+        "evidence": {
+          "url": "https://github.com/hashgraph-online/hol-guard/blob/main/LICENSE",
+          "note": "Reviewed 2026-12-10. The license file is Apache-2.0. The README says Guard runs locally without an account, and the pricing FAQ says the free tier needs no credit card. Nothing was installed.",
+          "sources": [
+            {
+              "label": "HOL Guard pricing FAQ",
+              "url": "https://hol.org/guard/pricing"
+            },
+            {
+              "label": "README",
+              "url": "https://github.com/hashgraph-online/hol-guard"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-10",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with HOL Guard's public documentation\n- Product page: https://hol.org/guard\n- Docs: https://hol.org/guard/docs\n- Repository and README: https://github.com/hashgraph-online/hol-guard\n- Local Guard vs Guard Cloud: https://github.com/hashgraph-online/hol-guard/blob/main/docs/guard/local-vs-cloud.md\n- Agent support matrix: https://github.com/hashgraph-online/hol-guard/blob/main/docs/guard/harness-support.md\n- Pricing: https://hol.org/guard/pricing\n\nHOL Guard is a local security layer for AI coding agents. It reviews supported shell commands, file reads, package installs and MCP tool calls before they run, and allows, blocks or asks for approval according to local policy. It connects through native agent hooks, managed MCP proxies and launch wrappers. Coverage depends on the events each agent exposes; the support matrix lists enforcement and failure behavior per agent.\n\nThe README documents installation with `pipx install hol-guard` followed by `hol-guard init`. It requires Python 3.10 or newer. Decisions are recorded as local receipts.\n\nHOL Guard also ships a local stdio MCP server, started with `hol-guard mcp serve --stdio`. Its documented tools read sanitized status, receipts and inventory, validate policy, and request an approval-backed policy write.\n\nGuard Cloud is optional and paid. Local protection keeps working without it.\n\nFor ordinary review, use the public pages only. Do not install software, change agent settings, connect Cloud or test checkout. Report the sources and any unknown requirements. This documentation review includes no live integration or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-10",
+        "review_after": "2026-12-24",
+        "scope": {
+          "coverage": "Public documentation for local protection, supported agents, installation, the stdio MCP server and optional Guard Cloud."
+        },
+        "evidence": {
+          "url": "https://github.com/hashgraph-online/hol-guard",
+          "note": "Reviewed 2026-12-10. The README describes what Guard reviews, supported agents and installation. The local-vs-cloud guide describes the local and Cloud boundary.",
+          "sources": [
+            {
+              "label": "README",
+              "url": "https://github.com/hashgraph-online/hol-guard"
+            },
+            {
+              "label": "Local Guard vs Guard Cloud",
+              "url": "https://github.com/hashgraph-online/hol-guard/blob/main/docs/guard/local-vs-cloud.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-10"
+      },
+      "description": {
+        "value": "HOL Guard is a local-first, Apache-2.0 security layer that reviews shell commands, file access, package installs and MCP tool calls from AI coding agents before they run.",
+        "status": "confirmed",
+        "verified_at": "2026-12-10",
+        "review_after": "2027-01-07",
+        "scope": {
+          "agents": "The README lists 17 supported AI coding agents and CLIs, with per-agent coverage in its support matrix."
+        },
+        "evidence": {
+          "url": "https://hol.org/guard",
+          "note": "Reviewed 2026-12-10. The product page and README describe local review of agent actions before execution. Protection behavior was not tested.",
+          "sources": [
+            {
+              "label": "README",
+              "url": "https://github.com/hashgraph-online/hol-guard"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-10"
+      }
+    }
   }
 ]

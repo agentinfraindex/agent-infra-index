@@ -11027,6 +11027,90 @@
       ],
       "review_method": "Official documentation and provider-owned repository review. No provider connection or runtime test.",
       "review_outcome": "unknown"
+    },
+    {
+      "provider": "hol-guard",
+      "field": "official",
+      "display": "Yes. The repository documents a local MCP server started with `hol-guard mcp serve --stdio`, and the repository publishes an MCP Registry manifest for it.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/hashgraph-online/hol-guard/blob/main/llms-install.md",
+      "sources": [
+        {
+          "label": "MCP Registry manifest",
+          "url": "https://github.com/hashgraph-online/hol-guard/blob/main/server.json"
+        }
+      ],
+      "review_method": "Official pages and the provider-owned repository reviewed December 10, 2026. No installation, account, MCP connection or purchase."
+    },
+    {
+      "provider": "hol-guard",
+      "field": "deployment",
+      "display": "Local stdio server run from the installed hol-guard package. The install guide says no Guard Cloud account, API key or remote MCP endpoint is required.",
+      "value": [
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/hashgraph-online/hol-guard/blob/main/llms-install.md",
+      "sources": [],
+      "review_method": "Official pages and the provider-owned repository reviewed December 10, 2026. No installation, account, MCP connection or purchase."
+    },
+    {
+      "provider": "hol-guard",
+      "field": "transport",
+      "display": "Standard input/output (stdio). The install guide says the server must remain stdio.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/hashgraph-online/hol-guard/blob/main/llms-install.md",
+      "sources": [],
+      "review_method": "Official pages and the provider-owned repository reviewed December 10, 2026. No installation, account, MCP connection or purchase."
+    },
+    {
+      "provider": "hol-guard",
+      "field": "auth",
+      "display": "No Guard Cloud account or API key is required for the local server.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/hashgraph-online/hol-guard/blob/main/llms-install.md",
+      "sources": [],
+      "review_method": "Official pages and the provider-owned repository reviewed December 10, 2026. No installation, account, MCP connection or purchase."
+    },
+    {
+      "provider": "hol-guard",
+      "field": "tools",
+      "display": "Six tools: search and fetch read sanitized local Guard receipts and inventory, get_guard_status reports availability and data freshness, validate_policy checks candidate policy YAML without writing it, create_policy requests an approval-backed policy write when local policy authoring is enabled, and get_policy_creation inspects a policy request.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/hashgraph-online/hol-guard/blob/main/llms-install.md",
+      "sources": [],
+      "review_method": "Official pages and the provider-owned repository reviewed December 10, 2026. No installation, account, MCP connection or purchase."
+    },
+    {
+      "provider": "hol-guard",
+      "field": "plan",
+      "display": "The local server needs no Guard Cloud account. Local Guard is free; Guard Cloud is optional and paid.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-10",
+      "review_after": "2027-01-07",
+      "source_url": "https://github.com/hashgraph-online/hol-guard/blob/main/llms-install.md",
+      "sources": [
+        {
+          "label": "HOL Guard pricing",
+          "url": "https://hol.org/guard/pricing"
+        }
+      ],
+      "review_method": "Official pages and the provider-owned repository reviewed December 10, 2026. No installation, account, MCP connection or purchase."
     }
   ]
 }
