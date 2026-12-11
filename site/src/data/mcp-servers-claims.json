@@ -13524,6 +13524,91 @@
       ],
       "review_method": "Official documentation review. No provider connection or runtime test.",
       "review_outcome": "unknown"
+    },
+    {
+      "provider": "neomundi",
+      "field": "official",
+      "display": "Yes. NeoMundi publishes a measurement MCP connector, listed in the MCP Registry as io.github.neomundi-io/measurement.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/neomundi-io/neomundi-measurement-mcp/blob/main/README.md",
+      "sources": [
+        {
+          "label": "MCP Registry manifest",
+          "url": "https://github.com/neomundi-io/neomundi-measurement-mcp/blob/main/server.json"
+        }
+      ],
+      "review_method": "Official pages and provider-owned repositories reviewed December 11, 2026. Public API status and the public billing configuration were read. No account, API key, measurement or payment."
+    },
+    {
+      "provider": "neomundi",
+      "field": "deployment",
+      "display": "A local stdio plugin distributed as an MCPB bundle, or a Streamable HTTP server the operator hosts.",
+      "value": [
+        "local",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/neomundi-io/neomundi-measurement-mcp/blob/main/README.md",
+      "sources": [],
+      "review_method": "Official pages and provider-owned repositories reviewed December 11, 2026. Public API status and the public billing configuration were read. No account, API key, measurement or payment."
+    },
+    {
+      "provider": "neomundi",
+      "field": "transport",
+      "display": "Standard input/output (stdio) for the local plugin, and authenticated Streamable HTTP for a self-hosted server.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/neomundi-io/neomundi-measurement-mcp/blob/main/README.md",
+      "sources": [],
+      "review_method": "Official pages and provider-owned repositories reviewed December 11, 2026. Public API status and the public billing configuration were read. No account, API key, measurement or payment."
+    },
+    {
+      "provider": "neomundi",
+      "field": "auth",
+      "display": "The plugin asks for a NeoMundi API key and passes it to the local server through its environment. A self-hosted HTTP server also requires its own MCP credential.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/neomundi-io/neomundi-measurement-mcp/blob/main/README.md",
+      "sources": [],
+      "review_method": "Official pages and provider-owned repositories reviewed December 11, 2026. Public API status and the public billing configuration were read. No account, API key, measurement or payment."
+    },
+    {
+      "provider": "neomundi",
+      "field": "tools",
+      "display": "One tool, measure_execution, which sends one existing execution or a generation request to NeoMundi. Generation requires an explicit model and provider matching the provisioned key.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/neomundi-io/neomundi-measurement-mcp/blob/main/README.md",
+      "sources": [],
+      "review_method": "Official pages and provider-owned repositories reviewed December 11, 2026. Public API status and the public billing configuration were read. No account, API key, measurement or payment."
+    },
+    {
+      "provider": "neomundi",
+      "field": "plan",
+      "display": "The README says a free trial account includes 100 measurement requests with no card, and further test credits are granted on request. Tool calls can consume quota.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-11",
+      "review_after": "2027-01-08",
+      "source_url": "https://github.com/neomundi-io/neomundi-measurement-mcp/blob/main/README.md",
+      "sources": [
+        {
+          "label": "Control Tower pricing",
+          "url": "https://controltower.neomundi.io/pricing"
+        }
+      ],
+      "review_method": "Official pages and provider-owned repositories reviewed December 11, 2026. Public API status and the public billing configuration were read. No account, API key, measurement or payment."
     }
   ]
 }

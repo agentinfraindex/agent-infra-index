@@ -9528,5 +9528,111 @@
         "reviewed_at": "2026-12-10"
       }
     }
+  },
+  {
+    "id": "neomundi",
+    "category": "observability-evals",
+    "name": "NeoMundi",
+    "homepage": "https://neomundi.io",
+    "pricing_url": "https://controltower.neomundi.io/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Trial account with 100 measurement requests, no card. Paid tiers are priced per request in CHF: Tier 01 0.0075, Tier 02 0.015, Tier 03 0.03.",
+        "status": "confirmed",
+        "verified_at": "2026-12-11",
+        "review_after": "2026-12-18",
+        "scope": {
+          "payments": "The public billing configuration at https://api.neomundi.io/v1/billing/config returned payments_enabled false on 2026-12-11. The pricing page text says no payment is possible at present and credits are granted on request.",
+          "tiers": "The pricing page prices paid tiers per measurement request from a prepaid wallet in CHF. The trial tier is described as G-Score only, no exports, 100 requests maximum.",
+          "operator": "The MCP repository says access is offered by NeoMundi Recherche and nothing is sold."
+        },
+        "evidence": {
+          "url": "https://controltower.neomundi.io/pricing",
+          "note": "Reviewed 2026-12-11. The Control Tower pricing page states the trial includes 100 measurement requests with no credit card, and the public billing configuration lists the three per-request tier prices in CHF and payments disabled.",
+          "sources": [
+            {
+              "label": "Public billing configuration",
+              "url": "https://api.neomundi.io/v1/billing/config"
+            },
+            {
+              "label": "Measurement MCP README",
+              "url": "https://github.com/neomundi-io/neomundi-measurement-mcp"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-11"
+      },
+      "free_access": {
+        "value": "trial",
+        "status": "confirmed",
+        "verified_at": "2026-12-11",
+        "review_after": "2026-12-18",
+        "scope": {
+          "included": "A trial account includes 100 measurement requests. The pricing page says no credit card is required.",
+          "limits": "The trial tier is described as G-Score only, no exports, 100 requests maximum.",
+          "more_credit": "Further test credits are granted on request. The pricing page says credits granted during this phase have no monetary value."
+        },
+        "evidence": {
+          "url": "https://controltower.neomundi.io/pricing",
+          "note": "Reviewed 2026-12-11. The pricing page states 100 measurement requests are included with no credit card required. No account was created.",
+          "sources": [
+            {
+              "label": "Measurement MCP README",
+              "url": "https://github.com/neomundi-io/neomundi-measurement-mcp"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-11",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with NeoMundi's public documentation\n- Product page: https://neomundi.io/product/\n- Organization profile and component overview: https://github.com/neomundi-io/.github/blob/main/profile/README.md\n- REST quickstart: https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/QUICKSTART.md\n- Python SDK: https://github.com/neomundi-io/neomundi-python-sdk\n- Evidence verifier: https://github.com/neomundi-io/neomundi-evidence-gateway\n- Measurement MCP: https://github.com/neomundi-io/neomundi-measurement-mcp\n- Pricing: https://controltower.neomundi.io/pricing\n\nNeoMundi measures AI interactions that an application submits through its SDK, REST API (POST https://api.neomundi.io/v1/govern) or a streaming generation proxy, and records each measurement with version and provenance fields. Signed interoperability contracts can be requested for a measurement, and verification routes need no API key. Measurement calls need a NeoMundi API key.\n\nThe documentation says a missing signal is reported as null or unmeasured, not as zero, and that the governance decision field is advisory output rather than an action. Verification shows that a record was emitted by the platform and not altered; it does not show that an answer was true.\n\nIntegrations are published for several AI frameworks. The MCP connector runs locally over stdio or as a self-hosted authenticated Streamable HTTP server.\n\nFor ordinary review, use the public pages only. Do not create an account, submit prompts or responses, or request credits. Report the sources and any unknown terms. This documentation review includes no live integration or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-11",
+        "review_after": "2026-12-25",
+        "scope": {
+          "coverage": "Public documentation for the SDK, REST and streaming measurement, signed contracts, verification, integrations and the MCP connector."
+        },
+        "evidence": {
+          "url": "https://github.com/neomundi-io/.github/blob/main/profile/README.md",
+          "note": "Reviewed 2026-12-11. The organization profile describes the SDK, measurement API, integrations, MCP connector and evidence verifier. The quickstart documents the REST measurement call.",
+          "sources": [
+            {
+              "label": "Organization profile",
+              "url": "https://github.com/neomundi-io/.github/blob/main/profile/README.md"
+            },
+            {
+              "label": "REST quickstart",
+              "url": "https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/QUICKSTART.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-11"
+      },
+      "description": {
+        "value": "NeoMundi measures AI interactions submitted through its SDK, REST API or integrations and produces signed measurement records that third parties can verify.",
+        "status": "confirmed",
+        "verified_at": "2026-12-11",
+        "review_after": "2027-01-08",
+        "scope": {
+          "limits": "The vendor states that verification establishes that a record was emitted by its platform and not altered, not that an AI answer was true, and that an Evidence Pack is not a certification."
+        },
+        "evidence": {
+          "url": "https://neomundi.io/product/",
+          "note": "Reviewed 2026-12-11. The product page and organization profile describe runtime measurement and signed, independently verifiable records. Measurement quality was not tested.",
+          "sources": [
+            {
+              "label": "Organization profile",
+              "url": "https://github.com/neomundi-io/.github/blob/main/profile/README.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-11"
+      }
+    }
   }
 ]
