@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-11-memory-workflow-mcp-permissions",
+    "date": "2026-12-11",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What memory and durable workflow MCP servers can change",
+    "url": "/guides/mcp-servers/",
+    "change": "All 13 memory offerings document writes, seven document read-only access and nine document scoped credentials. Among five durable workflow offerings, four document writes, all five document a read-only surface and four document scoped credentials. The guide distinguishes memory deletion, workflow starts and operations that consume paid capacity."
+  },
+  {
     "date": "2026-12-10",
     "provider": "HOL Guard",
     "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",

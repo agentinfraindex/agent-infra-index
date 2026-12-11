@@ -6,7 +6,7 @@ import {mcpServers, mcpServersDataset, mcpServersRecords, mcpServersFields} from
 import {findSolutions} from '../../site/src/lib/solutions.mjs';
 import {callTool} from '../../site/src/lib/mcp.mjs';
 const providers=readCatalog(JSON.parse(fs.readFileSync(new URL('../../providers.json',import.meta.url)))).providers;
-const now=new Date('2026-12-10T15:00:00Z');
+const now=new Date('2026-12-11T15:00:00Z');
 const data=mcpServersDataset(providers,{items:[]},now);
 const rows=Object.fromEntries(data.rows.map(r=>[r.id,r]));
 
@@ -203,7 +203,7 @@ test('workflow and gateway reviews retain official scope, plan boundaries and in
    const before = previous.rows.find(row => row.id === id);
    assert.ok(before.categories.includes(category), id);
    assert.equal(before.facts.official.value, 'unknown', id);
-   assert.equal(rows[id].facts.official.evidence[0].verified_at, '2026-12-07', id);
+   assert.equal(rows[id].facts.official.evidence[0].verified_at, id === 'temporal' ? '2026-12-11' : '2026-12-07', id);
   }
   const beforeCount = previous.categories.find(row => row.id === category).unknown;
   const afterCount = data.categories.find(row => row.id === category).unknown;
@@ -214,7 +214,7 @@ test('workflow and gateway reviews retain official scope, plan boundaries and in
  assert.deepEqual(rows['trigger-dev'].facts.deployment.value, ['hosted', 'local', 'self_hosted']);
  assert.match(rows['trigger-dev'].facts.prompts.display, /MCP health-report prompt/);
  assert.equal(rows['trigger-dev'].facts.skills.value, 'unknown');
- assert.match(rows.temporal.facts.official.display, /read-only MCP server in pre-release/);
+ assert.match(rows.temporal.facts.official.display, /pre-release MCP server/);
  assert.match(rows.restate.facts.official.display, /documentation-search MCP server/);
  assert.match(rows.hatchet.facts.auth.display, /explicitly granted CLI profiles/);
  assert.match(rows.openrouter.facts.plan.display, /billable inference/);
@@ -318,4 +318,29 @@ test('December 10 browser reviews distinguish restricted toolsets, read-only gra
  assert.deepEqual(rows.hyperbrowser.facts.deployment.value, ['hosted']);
  assert.match(rows.hyperbrowser.facts.token_lifetime.display, /ten minutes/);
  assert.equal(rows.staticbox.facts.token_lifetime.value, 'unknown');
+});
+
+test('December 11 memory and workflow reviews keep grants, tool filters and downstream effects distinct', () => {
+ const cohorts = [
+  [['chroma', 'cognee', 'hindsight', 'langmem-langgraph-platform', 'letta', 'mem0', 'pinecone',
+    'qdrant', 'supermemory', 'upstash-vector', 'vaas-x', 'weaviate', 'zep'], 'memory', 13, 7, 9],
+  [['hatchet', 'inngest', 'restate', 'temporal', 'trigger-dev'], 'durable-workflows', 4, 5, 4],
+ ];
+ for (const [ids, category, writes, reads, scopes] of cohorts) {
+  const cohort = mcpServersDataset(providers.filter(p => ids.includes(p.id)), {items: []}, now);
+  assert.deepEqual(cohort.permission_summary, {reviewed: ids.length, write_access: writes, read_only: reads, scoped_token: scopes});
+  for (const row of cohort.rows) {
+   assert.ok(row.categories.includes(category));
+   for (const field of ['auth','write_access','delete_access','spend','read_only','scoped_token','token_lifetime','skills','prompts','resources']) {
+    assert.equal(row.facts[field].evidence[0]?.verified_at, '2026-12-11', row.id + '.' + field);
+   }
+  }
+ }
+ assert.equal(rows.cognee.facts.read_only.value, 'unknown');
+ assert.equal(rows['vaas-x'].facts.read_only.value, 'restricted');
+ assert.equal(rows.restate.facts.write_access.value, 'unknown');
+ assert.match(rows.temporal.facts.write_access.display, /allowlisted workflow/);
+ assert.match(rows.qdrant.facts.auth.display, /OAuth login is unavailable/);
+ assert.match(rows.supermemory.facts.delete_access.display, /source document/);
+ assert.match(rows.zep.facts.resources.display, /accessible shared graphs/);
 });
