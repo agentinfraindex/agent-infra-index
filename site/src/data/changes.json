@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-11",
+    "provider": "NeoMundi",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-11-neomundi"
+  },
+  {
     "id": "2026-12-11-memory-workflow-mcp-permissions",
     "date": "2026-12-11",
     "provider": "(all)",

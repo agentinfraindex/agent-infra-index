@@ -858,6 +858,14 @@
       ],
       "state": "active",
       "source_refresh_days": 7
+    },
+    {
+      "provider_id": "neomundi",
+      "categories": [
+        "observability-evals"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
     }
   ]
 }
