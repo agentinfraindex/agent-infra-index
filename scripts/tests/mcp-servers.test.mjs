@@ -6,7 +6,7 @@ import {mcpServers, mcpServersDataset, mcpServersRecords, mcpServersFields} from
 import {findSolutions} from '../../site/src/lib/solutions.mjs';
 import {callTool} from '../../site/src/lib/mcp.mjs';
 const providers=readCatalog(JSON.parse(fs.readFileSync(new URL('../../providers.json',import.meta.url)))).providers;
-const now=new Date('2026-12-11T15:00:00Z');
+const now=new Date('2026-12-12T15:00:00Z');
 const data=mcpServersDataset(providers,{items:[]},now);
 const rows=Object.fromEntries(data.rows.map(r=>[r.id,r]));
 
@@ -238,13 +238,13 @@ test('observability reviews distinguish product access, documentation servers an
  assert.match(rows.phoenix.facts.deployment.display,/hosted server for documentation search/);
  assert.match(rows.phoenix.facts.skills.display,/MCP Skills extension/);
  assert.match(rows.braintrust.facts.plan.display,/Loop or Patterns consumes credits/);
- assert.match(rows.langfuse.facts.auth.display,/project-scoped.*docs server is unauthenticated/);
+ assert.match(rows.langfuse.facts.auth.display,/project or organization secret API key.*docs server is unauthenticated/);
  assert.match(rows.langsmith.facts.official.display,/standalone project is archived/);
  assert.match(rows.opik.facts.plan.display,/free, open-source platform.*Hosted availability depends/);
  assert.equal(rows.opik.facts.skills.value,'unknown');
  assert.deepEqual(rows.promptfoo.facts.deployment.value,['local','self_hosted']);
  assert.equal(rows.promptfoo.facts.auth.value,'unknown');
- assert.equal(rows.promptfoo.facts.auth.evidence[0].verified_at,'2026-12-07');
+ assert.equal(rows.promptfoo.facts.auth.evidence[0].verified_at,'2026-12-12');
 });
 
 
@@ -343,4 +343,29 @@ test('December 11 memory and workflow reviews keep grants, tool filters and down
  assert.match(rows.qdrant.facts.auth.display, /OAuth login is unavailable/);
  assert.match(rows.supermemory.facts.delete_access.display, /source document/);
  assert.match(rows.zep.facts.resources.display, /accessible shared graphs/);
+});
+
+test('December 12 gateway and observability permissions cover every official offering in both categories', () => {
+ const cohorts = [
+  ['llm-gateways', {reviewed: 2, write_access: 2, read_only: 1, scoped_token: 1}],
+  ['observability-evals', {reviewed: 7, write_access: 7, read_only: 5, scoped_token: 5}],
+ ];
+ for (const [category, counts] of cohorts) {
+  const cohort = mcpServersDataset(providers.filter(provider => provider.coverage.categories.includes(category)), {items: []}, now);
+  const official = cohort.rows.filter(row => row.facts.official.value === 'yes');
+  assert.equal(official.length, counts.reviewed);
+  assert.deepEqual(cohort.permission_summary, counts);
+  for (const row of official) {
+   for (const field of ['auth','write_access','delete_access','spend','read_only','scoped_token','token_lifetime','skills','prompts','resources']) {
+    assert.equal(row.facts[field].evidence[0]?.verified_at, '2026-12-12', row.id + '.' + field);
+   }
+  }
+ }
+ assert.equal(rows.openrouter.facts.token_lifetime.value, 'short_lived');
+ assert.equal(rows.openrouter.facts.scoped_token.value, 'unknown');
+ assert.equal(rows.litellm.facts.read_only.value, 'yes');
+ assert.match(rows.langfuse.facts.read_only.display, /documentation endpoint.*allowlist enforced by the client/);
+ assert.equal(rows.langfuse.facts.skills.value, 'documented');
+ assert.equal(rows.opik.facts.delete_access.value, 'no');
+ assert.equal(rows.neomundi.facts.spend.value, 'metered');
 });

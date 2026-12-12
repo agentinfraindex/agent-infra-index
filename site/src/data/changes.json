@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-12-gateway-observability-mcp-permissions",
+    "date": "2026-12-12",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What LLM gateway and observability MCP servers can change",
+    "url": "/guides/mcp-servers/",
+    "change": "Both documented LLM gateway offerings list write tools. One documents read-only access and one documents scoped credentials. All seven observability and evals offerings list write tools, five document read-only access and five document scoped credentials. The guide shows where a tool can delete data, change spending limits or start work that uses paid capacity."
+  },
+  {
     "date": "2026-12-11",
     "provider": "NeoMundi",
     "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
