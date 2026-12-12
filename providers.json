@@ -9634,5 +9634,117 @@
         "reviewed_at": "2026-12-11"
       }
     }
+  },
+  {
+    "id": "macswarm",
+    "category": "sandboxes",
+    "name": "Macswarm",
+    "homepage": "https://macswarm.com",
+    "pricing_url": "https://macswarm.com/pricing/",
+    "claims": {
+      "pricing": {
+        "value": "Free includes 3 Pod-hours once with no card. Pro is $99 a month for 300 Pod-hours and Team is $399 a month for 1,500. Extra Pod-hours cost $0.40 on Pro and $0.30 on Team. Enterprise starts at $3,000 a month.",
+        "status": "confirmed",
+        "verified_at": "2026-12-12",
+        "review_after": "2026-12-19",
+        "scope": {
+          "metering": "One Pod-hour is one Pod running for one hour, metered per second. A Pod shuts down ten minutes after its last session ends and those ten minutes are billed.",
+          "limits": "Pods at a time: Free 1, Pro 4, Team 10. Enterprise reserves Macs and is not metered. Pro and Team can set a monthly cap on extra hours.",
+          "billing": "Plans renew monthly. Card payments go through Paddle as merchant of record. Model usage is billed separately by the model provider. Prices are in US dollars and taxes are added where they apply.",
+          "refunds": "The pricing page says a plan payment is refunded in full if requested within 14 days and fewer than 20 Pod-hours were used in that period.",
+          "availability": "Free, Pro and Team carry no uptime commitment. The about page says there is no status page yet."
+        },
+        "evidence": {
+          "url": "https://macswarm.com/pricing/",
+          "note": "Reviewed 2026-12-12. The pricing page and its plain-text version list the plans, included Pod-hours, extra-hour rates and the per-second metering rule. The terms page names Paddle as merchant of record.",
+          "sources": [
+            {
+              "label": "Pricing in plain text",
+              "url": "https://macswarm.com/pricing.md"
+            },
+            {
+              "label": "Limits and queues",
+              "url": "https://macswarm.com/docs/limits-and-queues/"
+            },
+            {
+              "label": "Terms of service",
+              "url": "https://macswarm.com/legal/terms/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-12"
+      },
+      "free_access": {
+        "value": "trial",
+        "status": "confirmed",
+        "verified_at": "2026-12-12",
+        "review_after": "2026-12-19",
+        "scope": {
+          "included": "The Free plan includes 3 Pod-hours once and one Pod at a time. The pricing page says no card is needed.",
+          "after_free_hours": "The pricing page says sessions stop when the free hours run out and nothing is charged until a plan is chosen.",
+          "eligibility": "Sign-in goes through app.macswarm.com. The vendor documents use with Claude self-hosted environments, which it says need a Claude Team or Enterprise plan, a Claude sign-in inside a Pod for other Claude plans, and an OpenAI Agents API webhook. The model provider bills usage separately."
+        },
+        "evidence": {
+          "url": "https://macswarm.com/pricing/",
+          "note": "Reviewed 2026-12-12. The pricing page states the Free plan terms. The FAQ and Inside a Pod pages repeat that the Free plan has 3 Pod-hours once with no card. No account was created.",
+          "sources": [
+            {
+              "label": "Inside a Pod",
+              "url": "https://macswarm.com/docs/inside-a-pod/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-12",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with Macswarm's public documentation\n- Agent documentation index: https://macswarm.com/llms.txt\n- Inside a Pod (hardware, software, lifecycle): https://macswarm.com/docs/inside-a-pod/\n- Limits and queues: https://macswarm.com/docs/limits-and-queues/\n- Security and data retention: https://macswarm.com/docs/security/\n- FAQ: https://macswarm.com/docs/faq/\n- Terms of service: https://macswarm.com/legal/terms/\n- Pricing in plain text: https://macswarm.com/pricing.md\n\nThe docs describe a Pod as one macOS virtual machine on an Apple silicon Mac mini for one developer, with Xcode, iOS runtimes, pre-booted Simulators and the third-party XcodeBuildMCP tool. Pods boot from a golden image, make outbound connections only, have no SSH or screen sharing and are destroyed ten minutes after the last session ends. The docs state that nothing persists on a Pod between sessions.\n\nSessions connect through a Claude self-hosted environment key or an OpenAI Agents API webhook that the user supplies in the dashboard. The vendor says it does not provide model access. The about page says the service is operated by an individual entrepreneur registered in Ukraine, launched on 2026-10-24 and holds no SOC 2 or ISO 27001 certification. The docs do not describe a Macswarm MCP server.\n\nFor ordinary review, use the public pages only. Do not sign up, connect an environment or start a Pod. This documentation review includes no live integration or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-12",
+        "review_after": "2026-12-26",
+        "scope": {
+          "coverage": "Public documentation for Pod contents, session lifecycle, limits, isolation, data retention and agent connection."
+        },
+        "evidence": {
+          "url": "https://macswarm.com/docs/inside-a-pod/",
+          "note": "Reviewed 2026-12-12. The Inside a Pod, Limits and queues and Security pages describe the Pod contents, concurrency limits, network model and retention. The About and Terms pages name the operator.",
+          "sources": [
+            {
+              "label": "Inside a Pod",
+              "url": "https://macswarm.com/docs/inside-a-pod/"
+            },
+            {
+              "label": "Security",
+              "url": "https://macswarm.com/docs/security/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-12"
+      },
+      "description": {
+        "value": "Macswarm provides hosted macOS virtual machines on Apple silicon with Xcode and iOS Simulators for coding agents, billed per Pod-hour and metered per second.",
+        "status": "confirmed",
+        "verified_at": "2026-12-12",
+        "review_after": "2027-01-09",
+        "scope": {
+          "limits": "Pods are for building and testing software. The terms forbid inbound access, and the docs say Pods have no SSH or screen sharing and keep nothing between sessions. Performance and isolation were not tested."
+        },
+        "evidence": {
+          "url": "https://macswarm.com/docs/inside-a-pod/",
+          "note": "Reviewed 2026-12-12. The Inside a Pod page describes the Pod as a macOS virtual machine on an Apple silicon Mac mini. The pricing page defines the Pod-hour billing unit.",
+          "sources": [
+            {
+              "label": "Pricing",
+              "url": "https://macswarm.com/pricing/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-12"
+      }
+    }
   }
 ]

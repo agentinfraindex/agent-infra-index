@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-12",
+    "provider": "Macswarm",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-12-macswarm"
+  },
+  {
     "id": "2026-12-12-gateway-observability-mcp-permissions",
     "date": "2026-12-12",
     "provider": "(all)",
