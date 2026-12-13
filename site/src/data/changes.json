@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-13-inbox-tools-ops-messaging-mcp-permissions",
+    "date": "2026-12-13",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What inbox, tools and auth, agent ops, and messaging MCP servers can change",
+    "url": "/guides/mcp-servers/",
+    "change": "Reviewed 17 documented offerings across agent email inboxes, tools and auth, agent ops, and real-time messaging. All 17 document writes, 11 document a read-only surface or credential, and 15 document scoped credentials. The guide shows which writes send messages, delete data or use paid capacity."
+  },
+  {
     "date": "2026-12-12",
     "provider": "Macswarm",
     "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
