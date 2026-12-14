@@ -6,7 +6,7 @@ import {mcpServers, mcpServersDataset, mcpServersRecords, mcpServersFields} from
 import {findSolutions} from '../../site/src/lib/solutions.mjs';
 import {callTool} from '../../site/src/lib/mcp.mjs';
 const providers=readCatalog(JSON.parse(fs.readFileSync(new URL('../../providers.json',import.meta.url)))).providers;
-const now=new Date('2026-12-13T15:00:00Z');
+const now=new Date('2026-12-14T15:00:00Z');
 const data=mcpServersDataset(providers,{items:[]},now);
 const rows=Object.fromEntries(data.rows.map(r=>[r.id,r]));
 
@@ -373,7 +373,7 @@ test('December 12 gateway and observability permissions cover every official off
 test('December 13 permissions cover the four categories and preserve limits on read access', () => {
  const cohorts = [
   ['inbox', {reviewed: 6, write_access: 6, read_only: 4, scoped_token: 6}],
-  ['tools-mcp', {reviewed: 5, write_access: 5, read_only: 3, scoped_token: 4}],
+  ['tools-mcp', {reviewed: 6, write_access: 6, read_only: 3, scoped_token: 4}],
   ['agent-ops', {reviewed: 3, write_access: 3, read_only: 1, scoped_token: 2}],
   ['real-time-messaging', {reviewed: 3, write_access: 3, read_only: 3, scoped_token: 3}],
  ];
@@ -384,7 +384,7 @@ test('December 13 permissions cover the four categories and preserve limits on r
   assert.deepEqual(dataset.permission_summary, counts);
   for (const row of official) {
    for (const field of ['auth','write_access','delete_access','spend','read_only','scoped_token','token_lifetime','skills','prompts','resources']) {
-    assert.equal(row.facts[field].evidence[0]?.verified_at, '2026-12-13', row.id + '.' + field);
+    assert.equal(row.facts[field].evidence[0]?.verified_at, row.id === 'openany' ? '2026-12-14' : '2026-12-13', row.id + '.' + field);
    }
   }
  }
@@ -396,6 +396,9 @@ test('December 13 permissions cover the four categories and preserve limits on r
  assert.match(rows.klavis.facts.official.display, /archived/);
  assert.equal(rows.pragor.facts.read_only.value, 'restricted');
  assert.equal(rows.hamster.facts.spend.value, 'yes');
+ assert.equal(rows.openany.facts.read_only.value, 'restricted');
+ assert.equal(rows.openany.facts.scoped_token.value, 'unknown');
+ assert.equal(rows.openany.facts.spend.value, 'metered');
  assert.equal(rows.pubnub.facts.prompts.value, 'yes');
  assert.equal(rows.pubnub.facts.resources.value, 'yes');
  assert.match(rows.liveblocks.facts.read_only.display, /list rooms and read their Storage/);

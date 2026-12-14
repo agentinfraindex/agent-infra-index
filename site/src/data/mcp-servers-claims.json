@@ -17607,6 +17607,275 @@
       ],
       "review_method": "Official documentation review. No provider connection or runtime test.",
       "review_outcome": "unknown"
+    },
+    {
+      "provider": "openany",
+      "field": "official",
+      "display": "Yes. OpenAny operates a hosted remote MCP server at mcp.openany.si and lists it in the official MCP Registry as si.openany/openany.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://openany.si/mcp/",
+      "sources": [
+        {
+          "label": "Official MCP Registry entry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/si.openany%2Fopenany/versions/latest"
+        },
+        {
+          "label": "Public MCP repository",
+          "url": "https://github.com/siopenany/openany-mcp"
+        }
+      ],
+      "review_method": "Official documentation and public MCP registry reviewed December 14, 2026, plus a keyless MCP initialize, tools/list, prompts/list and resources/list. No account, API key, run_api call or payment."
+    },
+    {
+      "provider": "openany",
+      "field": "deployment",
+      "display": "Hosted remote server operated by OpenAny.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://openany.si/mcp/",
+      "sources": [
+        {
+          "label": "Official MCP Registry entry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/si.openany%2Fopenany/versions/latest"
+        }
+      ],
+      "review_method": "Official documentation and public MCP registry reviewed December 14, 2026, plus a keyless MCP initialize, tools/list, prompts/list and resources/list. No account, API key, run_api call or payment."
+    },
+    {
+      "provider": "openany",
+      "field": "transport",
+      "display": "Streamable HTTP at https://mcp.openany.si/. The setup guide says not to use legacy SSE.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://openany.si/mcp/",
+      "sources": [
+        {
+          "label": "MCP server card",
+          "url": "https://openany.si/.well-known/mcp/server-card.json"
+        }
+      ],
+      "review_method": "Official documentation and public MCP registry reviewed December 14, 2026, plus a keyless MCP initialize, tools/list, prompts/list and resources/list. No account, API key, run_api call or payment."
+    },
+    {
+      "provider": "openany",
+      "field": "auth",
+      "display": "Discovery needs no key. Execution and personal account reads need an OpenAny API key as a Bearer header. The docs say there is no OAuth flow.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://openany.si/mcp/",
+      "sources": [
+        {
+          "label": "Authentication guide",
+          "url": "https://openany.si/AUTH.md"
+        },
+        {
+          "label": "MCP server card",
+          "url": "https://openany.si/.well-known/mcp/server-card.json"
+        }
+      ],
+      "review_method": "Official documentation and public MCP registry reviewed December 14, 2026, plus a keyless MCP initialize, tools/list, prompts/list and resources/list. No account, API key, run_api call or payment."
+    },
+    {
+      "provider": "openany",
+      "field": "tools",
+      "display": "Five tools were listed without a key: openany_overview, search_apis, get_api and get_account for reads, and run_api to execute one selected model or API call.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://openany.si/mcp/",
+      "sources": [
+        {
+          "label": "Public MCP repository",
+          "url": "https://github.com/siopenany/openany-mcp"
+        }
+      ],
+      "review_method": "Official documentation and public MCP registry reviewed December 14, 2026, plus a keyless MCP initialize, tools/list, prompts/list and resources/list. No account, API key, run_api call or payment."
+    },
+    {
+      "provider": "openany",
+      "field": "plan",
+      "display": "Discovery and price checks are free without a key. Execution needs an API key and prepaid balance. New email accounts receive $0.10 after verification.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://openany.si/mcp/",
+      "sources": [
+        {
+          "label": "Pricing",
+          "url": "https://openany.si/pricing/"
+        }
+      ],
+      "review_method": "Official documentation and public MCP registry reviewed December 14, 2026, plus a keyless MCP initialize, tools/list, prompts/list and resources/list. No account, API key, run_api call or payment."
+    },
+    {
+      "provider": "openany",
+      "field": "write_access",
+      "display": "run_api executes a selected API or model call for the key owner. Its tool annotation marks it as not read-only and open-world. Which upstream calls change external state depends on the selected resource.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://openany.si/mcp/",
+      "sources": [
+        {
+          "label": "Public MCP repository",
+          "url": "https://github.com/siopenany/openany-mcp"
+        }
+      ],
+      "review_method": "Official documentation and public MCP registry reviewed December 14, 2026, plus a keyless MCP initialize, tools/list, prompts/list and resources/list. No account, API key, run_api call or payment."
+    },
+    {
+      "provider": "openany",
+      "field": "delete_access",
+      "display": "Unknown. The run_api annotation marks it non-destructive, but the available resources are a dynamic catalog and the reviewed pages do not establish whether any of them deletes data.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://openany.si/mcp/",
+      "sources": [
+        {
+          "label": "Public MCP repository",
+          "url": "https://github.com/siopenany/openany-mcp"
+        }
+      ],
+      "review_method": "Official documentation and public MCP registry reviewed December 14, 2026, plus a keyless MCP initialize, tools/list, prompts/list and resources/list. No account, API key, run_api call or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "openany",
+      "field": "spend",
+      "display": "run_api calls are billed from the prepaid balance at the selected resource rate. The docs say to read the price with get_api first, and that a prompt budget is not a server-enforced cap.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://openany.si/mcp/",
+      "sources": [
+        {
+          "label": "Pricing",
+          "url": "https://openany.si/pricing/"
+        }
+      ],
+      "review_method": "Official documentation and public MCP registry reviewed December 14, 2026, plus a keyless MCP initialize, tools/list, prompts/list and resources/list. No account, API key, run_api call or payment."
+    },
+    {
+      "provider": "openany",
+      "field": "read_only",
+      "display": "A connection without a key can use only the read-only discovery tools, because run_api is rejected without a key. No setting to disable run_api on a keyed connection is documented.",
+      "value": "restricted",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://openany.si/mcp/",
+      "sources": [
+        {
+          "label": "Public MCP repository",
+          "url": "https://github.com/siopenany/openany-mcp"
+        }
+      ],
+      "review_method": "Official documentation and public MCP registry reviewed December 14, 2026, plus a keyless MCP initialize, tools/list, prompts/list and resources/list. No account, API key, run_api call or payment."
+    },
+    {
+      "provider": "openany",
+      "field": "scoped_token",
+      "display": "Unknown. get_account reports a key allowance, but the reviewed pages do not establish per-tool, per-resource or per-project key scopes.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://openany.si/mcp/",
+      "sources": [
+        {
+          "label": "Authentication guide",
+          "url": "https://openany.si/AUTH.md"
+        }
+      ],
+      "review_method": "Official documentation and public MCP registry reviewed December 14, 2026, plus a keyless MCP initialize, tools/list, prompts/list and resources/list. No account, API key, run_api call or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "openany",
+      "field": "token_lifetime",
+      "display": "Unknown. The docs describe key creation, rotation and revocation but do not state a key lifetime. Email sessions expire and are refreshed explicitly.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://openany.si/mcp/",
+      "sources": [
+        {
+          "label": "Authentication guide",
+          "url": "https://openany.si/AUTH.md"
+        }
+      ],
+      "review_method": "Official documentation and public MCP registry reviewed December 14, 2026, plus a keyless MCP initialize, tools/list, prompts/list and resources/list. No account, API key, run_api call or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "openany",
+      "field": "skills",
+      "display": "Unknown. OpenAny documents a separate connection skill file. Support for the MCP Skills extension was not established.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://openany.si/mcp/",
+      "sources": [
+        {
+          "label": "Connection skill",
+          "url": "https://openany.si/SKILL.md"
+        }
+      ],
+      "review_method": "Official documentation and public MCP registry reviewed December 14, 2026, plus a keyless MCP initialize, tools/list, prompts/list and resources/list. No account, API key, run_api call or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "openany",
+      "field": "prompts",
+      "display": "Yes. The server lists one prompt, openany-start, which introduces OpenAny and suggests questions.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://openany.si/mcp/",
+      "sources": [
+        {
+          "label": "MCP server card",
+          "url": "https://openany.si/.well-known/mcp/server-card.json"
+        }
+      ],
+      "review_method": "Official documentation and public MCP registry reviewed December 14, 2026, plus a keyless MCP initialize, tools/list, prompts/list and resources/list. No account, API key, run_api call or payment."
+    },
+    {
+      "provider": "openany",
+      "field": "resources",
+      "display": "Yes. The server lists one public read-only resource, an ownership record for a third-party tool directory.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://openany.si/mcp/",
+      "sources": [
+        {
+          "label": "MCP server card",
+          "url": "https://openany.si/.well-known/mcp/server-card.json"
+        }
+      ],
+      "review_method": "Official documentation and public MCP registry reviewed December 14, 2026, plus a keyless MCP initialize, tools/list, prompts/list and resources/list. No account, API key, run_api call or payment."
     }
   ]
 }
