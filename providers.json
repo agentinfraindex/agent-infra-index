@@ -9854,5 +9854,117 @@
         "reviewed_at": "2026-12-14"
       }
     }
+  },
+  {
+    "id": "agent-barn",
+    "category": "agent-ops",
+    "name": "Agent Barn",
+    "homepage": "https://agentbarn.dev",
+    "pricing_url": "https://agentbarn.dev/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Self-hosting is free under Apache-2.0. Hosted Cloud Tier 1 is $20 a month and Tier 2 is $100 a month, each including that amount of usage. A free plan includes $10 of usage once. A supervised pilot costs $500 per week.",
+        "status": "confirmed",
+        "verified_at": "2026-12-14",
+        "review_after": "2026-12-21",
+        "scope": {
+          "tiers": "Tier 1 includes 1 agent and Tier 2 includes 4 agents. Additional usage is topped up upfront. Each paid tier also lists a one-time $10 of usage.",
+          "free_plan": "The pricing page lists a Free plan with one premade agent on Telegram and $10 of usage, one time. The terms page still describes the Free plan as marked coming soon.",
+          "refunds": "The refund policy says used-up usage on Cloud tiers is not refundable and that other refund requests are reviewed by email.",
+          "operator": "The terms name UAB Taikomasis dirbtinis intelektas (AAI Labs), company code 304845429, Lithuania, as the party providing the hosted service."
+        },
+        "evidence": {
+          "url": "https://agentbarn.dev/pricing",
+          "note": "Reviewed 2026-12-14. The pricing page lists the Free plan, Cloud Tier 1 and Tier 2, the supervised pilot and the self-host option. The terms and refund pages name the operator and the usage rules. No account was created.",
+          "sources": [
+            {
+              "label": "Terms of service",
+              "url": "https://agentbarn.dev/terms-of-service"
+            },
+            {
+              "label": "Refund policy",
+              "url": "https://agentbarn.dev/refund-policy"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-14"
+      },
+      "free_access": {
+        "value": "free_software",
+        "status": "confirmed",
+        "verified_at": "2026-12-14",
+        "review_after": "2026-12-21",
+        "scope": {
+          "included": "The control plane is published under Apache-2.0 and can be run on your own Kubernetes cluster at no license cost. The pricing page also lists a hosted Free plan with $10 of usage once.",
+          "license": "The repository LICENSE file is the Apache License 2.0 and the GitHub API reports Apache-2.0.",
+          "costs": "A self-hosted install needs your own cluster, PostgreSQL and model access. The README says model routing runs through a LiteLLM proxy you operate.",
+          "card": "The reviewed pages do not state whether the hosted Free plan needs a card."
+        },
+        "evidence": {
+          "url": "https://github.com/aai-labs/agent-barn",
+          "note": "Reviewed 2026-12-14. The repository is public under Apache-2.0 with releases through v0.30.0 on 2026-12-11. The pricing page lists the hosted plans. Nothing was installed and no account was created.",
+          "sources": [
+            {
+              "label": "Pricing",
+              "url": "https://agentbarn.dev/pricing"
+            },
+            {
+              "label": "Self-hosting guide",
+              "url": "https://agentbarn.dev/guides/self-hosting"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-14",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with Agent Barn's public documentation\n- Repository and quick start: https://github.com/aai-labs/agent-barn\n- Documentation index: https://agentbarn.dev/guides\n- Self-hosting on Kubernetes: https://agentbarn.dev/guides/self-hosting\n- MCP endpoint guide: https://agentbarn.dev/guides/integrations/mcp-endpoint\n- Connected apps and access modes: https://agentbarn.dev/guides/integrations/connected-apps\n- Costs and spend attribution: https://agentbarn.dev/guides/costs-and-spend-attribution\n- Pricing: https://agentbarn.dev/pricing\n- Terms of service: https://agentbarn.dev/terms-of-service\n\nThe docs describe a control plane that runs agents on a Kubernetes cluster with PostgreSQL and a LiteLLM model proxy, reachable from Slack, Microsoft Teams, Telegram and Discord. Each agent has its own model key, and cost records are attributed per agent. The costs guide says cost reports do not enforce budgets or spending caps.\n\nEach organization has a documented MCP endpoint. A credential is a personal API key or an OAuth grant, and a read-only credential sees only the read-only tools. The guide says not to place one personal key in a team connector.\n\nThe hosted service is provided by UAB Taikomasis dirbtinis intelektas (AAI Labs) in Lithuania. The self-hosted software is Apache-2.0 and is run under your own responsibility.\n\nFor ordinary review, use the public pages only. Do not install the software, create an account, connect an agent or call the MCP endpoint. This documentation review includes no live integration or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-14",
+        "review_after": "2026-12-28",
+        "scope": {
+          "coverage": "Public documentation for self-hosting, the MCP endpoint, access modes, cost attribution, pricing and the operator."
+        },
+        "evidence": {
+          "url": "https://agentbarn.dev/guides/self-hosting",
+          "note": "Reviewed 2026-12-14. The self-hosting, MCP endpoint, connected apps and costs guides describe deployment, access control and cost reporting. The repository README and docs folder match them.",
+          "sources": [
+            {
+              "label": "Self-hosting guide",
+              "url": "https://agentbarn.dev/guides/self-hosting"
+            },
+            {
+              "label": "Repository",
+              "url": "https://github.com/aai-labs/agent-barn"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-14"
+      },
+      "description": {
+        "value": "Agent Barn is an Apache-2.0 control plane for running AI agents on your own Kubernetes cluster, with per-agent costs, access roles and audit logs, plus a hosted cloud option.",
+        "status": "confirmed",
+        "verified_at": "2026-12-14",
+        "review_after": "2027-01-11",
+        "scope": {
+          "limits": "The costs guide says cost reports are attribution only and do not enforce budgets or spending caps. Runtime behavior, isolation and agent quality were not tested."
+        },
+        "evidence": {
+          "url": "https://github.com/aai-labs/agent-barn",
+          "note": "Reviewed 2026-12-14. The README and repository description state the control plane scope. The pricing page lists the hosted option. The repository had 120 stars and 9 forks on 2026-12-14.",
+          "sources": [
+            {
+              "label": "Documentation index",
+              "url": "https://agentbarn.dev/guides"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-14"
+      }
+    }
   }
 ]

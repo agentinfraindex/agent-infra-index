@@ -17876,6 +17876,276 @@
         }
       ],
       "review_method": "Official documentation and public MCP registry reviewed December 14, 2026, plus a keyless MCP initialize, tools/list, prompts/list and resources/list. No account, API key, run_api call or payment."
+    },
+    {
+      "provider": "agent-barn",
+      "field": "official",
+      "display": "Yes. Agent Barn documents an MCP endpoint served by its own API for each organization.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://agentbarn.dev/guides/integrations/mcp-endpoint",
+      "sources": [
+        {
+          "label": "Endpoint contract in the repository",
+          "url": "https://github.com/aai-labs/agent-barn/blob/main/docs/features/inbound-mcp.md"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 14, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "agent-barn",
+      "field": "deployment",
+      "display": "Served by the Agent Barn API in the hosted cloud service or a self-hosted installation. A self-hosted install sets its public base URL.",
+      "value": [
+        "hosted",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://agentbarn.dev/guides/integrations/mcp-endpoint",
+      "sources": [
+        {
+          "label": "Endpoint contract in the repository",
+          "url": "https://github.com/aai-labs/agent-barn/blob/main/docs/features/inbound-mcp.md"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 14, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "agent-barn",
+      "field": "transport",
+      "display": "Streamable HTTP, stateless, JSON responses, at POST /api/v1/organizations/{organization_id}/mcp.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://agentbarn.dev/guides/integrations/mcp-endpoint",
+      "sources": [
+        {
+          "label": "Endpoint contract in the repository",
+          "url": "https://github.com/aai-labs/agent-barn/blob/main/docs/features/inbound-mcp.md"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 14, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "agent-barn",
+      "field": "auth",
+      "display": "A personal API key or an OAuth Connected App token. The credential's user must be a current member of the organization. Other bearer values are refused.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://agentbarn.dev/guides/integrations/mcp-endpoint",
+      "sources": [
+        {
+          "label": "Connected apps guide",
+          "url": "https://agentbarn.dev/guides/integrations/connected-apps"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 14, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "agent-barn",
+      "field": "tools",
+      "display": "Read tools for agents, tasks, conversations, tool calls, templates, workflows and chats. Manage tools to create, update, start, stop and delete agents, edit configuration, start workflow runs and send messages.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://agentbarn.dev/guides/integrations/mcp-endpoint",
+      "sources": [
+        {
+          "label": "Endpoint contract in the repository",
+          "url": "https://github.com/aai-labs/agent-barn/blob/main/docs/features/inbound-mcp.md"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 14, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "agent-barn",
+      "field": "plan",
+      "display": "Unknown. The reviewed pages do not say whether the MCP endpoint is limited to particular hosted tiers.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://agentbarn.dev/guides/integrations/mcp-endpoint",
+      "sources": [
+        {
+          "label": "Pricing",
+          "url": "https://agentbarn.dev/pricing"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 14, 2026. No provider installation, account access, API call or MCP connection.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "agent-barn",
+      "field": "write_access",
+      "display": "Yes. Tools start, stop, create and update agents, edit and select configuration, start workflow runs and send messages as the caller.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://agentbarn.dev/guides/integrations/mcp-endpoint",
+      "sources": [
+        {
+          "label": "Endpoint contract in the repository",
+          "url": "https://github.com/aai-labs/agent-barn/blob/main/docs/features/inbound-mcp.md"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 14, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "agent-barn",
+      "field": "delete_access",
+      "display": "Yes. delete_agent is marked write and destructive and needs the exact agent name as confirmation.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://agentbarn.dev/guides/integrations/mcp-endpoint",
+      "sources": [
+        {
+          "label": "Endpoint contract in the repository",
+          "url": "https://github.com/aai-labs/agent-barn/blob/main/docs/features/inbound-mcp.md"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 14, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "agent-barn",
+      "field": "spend",
+      "display": "Sending messages and starting workflow runs use the organization's model usage, under its tier and usage checks. The costs guide says cost reports do not enforce spending caps.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://agentbarn.dev/guides/integrations/mcp-endpoint",
+      "sources": [
+        {
+          "label": "Costs and spend attribution",
+          "url": "https://agentbarn.dev/guides/costs-and-spend-attribution"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 14, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "agent-barn",
+      "field": "read_only",
+      "display": "A read-only key or a read-only OAuth grant sees only the read-only tools and gets a tool error for write tools.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://agentbarn.dev/guides/integrations/mcp-endpoint",
+      "sources": [
+        {
+          "label": "Connected apps guide",
+          "url": "https://agentbarn.dev/guides/integrations/connected-apps"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 14, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "agent-barn",
+      "field": "scoped_token",
+      "display": "An OAuth token works only for the organization it was granted in and carries a read-only or full access mode. Personal API keys are valid across the user's organization memberships.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://agentbarn.dev/guides/integrations/mcp-endpoint",
+      "sources": [
+        {
+          "label": "Connected apps guide",
+          "url": "https://agentbarn.dev/guides/integrations/connected-apps"
+        },
+        {
+          "label": "Personal API key documentation",
+          "url": "https://github.com/aai-labs/agent-barn/blob/main/docs/features/public-api.md"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 14, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "agent-barn",
+      "field": "token_lifetime",
+      "display": "OAuth access tokens last one hour and refresh tokens 30 days. Personal API keys have an optional expiry and can be revoked.",
+      "value": "expiring",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://agentbarn.dev/guides/integrations/mcp-endpoint",
+      "sources": [
+        {
+          "label": "Connected apps guide",
+          "url": "https://agentbarn.dev/guides/integrations/connected-apps"
+        },
+        {
+          "label": "Personal API key documentation",
+          "url": "https://github.com/aai-labs/agent-barn/blob/main/docs/features/public-api.md"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 14, 2026. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "agent-barn",
+      "field": "skills",
+      "display": "Unknown. Reviewed pages did not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://agentbarn.dev/guides/integrations/mcp-endpoint",
+      "sources": [
+        {
+          "label": "Endpoint contract in the repository",
+          "url": "https://github.com/aai-labs/agent-barn/blob/main/docs/features/inbound-mcp.md"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 14, 2026. No provider installation, account access, API call or MCP connection.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "agent-barn",
+      "field": "prompts",
+      "display": "Unknown. Reviewed pages did not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://agentbarn.dev/guides/integrations/mcp-endpoint",
+      "sources": [
+        {
+          "label": "Endpoint contract in the repository",
+          "url": "https://github.com/aai-labs/agent-barn/blob/main/docs/features/inbound-mcp.md"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 14, 2026. No provider installation, account access, API call or MCP connection.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "agent-barn",
+      "field": "resources",
+      "display": "Unknown. Reviewed pages did not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://agentbarn.dev/guides/integrations/mcp-endpoint",
+      "sources": [
+        {
+          "label": "Endpoint contract in the repository",
+          "url": "https://github.com/aai-labs/agent-barn/blob/main/docs/features/inbound-mcp.md"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 14, 2026. No provider installation, account access, API call or MCP connection.",
+      "review_outcome": "unknown"
     }
   ]
 }

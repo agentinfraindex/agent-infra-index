@@ -1,6 +1,12 @@
 [
   {
     "date": "2026-12-14",
+    "provider": "Agent Barn",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-14-agent-barn"
+  },
+  {
+    "date": "2026-12-14",
     "provider": "OpenAny",
     "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
     "id": "2026-12-14-openany"
