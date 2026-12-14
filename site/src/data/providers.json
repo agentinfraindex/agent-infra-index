@@ -9746,5 +9746,113 @@
         "reviewed_at": "2026-12-12"
       }
     }
+  },
+  {
+    "id": "openany",
+    "category": "tools-mcp",
+    "name": "OpenAny",
+    "homepage": "https://openany.si",
+    "pricing_url": "https://openany.si/pricing/",
+    "claims": {
+      "pricing": {
+        "value": "Pay as you go with prepaid USD credits and no subscription. Each model or API route is billed at its own published rate and unit. New email accounts receive $0.10 after verification.",
+        "status": "confirmed",
+        "verified_at": "2026-12-14",
+        "review_after": "2026-12-21",
+        "scope": {
+          "units": "The pricing page lists text models per 1M tokens with separate input and output rates, image, video and audio models by the unit on the listing, APIs per call or usage unit and callable Skills per call.",
+          "free_credit": "The pricing page says new email accounts receive $0.10 after email verification, once per account and subject to campaign availability. It says free registration does not include free calls.",
+          "funding": "Card, USDC and x402 top-ups fund one shared balance. The pages say to inspect the quote for fees and net credits. Credits are non-transferable and non-withdrawable.",
+          "refunds": "The terms say refund requests are handled separately under the terms and applicable law, through OpenAny support.",
+          "seller": "The terms say customers buy service usage from Alephant AI LLC, and upstream suppliers may supply the models, data or tools."
+        },
+        "evidence": {
+          "url": "https://openany.si/pricing/",
+          "note": "Reviewed 2026-12-14. The pricing page states the pay-as-you-go model, billing units, signup credit and payment routes. The terms page names the seller and credit rules. No account was created and no call was made.",
+          "sources": [
+            {
+              "label": "Terms of service",
+              "url": "https://openany.si/terms/"
+            },
+            {
+              "label": "AI information",
+              "url": "https://openany.si/ai-info/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-14"
+      },
+      "free_access": {
+        "value": "intro_credit",
+        "status": "confirmed",
+        "verified_at": "2026-12-14",
+        "review_after": "2026-12-21",
+        "scope": {
+          "included": "New email accounts receive $0.10 in credit after email verification, once per account and subject to campaign availability. The page says no coupon or manual claim is required.",
+          "limits": "The pages say a free account or API key does not include free resource usage unless a trial or promotion says so. Browsing the catalog, documentation, account registration and API-key creation are free.",
+          "discovery": "The MCP server answers initialize, tools/list and catalog search and price checks without a key. Execution needs an API key and balance."
+        },
+        "evidence": {
+          "url": "https://openany.si/pricing/",
+          "note": "Reviewed 2026-12-14. The pricing page and terms state the signup credit and what is free. A keyless MCP initialize and tools/list succeeded on 2026-12-14. No account was created.",
+          "sources": [
+            {
+              "label": "Terms of service",
+              "url": "https://openany.si/terms/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-14",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with OpenAny's public documentation\n- Agent documentation index: https://openany.si/llms.txt\n- MCP setup guide: https://openany.si/mcp/\n- Public MCP repository and agent guide: https://github.com/siopenany/openany-mcp\n- Agent authentication and key management: https://openany.si/AUTH.md\n- Product facts and limitations: https://openany.si/ai-info/\n- Pricing: https://openany.si/pricing/\n- Terms of service: https://openany.si/terms/\n\nThe MCP endpoint is https://mcp.openany.si/ over Streamable HTTP. The documentation says discovery and price checks need no key, while execution and personal account reads need an OpenAny API key sent as a Bearer header. The docs say there is no OAuth flow and that connecting and listing tools does not verify a key or authorize spending.\n\nThe documented workflow is to search the catalog, read the selected API or model with get_api for its schema, price and version, and run it with run_api only after the price is confirmed. The pages say a prompt budget is not a server-enforced cap, that a missing record does not prove a request was not charged, and that uncertain paid requests should not be retried automatically.\n\nThe seller of service credits is Alephant AI LLC, which the terms name as operator. Underlying models, data and tools may come from other suppliers. Tool calls run in supplier-operated environments.\n\nFor ordinary review, use the public pages only. Do not create an account, connect with a key, call run_api or top up a balance. This documentation review includes no live integration or benchmark beyond a keyless MCP initialize and tools/list.",
+        "status": "confirmed",
+        "verified_at": "2026-12-14",
+        "review_after": "2026-12-28",
+        "scope": {
+          "coverage": "Public documentation for the MCP endpoint, authentication, pricing, terms, operator and execution limits."
+        },
+        "evidence": {
+          "url": "https://openany.si/mcp/",
+          "note": "Reviewed 2026-12-14. The MCP setup guide, agent authentication guide, repository README and AI-information page describe the endpoint, key use, workflow and limits. A keyless tools/list returned five tools.",
+          "sources": [
+            {
+              "label": "Authentication guide",
+              "url": "https://openany.si/AUTH.md"
+            },
+            {
+              "label": "MCP setup guide",
+              "url": "https://openany.si/mcp/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-14"
+      },
+      "description": {
+        "value": "OpenAny is a pay-per-use gateway that gives agents one API key and shared prepaid balance for AI models, data APIs and tools, over a remote MCP server or REST.",
+        "status": "confirmed",
+        "verified_at": "2026-12-14",
+        "review_after": "2027-01-11",
+        "scope": {
+          "limits": "The vendor says each listing defines its own schema, access and delivery requirements and that this is not one universal request format. Catalog counts change and were not tested for availability or quality."
+        },
+        "evidence": {
+          "url": "https://openany.si/ai-info/",
+          "note": "Reviewed 2026-12-14. The AI-information page and llms.txt describe the gateway, resource types and billing. Model and API quality was not tested.",
+          "sources": [
+            {
+              "label": "Agent documentation index",
+              "url": "https://openany.si/llms.txt"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-14"
+      }
+    }
   }
 ]
