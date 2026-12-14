@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-14-voice-a2a-hosting-payments-mcp-permissions",
+    "date": "2026-12-14",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What voice, A2A, hosting, and payments MCP servers can change",
+    "url": "/guides/mcp-servers/",
+    "change": "Reviewed 16 documented offerings. Fourteen document writes, six document a read-only mode or credential, and 10 document scoped credentials. The guide now summarizes permissions across 91 reviewed offerings, with links to the official pages checked."
+  },
+  {
     "date": "2026-12-14",
     "provider": "Agent Barn",
     "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",

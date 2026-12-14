@@ -124,8 +124,8 @@ test('J5 A2A MCP facts preserve documented modes, session auth and unknown price
  assert.match(row.facts.plan.display,/private beta.*waitlist/);
  for(const field of ['skills','prompts','resources'])assert.equal(row.facts[field].state,'unknown');
  for(const fact of Object.values(row.facts))for(const e of fact.evidence){
-  assert.equal(e.verified_at,'2026-12-04');
-  assert.equal(e.review_after,'2026-12-18');
+  assert.ok(['2026-12-04', '2026-12-14'].includes(e.verified_at));
+  assert.equal(e.review_after, e.verified_at === '2026-12-04' ? '2026-12-18' : '2027-01-11');
   assert.equal(new URL(e.source_url).hostname,'www.j5a2a.com');
  }
 });
@@ -405,4 +405,36 @@ test('December 13 permissions cover the four categories and preserve limits on r
  assert.equal(rows.pubnub.facts.resources.value, 'yes');
  assert.match(rows.liveblocks.facts.read_only.display, /list rooms and read their Storage/);
  assert.match(rows['supabase-realtime'].facts.write_access.display, /Direct Realtime publish and presence tools remain unconfirmed/);
+});
+
+test('December 14 permissions cover voice and A2A, hosting and payments', () => {
+ const fields = ['auth', 'write_access', 'delete_access', 'spend', 'read_only',
+  'scoped_token', 'token_lifetime', 'skills', 'prompts', 'resources'];
+ const cohorts = [
+  ['voice-agents', ['dial', 'elevenlabs-agents', 'livekit', 'pipecat', 'retell-ai', 'vapi'],
+   {reviewed: 6, write_access: 6, read_only: 2, scoped_token: 3}],
+  ['a2a_hosting_payments', ['agentpeering', 'aws-bedrock-agentcore', 'bitpont', 'coinbase-x402',
+   'deed-page', 'google-vertex-ai-agent-engine', 'j5-a2a', 'payman', 'skyfire', 'stripe-agent-toolkit'],
+   {reviewed: 10, write_access: 8, read_only: 4, scoped_token: 7}],
+ ];
+ for (const [category, ids, counts] of cohorts) {
+  const cohort = mcpServersDataset(providers.filter(provider => ids.includes(provider.id)), {items: []}, now);
+  assert.deepEqual(cohort.permission_summary, counts);
+  for (const row of cohort.rows) {
+   assert.ok(row.categories.includes(category));
+   for (const field of fields) {
+    const [evidence] = row.facts[field].evidence;
+    assert.equal(evidence?.verified_at, '2026-12-14', row.id + '.' + field);
+   }
+  }
+ }
+ assert.equal(rows.livekit.facts.resources.value, 'yes');
+ for (const id of ['agentpeering', 'payman']) {
+  assert.equal(rows[id].facts.write_access.value, 'unknown');
+  assert.match(rows[id].facts.write_access.evidence[0].review_method, /Direct retrieval/);
+ }
+ assert.equal(rows['j5-a2a'].facts.read_only.value, 'yes');
+ assert.equal(rows['coinbase-x402'].facts.read_only.value, 'restricted');
+ assert.equal(rows.skyfire.facts.scoped_token.value, 'unknown');
+ assert.equal(rows['stripe-agent-toolkit'].facts.token_lifetime.value, 'short_lived');
 });
