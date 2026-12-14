@@ -9972,5 +9972,113 @@
         "reviewed_at": "2026-12-14"
       }
     }
+  },
+  {
+    "id": "esnc",
+    "category": "sandboxes",
+    "name": "ESNC",
+    "homepage": "https://esnc.me",
+    "pricing_url": "https://esnc.me/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Pay per call with no monthly base fee. A standard spawn, wake, exec or preview costs $0.01. A CLI or VM with over 10 GB of disk, or a CLI with nested Docker, costs $0.12 per call. Sleep and delete are free.",
+        "status": "confirmed",
+        "verified_at": "2026-12-14",
+        "review_after": "2026-12-21",
+        "scope": {
+          "creation": "New heavy CPU machines add $0.09 per started 20 GB of requested disk to the spawn charge. Waking the saved machine does not repeat this fee.",
+          "other_rates": "Background jobs cost the greater of one call or $0.02 per selected minute. Prepaid GPU runs are billed per running second and need prepaid funds. Worker inference is charged separately.",
+          "billing": "Starter credit is used first, then prepaid credit purchases of $5, $25, $100 or an eligible $500. Optional pay as you go uses a card on file and is billed daily once unbilled usage reaches $1.00. Monthly spend caps default to $25.",
+          "operator": "The privacy policy names NextUp Technologies LLC as the operator. The terms say the service is provided as is without warranties of uninterrupted availability."
+        },
+        "evidence": {
+          "url": "https://esnc.me/pricing.json",
+          "note": "Reviewed 2026-12-14. The public pricing JSON lists the per-call rates, disk fee, job and GPU rates and billing options. The terms page repeats the rates. No account, key or sandbox was created.",
+          "sources": [
+            {
+              "label": "Pricing page",
+              "url": "https://esnc.me/pricing"
+            },
+            {
+              "label": "Terms of service",
+              "url": "https://esnc.me/terms"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-14"
+      },
+      "free_access": {
+        "value": "intro_credit",
+        "status": "confirmed",
+        "verified_at": "2026-12-14",
+        "review_after": "2026-12-21",
+        "scope": {
+          "included": "A trial key requested with no authentication receives $0.10 in lifetime instant credits. Verified Google or Microsoft sign-ins receive $1.00 in lifetime starter credits, one grant per verified email.",
+          "limits": "The docs give default daily limits of 25 trial keys per IP and 500 globally, and up to 100 sign-in grants per day globally.",
+          "card": "The terms say no card is required for the starter credits.",
+          "playground": "Fixed playground samples on the site run at no cost to the visitor."
+        },
+        "evidence": {
+          "url": "https://esnc.me/terms",
+          "note": "Reviewed 2026-12-14. The terms page states the starter credits and that no card is required. The documentation states the daily limits. No trial key or account was created.",
+          "sources": [
+            {
+              "label": "Sandbox documentation",
+              "url": "https://esnc.me/docs/sandboxes"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-14",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with ESNC's public documentation\n- Sandbox documentation and quickstart: https://esnc.me/docs/sandboxes\n- Agent documentation index: https://esnc.me/llms.txt\n- Pricing JSON: https://esnc.me/pricing.json\n- OpenAPI description: https://esnc.me/openapi.json\n- Public Remote MCP description: https://esnc.me/api/mcp\n- Production benchmarks (vendor-run): https://esnc.me/pricing/benchmarks\n- Terms of service: https://esnc.me/terms\n- Privacy policy and operator: https://esnc.me/privacy\n\nThe docs describe Linux command-line sandboxes, nested Docker, desktop VMs, hosted Chrome with a live take-over link and worker delegation through a REST API under https://esnc.me/api/v1 and a remote MCP endpoint at https://esnc.me/api/mcp. Both need a bearer API key. The privacy policy names Daytona and Notte among the subprocessors for tenant-isolated sandboxes and browsers, and the docs say new sandboxes are routed by profile and requested resources.\n\nStandard calls cost $0.01 and heavy calls $0.12. Sleep and delete are free. The docs say saved state depends on the provider and that an Agent37 disk can expire after eight continuous hours stopped. A snapshot is kept for 90 days. The vendor's benchmark results are its own measurements.\n\nThe privacy policy names NextUp Technologies LLC as the operator.\n\nFor ordinary review, use the public pages only. Do not request a trial key, sign in, create a sandbox or call the MCP endpoint with a key. This documentation review includes no live integration or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-14",
+        "review_after": "2026-12-28",
+        "scope": {
+          "coverage": "Public documentation for the REST API, remote MCP endpoint, sandbox types, pricing, persistence limits and the operator."
+        },
+        "evidence": {
+          "url": "https://esnc.me/docs/sandboxes",
+          "note": "Reviewed 2026-12-14. The sandbox documentation, llms.txt, pricing JSON and the public MCP description list the endpoints, sandbox types, rates and limits. The privacy policy names the operator and subprocessors.",
+          "sources": [
+            {
+              "label": "Privacy policy",
+              "url": "https://esnc.me/privacy"
+            },
+            {
+              "label": "Sandbox documentation",
+              "url": "https://esnc.me/docs/sandboxes"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-14"
+      },
+      "description": {
+        "value": "ESNC routes agent tasks to Linux command-line sandboxes, nested Docker, desktop VMs and hosted Chrome through one REST API or remote MCP endpoint, billed per call.",
+        "status": "confirmed",
+        "verified_at": "2026-12-14",
+        "review_after": "2027-01-11",
+        "scope": {
+          "limits": "The vendor says sandboxes run on third-party providers and that saved state depends on the provider. Isolation, persistence and performance were not tested."
+        },
+        "evidence": {
+          "url": "https://esnc.me/docs/sandboxes",
+          "note": "Reviewed 2026-12-14. The sandbox documentation and llms.txt describe the sandbox types and the REST and MCP access. No sandbox was created.",
+          "sources": [
+            {
+              "label": "Agent documentation index",
+              "url": "https://esnc.me/llms.txt"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-14"
+      }
+    }
   }
 ]
