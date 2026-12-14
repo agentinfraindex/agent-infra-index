@@ -21173,6 +21173,272 @@
         }
       ],
       "review_method": "Official documentation review. No provider installation, account access, API call or MCP connection."
+    },
+    {
+      "provider": "esnc",
+      "field": "official",
+      "display": "Yes. ESNC documents a hosted remote MCP server, esnc-sandboxes, at https://esnc.me/api/mcp.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://esnc.me/api/mcp",
+      "sources": [
+        {
+          "label": "Sandbox documentation",
+          "url": "https://esnc.me/docs/sandboxes"
+        }
+      ],
+      "review_method": "Official documentation and the public MCP description reviewed December 14, 2026. The MCP endpoint refused initialize and tools/list without a key, so the tool list comes from the public GET description. No trial key, account, sandbox or payment."
+    },
+    {
+      "provider": "esnc",
+      "field": "deployment",
+      "display": "Hosted remote server operated by ESNC.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://esnc.me/api/mcp",
+      "sources": [
+        {
+          "label": "Sandbox documentation",
+          "url": "https://esnc.me/docs/sandboxes"
+        }
+      ],
+      "review_method": "Official documentation and the public MCP description reviewed December 14, 2026. The MCP endpoint refused initialize and tools/list without a key, so the tool list comes from the public GET description. No trial key, account, sandbox or payment."
+    },
+    {
+      "provider": "esnc",
+      "field": "transport",
+      "display": "Streamable HTTP. A keyless POST for initialize is refused without a key.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://esnc.me/api/mcp",
+      "sources": [
+        {
+          "label": "Sandbox documentation",
+          "url": "https://esnc.me/docs/sandboxes"
+        }
+      ],
+      "review_method": "Official documentation and the public MCP description reviewed December 14, 2026. The MCP endpoint refused initialize and tools/list without a key, so the tool list comes from the public GET description. No trial key, account, sandbox or payment."
+    },
+    {
+      "provider": "esnc",
+      "field": "auth",
+      "display": "A bearer API key (esnc_live_...) is required for MCP requests. The key can come from a trial request or a signed-in account.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://esnc.me/api/mcp",
+      "sources": [
+        {
+          "label": "Sandbox documentation",
+          "url": "https://esnc.me/docs/sandboxes"
+        }
+      ],
+      "review_method": "Official documentation and the public MCP description reviewed December 14, 2026. The MCP endpoint refused initialize and tools/list without a key, so the tool list comes from the public GET description. No trial key, account, sandbox or payment."
+    },
+    {
+      "provider": "esnc",
+      "field": "tools",
+      "display": "The public description lists 24 tools: sandbox spawn, exec, list, preview, sleep, delete, jobs, file upload and download, stats, SSH token and snapshot; usage; vault proxy; fleet nodes; kits; task delegation; and pipelines.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://esnc.me/api/mcp",
+      "sources": [
+        {
+          "label": "Sandbox documentation",
+          "url": "https://esnc.me/docs/sandboxes"
+        }
+      ],
+      "review_method": "Official documentation and the public MCP description reviewed December 14, 2026. The MCP endpoint refused initialize and tools/list without a key, so the tool list comes from the public GET description. No trial key, account, sandbox or payment."
+    },
+    {
+      "provider": "esnc",
+      "field": "plan",
+      "display": "No subscription. A trial key includes $0.10 of credit and a signed-in account can receive $1.00. Tool calls that do compute are charged per call.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://esnc.me/api/mcp",
+      "sources": [
+        {
+          "label": "Pricing JSON",
+          "url": "https://esnc.me/pricing.json"
+        }
+      ],
+      "review_method": "Official documentation and the public MCP description reviewed December 14, 2026. The MCP endpoint refused initialize and tools/list without a key, so the tool list comes from the public GET description. No trial key, account, sandbox or payment."
+    },
+    {
+      "provider": "esnc",
+      "field": "write_access",
+      "display": "Yes. Tools create, run commands in, sleep and change sandboxes, upload files, pair fleet nodes and create or trigger pipelines.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://esnc.me/api/mcp",
+      "sources": [
+        {
+          "label": "Sandbox documentation",
+          "url": "https://esnc.me/docs/sandboxes"
+        }
+      ],
+      "review_method": "Official documentation and the public MCP description reviewed December 14, 2026. The MCP endpoint refused initialize and tools/list without a key, so the tool list comes from the public GET description. No trial key, account, sandbox or payment."
+    },
+    {
+      "provider": "esnc",
+      "field": "delete_access",
+      "display": "Yes. delete_sandbox removes a sandbox from the workspace list. Its description says record removal cannot prove physical erasure.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://esnc.me/api/mcp",
+      "sources": [
+        {
+          "label": "Sandbox documentation",
+          "url": "https://esnc.me/docs/sandboxes"
+        }
+      ],
+      "review_method": "Official documentation and the public MCP description reviewed December 14, 2026. The MCP endpoint refused initialize and tools/list without a key, so the tool list comes from the public GET description. No trial key, account, sandbox or payment."
+    },
+    {
+      "provider": "esnc",
+      "field": "spend",
+      "display": "Compute calls are charged per call at $0.01 standard or $0.12 heavy. The monthly spend cap is checked before work starts, and concurrent requests can exceed it.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://esnc.me/api/mcp",
+      "sources": [
+        {
+          "label": "Pricing JSON",
+          "url": "https://esnc.me/pricing.json"
+        },
+        {
+          "label": "Terms of service",
+          "url": "https://esnc.me/terms"
+        }
+      ],
+      "review_method": "Official documentation and the public MCP description reviewed December 14, 2026. The MCP endpoint refused initialize and tools/list without a key, so the tool list comes from the public GET description. No trial key, account, sandbox or payment."
+    },
+    {
+      "provider": "esnc",
+      "field": "read_only",
+      "display": "Unknown. The reviewed pages do not describe a read-only mode or key restriction.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://esnc.me/api/mcp",
+      "sources": [
+        {
+          "label": "Sandbox documentation",
+          "url": "https://esnc.me/docs/sandboxes"
+        }
+      ],
+      "review_method": "Official documentation and the public MCP description reviewed December 14, 2026. The MCP endpoint refused initialize and tools/list without a key, so the tool list comes from the public GET description. No trial key, account, sandbox or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "esnc",
+      "field": "scoped_token",
+      "display": "Unknown. The reviewed pages do not establish per-tool or per-sandbox key scopes.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://esnc.me/api/mcp",
+      "sources": [
+        {
+          "label": "Sandbox documentation",
+          "url": "https://esnc.me/docs/sandboxes"
+        }
+      ],
+      "review_method": "Official documentation and the public MCP description reviewed December 14, 2026. The MCP endpoint refused initialize and tools/list without a key, so the tool list comes from the public GET description. No trial key, account, sandbox or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "esnc",
+      "field": "token_lifetime",
+      "display": "Unknown. The privacy policy says keys can be revoked in the console, but the reviewed pages do not state a key lifetime.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://esnc.me/api/mcp",
+      "sources": [
+        {
+          "label": "Privacy policy",
+          "url": "https://esnc.me/privacy"
+        }
+      ],
+      "review_method": "Official documentation and the public MCP description reviewed December 14, 2026. The MCP endpoint refused initialize and tools/list without a key, so the tool list comes from the public GET description. No trial key, account, sandbox or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "esnc",
+      "field": "skills",
+      "display": "Unknown. Reviewed pages did not establish support for the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://esnc.me/api/mcp",
+      "sources": [
+        {
+          "label": "Sandbox documentation",
+          "url": "https://esnc.me/docs/sandboxes"
+        }
+      ],
+      "review_method": "Official documentation and the public MCP description reviewed December 14, 2026. The MCP endpoint refused initialize and tools/list without a key, so the tool list comes from the public GET description. No trial key, account, sandbox or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "esnc",
+      "field": "prompts",
+      "display": "Yes. The public description lists one prompt, compare_workload.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://esnc.me/api/mcp",
+      "sources": [
+        {
+          "label": "Sandbox documentation",
+          "url": "https://esnc.me/docs/sandboxes"
+        }
+      ],
+      "review_method": "Official documentation and the public MCP description reviewed December 14, 2026. The MCP endpoint refused initialize and tools/list without a key, so the tool list comes from the public GET description. No trial key, account, sandbox or payment."
+    },
+    {
+      "provider": "esnc",
+      "field": "resources",
+      "display": "Unknown. Reviewed pages did not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://esnc.me/api/mcp",
+      "sources": [
+        {
+          "label": "Sandbox documentation",
+          "url": "https://esnc.me/docs/sandboxes"
+        }
+      ],
+      "review_method": "Official documentation and the public MCP description reviewed December 14, 2026. The MCP endpoint refused initialize and tools/list without a key, so the tool list comes from the public GET description. No trial key, account, sandbox or payment.",
+      "review_outcome": "unknown"
     }
   ]
 }
