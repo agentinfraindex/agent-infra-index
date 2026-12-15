@@ -898,6 +898,14 @@
       ],
       "state": "active",
       "source_refresh_days": 7
+    },
+    {
+      "provider_id": "nitrosend",
+      "categories": [
+        "inbox"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
     }
   ]
 }

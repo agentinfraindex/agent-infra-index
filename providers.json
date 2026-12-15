@@ -10080,5 +10080,118 @@
         "reviewed_at": "2026-12-14"
       }
     }
+  },
+  {
+    "id": "nitrosend",
+    "category": "inbox",
+    "name": "Nitrosend",
+    "homepage": "https://nitrosend.com",
+    "pricing_url": "https://nitrosend.com/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Free is $0. Starter is $20 a month, Pro $50, Growth $150 and Scale $300 when billed monthly, with annual billing 20% lower. Plans include a monthly email allowance, and extra emails are charged per 1,000 on paid plans.",
+        "status": "confirmed",
+        "verified_at": "2026-12-14",
+        "review_after": "2026-12-21",
+        "scope": {
+          "free": "PRICING.md lists 5,000 non-expiring starter emails and then 500 emails a month on Free. The pricing page repeats both figures.",
+          "allowances": "Included emails per month: Starter 20,000, Pro 60,000, Growth 200,000, Scale 500,000. Extra emails per 1,000 cost $1.50, $1.20, $0.90 and $0.70 respectively. Free needs an upgrade for extra emails.",
+          "inboxes": "Free includes one agent inbox and paid plans include three. Additional inboxes cost $1 a month each, and Free supports at most three total.",
+          "other": "Email verification and contact enrichment beyond included amounts are prepaid. Enterprise is custom.",
+          "operator": "The terms name Nitrosend Pty Ltd (ABN 87 695 919 870), incorporated in Australia."
+        },
+        "evidence": {
+          "url": "https://nitrosend.com/PRICING.md",
+          "note": "Reviewed 2026-12-14. PRICING.md lists monthly and annual prices, allowances and inbox capacity. The pricing page shows the same monthly prices and free-plan terms. No account was created.",
+          "sources": [
+            {
+              "label": "Pricing page",
+              "url": "https://nitrosend.com/pricing"
+            },
+            {
+              "label": "Terms of service",
+              "url": "https://nitrosend.com/terms"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-14"
+      },
+      "free_access": {
+        "value": "free_plan",
+        "status": "confirmed",
+        "verified_at": "2026-12-14",
+        "review_after": "2026-12-21",
+        "scope": {
+          "included": "New Free accounts receive 5,000 non-expiring starter emails. After those are used, 500 emails refresh each month.",
+          "card": "The pricing page says the Free plan needs no card.",
+          "access": "The authentication docs say all plans, including Free, have full access to the MCP server, API and CLI, with plan limits on usage volume and paid add-ons.",
+          "inboxes": "Free includes one agent inbox and supports up to three total."
+        },
+        "evidence": {
+          "url": "https://nitrosend.com/pricing",
+          "note": "Reviewed 2026-12-14. The pricing page states the free-plan terms and that no card is needed. No account was created.",
+          "sources": [
+            {
+              "label": "Pricing for agents",
+              "url": "https://nitrosend.com/PRICING.md"
+            },
+            {
+              "label": "Authentication docs",
+              "url": "https://docs.nitrosend.com/authentication"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-14",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with Nitrosend's public documentation\n- Documentation home: https://docs.nitrosend.com/introduction\n- MCP tools reference: https://docs.nitrosend.com/mcp\n- Agent Inbox concept: https://docs.nitrosend.com/concepts/agent-inbox\n- Agent Inbox guide: https://docs.nitrosend.com/guides/agent-inbox\n- Authentication and API keys: https://docs.nitrosend.com/authentication\n- Pricing for agents: https://nitrosend.com/PRICING.md\n- MCP repository: https://github.com/nitrosend/mcp\n- Terms of service: https://nitrosend.com/terms\n\nNitrosend is an email marketing platform with transactional email, campaigns and automation flows. Its agent inbox is an email address on a Nitrosend address or your own domain where inbound mail is received and placed in an action queue. The docs describe four queue states: needs review, ready for agent, done and held. The docs say inbound mail is checked for spam, authentication results and prompt-injection attempts, and that these checks do not certify attachment safety.\n\nThe remote MCP endpoint is https://api.nitrosend.com/mcp over Streamable HTTP. The repository says the remote server uses OAuth 2.1 sign-in, and the optional stdio bridge uses an API key. The docs say API keys are prefixed nskey_live_ and that there is no test mode, so every key sends real mail. The repository says campaigns and flows go live only through an explicit approve step, and Safe Mode makes an agent's campaign sends wait for owner approval.\n\nThe operator named in the terms is Nitrosend Pty Ltd, Australia.\n\nFor ordinary review, use the public pages only. Do not create an account, sign in, send email or connect the MCP server. This documentation review includes no live integration or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-14",
+        "review_after": "2026-12-28",
+        "scope": {
+          "coverage": "Public documentation for the agent inbox, MCP server, authentication, pricing and the operator."
+        },
+        "evidence": {
+          "url": "https://docs.nitrosend.com/mcp",
+          "note": "Reviewed 2026-12-14. The Agent Inbox concept page, MCP tools reference, authentication docs and MCP repository describe the inbox queue, tools, credentials and approval steps.",
+          "sources": [
+            {
+              "label": "MCP tools reference",
+              "url": "https://docs.nitrosend.com/mcp"
+            },
+            {
+              "label": "Agent Inbox concept",
+              "url": "https://docs.nitrosend.com/concepts/agent-inbox"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-14"
+      },
+      "description": {
+        "value": "Nitrosend is an email platform for campaigns, flows and transactional email, with agent inboxes that receive mail for an agent to triage and answer through MCP, API or CLI.",
+        "status": "confirmed",
+        "verified_at": "2026-12-14",
+        "review_after": "2027-01-11",
+        "scope": {
+          "limits": "The vendor says inbound checks do not certify attachment safety. Deliverability, inbox behavior and agent quality were not tested."
+        },
+        "evidence": {
+          "url": "https://docs.nitrosend.com/concepts/agent-inbox",
+          "note": "Reviewed 2026-12-14. The Agent Inbox concept page and the homepage describe the platform and the inbox. The official MCP Registry lists the remote server.",
+          "sources": [
+            {
+              "label": "Homepage",
+              "url": "https://nitrosend.com/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-14"
+      }
+    }
   }
 ]
