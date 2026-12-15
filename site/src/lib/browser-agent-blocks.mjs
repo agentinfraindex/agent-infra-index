@@ -4,7 +4,7 @@ export const browserAgentBlocks = {
   id: 'browser-agent-blocks',
   title: 'Getting browser agents past site blocks',
   url: '/guides/browser-agent-blocks/',
-  updated: '2026-11-30',
+  updated: '2026-12-15',
   source_url: 'https://agentinfraindex.com/data/browser-agent-blocks.json',
   description: 'Compare saved browser claims for stealth, proxies, CAPTCHA handling, profile persistence and human takeover, with feature-specific plan limits and unknowns.',
   limits: 'Saved, independently dated public claims only. We have not measured block rates, fingerprint resistance, CAPTCHA success or success on a particular site. The saved browser boards measure a different fixture/navigation/screenshot workload; session-create timings do not establish site access. Unknown means unstated in the saved evidence, not unsupported by the provider. A guide update does not renew a claim or establish account entitlement.',
@@ -49,10 +49,10 @@ export const browserBlockSpecs = {
     takeover: spec('Live View uses a separate viewer grant and defaults to view-only. Human takeover is unknown.', unknownPlan, 'agent_instructions', 'value', 'Live View uses a separate viewer grant and defaults to view-only.'),
   },
   solari: Object.fromEntries(['stealth', 'proxies', 'captcha'].map(field => [field,
-    spec(`${({stealth: 'Stealth', proxies: 'Managed proxies', captcha: 'CAPTCHA solving'})[field]} is explicitly excluded from Free. Details on paid tiers remain unknown.`, 'Not included on Free; the exact eligible paid plan is unknown.', 'free_access', 'scope.limits', 'Free permits 3 concurrent browsers, 1 sandbox or desktop, a 1-hour maximum session and 1-day replay retention. Stealth, managed proxies and CAPTCHA solving are not included.')
+    spec(`${({stealth: 'Stealth', proxies: 'Managed proxies', captcha: 'CAPTCHA solving'})[field]} is explicitly excluded from Free. Details on paid tiers remain unknown.`, 'Not included on Free; the exact eligible paid plan is unknown.', 'free_access', 'scope.limits', 'Free permits 3 concurrent browsers, 1 sandbox and no desktops. Browser sessions last up to 1 hour with 1-day replay retention. Stealth, managed proxies and CAPTCHA solving are not included.')
   ])),
   'scrapfly-cloud-browser': {
-    proxies: spec('Residential bandwidth starts at 52 credits/MB; datacenter bandwidth starts at 7 credits/MB. Rotation is unknown.', 'Cloud Browser billing claim; feature-specific plan entitlement is unknown. Session time and minimum charges are separate.', 'pricing', 'scope.bandwidth', 'Bandwidth is extra: datacenter traffic starts at 7 credits/MB, residential traffic starts at 52 credits/MB, and cached bandwidth is 1 credit/MB.'),
+    proxies: spec('Free and Discovery charge 53 credits/MB for residential traffic and 7 credits/MB for datacenter traffic. Rotation is unknown.', 'Cloud Browser billing claim; feature-specific plan entitlement is unknown. Session time and minimum charges are separate.', 'pricing', 'scope.bandwidth', 'Free and Discovery use 7 credits/MB for datacenter traffic and 53 credits/MB for residential traffic. Cached traffic costs 1 credit/MB.'),
   },
   'easi-run': {
     takeover: spec('Session watch_url provides live view. Desktop tools are refused during human takeover and resume when control returns.', 'Documented self-hosted session behavior; not a hosted free-plan entitlement.', 'agent_instructions', 'value', "A session's watch_url and session list provide live view. While a person holds takeover control, desktop tools are refused and resume when control is returned."),
@@ -60,7 +60,7 @@ export const browserBlockSpecs = {
 };
 // Separate evidence for the traffic qualifier, so replacing pricing cannot leave
 // the proxy summary silently supported by an unrelated setup quote.
-browserBlockSpecs['browser-use-cloud'].proxies.additional = [{ field: 'pricing', path: 'scope.traffic', quote: 'Residential proxy traffic $5/GB; direct traffic or an enterprise-enabled custom proxy $0.20/GB.' }];
+browserBlockSpecs['browser-use-cloud'].proxies.additional = [{ field: 'pricing', path: 'scope.traffic', quote: 'Home-IP proxy traffic costs $5/GB. With the proxy off, traffic costs $0.20/GB.' }];
 
 for (const field of ['persistence', 'takeover']) {
   browserBlockSpecs.cloudbrowser[field].plan = 'Free includes a persistent Chrome profile and live view, with 1 browser-hour per UTC calendar month and 1 running browser. Human takeover entitlement is unknown.';

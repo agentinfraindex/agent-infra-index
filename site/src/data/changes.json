@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-15-sandbox-hour",
+    "date": "2026-12-15",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What one hour of a default sandbox costs",
+    "url": "/pricing/",
+    "change": "Eight sandbox pricing pages now show default sizes, rates and what can be calculated for one hour. Unknown costs stay visible. Updated pricing and free access across 60 listings, including signup conditions for Browser Use and monthly limits for Sandscale."
+  },
+  {
     "date": "2026-12-14",
     "provider": "Nitrosend",
     "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",

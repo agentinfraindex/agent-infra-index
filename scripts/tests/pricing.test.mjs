@@ -91,3 +91,20 @@ test('new listings, changed claims and later measurements regenerate; unique pre
     assert.doesNotMatch(pricingCard(page.provider).alt, /\b(best|cheapest|fastest|winner|ranked|verified)\b/i);
   }
 });
+
+test('sandbox hours use published defaults, active CPU bounds and original billing units', () => {
+  const scopes = Object.fromEntries(providers.map(p => [p.id, p.claims.pricing.scope]));
+  const usd = n => '$' + n.toFixed(4);
+  for (const [cores, gib] of [[2, 0.5], [2, 2], [8, 8]]) {
+    assert.ok(scopes.e2b.compute_hour.includes(usd(3600 * (cores * 0.000014 + gib * 0.0000045))));
+  }
+  assert.ok(scopes.modal.compute_hour.includes(usd(3600 * (0.125 * 0.00003942 + 128 / 1024 * 0.00000667))));
+  const vercel = scopes['vercel-sandbox'];
+  assert.match(vercel.compute_hour, /^Unknown/);
+  assert.ok(vercel.compute_hour.includes(usd(4 * 0.0212)));
+  assert.ok(vercel.compute_hour.includes(usd(4 * 0.0212 + 2 * 0.128)));
+  assert.match(vercel.default_size, /45 minutes/);
+  for (const id of ['cloudflare-sandbox', 'northflank-sandboxes', 'sandbase', 'sandscale', 'upstash-box']) {
+    assert.match(scopes[id].compute_hour, /^Unknown/);
+  }
+});
