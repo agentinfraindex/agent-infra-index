@@ -44,3 +44,13 @@ export function pricingPages(providers, snapshots, { coverageForWeek = loadWeekB
     limits: WEEK_LIMITS,
   }));
 }
+
+// Keep each estimate with the rates, units, source and review date of its pricing claim.
+export function sandboxHours(providers) {
+  return pricingGroups(providers, { sandboxes: {} })[0]?.providers.flatMap(provider => {
+    const { pricing: claim } = provider.claims;
+    if (claim.status !== 'confirmed' || !claim.verified_at || !claim.scope.compute_hour ||
+        !claim.scope.default_size || !claim.scope.hourly_rates) return [];
+    return [{ id: provider.id, name: provider.name, claim, status: provider.freshness.pricing }];
+  }) ?? [];
+}

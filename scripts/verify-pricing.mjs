@@ -79,3 +79,17 @@ for (const group of pricingGroups(catalog.providers, catalog.categories)) {
   }
 }
 console.log(`Verified ${pages.length} provider pricing pages + category hub: exact claims/dates/scopes, freshness, saved results/status, order, metadata, discovery and signup`);
+for (const path of ['/pricing/', '/free-tier/', '/free-tier/sandboxes/']) {
+  const html = read(path);
+  const rows = [...html.matchAll(/<tr\b[^>]*data-sandbox-hour="([^"]+)"[^>]*>(.*?)<\/tr>/gs)];
+  const expected = pricingGroups(catalog.providers, catalog.categories).find(g => g.id === 'sandboxes')
+    .providers.filter(p => p.claims.pricing.scope.compute_hour && p.claims.pricing.status === 'confirmed');
+  assert.ok(expected.length > 0);
+  assert.deepEqual(rows.map(r => r[1]), expected.map(p => p.id));
+  rows.forEach(([, id, row], i) => {
+    const {scope, verified_at, evidence} = expected[i].claims.pricing;
+    assert.ok(row.includes(`href="${evidence.url}"`) && row.includes(`datetime="${verified_at}"`), id);
+    for (const field of ['compute_hour', 'default_size', 'hourly_rates']) assert.ok(text(row).includes(scope[field]), id);
+  });
+  assert.ok(html.includes('We did not run workloads or measure bills.'));
+}

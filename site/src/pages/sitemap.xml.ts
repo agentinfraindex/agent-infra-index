@@ -83,13 +83,21 @@ export function GET() {
   for (const path of [memoryGuide.url, '/jobs/', '/docs/', '/c/memory/']) updates.set(path, memoryGuide.updated);
   for (const path of [sandboxPicker.url, '/jobs/', '/docs/', '/c/sandboxes/', '/free-tier/sandboxes/']) updates.set(path, new Date().toISOString().slice(0, 10));
   for (const path of [sandboxRouter.url, '/jobs/short-python-sandbox/', '/docs/', '/c/sandboxes/']) updates.set(path, sandboxRouter.updated);
-  for (const path of [browserAgentBlocks.url, '/docs/', '/c/browser/', '/jobs/browser-bot-detection/', '/jobs/managed-playwright/']) updates.set(path, browserAgentBlocks.updated);
+  for (const path of [browserAgentBlocks.url, '/docs/', '/c/browser/']) updates.set(path, browserAgentBlocks.updated);
   for (const path of [sharedAgentMemory.url, '/docs/', '/c/memory/', '/jobs/give-your-agent-memory/', '/changes/']) updates.set(path, sharedAgentMemory.updated);
   for (const path of [sandboxSecrets.url, '/docs/', '/c/sandboxes/', '/guides/sandbox-router/', '/changes/']) updates.set(path, sandboxSecrets.updated);
   for (const path of [agentEmailInboxes.url, '/docs/', '/c/inbox/', '/changes/']) updates.set(path, agentEmailInboxes.updated);
   for (const path of [mcpServers.url, '/docs/', '/mcp/', '/changes/', ...Object.keys(CATS).map(cat => `/c/${cat}/`)]) updates.set(path, mcpServers.updated);
   for (const path of [claudeAgentGuardrails.url, '/docs/', '/mcp/', '/changes/']) updates.set(path, claudeAgentGuardrails.updated);
   for (const path of [workloadAuthorizationGrants.url, mcpServers.url, '/docs/', '/changes/']) updates.set(path, workloadAuthorizationGrants.updated);
+  // Price checks do not change the editorial dates of linked task guides.
+  for (const provider of listed) {
+    const checked = [provider.claims.pricing.reviewed_at, provider.claims.free_access.reviewed_at].filter(Boolean).sort().at(-1);
+    if (!checked) continue;
+    for (const path of ['/pricing/', '/free-tier/', `/p/${provider.id}/pricing/`, ...provider.coverage.categories.map(id => `/free-tier/${id}/`)]) {
+      if (checked > (updates.get(path) ?? '')) updates.set(path, checked);
+    }
+  }
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(path => `<url><loc>${SITE}${path}</loc>${updates.has(path) ? `<lastmod>${updates.get(path)}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
 }
