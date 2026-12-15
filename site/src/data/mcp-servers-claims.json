@@ -21439,6 +21439,285 @@
       ],
       "review_method": "Official documentation and the public MCP description reviewed December 14, 2026. The MCP endpoint refused initialize and tools/list without a key, so the tool list comes from the public GET description. No trial key, account, sandbox or payment.",
       "review_outcome": "unknown"
+    },
+    {
+      "provider": "nitrosend",
+      "field": "official",
+      "display": "Yes. Nitrosend publishes a first-party MCP server, listed in the official MCP Registry as com.nitrosend/nitrosend.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://docs.nitrosend.com/mcp",
+      "sources": [
+        {
+          "label": "Official MCP Registry entry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.nitrosend%2Fnitrosend/versions/latest"
+        },
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/nitrosend/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 14, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, API key, email or payment."
+    },
+    {
+      "provider": "nitrosend",
+      "field": "deployment",
+      "display": "Hosted remote server at https://api.nitrosend.com/mcp, with an optional stdio bridge package for clients that cannot connect remotely.",
+      "value": [
+        "hosted",
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://docs.nitrosend.com/mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/nitrosend/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 14, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, API key, email or payment."
+    },
+    {
+      "provider": "nitrosend",
+      "field": "transport",
+      "display": "Streamable HTTP for the remote server, and standard input/output for the optional stdio bridge.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://docs.nitrosend.com/mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/nitrosend/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 14, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, API key, email or payment."
+    },
+    {
+      "provider": "nitrosend",
+      "field": "auth",
+      "display": "The remote server uses OAuth 2.1 sign-in. The stdio bridge uses an API key or bearer token. The docs say secret API keys are prefixed nskey_live_ and that there is no test mode.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://docs.nitrosend.com/mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/nitrosend/mcp"
+        },
+        {
+          "label": "Authentication docs",
+          "url": "https://docs.nitrosend.com/authentication"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 14, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, API key, email or payment."
+    },
+    {
+      "provider": "nitrosend",
+      "field": "tools",
+      "display": "Tools cover campaigns, flows, templates, contacts, segments, domains, delivery control, billing and the agent inbox, including reading the queue and sending replies from an inbox.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://docs.nitrosend.com/mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/nitrosend/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 14, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, API key, email or payment."
+    },
+    {
+      "provider": "nitrosend",
+      "field": "plan",
+      "display": "The authentication docs say all plans, including Free, have full MCP, API and CLI access. Plan limits apply to usage volume and paid add-ons.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://docs.nitrosend.com/mcp",
+      "sources": [
+        {
+          "label": "Authentication docs",
+          "url": "https://docs.nitrosend.com/authentication"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 14, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, API key, email or payment."
+    },
+    {
+      "provider": "nitrosend",
+      "field": "write_access",
+      "display": "Yes. Tools create and edit campaigns, flows, templates, contacts and segments, send test messages and transactional email, and compose or reply from an agent inbox.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://docs.nitrosend.com/mcp",
+      "sources": [
+        {
+          "label": "MCP tools reference",
+          "url": "https://docs.nitrosend.com/mcp"
+        },
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/nitrosend/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 14, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, API key, email or payment."
+    },
+    {
+      "provider": "nitrosend",
+      "field": "delete_access",
+      "display": "Yes. The audience tools include delete_segment, delete_contacts and deleting a list. Delivery control can delete a never-sent draft when confirm is passed.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://docs.nitrosend.com/mcp",
+      "sources": [
+        {
+          "label": "MCP tools reference",
+          "url": "https://docs.nitrosend.com/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 14, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, API key, email or payment."
+    },
+    {
+      "provider": "nitrosend",
+      "field": "spend",
+      "display": "Sends count against the plan's email allowance, and extra emails are charged per 1,000 on paid plans. The billing tool requires operator approval for checkout and adding funds.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://docs.nitrosend.com/mcp",
+      "sources": [
+        {
+          "label": "Pricing for agents",
+          "url": "https://nitrosend.com/PRICING.md"
+        },
+        {
+          "label": "MCP tools reference",
+          "url": "https://docs.nitrosend.com/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 14, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, API key, email or payment."
+    },
+    {
+      "provider": "nitrosend",
+      "field": "read_only",
+      "display": "The repository says read-only tools are annotated as read-only. Whether a connection or key can be restricted to those tools is not established by the reviewed pages.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://docs.nitrosend.com/mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/nitrosend/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 14, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, API key, email or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "nitrosend",
+      "field": "scoped_token",
+      "display": "The security page says every API key is scoped to a single account. The OAuth metadata lists one scope, mcp. Finer tool or permission scopes are not established.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://docs.nitrosend.com/mcp",
+      "sources": [
+        {
+          "label": "Security page",
+          "url": "https://nitrosend.com/security"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 14, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, API key, email or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "nitrosend",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed pages do not state a lifetime for MCP access tokens or API keys. The security page says API keys can be revoked.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://docs.nitrosend.com/mcp",
+      "sources": [
+        {
+          "label": "Security page",
+          "url": "https://nitrosend.com/security"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 14, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, API key, email or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "nitrosend",
+      "field": "skills",
+      "display": "Unknown. Nitrosend publishes a separate skills repository. Support for the MCP Skills extension was not established.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://docs.nitrosend.com/mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/nitrosend/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 14, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, API key, email or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "nitrosend",
+      "field": "prompts",
+      "display": "Unknown. The MCP tools reference lists tools, resources and prompts as capabilities, but the reviewed pages did not name a prompt.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://docs.nitrosend.com/mcp",
+      "sources": [
+        {
+          "label": "MCP tools reference",
+          "url": "https://docs.nitrosend.com/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 14, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, API key, email or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "nitrosend",
+      "field": "resources",
+      "display": "Yes. The MCP tools reference lists resources such as nitro://examples/email, nitro://brand-kit and nitro://account.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-14",
+      "review_after": "2027-01-11",
+      "source_url": "https://docs.nitrosend.com/mcp",
+      "sources": [
+        {
+          "label": "MCP tools reference",
+          "url": "https://docs.nitrosend.com/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 14, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, API key, email or payment."
     }
   ]
 }
