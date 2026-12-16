@@ -1,5 +1,6 @@
 ---
 import SandboxHour from "../../components/SandboxHour.astro";
+import BrowserHour from "../../components/BrowserHour.astro";
 import Base from '../../layouts/Base.astro';
 import Newsletter from '../../components/Newsletter.astro';
 import FreeTierTable from '../../components/FreeTierTable.astro';
@@ -16,5 +17,6 @@ const { sheet } = Astro.props;
     {sheet.id === 'sandboxes' && <> · <a href="/sandboxes/picker/">Filter sandbox terms and measurements</a></>}
   </header>
   {sheet.id === 'sandboxes' && <SandboxHour />}
+  {sheet.id === 'browser' && <BrowserHour />}
   <FreeTierTable sheet={sheet} /><Newsletter freeTier />
 </Base>

@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-16-browser-hour",
+    "date": "2026-12-16",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What one hour of a cloud browser costs",
+    "url": "/pricing/",
+    "change": "Nine of 14 browser listings give enough detail to price an hour. Compare time charges, included credits and base fees separately. Five rows explain why the hourly cost is unknown."
+  },
+  {
     "date": "2026-12-16",
     "provider": "TestMu Embody",
     "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",

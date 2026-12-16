@@ -54,3 +54,15 @@ export function sandboxHours(providers) {
     return [{ id: provider.id, name: provider.name, claim, status: provider.freshness.pricing }];
   }) ?? [];
 }
+
+// Include explicit unknowns. A flat fee or a task quota alone gives no time rate.
+export function browserHours(providers) {
+  return pricingGroups(providers, { browser: {} })[0]?.providers.flatMap(provider => {
+    const { pricing: claim } = provider.claims;
+    const { browser_hour, browser_plan, browser_meter } = claim.scope;
+    if (claim.status !== 'confirmed' || !claim.verified_at || !browser_hour || !browser_plan || !browser_meter) return [];
+    const planUrl = provider.pricing_url !== claim.evidence.url ? provider.pricing_url
+      : claim.evidence.sources?.find(source => source.label === 'Workers subscription minimum')?.url;
+    return [{ id: provider.id, name: provider.name, claim, planUrl, status: provider.freshness.pricing }];
+  }) ?? [];
+}

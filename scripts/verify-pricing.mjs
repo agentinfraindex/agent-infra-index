@@ -93,3 +93,19 @@ for (const path of ['/pricing/', '/free-tier/', '/free-tier/sandboxes/']) {
   });
   assert.ok(html.includes('We did not run workloads or measure bills.'));
 }
+
+for (const route of ['/pricing/', '/free-tier/browser/']) {
+  const html = read(route);
+  assert.ok(html.includes('id="browser-hour"') && html.includes('proxies, CAPTCHA solving, storage'));
+  const rows = [...html.matchAll(/<tr\b[^>]*data-browser-hour="([^"]+)"[^>]*>(.*?)<\/tr>/gs)];
+  const expected = pricingGroups(catalog.providers, catalog.categories).find(g => g.id === 'browser')
+    .providers.filter(p => p.claims.pricing.scope.browser_hour && p.claims.pricing.status === 'confirmed');
+  assert.ok(expected.length > 0);
+  assert.deepEqual(rows.map(r => r[1]), expected.map(p => p.id));
+  rows.forEach(([, id, row], i) => {
+    const { scope, verified_at, evidence } = expected[i].claims.pricing;
+    for (const url of [evidence.url, expected[i].pricing_url]) assert.ok(row.includes('href="' + url + '"'), id);
+    assert.ok(row.includes('datetime="' + verified_at + '"'), id);
+    for (const field of ['browser_hour', 'browser_plan', 'browser_meter']) assert.ok(text(row).includes(scope[field]), id);
+  });
+}

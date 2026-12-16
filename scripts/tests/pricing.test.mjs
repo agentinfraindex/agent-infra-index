@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { readCatalog } from '../../site/src/lib/catalog.mjs';
 import { loadSnapshots, makeSnapshot } from '../../site/src/lib/benchmark-snapshots.mjs';
-import { pricingPages, pricingGroups, pricingTitle, accessDefinitions } from '../../site/src/lib/pricing.mjs';
+import { browserHours, pricingPages, pricingGroups, pricingTitle, accessDefinitions } from '../../site/src/lib/pricing.mjs';
 import { alternativesPages } from '../../site/src/lib/alternatives.mjs';
 import { providerCard, pricingCard, socialPreview, cardSlug } from '../../site/src/lib/social-cards.mjs';
 import { providerClaims } from '../../site/src/lib/claims.mjs';
@@ -107,4 +107,24 @@ test('sandbox hours use published defaults, active CPU bounds and original billi
   for (const id of ['cloudflare-sandbox', 'northflank-sandboxes', 'sandbase', 'sandscale', 'upstash-box']) {
     assert.match(scopes[id].compute_hour, /^Unknown/);
   }
+});
+
+test('browser hours distinguish metered time, prepaid credits, overages and unknowns', () => {
+  const reviewed = providers.map(p => ({ ...p, freshness: providerClaims(p, { items: [] }, '2026-12-16') }));
+  const rows = browserHours(reviewed);
+  const expected = pricingGroups(providers, categories).find(g => g.id === 'browser').providers
+    .filter(p => p.id !== 'cloudbrowser');
+  assert.deepEqual(rows.map(r => r.id), expected.map(p => p.id));
+  const costs = Object.fromEntries(rows.map(r => [r.id, r.claim.scope.browser_hour]));
+  assert.deepEqual(Object.keys(costs).filter(id => costs[id] === 'Unknown').sort(),
+    ['anchor-browser', 'aside', 'bright-data-browser-api', 'easi-run', 'staticbox']);
+  assert.equal(costs.browserless, '$' + (3600 / 30 * 0.002).toFixed(2) + ' overage');
+  assert.equal(costs['scrapfly-cloud-browser'], '$' + (3600 / 30 * 6 * 30 / 200000).toFixed(3) + ' in prepaid credits');
+  assert.equal(costs.hyperbrowser, '$' + (100 / 1000).toFixed(2));
+  for (const rate of [0.0000166667, 0.0001333336]) assert.ok(costs.kernel.includes('$' + (rate * 3600).toFixed(2)));
+  assert.equal(costs.browserbase, '$0.12 overage');
+  assert.equal(costs['cloudflare-browser-rendering'], '$0.09 overage');
+  const incomplete = structuredClone(reviewed.find(p => p.id === 'kernel'));
+  delete incomplete.claims.pricing.scope.browser_meter;
+  assert.deepEqual(browserHours([incomplete]), []);
 });
