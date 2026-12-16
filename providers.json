@@ -10306,5 +10306,121 @@
         "reviewed_at": "2026-12-15"
       }
     }
+  },
+  {
+    "id": "testmu-embody",
+    "category": "sandboxes",
+    "name": "TestMu Embody",
+    "homepage": "https://www.testmuai.com/embody/",
+    "pricing_url": "https://www.testmuai.com/support/docs/embody-credits-plans/",
+    "claims": {
+      "pricing": {
+        "value": "Free is $0. Starter is $9 a month, Builder $49 and Team $149 when billed monthly, or $7, $39 and $119 a month billed annually. Usage is paid in credits, and 100 credits cost $1. Machine time is charged per minute.",
+        "status": "confirmed",
+        "verified_at": "2026-12-16",
+        "review_after": "2026-12-23",
+        "scope": {
+          "credits": "Credits per minute: real device 8, Mac 1.5, iOS Simulator 1.5, Android emulator 1.5, Linux desktop (2 vCPU and 4 GB) 0.3, browser on Mac 0.8, browser on Linux 0.1. The meter runs from ready to release, idle time is charged, and queue and boot time are not charged.",
+          "plans": "The product page lists Free with 1,000 credits once, Starter 1,000 a month, Builder 5,500 a month and Team 20,000 a month. Parallel sessions are 1, 2, 5 and 20, and the longest session is 30 minutes, 2 hours, 4 hours and 6 hours. Enterprise is custom.",
+          "conflict": "The credits and plans docs list 500 credits once for Free and no credit purchases on Free. The same docs say their figures are not final and that the pricing page is the source of truth.",
+          "compute_hour": "$0.18 for the Linux desktop (2 vCPU and 4 GB), as published in dollars an hour.",
+          "default_size": "Linux desktop, 2 vCPUs and 4 GB.",
+          "hourly_rates": "Linux desktop 0.3 credits a minute, Mac, iOS Simulator or Android emulator 1.5 credits a minute, real device 8 credits a minute. 100 credits cost $1.",
+          "purchases": "The credits docs say extra credits cost $1 for 100 credits on plans that allow purchases, and plan credits are used first.",
+          "operator": "The terms name LambdaTest, Inc., doing business as TestMu, a Delaware corporation."
+        },
+        "evidence": {
+          "url": "https://www.testmuai.com/embody/",
+          "note": "Reviewed 2026-12-16. The product page lists the plans and prices, and the credits and plans docs list the per-minute rates and the dollars-an-hour figures. No account was created and nothing was leased.",
+          "sources": [
+            {
+              "label": "Credits and plans docs",
+              "url": "https://www.testmuai.com/support/docs/embody-credits-plans/"
+            },
+            {
+              "label": "Terms of service",
+              "url": "https://www.testmuai.com/legal/terms-of-service/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-16"
+      },
+      "free_access": {
+        "value": "free_plan",
+        "status": "confirmed",
+        "verified_at": "2026-12-16",
+        "review_after": "2026-12-23",
+        "scope": {
+          "included": "The product page lists the Free plan at $0 with 1,000 credits once, one parallel session and sessions up to 30 minutes. It says no card is needed.",
+          "conflict": "The credits and plans docs list 500 credits once for Free.",
+          "trial": "The agent instructions describe a free trial with no account: 60 minutes and 100 credits on the Android emulator, a Linux desktop and macOS with the iOS Simulator. Real phones need an account.",
+          "boundary": "No account or trial was started."
+        },
+        "evidence": {
+          "url": "https://www.testmuai.com/embody/",
+          "note": "Reviewed 2026-12-16. The product page states the Free plan and that no card is needed. The free-trial guide describes the trial without an account.",
+          "sources": [
+            {
+              "label": "Credits and plans docs",
+              "url": "https://www.testmuai.com/support/docs/embody-credits-plans/"
+            },
+            {
+              "label": "Free trial guide",
+              "url": "https://github.com/LambdaTest/embody/blob/main/docs/free-trial.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-16",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with TestMu Embody public documentation\n- Product page and plans: https://www.testmuai.com/embody/\n- Overview docs: https://www.testmuai.com/support/docs/embody-overview/\n- Credits and plans docs: https://www.testmuai.com/support/docs/embody-credits-plans/\n- Agent setup instructions: https://www.testmuai.com/embody/agents.md\n- Public repository: https://github.com/LambdaTest/embody\n- Terms of service: https://www.testmuai.com/legal/terms-of-service/\n\nTestMu Embody is a hosted MCP server from TestMu AI, formerly LambdaTest, that leases machines to agents: Linux and macOS virtual machine desktops, iOS Simulators on macOS, Android emulators, and real iPhones and Android phones. It also offers cloud Chrome browser sessions. The endpoint is https://embody-mcp.lambdatest.com/mcp over Streamable HTTP. Agents sign in with OAuth through a TestMu AI account, or send a username and access key for headless use.\n\nThe documented loop is lease_create, look, act, wait_for and lease_release. Desktops and the Android emulator also allow exec and file_transfer. Leases are charged in credits for each minute the machine is held, and releasing a machine ends the charge. Tools can also buy credits and subscribe to or cancel plans, and the docs say a person approves every purchase. When a lease is released, a phone is wiped and a virtual machine is replaced.\n\nThe product page says desktops are isolated virtual machines and real phones are physical devices, and that the isolation method for each machine type is to be listed in the docs.\n\nThe terms name LambdaTest, Inc., doing business as TestMu.\n\nFor ordinary review, use the public pages only. Do not create an account, start a trial, sign in, lease a machine or buy credits. This documentation review includes no live session or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-16",
+        "review_after": "2026-12-30",
+        "scope": {
+          "coverage": "Public documentation for the MCP endpoint, authorization, machine types, tools, billing and the operator."
+        },
+        "evidence": {
+          "url": "https://www.testmuai.com/embody/agents.md",
+          "note": "Reviewed 2026-12-16. The overview docs, agent setup instructions and repository describe the endpoint, sign-in, tools and machine types. A keyless MCP initialize and tools/list succeeded.",
+          "sources": [
+            {
+              "label": "Agent setup instructions",
+              "url": "https://www.testmuai.com/embody/agents.md"
+            },
+            {
+              "label": "Public repository",
+              "url": "https://github.com/LambdaTest/embody"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-16"
+      },
+      "description": {
+        "value": "TestMu Embody is a hosted MCP server that leases Linux and macOS desktops, simulators, emulators and real iPhones and Android phones to agents, billed per minute in credits.",
+        "status": "confirmed",
+        "verified_at": "2026-12-16",
+        "review_after": "2027-01-13",
+        "scope": {
+          "limits": "The product page says desktops are isolated virtual machines. The isolation method for each machine type is not yet published, and isolation and performance were not tested."
+        },
+        "evidence": {
+          "url": "https://www.testmuai.com/embody/",
+          "note": "Reviewed 2026-12-16. The product page and overview docs describe the machine types and per-minute billing. The official MCP Registry lists the remote server.",
+          "sources": [
+            {
+              "label": "Overview docs",
+              "url": "https://www.testmuai.com/support/docs/embody-overview/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-16"
+      }
+    }
   }
 ]
