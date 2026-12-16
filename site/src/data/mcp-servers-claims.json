@@ -21996,6 +21996,283 @@
         }
       ],
       "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 15, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, token, early-access request or payment."
+    },
+    {
+      "provider": "testmu-embody",
+      "field": "official",
+      "display": "Yes. TestMu AI publishes a hosted remote MCP server for Embody, listed in the official MCP Registry as com.testmuai/embody.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.testmuai.com/support/docs/embody-overview/",
+      "sources": [
+        {
+          "label": "Official MCP Registry entry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.testmuai%2Fembody/versions/latest"
+        },
+        {
+          "label": "Public repository",
+          "url": "https://github.com/LambdaTest/embody"
+        }
+      ],
+      "review_method": "Official documentation, public repository and MCP registry reviewed December 16, 2026, plus a keyless MCP initialize and tools/list. Prompts and resources required authentication. No account, trial, lease, purchase or payment."
+    },
+    {
+      "provider": "testmu-embody",
+      "field": "deployment",
+      "display": "Hosted remote server at https://embody-mcp.lambdatest.com/mcp. The agent instructions mention a local lt-agent option in passing.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.testmuai.com/support/docs/embody-overview/",
+      "sources": [
+        {
+          "label": "Agent setup instructions",
+          "url": "https://www.testmuai.com/embody/agents.md"
+        }
+      ],
+      "review_method": "Official documentation, public repository and MCP registry reviewed December 16, 2026, plus a keyless MCP initialize and tools/list. Prompts and resources required authentication. No account, trial, lease, purchase or payment."
+    },
+    {
+      "provider": "testmu-embody",
+      "field": "transport",
+      "display": "Streamable HTTP, described as stateless, with a STDIO bridge through mcp-remote for clients without remote HTTP support.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.testmuai.com/support/docs/embody-overview/",
+      "sources": [
+        {
+          "label": "Agent setup instructions",
+          "url": "https://www.testmuai.com/embody/agents.md"
+        }
+      ],
+      "review_method": "Official documentation, public repository and MCP registry reviewed December 16, 2026, plus a keyless MCP initialize and tools/list. Prompts and resources required authentication. No account, trial, lease, purchase or payment."
+    },
+    {
+      "provider": "testmu-embody",
+      "field": "auth",
+      "display": "OAuth sign-in with a TestMu AI account, or Authorization Basic with a username and access key for CI and headless agents. A trial without an account uses a short-lived bearer token.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.testmuai.com/support/docs/embody-overview/",
+      "sources": [
+        {
+          "label": "Agent setup instructions",
+          "url": "https://www.testmuai.com/embody/agents.md"
+        }
+      ],
+      "review_method": "Official documentation, public repository and MCP registry reviewed December 16, 2026, plus a keyless MCP initialize and tools/list. Prompts and resources required authentication. No account, trial, lease, purchase or payment."
+    },
+    {
+      "provider": "testmu-embody",
+      "field": "tools",
+      "display": "A keyless tools/list returned 25 tools: lease, look, act, wait, exec, files, apps, simulator, device controls, logs, recording, cloud browser endpoint, guide, credits and plan tools.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.testmuai.com/support/docs/embody-overview/",
+      "sources": [
+        {
+          "label": "Agent setup instructions",
+          "url": "https://www.testmuai.com/embody/agents.md"
+        }
+      ],
+      "review_method": "Official documentation, public repository and MCP registry reviewed December 16, 2026, plus a keyless MCP initialize and tools/list. Prompts and resources required authentication. No account, trial, lease, purchase or payment."
+    },
+    {
+      "provider": "testmu-embody",
+      "field": "plan",
+      "display": "Each plan sets monthly credits, parallel sessions and the longest session. Free allows one parallel session and 30-minute sessions, and paid plans allow more.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.testmuai.com/support/docs/embody-overview/",
+      "sources": [
+        {
+          "label": "Credits and plans docs",
+          "url": "https://www.testmuai.com/support/docs/embody-credits-plans/"
+        }
+      ],
+      "review_method": "Official documentation, public repository and MCP registry reviewed December 16, 2026, plus a keyless MCP initialize and tools/list. Prompts and resources required authentication. No account, trial, lease, purchase or payment."
+    },
+    {
+      "provider": "testmu-embody",
+      "field": "write_access",
+      "display": "Yes. Tools lease, extend and drive machines, run commands, move files, install apps and record the screen.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.testmuai.com/support/docs/embody-overview/",
+      "sources": [
+        {
+          "label": "Overview docs",
+          "url": "https://www.testmuai.com/support/docs/embody-overview/"
+        },
+        {
+          "label": "Agent setup instructions",
+          "url": "https://www.testmuai.com/embody/agents.md"
+        }
+      ],
+      "review_method": "Official documentation, public repository and MCP registry reviewed December 16, 2026, plus a keyless MCP initialize and tools/list. Prompts and resources required authentication. No account, trial, lease, purchase or payment."
+    },
+    {
+      "provider": "testmu-embody",
+      "field": "delete_access",
+      "display": "Yes. lease_release is marked destructive: a phone is wiped and a virtual machine is replaced. exec can change or delete anything on the machine, and app_control can uninstall apps.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.testmuai.com/support/docs/embody-overview/",
+      "sources": [
+        {
+          "label": "Agent setup instructions",
+          "url": "https://www.testmuai.com/embody/agents.md"
+        },
+        {
+          "label": "Public repository",
+          "url": "https://github.com/LambdaTest/embody"
+        }
+      ],
+      "review_method": "Official documentation, public repository and MCP registry reviewed December 16, 2026, plus a keyless MCP initialize and tools/list. Prompts and resources required authentication. No account, trial, lease, purchase or payment."
+    },
+    {
+      "provider": "testmu-embody",
+      "field": "spend",
+      "display": "Metered and direct purchases. Leases use credits per minute. buy_credits buys credits and subscribe_plan starts a paid plan, and the docs say a person approves every purchase.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.testmuai.com/support/docs/embody-overview/",
+      "sources": [
+        {
+          "label": "Credits and plans docs",
+          "url": "https://www.testmuai.com/support/docs/embody-credits-plans/"
+        },
+        {
+          "label": "Agent setup instructions",
+          "url": "https://www.testmuai.com/embody/agents.md"
+        }
+      ],
+      "review_method": "Official documentation, public repository and MCP registry reviewed December 16, 2026, plus a keyless MCP initialize and tools/list. Prompts and resources required authentication. No account, trial, lease, purchase or payment."
+    },
+    {
+      "provider": "testmu-embody",
+      "field": "read_only",
+      "display": "Unknown. The reviewed pages do not describe a read-only mode or restriction for credentials.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.testmuai.com/support/docs/embody-overview/",
+      "sources": [
+        {
+          "label": "Agent setup instructions",
+          "url": "https://www.testmuai.com/embody/agents.md"
+        }
+      ],
+      "review_method": "Official documentation, public repository and MCP registry reviewed December 16, 2026, plus a keyless MCP initialize and tools/list. Prompts and resources required authentication. No account, trial, lease, purchase or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "testmu-embody",
+      "field": "scoped_token",
+      "display": "Unknown. The reviewed pages do not establish per-tool or per-machine credential scopes.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.testmuai.com/support/docs/embody-overview/",
+      "sources": [
+        {
+          "label": "Agent setup instructions",
+          "url": "https://www.testmuai.com/embody/agents.md"
+        }
+      ],
+      "review_method": "Official documentation, public repository and MCP registry reviewed December 16, 2026, plus a keyless MCP initialize and tools/list. Prompts and resources required authentication. No account, trial, lease, purchase or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "testmu-embody",
+      "field": "token_lifetime",
+      "display": "Unknown. The trial token lasts 60 minutes, but the reviewed pages do not state a lifetime for OAuth tokens or access keys.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.testmuai.com/support/docs/embody-overview/",
+      "sources": [
+        {
+          "label": "Agent setup instructions",
+          "url": "https://www.testmuai.com/embody/agents.md"
+        }
+      ],
+      "review_method": "Official documentation, public repository and MCP registry reviewed December 16, 2026, plus a keyless MCP initialize and tools/list. Prompts and resources required authentication. No account, trial, lease, purchase or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "testmu-embody",
+      "field": "skills",
+      "display": "Unknown. TestMu AI publishes Embody skill files in its repository and on npm. Support for the MCP Skills extension was not established.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.testmuai.com/support/docs/embody-overview/",
+      "sources": [
+        {
+          "label": "Public repository",
+          "url": "https://github.com/LambdaTest/embody"
+        }
+      ],
+      "review_method": "Official documentation, public repository and MCP registry reviewed December 16, 2026, plus a keyless MCP initialize and tools/list. Prompts and resources required authentication. No account, trial, lease, purchase or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "testmu-embody",
+      "field": "prompts",
+      "display": "Documented. The server instructions name the prompts test-app, reproduce-bug, explore-device and run-on-desktop. A keyless prompts/list required authentication.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.testmuai.com/support/docs/embody-overview/",
+      "sources": [
+        {
+          "label": "Overview docs",
+          "url": "https://www.testmuai.com/support/docs/embody-overview/"
+        }
+      ],
+      "review_method": "Official documentation, public repository and MCP registry reviewed December 16, 2026, plus a keyless MCP initialize and tools/list. Prompts and resources required authentication. No account, trial, lease, purchase or payment."
+    },
+    {
+      "provider": "testmu-embody",
+      "field": "resources",
+      "display": "Documented. The server instructions name resources agent-infra://templates and agent-infra://leases/{lease_id}/screen. A keyless resources/list required authentication.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.testmuai.com/support/docs/embody-overview/",
+      "sources": [
+        {
+          "label": "Overview docs",
+          "url": "https://www.testmuai.com/support/docs/embody-overview/"
+        }
+      ],
+      "review_method": "Official documentation, public repository and MCP registry reviewed December 16, 2026, plus a keyless MCP initialize and tools/list. Prompts and resources required authentication. No account, trial, lease, purchase or payment."
     }
   ]
 }
