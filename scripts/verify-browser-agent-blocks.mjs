@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import { browserBlockSpecs } from '../site/src/lib/browser-agent-blocks.mjs';
 import { callTool } from '../site/src/lib/mcp.mjs';
 import { findSolutions } from '../site/src/lib/solutions.mjs';
 const root = path.resolve(process.argv[2] ?? 'site/dist');
@@ -17,7 +18,10 @@ assert.equal((html.match(/aria-label="Newsletter signup"/g) ?? []).length, 1);
 for (const row of data.rows) {
   assert.ok(html.includes(`id="${row.id}"`));
   assert.ok(markdown.includes(row.name));
-  for (const fact of Object.values(row.facts)) {
+  for (const [field, fact] of Object.entries(row.facts)) {
+    if (browserBlockSpecs[row.id]?.[field]) {
+      assert.equal(fact.state, 'partial', row.id + '.' + field + ' requires a fresh quote or removal of the unsupported guide entry');
+    }
     for (const text of [fact.display, fact.plan]) assert.ok(markdown.includes(text), `${row.id}: ${text}`);
     for (const evidence of fact.evidence) {
       for (const text of [evidence.verified_at, evidence.review_after, evidence.source_url, evidence.review_label].filter(Boolean)) assert.ok(markdown.includes(text), `${row.id}: ${text}`);
