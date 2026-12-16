@@ -10461,5 +10461,113 @@
         "reviewed_at": "2026-12-16"
       }
     }
+  },
+  {
+    "id": "social-fetch",
+    "category": "web-data",
+    "name": "Social Fetch",
+    "homepage": "https://www.socialfetch.dev",
+    "pricing_url": "https://www.socialfetch.dev/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Credit packs are one-time purchases from $14 for 1,000 credits to $379 for 230,000 credits, and pack credits never expire. Monthly plans are Starter $29, Growth $79 and Scale $225, with 18,000, 50,000 and 150,000 credits a month.",
+        "status": "confirmed",
+        "verified_at": "2026-12-16",
+        "review_after": "2026-12-23",
+        "scope": {
+          "packs": "Packs: Starter 1,000 credits for $14, Project 5,000 for $29, Growth 25,000 for $59, Scale 230,000 for $379.",
+          "plans": "Annual plan prices are Starter $310, Growth $850 and Scale $2,430. Included plan credits reset each billing period. Annual plans carry unused credits into the next month, up to one month of allowance; monthly plans do not roll over.",
+          "metering": "Each endpoint lists its credit cost. A lookup that ends not_found, private or restricted still costs credits, except a web screenshot that hits a bot challenge, which is charged 0. An empty balance returns 402 insufficient_credits.",
+          "seats": "Seats depend on plan: 1 on Starter, 5 on Growth and 25 on Scale. Growth and Scale can add seats for $5 each a month.",
+          "operator": "The terms name Social Freak Ltd, company no. 14659411, registered in England and Wales."
+        },
+        "evidence": {
+          "url": "https://www.socialfetch.dev/pricing.mdx",
+          "note": "Reviewed 2026-12-16. The pricing markdown and pricing.json list the packs, plans and credit rules. No account was created and nothing was bought.",
+          "sources": [
+            {
+              "label": "Pricing JSON",
+              "url": "https://www.socialfetch.dev/pricing.json"
+            },
+            {
+              "label": "Terms of service",
+              "url": "https://www.socialfetch.dev/terms"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-16"
+      },
+      "free_access": {
+        "value": "intro_credit",
+        "status": "confirmed",
+        "verified_at": "2026-12-16",
+        "review_after": "2026-12-23",
+        "scope": {
+          "included": "New accounts get 100 free credits on signup, and the pricing page says no card is required.",
+          "bonus": "The pricing page says 250 more credits are added if a card is saved, and nothing is charged.",
+          "boundary": "No account was created."
+        },
+        "evidence": {
+          "url": "https://www.socialfetch.dev/pricing.mdx",
+          "note": "Reviewed 2026-12-16. The pricing markdown and pricing.json state 100 free credits on signup with no card required.",
+          "sources": [
+            {
+              "label": "Pricing JSON",
+              "url": "https://www.socialfetch.dev/pricing.json"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-16",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with Social Fetch public documentation\n- Documentation: https://www.socialfetch.dev/docs\n- Agent documentation index: https://www.socialfetch.dev/llms.txt\n- MCP integration docs: https://www.socialfetch.dev/docs/integrations/mcp\n- Pricing: https://www.socialfetch.dev/pricing\n- Credits and billing: https://www.socialfetch.dev/docs/credits\n- Public MCP repository: https://github.com/social-freak-ltd/socialfetch-mcp\n- Terms of service: https://www.socialfetch.dev/terms\n\nSocial Fetch is a REST API that returns public social media data as JSON, such as profiles, posts, comments, transcripts and search results. The hosted MCP endpoint is https://api.socialfetch.dev/mcp over Streamable HTTP. A keyless request returned 401. The MCP docs say OAuth is the default and an x-api-key header with a dashboard key can be used instead. Endpoint tools map to REST operations and are metered in credits. The docs say docs tools, auth_whoami and billing_balance_get are free.\n\nThe MCP docs say lookups read public data only and cannot post, send messages or see private accounts. They also say account tools can create, change and delete monitors and webhooks and rotate webhook secrets. The terms say customers are responsible for compliance with third-party platform terms.\n\nThe operator named in the terms is Social Freak Ltd, England and Wales.\n\nFor ordinary review, use the public pages only. Do not create an account, sign in, call the API or connect the MCP server. This documentation review includes no live lookup or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-16",
+        "review_after": "2026-12-30",
+        "scope": {
+          "coverage": "Public documentation for the API, MCP endpoint, authentication, credits, pricing, terms and the operator."
+        },
+        "evidence": {
+          "url": "https://www.socialfetch.dev/docs/integrations/mcp",
+          "note": "Reviewed 2026-12-16. The MCP integration docs, llms.txt and repository README describe the endpoint, authentication, tools and credit use.",
+          "sources": [
+            {
+              "label": "MCP integration docs",
+              "url": "https://www.socialfetch.dev/docs/integrations/mcp"
+            },
+            {
+              "label": "Public MCP repository",
+              "url": "https://github.com/social-freak-ltd/socialfetch-mcp"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-16"
+      },
+      "description": {
+        "value": "Social Fetch is an API that returns public social media data as JSON from platforms such as TikTok, Instagram, YouTube, X, Reddit and LinkedIn, over REST or a hosted MCP server.",
+        "status": "confirmed",
+        "verified_at": "2026-12-16",
+        "review_after": "2027-01-13",
+        "scope": {
+          "limits": "The terms say customers are responsible for compliance with third-party platform terms. Data accuracy, coverage and availability were not tested."
+        },
+        "evidence": {
+          "url": "https://www.socialfetch.dev/",
+          "note": "Reviewed 2026-12-16. The homepage, docs and MCP page describe the API and the hosted MCP server. The official MCP Registry lists the remote server.",
+          "sources": [
+            {
+              "label": "MCP integration docs",
+              "url": "https://www.socialfetch.dev/docs/integrations/mcp"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-16"
+      }
+    }
   }
 ]
