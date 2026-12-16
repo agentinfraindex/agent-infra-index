@@ -1,4 +1,5 @@
 ---
+import './hour-table.css';
 import { listed } from '../lib/data';
 import { formatDay } from '../lib/claims.mjs';
 import { sandboxHours } from '../lib/pricing.mjs';
@@ -6,7 +7,7 @@ const rows = sandboxHours(listed);
 const base = rows.find(row => row.id === 'e2b');
 const modal = rows.find(row => row.id === 'modal');
 ---
-<section id="sandbox-hour" aria-labelledby="hour-title">
+<section class="hour-table" id="sandbox-hour" aria-labelledby="hour-title">
   <h2 id="hour-title">What one hour of a default sandbox costs</h2>
   <p>
     {base && <>E2B lists three template defaults. One hour costs {base.claim.scope.compute_hour} </>}
@@ -30,23 +31,3 @@ const modal = rows.find(row => row.id === 'modal');
   </table>
   <p class="limits">Published CPU and memory prices for 3,600 seconds, before plan fees, credits, storage, network, creation charges and taxes. GB and GiB follow each source. These are estimates from pricing pages. We did not run workloads or measure bills.</p>
 </section>
-<style>
-  section { margin: 2rem 0; scroll-margin-top: 7rem; }
-  p { max-width: 78ch; margin: .8rem 0; line-height: 1.6; }
-  table { width: 100%; border-collapse: collapse; font-size: .94rem; line-height: 1.55; }
-  thead { background: var(--surface-warm); }
-  th, td { text-align: left; vertical-align: top; padding: .85rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
-  th { font-weight: 600; }
-  tbody th { width: 19%; }
-  .cost { width: 29%; font-weight: 500; font-variant-numeric: tabular-nums; }
-  a { text-decoration: underline; text-underline-offset: 3px; }
-  time, small, .limits { display: block; color: var(--muted); font-size: .875rem; font-weight: 400; }
-  @media (max-width: 760px) {
-    table, tbody, tr, td, th { display: block; }
-    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    tbody tr { padding: 1rem 0; border-bottom: 1px solid var(--line); }
-    tbody th, tbody td, .cost { width: auto; border: 0; padding: .15rem 0; }
-    tbody th { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem .75rem; }
-    td[data-label]::before { content: attr(data-label) " · "; color: var(--muted); }
-  }
-</style>

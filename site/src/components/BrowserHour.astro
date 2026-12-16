@@ -1,0 +1,33 @@
+---
+import './hour-table.css';
+import { listed } from '../lib/data';
+import { formatDay } from '../lib/claims.mjs';
+import { browserHours } from '../lib/pricing.mjs';
+const rows = browserHours(listed);
+const priced = rows.filter(row => row.claim.scope.browser_hour !== 'Unknown');
+const example = priced.find(row => row.id === 'browser-use-cloud');
+---
+<section class="hour-table" id="browser-hour" aria-labelledby="browser-hour-title">
+  <h2 id="browser-hour-title">What one hour of a cloud browser costs</h2>
+  <p>
+    {example && <>Browser Use Cloud charges {example.claim.scope.browser_hour} for an hour before traffic. </>}
+    {priced.length} of {rows.length} listings give enough detail to price 60 minutes of browser time.
+    An overage rate applies only after included usage runs out. Prepaid amounts show how much of a credit balance the hour uses.
+  </p>
+  <table>
+    <thead><tr><th scope="col">Pricing source</th><th scope="col">One hour in USD</th><th scope="col">Plan and base fee</th><th scope="col">How billing works</th></tr></thead>
+    <tbody>{rows.map(({id, name, claim, status, planUrl}) => (
+      <tr data-browser-hour={id}>
+        <th scope="row">
+          <a href={claim.evidence.url}>{name}</a>
+          <time datetime={claim.verified_at}>{formatDay(claim.verified_at)}</time>
+          {!status.current && <small>{status.label}</small>}
+        </th>
+        <td class="cost">{claim.scope.browser_hour}</td>
+        <td data-label="Plan">{planUrl ? <a href={planUrl}>{claim.scope.browser_plan}</a> : claim.scope.browser_plan}</td>
+        <td data-label="Billing">{claim.scope.browser_meter}</td>
+      </tr>
+    ))}</tbody>
+  </table>
+  <p class="limits">We used the entry paid plan or pay-as-you-go rate. An hour can span several sessions. Rounding each session up can cost more. Time estimates exclude base fees, network traffic, proxies, CAPTCHA solving, storage, model calls, concurrency fees and tax. We did not run workloads or measure bills.</p>
+</section>
