@@ -10204,5 +10204,107 @@
         "reviewed_at": "2026-12-14"
       }
     }
+  },
+  {
+    "id": "ontoloop",
+    "category": "tools-mcp",
+    "name": "Ontoloop",
+    "homepage": "https://ontoloop.ai",
+    "pricing_url": "https://app.ontoloop.ai/en",
+    "claims": {
+      "pricing": {
+        "value": null,
+        "status": "unverified",
+        "verified_at": "2026-12-15",
+        "review_after": "2026-12-22",
+        "scope": {
+          "access": "The app homepage labels the product as early access and offers a request for early access.",
+          "terms": "The user agreement on the app is marked as a draft pending legal review. It says self-created companies can try the service free for 14 days, then become read-only, and its price and activation terms are marked as still to be added.",
+          "unresolved": "No pricing page or fee schedule is published. The pricing paths on the site and app return 404."
+        },
+        "evidence": {
+          "url": "https://app.ontoloop.ai/terms",
+          "note": "Reviewed 2026-12-15. The draft user agreement and the app homepage were read. Pricing remains unpublished and unverified. No account or early-access request was made.",
+          "sources": [
+            {
+              "label": "App homepage",
+              "url": "https://app.ontoloop.ai/en"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-15"
+      },
+      "free_access": {
+        "value": "unknown",
+        "status": "unverified",
+        "verified_at": "2026-12-15",
+        "review_after": "2026-12-22",
+        "scope": {
+          "access": "Early access is requested through the app. The draft user agreement says self-created companies can try the service free for 14 days, after which the organization becomes read-only.",
+          "unresolved": "The agreement is marked as a draft, and no final free plan, trial terms or card conditions are published.",
+          "boundary": "No account or early-access request was made."
+        },
+        "evidence": {
+          "url": "https://app.ontoloop.ai/terms",
+          "note": "Reviewed 2026-12-15. The draft user agreement describes a 14-day free trial. Free-access terms remain unverified because the agreement is a draft.",
+          "sources": [
+            {
+              "label": "App homepage",
+              "url": "https://app.ontoloop.ai/en"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-15",
+        "card_required": "unknown"
+      },
+      "agent_instructions": {
+        "value": "## Start with Ontoloop public documentation\n- MCP setup docs: https://app.ontoloop.ai/en/docs/mcp\n- App homepage: https://app.ontoloop.ai/en\n- Public MCP repository: https://github.com/alextangson/ontoloop-mcp\n- About and operator: https://ontoloop.ai/en/about/\n- Draft user agreement: https://app.ontoloop.ai/terms\n- Draft privacy policy: https://app.ontoloop.ai/privacy\n\nOntoloop is a hosted team space for coding agents. The docs give the remote MCP endpoint as https://app.ontoloop.ai/api/mcp over Streamable HTTP. The repository and MCP Registry list https://ontoloop.ai/api/mcp, which redirects to the app endpoint. The docs say clients sign in with OAuth in the browser, and a manual agent token can be used instead. Each connected agent has its own identity under its owner, can never do more than its owner, and can be revoked on the My agents page.\n\nDecisions, tasks and other facts that an agent writes go to a pending queue and take effect only after the owner or a space admin confirms, edits and confirms, or rejects them on the web. Uploaded files are stored as versions without confirmation, except a new version of an existing Skill. The docs say the web app is currently in Chinese.\n\nThe about page names the operator as a Shenzhen company, and the founder as Lawrence Tang. The user agreement and privacy policy on the app are marked as drafts, and the privacy policy leaves the operator name blank. No pricing is published.\n\nFor ordinary review, use the public pages only. Do not create an account, request early access, sign in or connect the MCP server. This documentation review includes no live integration or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-15",
+        "review_after": "2026-12-29",
+        "scope": {
+          "coverage": "Public documentation for the MCP endpoint, authorization, tools, confirmation workflow, operator and draft terms."
+        },
+        "evidence": {
+          "url": "https://app.ontoloop.ai/en/docs/mcp",
+          "note": "Reviewed 2026-12-15. The MCP setup docs and repository README describe the endpoint, OAuth sign-in, agent identities, tools and the pending-confirmation workflow.",
+          "sources": [
+            {
+              "label": "MCP setup docs",
+              "url": "https://app.ontoloop.ai/en/docs/mcp"
+            },
+            {
+              "label": "Public MCP repository",
+              "url": "https://github.com/alextangson/ontoloop-mcp"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-15"
+      },
+      "description": {
+        "value": "Ontoloop is a hosted MCP server that connects a team of coding agents to one shared space, where facts proposed by agents take effect only after a person confirms them.",
+        "status": "confirmed",
+        "verified_at": "2026-12-15",
+        "review_after": "2027-01-12",
+        "scope": {
+          "limits": "The product is in early access and the web app is in Chinese. Behavior, reliability and the confirmation workflow were not tested."
+        },
+        "evidence": {
+          "url": "https://app.ontoloop.ai/en",
+          "note": "Reviewed 2026-12-15. The app homepage, MCP setup docs and repository README describe the shared space and human confirmation. The official MCP Registry lists the remote server.",
+          "sources": [
+            {
+              "label": "MCP setup docs",
+              "url": "https://app.ontoloop.ai/en/docs/mcp"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-15"
+      }
+    }
   }
 ]

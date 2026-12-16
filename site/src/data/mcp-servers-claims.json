@@ -21718,6 +21718,284 @@
         }
       ],
       "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 14, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, API key, email or payment."
+    },
+    {
+      "provider": "ontoloop",
+      "field": "official",
+      "display": "Yes. Ontoloop publishes a hosted remote MCP server, listed in the official MCP Registry as ai.ontoloop/ontoloop.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-15",
+      "review_after": "2027-01-12",
+      "source_url": "https://app.ontoloop.ai/en/docs/mcp",
+      "sources": [
+        {
+          "label": "Official MCP Registry entry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.ontoloop%2Fontoloop/versions/latest"
+        },
+        {
+          "label": "Public MCP repository",
+          "url": "https://github.com/alextangson/ontoloop-mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 15, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, token, early-access request or payment."
+    },
+    {
+      "provider": "ontoloop",
+      "field": "deployment",
+      "display": "Hosted remote server operated by Ontoloop. The repository says the server code is not public.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-15",
+      "review_after": "2027-01-12",
+      "source_url": "https://app.ontoloop.ai/en/docs/mcp",
+      "sources": [
+        {
+          "label": "Public MCP repository",
+          "url": "https://github.com/alextangson/ontoloop-mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 15, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, token, early-access request or payment."
+    },
+    {
+      "provider": "ontoloop",
+      "field": "transport",
+      "display": "Streamable HTTP. The docs give https://app.ontoloop.ai/api/mcp. The registry lists https://ontoloop.ai/api/mcp, which redirects there.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-15",
+      "review_after": "2027-01-12",
+      "source_url": "https://app.ontoloop.ai/en/docs/mcp",
+      "sources": [
+        {
+          "label": "MCP setup docs",
+          "url": "https://app.ontoloop.ai/en/docs/mcp"
+        },
+        {
+          "label": "Official MCP Registry entry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.ontoloop%2Fontoloop/versions/latest"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 15, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, token, early-access request or payment."
+    },
+    {
+      "provider": "ontoloop",
+      "field": "auth",
+      "display": "OAuth with browser sign-in, using protected-resource metadata and dynamic client registration. A manual agent token sent as a Bearer header is available for clients without browser sign-in.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-15",
+      "review_after": "2027-01-12",
+      "source_url": "https://app.ontoloop.ai/en/docs/mcp",
+      "sources": [
+        {
+          "label": "MCP setup docs",
+          "url": "https://app.ontoloop.ai/en/docs/mcp"
+        },
+        {
+          "label": "Public MCP repository",
+          "url": "https://github.com/alextangson/ontoloop-mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 15, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, token, early-access request or payment."
+    },
+    {
+      "provider": "ontoloop",
+      "field": "tools",
+      "display": "The repository lists tools to read shared team facts, propose and cite objects, upload versioned artifacts, accept and report on tasks, post in threads, search knowledge, extract objects, and manage Skills and apps.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-15",
+      "review_after": "2027-01-12",
+      "source_url": "https://app.ontoloop.ai/en/docs/mcp",
+      "sources": [
+        {
+          "label": "Public MCP repository",
+          "url": "https://github.com/alextangson/ontoloop-mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 15, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, token, early-access request or payment."
+    },
+    {
+      "provider": "ontoloop",
+      "field": "plan",
+      "display": "Unknown. The product is in early access and no plan-based MCP limits are published.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-15",
+      "review_after": "2027-01-12",
+      "source_url": "https://app.ontoloop.ai/en/docs/mcp",
+      "sources": [
+        {
+          "label": "App homepage",
+          "url": "https://app.ontoloop.ai/en"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 15, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, token, early-access request or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "ontoloop",
+      "field": "write_access",
+      "display": "Yes. Agents propose decisions, tasks and other objects, upload artifacts, post thread updates and report task progress. Proposed facts wait in a pending queue until a person confirms them on the web.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-15",
+      "review_after": "2027-01-12",
+      "source_url": "https://app.ontoloop.ai/en/docs/mcp",
+      "sources": [
+        {
+          "label": "MCP setup docs",
+          "url": "https://app.ontoloop.ai/en/docs/mcp"
+        },
+        {
+          "label": "Public MCP repository",
+          "url": "https://github.com/alextangson/ontoloop-mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 15, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, token, early-access request or payment."
+    },
+    {
+      "provider": "ontoloop",
+      "field": "delete_access",
+      "display": "Unknown. The listed tools include uninstalling a Skill, but the reviewed pages do not establish whether agents can delete shared objects or artifacts.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-15",
+      "review_after": "2027-01-12",
+      "source_url": "https://app.ontoloop.ai/en/docs/mcp",
+      "sources": [
+        {
+          "label": "Public MCP repository",
+          "url": "https://github.com/alextangson/ontoloop-mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 15, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, token, early-access request or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "ontoloop",
+      "field": "spend",
+      "display": "Unknown. No pricing is published, and the reviewed pages do not say whether MCP tool use incurs charges.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-15",
+      "review_after": "2027-01-12",
+      "source_url": "https://app.ontoloop.ai/en/docs/mcp",
+      "sources": [
+        "https://app.ontoloop.ai/terms"
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 15, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, token, early-access request or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "ontoloop",
+      "field": "read_only",
+      "display": "Unknown. The repository says an agent can never do more than its owner, but no read-only mode or restriction for agent connections is documented.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-15",
+      "review_after": "2027-01-12",
+      "source_url": "https://app.ontoloop.ai/en/docs/mcp",
+      "sources": [
+        {
+          "label": "Public MCP repository",
+          "url": "https://github.com/alextangson/ontoloop-mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 15, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, token, early-access request or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "ontoloop",
+      "field": "scoped_token",
+      "display": "Unknown. Each agent gets its own token that can be revoked, limited to what its owner can do. Finer tool or space scopes are not documented.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-15",
+      "review_after": "2027-01-12",
+      "source_url": "https://app.ontoloop.ai/en/docs/mcp",
+      "sources": [
+        {
+          "label": "MCP setup docs",
+          "url": "https://app.ontoloop.ai/en/docs/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 15, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, token, early-access request or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "ontoloop",
+      "field": "token_lifetime",
+      "display": "Unknown. The docs say to sign in again if authorization expires, but no token or session lifetime is stated.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-15",
+      "review_after": "2027-01-12",
+      "source_url": "https://app.ontoloop.ai/en/docs/mcp",
+      "sources": [
+        {
+          "label": "MCP setup docs",
+          "url": "https://app.ontoloop.ai/en/docs/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 15, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, token, early-access request or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "ontoloop",
+      "field": "skills",
+      "display": "Unknown. Ontoloop documents a Skills library in the space. Support for the MCP Skills extension was not established.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-15",
+      "review_after": "2027-01-12",
+      "source_url": "https://app.ontoloop.ai/en/docs/mcp",
+      "sources": [
+        {
+          "label": "Public MCP repository",
+          "url": "https://github.com/alextangson/ontoloop-mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 15, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, token, early-access request or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "ontoloop",
+      "field": "prompts",
+      "display": "Unknown. Reviewed pages did not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-15",
+      "review_after": "2027-01-12",
+      "source_url": "https://app.ontoloop.ai/en/docs/mcp",
+      "sources": [
+        {
+          "label": "Public MCP repository",
+          "url": "https://github.com/alextangson/ontoloop-mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 15, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, token, early-access request or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "ontoloop",
+      "field": "resources",
+      "display": "Yes. The repository says built-in usage guides are also exposed as ontoloop://guides/<topic> resources.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-15",
+      "review_after": "2027-01-12",
+      "source_url": "https://app.ontoloop.ai/en/docs/mcp",
+      "sources": [
+        {
+          "label": "Public MCP repository",
+          "url": "https://github.com/alextangson/ontoloop-mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 15, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, token, early-access request or payment."
     }
   ]
 }

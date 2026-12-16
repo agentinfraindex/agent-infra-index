@@ -9,6 +9,12 @@
     "change": "Eight sandbox pricing pages now show default sizes, rates and what can be calculated for one hour. Unknown costs stay visible. Updated pricing and free access across 60 listings, including signup conditions for Browser Use and monthly limits for Sandscale."
   },
   {
+    "date": "2026-12-15",
+    "provider": "Ontoloop",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-15-ontoloop"
+  },
+  {
     "date": "2026-12-14",
     "provider": "Nitrosend",
     "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
