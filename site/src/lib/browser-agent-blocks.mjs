@@ -28,9 +28,9 @@ export const browserBlockSpecs = {
     captcha: spec('Standard sessions document automatic supported CAPTCHA solving with start, finish and error events.', unknownPlan, 'agent_instructions', 'value', 'Standard sessions document automatic supported CAPTCHA solving, with events for start, finish and error;'),
   },
   steel: {
-    stealth: spec('Standard fingerprinting is distinct from the separate Stealth Browser Chromium fork.', 'Stealth Browser requires Enterprise enablement; other plans require a vendor-enabled dated trial.', 'agent_instructions', 'value', 'Standard fingerprinting, optional residential/custom proxies and optional CAPTCHA solving are documented features, not measured guarantees. On Launch, managed proxies and CAPTCHA solving require at least $10 of paid credits for one-time verification; free credits do not qualify. They also add usage charges. The separate Stealth Browser Chromium fork requires vendor enablement: it is an Enterprise feature, while other-plan access needs a dated trial.'),
+    stealth: spec('Standard fingerprinting is distinct from the separate Stealth Browser Chromium fork.', 'Plan access is unclear. The earlier setup review described Enterprise or a trial. Current pricing lists Launch after paid verification.', 'agent_instructions', 'value', 'Standard fingerprinting, optional residential/custom proxies and optional CAPTCHA solving are documented features, not measured guarantees. On Launch, managed proxies and CAPTCHA solving require at least $10 of paid credits for one-time verification; free credits do not qualify. They also add usage charges. The separate Stealth Browser Chromium fork requires vendor enablement: it is an Enterprise feature, while other-plan access needs a dated trial.'),
     proxies: spec('Optional residential/custom proxies are documented; rotation is unknown.', 'Launch managed proxies require at least $10 paid-credit verification plus usage charges; free credits do not qualify.', 'agent_instructions', 'value', 'Standard fingerprinting, optional residential/custom proxies and optional CAPTCHA solving are documented features, not measured guarantees. On Launch, managed proxies and CAPTCHA solving require at least $10 of paid credits for one-time verification; free credits do not qualify. They also add usage charges.'),
-    captcha: spec('Optional CAPTCHA solving is documented.', 'Launch: at least $10 paid-credit verification, plus $3 per 1,000 solves.', 'pricing', 'scope.features', 'Launch managed proxy bandwidth is $10/GB and CAPTCHA solving is $3 per 1,000 solves; these features require one-time account verification with at least $10 of paid credits.'),
+    captcha: spec('Optional CAPTCHA solving is documented.', 'Launch: at least $10 paid-credit verification, plus $3 per 1,000 solves.', 'pricing', 'scope.features', 'Launch managed proxy bandwidth is $10/GB and CAPTCHA solving is $3 per 1,000 solves. The pricing page lists these features and Stealth Browser after one-time verification with at least $10 in paid credits.'),
     takeover: spec('Live view is stated; human takeover is unknown.', unknownPlan, 'description', 'value', 'Give agents cloud browser sessions they can control through an SDK and watch through a live view.'),
   },
   'browser-use-cloud': {
@@ -58,6 +58,9 @@ export const browserBlockSpecs = {
     takeover: spec('Session watch_url provides live view. Desktop tools are refused during human takeover and resume when control returns.', 'Documented self-hosted session behavior; not a hosted free-plan entitlement.', 'agent_instructions', 'value', "A session's watch_url and session list provide live view. While a person holds takeover control, desktop tools are refused and resume when control is returned."),
   },
 };
+// Keep both dates visible while the earlier setup review and pricing disagree.
+browserBlockSpecs.steel.stealth.additional = [{ field: 'pricing', path: 'scope.features', quote: browserBlockSpecs.steel.captcha.quote }];
+
 // Separate evidence for the traffic qualifier, so replacing pricing cannot leave
 // the proxy summary silently supported by an unrelated setup quote.
 browserBlockSpecs['browser-use-cloud'].proxies.additional = [{ field: 'pricing', path: 'scope.traffic', quote: 'Home-IP proxy traffic costs $5/GB. With the proxy off, traffic costs $0.20/GB.' }];
