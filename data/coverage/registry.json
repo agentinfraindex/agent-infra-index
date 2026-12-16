@@ -906,6 +906,14 @@
       ],
       "state": "active",
       "source_refresh_days": 7
+    },
+    {
+      "provider_id": "ontoloop",
+      "categories": [
+        "tools-mcp"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
     }
   ]
 }
