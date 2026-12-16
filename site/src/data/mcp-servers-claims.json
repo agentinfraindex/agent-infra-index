@@ -22273,6 +22273,293 @@
         }
       ],
       "review_method": "Official documentation, public repository and MCP registry reviewed December 16, 2026, plus a keyless MCP initialize and tools/list. Prompts and resources required authentication. No account, trial, lease, purchase or payment."
+    },
+    {
+      "provider": "social-fetch",
+      "field": "official",
+      "display": "Yes. Social Fetch publishes a hosted remote MCP server, listed in the official MCP Registry as io.github.social-freak-ltd/socialfetch.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.socialfetch.dev/docs/integrations/mcp",
+      "sources": [
+        {
+          "label": "Official MCP Registry entry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.social-freak-ltd%2Fsocialfetch/versions/latest"
+        },
+        {
+          "label": "Public MCP repository",
+          "url": "https://github.com/social-freak-ltd/socialfetch-mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 16, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, key, lookup or payment."
+    },
+    {
+      "provider": "social-fetch",
+      "field": "deployment",
+      "display": "Hosted remote server at https://api.socialfetch.dev/mcp. The repository also contains a local stdio server for clients that only run local servers.",
+      "value": [
+        "hosted",
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.socialfetch.dev/docs/integrations/mcp",
+      "sources": [
+        {
+          "label": "Public MCP repository",
+          "url": "https://github.com/social-freak-ltd/socialfetch-mcp"
+        },
+        {
+          "label": "MCP integration docs",
+          "url": "https://www.socialfetch.dev/docs/integrations/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 16, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, key, lookup or payment."
+    },
+    {
+      "provider": "social-fetch",
+      "field": "transport",
+      "display": "Streamable HTTP for the hosted server, with an mcp-remote bridge for stdio-only clients.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.socialfetch.dev/docs/integrations/mcp",
+      "sources": [
+        {
+          "label": "MCP integration docs",
+          "url": "https://www.socialfetch.dev/docs/integrations/mcp"
+        },
+        {
+          "label": "Public MCP repository",
+          "url": "https://github.com/social-freak-ltd/socialfetch-mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 16, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, key, lookup or payment."
+    },
+    {
+      "provider": "social-fetch",
+      "field": "auth",
+      "display": "OAuth sign-in in the browser is the default. Clients can instead send a dashboard API key in an x-api-key header.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.socialfetch.dev/docs/integrations/mcp",
+      "sources": [
+        {
+          "label": "MCP integration docs",
+          "url": "https://www.socialfetch.dev/docs/integrations/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 16, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, key, lookup or payment."
+    },
+    {
+      "provider": "social-fetch",
+      "field": "tools",
+      "display": "Each documented API operation is a typed tool, such as tiktok_profile_get. Free helpers include docs_search, docs_read, auth_whoami, billing_balance_get and nl_ask_post. Presets and platform filters can shorten the tool list.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.socialfetch.dev/docs/integrations/mcp",
+      "sources": [
+        {
+          "label": "MCP integration docs",
+          "url": "https://www.socialfetch.dev/docs/integrations/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 16, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, key, lookup or payment."
+    },
+    {
+      "provider": "social-fetch",
+      "field": "plan",
+      "display": "MCP endpoint tools use the same credits as the REST API. New accounts get 100 free credits, and docs and balance helpers are free.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.socialfetch.dev/docs/integrations/mcp",
+      "sources": [
+        {
+          "label": "MCP integration docs",
+          "url": "https://www.socialfetch.dev/docs/integrations/mcp"
+        },
+        {
+          "label": "Credits and billing docs",
+          "url": "https://www.socialfetch.dev/docs/credits"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 16, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, key, lookup or payment."
+    },
+    {
+      "provider": "social-fetch",
+      "field": "write_access",
+      "display": "Yes. The MCP docs say account tools can create and change monitors and webhooks. Lookups read public data only.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.socialfetch.dev/docs/integrations/mcp",
+      "sources": [
+        {
+          "label": "MCP integration docs",
+          "url": "https://www.socialfetch.dev/docs/integrations/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 16, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, key, lookup or payment."
+    },
+    {
+      "provider": "social-fetch",
+      "field": "delete_access",
+      "display": "Yes. The MCP docs say account tools can delete monitors and webhooks.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.socialfetch.dev/docs/integrations/mcp",
+      "sources": [
+        {
+          "label": "MCP integration docs",
+          "url": "https://www.socialfetch.dev/docs/integrations/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 16, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, key, lookup or payment."
+    },
+    {
+      "provider": "social-fetch",
+      "field": "spend",
+      "display": "Metered. Endpoint tools consume workspace credits, and each response reports the credits charged. A lookup that ends not_found, private or restricted still costs credits, except a web screenshot that hits a bot challenge, which is charged 0.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.socialfetch.dev/docs/integrations/mcp",
+      "sources": [
+        {
+          "label": "MCP integration docs",
+          "url": "https://www.socialfetch.dev/docs/integrations/mcp"
+        },
+        {
+          "label": "Credits and billing docs",
+          "url": "https://www.socialfetch.dev/docs/credits"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 16, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, key, lookup or payment."
+    },
+    {
+      "provider": "social-fetch",
+      "field": "read_only",
+      "display": "Unknown. The OAuth challenge names the scope socialfetch:read, but the reviewed pages do not establish a read-only mode for connections or keys.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.socialfetch.dev/docs/integrations/mcp",
+      "sources": [
+        {
+          "label": "MCP integration docs",
+          "url": "https://www.socialfetch.dev/docs/integrations/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 16, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, key, lookup or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "social-fetch",
+      "field": "scoped_token",
+      "display": "Yes, in part. Owners or admins can set a monthly credit limit per API key. Tool-list presets limit which tools are listed, but the docs say calls still accept any valid tool name.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.socialfetch.dev/docs/integrations/mcp",
+      "sources": [
+        {
+          "label": "Credits and billing docs",
+          "url": "https://www.socialfetch.dev/docs/credits"
+        },
+        {
+          "label": "MCP tools docs",
+          "url": "https://www.socialfetch.dev/docs/integrations/mcp-tools"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 16, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, key, lookup or payment."
+    },
+    {
+      "provider": "social-fetch",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed pages say an expired or revoked sign-in needs a new connection, but do not state a token lifetime.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.socialfetch.dev/docs/integrations/mcp",
+      "sources": [
+        {
+          "label": "MCP integration docs",
+          "url": "https://www.socialfetch.dev/docs/integrations/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 16, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, key, lookup or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "social-fetch",
+      "field": "skills",
+      "display": "Unknown. Social Fetch publishes a skill file for agents. Support for the MCP Skills extension was not established.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.socialfetch.dev/docs/integrations/mcp",
+      "sources": [
+        {
+          "label": "Public MCP repository",
+          "url": "https://github.com/social-freak-ltd/socialfetch-mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 16, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, key, lookup or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "social-fetch",
+      "field": "prompts",
+      "display": "Unknown. Reviewed pages did not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.socialfetch.dev/docs/integrations/mcp",
+      "sources": [
+        {
+          "label": "MCP integration docs",
+          "url": "https://www.socialfetch.dev/docs/integrations/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 16, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, key, lookup or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "social-fetch",
+      "field": "resources",
+      "display": "Unknown. Reviewed pages did not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-16",
+      "review_after": "2027-01-13",
+      "source_url": "https://www.socialfetch.dev/docs/integrations/mcp",
+      "sources": [
+        {
+          "label": "MCP integration docs",
+          "url": "https://www.socialfetch.dev/docs/integrations/mcp"
+        }
+      ],
+      "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 16, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, key, lookup or payment.",
+      "review_outcome": "unknown"
     }
   ]
 }
