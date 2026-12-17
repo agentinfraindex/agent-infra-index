@@ -1,3 +1,4 @@
+import { displayUsd } from '../site/src/lib/monthly.mjs';
 import { pageTitle } from '../site/src/lib/seo.mjs';
 import { relatedLink } from '../site/src/lib/alternatives.mjs';
 import assert from 'node:assert/strict';
@@ -109,3 +110,21 @@ for (const route of ['/pricing/', '/free-tier/browser/']) {
     for (const field of ['browser_hour', 'browser_plan', 'browser_meter']) assert.ok(text(row).includes(scope[field]), id);
   });
 }
+
+const monthlyRows = [...hub.matchAll(/<tr\b[^>]*data-monthly="([^"]+)"[^>]*>(.*?)<\/tr>/gs)];
+const markdown = fs.readFileSync(path.join(dist, 'pricing/index.md'), 'utf8');
+const directory = JSON.parse(fs.readFileSync(path.join(dist, 'data/providers.json'), 'utf8'));
+const examples = directory.providers.filter(p => p.monthly_example);
+assert.ok(examples.length);
+assert.deepEqual(monthlyRows.map(r => r[1]).sort(), examples.map(p => p.id).sort());
+for (const [, id, row] of monthlyRows) {
+  const { usd, terms, hours, verified_at, source_url } = examples.find(p => p.id === id).monthly_example;
+  const amount = displayUsd(usd);
+  assert.ok(row.includes(`datetime="${verified_at}"`) && row.includes(`href="${source_url}"`), id);
+  assert.ok(text(row).includes(amount) && text(row).includes(terms), id);
+  assert.ok(markdown.includes(`${hours} billed hours`) && markdown.includes(`| ${amount} | ${terms}`), id);
+}
+for (const route of ['/free-tier/sandboxes/', '/free-tier/browser/']) {
+  assert.ok(read(route).includes('href="/pricing/#monthly-estimate"'));
+}
+console.log('Monthly examples match HTML, Markdown and provider JSON.');
