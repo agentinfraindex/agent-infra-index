@@ -1,0 +1,93 @@
+---
+import './hour-table.css';
+import { listed } from '../lib/data';
+import { formatDay } from '../lib/claims.mjs';
+import { browserHours, sandboxHours } from '../lib/pricing.mjs';
+import { displayUsd, examples, limits, monthlyPlan, monthlyUsd } from '../lib/monthly.mjs';
+
+const groups = [
+  { category: 'sandboxes', title: 'Sandbox', rows: sandboxHours(listed) },
+  { category: 'browser', title: 'Browser', rows: browserHours(listed) },
+].map(({ category, title, rows }) => ({
+  category, title, hours: examples[category],
+  rows: rows.map(row => ({ ...row, plan: monthlyPlan(row.id, row.claim, category) })),
+}));
+---
+<section id="monthly-estimate" class="hour-table" aria-labelledby="monthly-title">
+  <h2 id="monthly-title">Estimate a month of sandbox and browser time</h2>
+  <p>Start with <a href="#monthly-sandboxes">sandbox hours</a> or <a href="#monthly-browser">browser hours</a>.
+    Each estimate adds the plan fee to the cost of billed hours beyond the included usage.</p>
+  <p class="limits">{limits} These are worked examples from published rates. We did not measure bills.</p>
+  {groups.map(({ category, title, hours, rows }) => (
+    <section id={`monthly-${category}`} data-estimator>
+      <h3>{title} time</h3>
+      <div class="controls" hidden>
+        <label>{title} hours per month
+          <input type="number" min="0" max="1000000" step="any" value={hours} required inputmode="decimal" />
+        </label>
+        <button type="button">Reset to {hours}</button>
+      </div>
+      <p role="status">{hours} billed hours · {rows.filter(r => r.plan.rate != null).length} of {rows.length} estimates available</p>
+      <table aria-label={`${title} monthly estimates`}>
+        <thead><tr><th scope="col">Pricing source</th><th scope="col">Monthly USD</th><th scope="col">Plan and calculation</th></tr></thead>
+        <tbody>{rows.map(({ id, name, claim, plan, planUrl, status }) => (
+          <tr data-monthly={id} data-plan={JSON.stringify(plan)}>
+            <th scope="row">
+              <a href={claim.evidence.url}>{name}</a>
+              <time datetime={claim.verified_at}>{formatDay(claim.verified_at)}</time>
+              {!status.current && <small>{status.label}</small>}
+            </th>
+            <td class="cost" data-label="Monthly USD">{displayUsd(monthlyUsd(plan, hours))}</td>
+            <td>{plan.terms}
+              {planUrl && <> <a href={planUrl}>Plan terms</a></>}
+              {id === 'testmu-embody' && <> <a href={claim.evidence.sources.find(s => s.label === 'Credits and plans docs').url}>Credit rates</a></>}
+            </td>
+          </tr>
+        ))}</tbody>
+      </table>
+    </section>
+  ))}
+  <p class="limits">The starting examples are also in <a href="/pricing/index.md">Markdown</a>, <a href="/data/providers.json">provider JSON</a> and the <a href="/mcp/">MCP</a> tool <code>get_provider</code> under <code>monthly_example</code>.</p>
+</section>
+<script>
+  import { displayUsd, monthlyUsd } from '../lib/monthly.mjs';
+  for (const section of document.querySelectorAll<HTMLElement>('[data-estimator]')) {
+    const input = section.querySelector('input')!;
+    const status = section.querySelector('[role="status"]')!;
+    const rows = Array.from(section.querySelectorAll<HTMLElement>('[data-monthly]'), row => ({
+      plan: JSON.parse(row.dataset.plan!), cell: row.querySelector('.cost')!,
+    }));
+    function update() {
+      const hours = input.valueAsNumber;
+      const valid = input.validity.valid;
+      let count = 0;
+      for (const { plan, cell } of rows) {
+        const usd = monthlyUsd(plan, hours);
+        if (usd !== null) count++;
+        cell.textContent = valid ? displayUsd(usd) : '—';
+      }
+      status.textContent = valid
+        ? `${hours} billed hours · ${count} of ${rows.length} estimates available`
+        : 'Enter hours from 0 to 1,000,000.';
+    }
+    input.addEventListener('input', update);
+    section.querySelector('button')!.addEventListener('click', () => {
+      input.value = input.defaultValue;
+      update();
+    });
+    section.querySelector<HTMLElement>('.controls')!.hidden = false;
+    update();
+  }
+</script>
+<style>
+  [data-estimator] { margin-top: 2rem; }
+  h3 { font-size: 1.4rem; }
+  .controls:not([hidden]) {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem;
+    padding: 1rem; margin-top: 1rem; border: 1px solid var(--line); border-radius: .75rem;
+  }
+  label { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; font-weight: 600; }
+  input { max-width: 100%; width: 9rem; border: 1px solid var(--muted); border-radius: .4rem; padding: .6rem; }
+  button { cursor: pointer; background: none; border: 0; padding: .5rem; text-decoration: underline; text-underline-offset: 3px; }
+  [role="status"] { font-size: .94rem; font-variant-numeric: tabular-nums; }
+</style>

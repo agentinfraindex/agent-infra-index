@@ -16,6 +16,7 @@ const { sheet } = Astro.props;
     <a href={`/free-tier/${sheet.id}/index.md`}>Read as Markdown</a> · <a href="/data/free-tier.json">All offers as JSON</a>
     {sheet.id === 'sandboxes' && <> · <a href="/sandboxes/picker/">Filter sandbox terms and measurements</a></>}
   </header>
+  {["sandboxes", "browser"].includes(sheet.id) && <p><a href="/pricing/#monthly-estimate">Estimate monthly sandbox and browser costs</a></p>}
   {sheet.id === 'sandboxes' && <SandboxHour />}
   {sheet.id === 'browser' && <BrowserHour />}
   <FreeTierTable sheet={sheet} /><Newsletter freeTier />

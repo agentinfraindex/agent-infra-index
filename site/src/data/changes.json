@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-17-monthly-estimates",
+    "date": "2026-12-17",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Estimate monthly sandbox and browser costs",
+    "url": "/pricing/",
+    "change": "Enter monthly hours to see plan fees and time charges after recurring allowances. At 100 sandbox hours and 25 browser hours, 12 listings have estimates and 11 explain what is unknown."
+  },
+  {
     "id": "2026-12-16-browser-hour",
     "date": "2026-12-16",
     "provider": "(all)",

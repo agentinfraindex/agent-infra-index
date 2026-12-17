@@ -1,4 +1,5 @@
 ---
+import MonthlyEstimate from "../components/MonthlyEstimate.astro";
 import SandboxHour from "../components/SandboxHour.astro";
 import BrowserHour from "../components/BrowserHour.astro";
 import Base from '../layouts/Base.astro';
@@ -18,7 +19,8 @@ const definitions = accessDefinitions(listed);
     <p class="intro">{PRICING_NOTICE} Listings appear alphabetically within each category, including paid access and unresolved eligibility. Published plan terms do not establish a remaining account balance or permission to spend.</p>
   </div>
   <nav class="category-links" aria-label="Pricing categories">{groups.map(group => <a href={`#${group.id}`}>{group.short}</a>)}</nav>
-  <p><a href="#sandbox-hour">One sandbox hour</a> · <a href="#browser-hour">One browser hour</a></p>
+  <p><a href="#monthly-estimate">Monthly estimate</a> · <a href="#sandbox-hour">One sandbox hour</a> · <a href="#browser-hour">One browser hour</a></p>
+  <MonthlyEstimate />
   <SandboxHour />
   <BrowserHour />
   <JobLinks />
