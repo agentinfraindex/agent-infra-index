@@ -10569,5 +10569,229 @@
         "reviewed_at": "2026-12-16"
       }
     }
+  },
+  {
+    "id": "api-market-mcp-gateway",
+    "category": "tools-mcp",
+    "name": "API.market MCP Gateway",
+    "homepage": "https://api.market/mcp",
+    "pricing_url": "https://api.market/faq",
+    "claims": {
+      "pricing": {
+        "value": "Each API on API.market sets its own plans and rates: a one-time free trial on some APIs, monthly plans with a set quota, or pay as you go from a prepaid wallet. Connecting the MCP gateway is free.",
+        "status": "confirmed",
+        "verified_at": "2026-12-17",
+        "review_after": "2026-12-24",
+        "scope": {
+          "models": "The FAQ lists pay as you go charged per request, or per second of output for some media APIs, from a wallet topped up in advance; monthly plans with a quota that resets each billing cycle and does not roll over; and free trial plans with a small one-time quota.",
+          "limits": "Free trial plans always have a hard limit. Other plans set a hard or soft limit, and soft-limit overages are charged at the plan overage rate.",
+          "wallet": "The wallet guide says a payment card must be added before the wallet is topped up. Wallet balance can pay for plan subscriptions.",
+          "mcp": "The MCP page says OAuth does not bypass API subscriptions or usage charges. A first call can start an unused free trial, and only the All APIs and Media groups can also start a pay-as-you-go plan on the first call.",
+          "operator": "The terms name MagicAPI Inc, doing business as API.market, 548 Market St PMB 49761, San Francisco, CA."
+        },
+        "evidence": {
+          "url": "https://api.market/faq",
+          "note": "Reviewed 2026-12-17. The FAQ describes the pricing models, the wallet guide describes card top-ups, and the MCP page describes plan starts on a first call. No account was created and nothing was bought.",
+          "sources": [
+            {
+              "label": "Wallet guide",
+              "url": "https://docs.api.market/how-to-use-wallet"
+            },
+            {
+              "label": "MCP gateway page",
+              "url": "https://api.market/mcp"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-17"
+      },
+      "free_access": {
+        "value": "trial",
+        "status": "confirmed",
+        "verified_at": "2026-12-17",
+        "review_after": "2026-12-24",
+        "scope": {
+          "included": "The FAQ says some APIs offer a free trial plan with a small, one-time quota, usable once per API, and free trial plans always have a hard limit. The MCP page says most APIs have free tiers.",
+          "mcp": "The MCP page says setup can be viewed without signing in and that a first call can start an unused free trial.",
+          "card": "The reviewed pages do not say whether a card is needed to start a free trial.",
+          "boundary": "No account was created and no trial was started."
+        },
+        "evidence": {
+          "url": "https://api.market/faq",
+          "note": "Reviewed 2026-12-17. The FAQ describes one-time free trial plans on some APIs, and the MCP page mentions free tiers on most APIs.",
+          "sources": [
+            {
+              "label": "MCP gateway page",
+              "url": "https://api.market/mcp"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-17",
+        "card_required": "unknown"
+      },
+      "agent_instructions": {
+        "value": "## Start with API.market public documentation\n- MCP gateway page and setup: https://api.market/mcp\n- MCP server guide: https://docs.api.market/api.market-mcp-server-guide\n- Wallet guide: https://docs.api.market/how-to-use-wallet\n- FAQ and pricing models: https://api.market/faq\n- Terms of service: https://api.market/terms_of_service\n\nThe API.market MCP Gateway is a hosted remote MCP server at https://api.market/api/mcp/gateway over Streamable HTTP. A keyless request returned 401, and its OAuth metadata names the scope mcp:use. The MCP page offers OAuth sign-in or an API key. Focused servers for groups such as Media or Web and Search Data offer only the APIs in that group.\n\nThe MCP page metadata names the gateway tools search_apis, get_api_tools, manage_subscription, check_usage and call_api, and says an agent can search APIs, read their tools and pricing, subscribe and call them. The page says a first call can start an unused free trial, and that pay-as-you-go use draws from the wallet.\n\nThe MCP server guide describes separate per-API MCP servers under https://api.market/api/mcp/{workspace}/{api-slug} with an x-api-market-key header. The public repository holds an older local server.\n\nThe terms name MagicAPI Inc, doing business as API.market.\n\nFor ordinary review, use the public pages only. Do not create an account, sign in, connect with a key, call an API or subscribe to a plan. This documentation review includes no live tool call or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-17",
+        "review_after": "2026-12-31",
+        "scope": {
+          "coverage": "Public documentation for the gateway endpoint, authentication, tools, pricing models, wallet and the operator."
+        },
+        "evidence": {
+          "url": "https://api.market/mcp",
+          "note": "Reviewed 2026-12-17. The MCP gateway page, its metadata, the MCP server guide and the wallet guide describe the endpoint, authentication, tools and billing. A keyless POST initialize returned 401.",
+          "sources": [
+            {
+              "label": "MCP gateway page",
+              "url": "https://api.market/mcp"
+            },
+            {
+              "label": "MCP server guide",
+              "url": "https://docs.api.market/api.market-mcp-server-guide"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-17"
+      },
+      "description": {
+        "value": "API.market MCP Gateway is a hosted MCP server that lets an agent search the API.market catalog, read API tools and pricing, subscribe to plans and call APIs.",
+        "status": "confirmed",
+        "verified_at": "2026-12-17",
+        "review_after": "2027-01-14",
+        "scope": {
+          "limits": "Each API sets its own plans and rates. The catalog is run by third-party sellers as well as API.market. Catalog counts change and availability was not tested."
+        },
+        "evidence": {
+          "url": "https://api.market/mcp",
+          "note": "Reviewed 2026-12-17. The MCP gateway page and its structured data describe the gateway, its tools and subscription from an agent.",
+          "sources": [
+            {
+              "label": "MCP server guide",
+              "url": "https://docs.api.market/api.market-mcp-server-guide"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-17"
+      }
+    }
+  },
+  {
+    "id": "blinkvm",
+    "category": "sandboxes",
+    "name": "BlinkVM",
+    "homepage": "https://blinkvm.dev/",
+    "pricing_url": "https://blinkvm.dev/pricing/",
+    "claims": {
+      "pricing": {
+        "value": "Sandboxes are billed per second while running, at $0.000006 per vCPU-second plus $0.000002 per GiB-second of memory. The default 2 vCPU, 2 GiB size is $0.0576 an hour. A paused sandbox pays no compute.",
+        "status": "confirmed",
+        "verified_at": "2026-12-17",
+        "review_after": "2026-12-24",
+        "scope": {
+          "sizes": "Sandbox sizes per hour: small-x64 (default) 2 vCPU and 2 GiB $0.0576, medium-x64 2 vCPU and 8 GiB $0.1008, large-x64 4 vCPU and 16 GiB $0.2016, xlarge-x64 8 vCPU and 16 GiB $0.288.",
+          "paused": "Saved state of paused sandboxes is free up to 50 GiB per team, then $0.10 per GiB-month. Outbound traffic is not metered or billed yet.",
+          "plans": "Free $0 a month with a $10 one-time credit and 10 sandboxes at once; Pay as you go $0 a month; Team $49, Growth $249 and Scale $749 a month plus usage. Paid plans have monthly spend limits.",
+          "credit": "Teams prepay credit, which never expires. pricing.json lists a default first prepaid credit purchase of $20 and a minimum purchase of $10.",
+          "compute_hour": "$0.0576 for the default small-x64 size (2 vCPU and 2 GiB), as published in dollars an hour.",
+          "default_size": "small-x64, 2 vCPUs and 2 GiB.",
+          "hourly_rates": "$0.000006 per vCPU-second and $0.000002 per GiB-second, which is $0.0216 per vCPU-hour plus $0.0072 per GiB-hour.",
+          "operator": "The about page and terms name 1Flow, Inc., 1520 W Contour Dr, Suite F, San Antonio, TX 78212, USA."
+        },
+        "evidence": {
+          "url": "https://blinkvm.dev/pricing/",
+          "note": "Reviewed 2026-12-17. The pricing page, pricing.json and billing docs list the sandbox rates, sizes, plans and credit rules. No account was created and nothing was bought.",
+          "sources": [
+            {
+              "label": "pricing.json",
+              "url": "https://blinkvm.dev/pricing.json"
+            },
+            {
+              "label": "Billing docs",
+              "url": "https://blinkvm.dev/docs/billing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-17"
+      },
+      "free_access": {
+        "value": "intro_credit",
+        "status": "confirmed",
+        "verified_at": "2026-12-17",
+        "review_after": "2026-12-24",
+        "scope": {
+          "included": "The Free plan has no monthly fee and includes a $10 one-time starter credit, 10 sandboxes at once and 8 CI vCPUs at once.",
+          "conditions": "The billing docs say a new team adds a card to start and is not charged until it uses it. The $10 starter credit comes with a GitHub account or a saved card, once per GitHub account and once per card. Prepaid credit never expires.",
+          "boundary": "No account was created and no card was added."
+        },
+        "evidence": {
+          "url": "https://blinkvm.dev/docs/billing",
+          "note": "Reviewed 2026-12-17. The billing docs and pricing page state the $10 one-time starter credit and that a new team adds a card to start.",
+          "sources": [
+            {
+              "label": "Pricing page",
+              "url": "https://blinkvm.dev/pricing/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-17",
+        "card_required": "yes"
+      },
+      "agent_instructions": {
+        "value": "## Start with BlinkVM public documentation\n- Sandboxes product page: https://blinkvm.dev/sandboxes/\n- Sandboxes quickstart: https://blinkvm.dev/docs/sandboxes/quickstart\n- Pricing: https://blinkvm.dev/pricing/\n- Billing docs: https://blinkvm.dev/docs/billing\n- MCP server docs: https://blinkvm.dev/docs/mcp/\n- Agent setup instructions: https://blinkvm.dev/agents.md\n- Public repository: https://github.com/blink-new/blinkvm\n- Terms of service: https://blinkvm.dev/terms/\n\nBlinkVM runs Linux microVM sandboxes for AI agents, and also GitHub Actions runners. Sandboxes are created through the REST API at https://api.blinkvm.dev/v1/sandboxes, the TypeScript and Python SDKs, the CLI, or a local MCP server package. The quickstart says each sandbox is a microVM with its own kernel, disk and network, and that every sandbox is deleted at the end of its timeout, one hour unless another is set.\n\nThe MCP server docs say the sandbox MCP server runs locally on the MCP client machine and uses a sandbox API key. Its tools create, run commands, pause, resume, delete, list and inspect sandboxes, read and write files, and make preview URLs. A separate concierge MCP server answers questions about prices and plans and cannot control sandboxes.\n\nPause keeps memory, disk and processes. Compute is billed per second while a sandbox runs, and a paused sandbox pays no compute. The docs say a new team adds a card to start.\n\nThe about page names 1Flow, Inc., San Antonio, TX.\n\nFor ordinary review, use the public pages only. Do not create an account, add a card, create a key or start a sandbox. This documentation review includes no live sandbox or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-17",
+        "review_after": "2026-12-31",
+        "scope": {
+          "coverage": "Public documentation for sandbox creation, SDKs, MCP server, lifecycle, billing, free credit and the operator."
+        },
+        "evidence": {
+          "url": "https://blinkvm.dev/docs/sandboxes/quickstart",
+          "note": "Reviewed 2026-12-17. The quickstart, sandboxes page, MCP server docs and billing docs describe the API, SDKs, local MCP server, timeouts, pause and billing.",
+          "sources": [
+            {
+              "label": "Sandboxes quickstart",
+              "url": "https://blinkvm.dev/docs/sandboxes/quickstart"
+            },
+            {
+              "label": "MCP server docs",
+              "url": "https://blinkvm.dev/docs/mcp/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-17"
+      },
+      "description": {
+        "value": "BlinkVM runs Linux microVM sandboxes for AI agents through a REST API, TypeScript and Python SDKs or a local MCP server, billed per second with no compute charge while paused.",
+        "status": "confirmed",
+        "verified_at": "2026-12-17",
+        "review_after": "2027-01-14",
+        "scope": {
+          "limits": "BlinkVM also sells GitHub Actions runners. Isolation and performance were not tested, and vendor-published timings were not adopted as directory measurements."
+        },
+        "evidence": {
+          "url": "https://blinkvm.dev/sandboxes/",
+          "note": "Reviewed 2026-12-17. The sandboxes page, quickstart, MCP server docs and pricing page describe the sandbox product and per-second billing.",
+          "sources": [
+            {
+              "label": "Sandboxes quickstart",
+              "url": "https://blinkvm.dev/docs/sandboxes/quickstart"
+            },
+            {
+              "label": "Pricing page",
+              "url": "https://blinkvm.dev/pricing/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-17"
+      }
+    }
   }
 ]

@@ -930,6 +930,22 @@
       ],
       "state": "active",
       "source_refresh_days": 7
+    },
+    {
+      "provider_id": "api-market-mcp-gateway",
+      "categories": [
+        "tools-mcp"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "blinkvm",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
     }
   ]
 }

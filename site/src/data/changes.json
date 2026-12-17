@@ -9,6 +9,18 @@
     "change": "Enter monthly hours to see plan fees and time charges after recurring allowances. At 100 sandbox hours and 25 browser hours, 12 listings have estimates and 11 explain what is unknown."
   },
   {
+    "date": "2026-12-17",
+    "provider": "API.market MCP Gateway",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-17-api-market-mcp-gateway"
+  },
+  {
+    "date": "2026-12-17",
+    "provider": "BlinkVM",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-17-blinkvm"
+  },
+  {
     "id": "2026-12-16-browser-hour",
     "date": "2026-12-16",
     "provider": "(all)",
