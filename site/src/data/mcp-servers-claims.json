@@ -22560,6 +22560,564 @@
       ],
       "review_method": "Official documentation, public MCP repository and MCP registry reviewed December 16, 2026. A keyless POST to the MCP endpoint returned 401, so no tools were listed live. No account, key, lookup or payment.",
       "review_outcome": "unknown"
+    },
+    {
+      "provider": "api-market-mcp-gateway",
+      "field": "official",
+      "display": "Yes. API.market publishes the hosted MCP Gateway at https://api.market/api/mcp/gateway. No official MCP Registry entry was found for it.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://api.market/mcp",
+      "sources": [
+        {
+          "label": "MCP gateway page",
+          "url": "https://api.market/mcp"
+        },
+        {
+          "label": "MCP server guide",
+          "url": "https://docs.api.market/api.market-mcp-server-guide"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 17, 2026. A keyless POST initialize to the gateway returned 401, so no tools were listed live. No account, key, API call, subscription or payment."
+    },
+    {
+      "provider": "api-market-mcp-gateway",
+      "field": "deployment",
+      "display": "Hosted remote server. The public repository holds an older local server run with npx.",
+      "value": [
+        "hosted",
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://api.market/mcp",
+      "sources": [
+        {
+          "label": "MCP gateway page",
+          "url": "https://api.market/mcp"
+        },
+        {
+          "label": "Public MCP repository",
+          "url": "https://github.com/Noveum/api-market-mcp-server"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 17, 2026. A keyless POST initialize to the gateway returned 401, so no tools were listed live. No account, key, API call, subscription or payment."
+    },
+    {
+      "provider": "api-market-mcp-gateway",
+      "field": "transport",
+      "display": "Streamable HTTP, as stated on the MCP gateway page.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://api.market/mcp",
+      "sources": [
+        {
+          "label": "MCP gateway page",
+          "url": "https://api.market/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 17, 2026. A keyless POST initialize to the gateway returned 401, so no tools were listed live. No account, key, API call, subscription or payment."
+    },
+    {
+      "provider": "api-market-mcp-gateway",
+      "field": "auth",
+      "display": "OAuth sign-in on API.market, which the page marks as recommended, or an API key.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://api.market/mcp",
+      "sources": [
+        {
+          "label": "MCP gateway page",
+          "url": "https://api.market/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 17, 2026. A keyless POST initialize to the gateway returned 401, so no tools were listed live. No account, key, API call, subscription or payment."
+    },
+    {
+      "provider": "api-market-mcp-gateway",
+      "field": "tools",
+      "display": "The page metadata names search_apis, get_api_tools, manage_subscription, check_usage and call_api. The page says an agent can search APIs, read their tools and pricing, subscribe and call them.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://api.market/mcp",
+      "sources": [
+        {
+          "label": "MCP gateway page",
+          "url": "https://api.market/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 17, 2026. A keyless POST initialize to the gateway returned 401, so no tools were listed live. No account, key, API call, subscription or payment."
+    },
+    {
+      "provider": "api-market-mcp-gateway",
+      "field": "plan",
+      "display": "Connecting is free. Each API has its own free trial, monthly plan or pay-as-you-go wallet pricing, and the page says OAuth does not bypass subscriptions or usage charges.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://api.market/mcp",
+      "sources": [
+        {
+          "label": "MCP gateway page",
+          "url": "https://api.market/mcp"
+        },
+        {
+          "label": "FAQ",
+          "url": "https://api.market/faq"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 17, 2026. A keyless POST initialize to the gateway returned 401, so no tools were listed live. No account, key, API call, subscription or payment."
+    },
+    {
+      "provider": "api-market-mcp-gateway",
+      "field": "write_access",
+      "display": "Yes. The page says an agent can subscribe to APIs from the gateway, and call_api runs API operations that can create or change data at the called API.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://api.market/mcp",
+      "sources": [
+        {
+          "label": "MCP gateway page",
+          "url": "https://api.market/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 17, 2026. A keyless POST initialize to the gateway returned 401, so no tools were listed live. No account, key, API call, subscription or payment."
+    },
+    {
+      "provider": "api-market-mcp-gateway",
+      "field": "delete_access",
+      "display": "Unknown. The reviewed pages do not say whether manage_subscription can cancel a subscription or whether called APIs include delete operations.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://api.market/mcp",
+      "sources": [
+        {
+          "label": "MCP gateway page",
+          "url": "https://api.market/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 17, 2026. A keyless POST initialize to the gateway returned 401, so no tools were listed live. No account, key, API call, subscription or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "api-market-mcp-gateway",
+      "field": "spend",
+      "display": "Metered and plan subscriptions. Pay-as-you-go calls draw from the prepaid wallet, and the page says an agent can subscribe to plans.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://api.market/mcp",
+      "sources": [
+        {
+          "label": "MCP gateway page",
+          "url": "https://api.market/mcp"
+        },
+        {
+          "label": "FAQ",
+          "url": "https://api.market/faq"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 17, 2026. A keyless POST initialize to the gateway returned 401, so no tools were listed live. No account, key, API call, subscription or payment."
+    },
+    {
+      "provider": "api-market-mcp-gateway",
+      "field": "read_only",
+      "display": "Unknown. The reviewed pages do not describe a read-only mode for gateway connections or keys.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://api.market/mcp",
+      "sources": [
+        {
+          "label": "MCP gateway page",
+          "url": "https://api.market/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 17, 2026. A keyless POST initialize to the gateway returned 401, so no tools were listed live. No account, key, API call, subscription or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "api-market-mcp-gateway",
+      "field": "scoped_token",
+      "display": "Unknown. Focused servers limit which APIs a connection offers, but the reviewed pages do not establish credential scopes.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://api.market/mcp",
+      "sources": [
+        {
+          "label": "MCP gateway page",
+          "url": "https://api.market/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 17, 2026. A keyless POST initialize to the gateway returned 401, so no tools were listed live. No account, key, API call, subscription or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "api-market-mcp-gateway",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed pages say access can be revoked in Connected Apps but do not state a token lifetime.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://api.market/mcp",
+      "sources": [
+        {
+          "label": "MCP gateway page",
+          "url": "https://api.market/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 17, 2026. A keyless POST initialize to the gateway returned 401, so no tools were listed live. No account, key, API call, subscription or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "api-market-mcp-gateway",
+      "field": "skills",
+      "display": "Unknown. Reviewed pages did not establish the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://api.market/mcp",
+      "sources": [
+        {
+          "label": "MCP gateway page",
+          "url": "https://api.market/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 17, 2026. A keyless POST initialize to the gateway returned 401, so no tools were listed live. No account, key, API call, subscription or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "api-market-mcp-gateway",
+      "field": "prompts",
+      "display": "Unknown. Reviewed pages did not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://api.market/mcp",
+      "sources": [
+        {
+          "label": "MCP gateway page",
+          "url": "https://api.market/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 17, 2026. A keyless POST initialize to the gateway returned 401, so no tools were listed live. No account, key, API call, subscription or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "api-market-mcp-gateway",
+      "field": "resources",
+      "display": "Unknown. Reviewed pages did not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://api.market/mcp",
+      "sources": [
+        {
+          "label": "MCP gateway page",
+          "url": "https://api.market/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 17, 2026. A keyless POST initialize to the gateway returned 401, so no tools were listed live. No account, key, API call, subscription or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "blinkvm",
+      "field": "official",
+      "display": "Yes. BlinkVM publishes a local MCP server for sandboxes as the @blinkdotnew/blinkvm-mcp package.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://blinkvm.dev/docs/mcp/",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://blinkvm.dev/docs/mcp/"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 17, 2026. No account, key, sandbox or payment."
+    },
+    {
+      "provider": "blinkvm",
+      "field": "deployment",
+      "display": "Local server that runs on the MCP client machine and needs Node.js 22 or later. A separate hosted concierge MCP server answers price and plan questions and cannot control sandboxes.",
+      "value": [
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://blinkvm.dev/docs/mcp/",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://blinkvm.dev/docs/mcp/"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 17, 2026. No account, key, sandbox or payment."
+    },
+    {
+      "provider": "blinkvm",
+      "field": "transport",
+      "display": "stdio, run with npx from an mcpServers configuration.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://blinkvm.dev/docs/mcp/",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://blinkvm.dev/docs/mcp/"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 17, 2026. No account, key, sandbox or payment."
+    },
+    {
+      "provider": "blinkvm",
+      "field": "auth",
+      "display": "A sandbox API key in the BLINK_SANDBOX_API_KEY environment variable, or a scoped token.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://blinkvm.dev/docs/mcp/",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://blinkvm.dev/docs/mcp/"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://blinkvm.dev/docs/api-keys"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 17, 2026. No account, key, sandbox or payment."
+    },
+    {
+      "provider": "blinkvm",
+      "field": "tools",
+      "display": "create, exec, run, pause, resume, delete, list, get, logs, read_file, write_file, list_files and preview.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://blinkvm.dev/docs/mcp/",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://blinkvm.dev/docs/mcp/"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 17, 2026. No account, key, sandbox or payment."
+    },
+    {
+      "provider": "blinkvm",
+      "field": "plan",
+      "display": "Sandbox compute is billed per second from prepaid credit. The Free plan includes a $10 one-time starter credit, and a new team adds a card to start.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://blinkvm.dev/pricing/",
+      "sources": [
+        {
+          "label": "Pricing page",
+          "url": "https://blinkvm.dev/pricing/"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 17, 2026. No account, key, sandbox or payment."
+    },
+    {
+      "provider": "blinkvm",
+      "field": "write_access",
+      "display": "Yes. Tools create sandboxes, run commands in them, write files, and pause and resume them.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://blinkvm.dev/docs/mcp/",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://blinkvm.dev/docs/mcp/"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 17, 2026. No account, key, sandbox or payment."
+    },
+    {
+      "provider": "blinkvm",
+      "field": "delete_access",
+      "display": "Yes. The delete tool deletes a sandbox, and run deletes the fresh sandbox after its command.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://blinkvm.dev/docs/mcp/",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://blinkvm.dev/docs/mcp/"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 17, 2026. No account, key, sandbox or payment."
+    },
+    {
+      "provider": "blinkvm",
+      "field": "spend",
+      "display": "Metered. Sandbox compute is billed per second while a sandbox runs, from prepaid credit.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://blinkvm.dev/pricing/",
+      "sources": [
+        {
+          "label": "Pricing page",
+          "url": "https://blinkvm.dev/pricing/"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 17, 2026. No account, key, sandbox or payment."
+    },
+    {
+      "provider": "blinkvm",
+      "field": "read_only",
+      "display": "Unknown. The reviewed pages describe scoped tokens but do not state a read-only scope.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://blinkvm.dev/docs/mcp/",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://blinkvm.dev/docs/mcp/"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://blinkvm.dev/docs/api-keys"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 17, 2026. No account, key, sandbox or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "blinkvm",
+      "field": "scoped_token",
+      "display": "Yes. A sandbox key can mint a child token limited to the sandboxes it creates or to one sandbox, with scopes and an expiry. The MCP server shows a scoped token only the tools its scopes allow.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://blinkvm.dev/docs/mcp/",
+      "sources": [
+        {
+          "label": "API keys docs",
+          "url": "https://blinkvm.dev/docs/api-keys"
+        },
+        {
+          "label": "MCP server docs",
+          "url": "https://blinkvm.dev/docs/mcp/"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 17, 2026. No account, key, sandbox or payment."
+    },
+    {
+      "provider": "blinkvm",
+      "field": "token_lifetime",
+      "display": "Documented for child tokens. The API keys docs show a child token request with expiresInSeconds 3600, and the MCP server uses a team key only to mint a 1-hour child token.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://blinkvm.dev/docs/mcp/",
+      "sources": [
+        {
+          "label": "API keys docs",
+          "url": "https://blinkvm.dev/docs/api-keys"
+        },
+        {
+          "label": "MCP server docs",
+          "url": "https://blinkvm.dev/docs/mcp/"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 17, 2026. No account, key, sandbox or payment."
+    },
+    {
+      "provider": "blinkvm",
+      "field": "skills",
+      "display": "Unknown. Reviewed pages did not establish the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://blinkvm.dev/docs/mcp/",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://blinkvm.dev/docs/mcp/"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 17, 2026. No account, key, sandbox or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "blinkvm",
+      "field": "prompts",
+      "display": "Unknown. Reviewed pages did not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://blinkvm.dev/docs/mcp/",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://blinkvm.dev/docs/mcp/"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 17, 2026. No account, key, sandbox or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "blinkvm",
+      "field": "resources",
+      "display": "Unknown. Reviewed pages did not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://blinkvm.dev/docs/mcp/",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://blinkvm.dev/docs/mcp/"
+        }
+      ],
+      "review_method": "Official documentation and public repository reviewed December 17, 2026. No account, key, sandbox or payment.",
+      "review_outcome": "unknown"
     }
   ]
 }

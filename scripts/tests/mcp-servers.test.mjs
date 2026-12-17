@@ -6,7 +6,7 @@ import {mcpServers, mcpServersDataset, mcpServersRecords, mcpServersFields} from
 import {findSolutions} from '../../site/src/lib/solutions.mjs';
 import {callTool} from '../../site/src/lib/mcp.mjs';
 const providers=readCatalog(JSON.parse(fs.readFileSync(new URL('../../providers.json',import.meta.url)))).providers;
-const now=new Date('2026-12-16T15:00:00Z');
+const now=new Date('2026-12-17T15:00:00Z');
 const data=mcpServersDataset(providers,{items:[]},now);
 const rows=Object.fromEntries(data.rows.map(r=>[r.id,r]));
 
@@ -373,7 +373,7 @@ test('December 12 gateway and observability permissions cover every official off
 test('December 13 permissions cover the four categories and preserve limits on read access', () => {
  const cohorts = [
   ['inbox', {reviewed: 7, write_access: 7, read_only: 4, scoped_token: 6}],
-  ['tools-mcp', {reviewed: 7, write_access: 7, read_only: 3, scoped_token: 4}],
+  ['tools-mcp', {reviewed: 8, write_access: 8, read_only: 3, scoped_token: 4}],
   ['agent-ops', {reviewed: 4, write_access: 4, read_only: 2, scoped_token: 3}],
   ['real-time-messaging', {reviewed: 3, write_access: 3, read_only: 3, scoped_token: 3}],
  ];
@@ -384,7 +384,7 @@ test('December 13 permissions cover the four categories and preserve limits on r
   assert.deepEqual(dataset.permission_summary, counts);
   for (const row of official) {
    for (const field of ['auth','write_access','delete_access','spend','read_only','scoped_token','token_lifetime','skills','prompts','resources']) {
-    assert.equal(row.facts[field].evidence[0]?.verified_at, row.id === 'ontoloop' ? '2026-12-15' : ['openany', 'agent-barn', 'nitrosend'].includes(row.id) ? '2026-12-14' : '2026-12-13', row.id + '.' + field);
+    assert.equal(row.facts[field].evidence[0]?.verified_at, row.id === 'api-market-mcp-gateway' ? '2026-12-17' : row.id === 'ontoloop' ? '2026-12-15' : ['openany', 'agent-barn', 'nitrosend'].includes(row.id) ? '2026-12-14' : '2026-12-13', row.id + '.' + field);
    }
   }
  }

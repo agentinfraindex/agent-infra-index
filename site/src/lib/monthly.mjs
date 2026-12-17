@@ -15,6 +15,11 @@ const plans = {
     terms: 'Starter · $0 base with $30/month of compute. Default reservation at $0.0207/hour. Bursting costs extra.',
     evidence: ['Starter $0 + compute', '$30/mo included compute', '$0.0207 at the default reservation'],
   },
+  blinkvm: {
+    base: 0, rate: 0.0576,
+    terms: 'Pay as you go · $0 base. Default small-x64 size at $0.0576/hour while running. Paused time pays no compute.',
+    evidence: ['Pay as you go $0 a month', '$0.0576 for the default small-x64 size'],
+  },
   'testmu-embody': {
     base: 9, rate: 0.18, included: 1000 / 100,
     terms: 'Starter · $9/month with 1,000 credits ($10). Linux desktop at $0.18/hour. Assumes extra credits can be purchased.',
