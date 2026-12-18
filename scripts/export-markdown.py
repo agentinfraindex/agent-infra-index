@@ -4,7 +4,7 @@ import datetime
 import json
 import pathlib
 import re
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, urlsplit, urlunsplit
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = 'https://agentinfraindex.com'
@@ -61,6 +61,8 @@ def render(node, base):
     if tag=='a':
         body=re.sub(r'^#{1,6}\s*','',clean(body)).strip()
         href=urljoin(base,a.get('href',''))
+        # HTML pages tag outbound links with utm_source=agentinfraindex; Markdown keeps canonical URLs.
+        href=strip_outbound_utm(href)
         if urlparse(href).scheme not in {'https','http','mailto'}:return body
         return ' ['+clean(body).replace(']','\\]')+']('+href.replace(' ','%20').replace('(','%28').replace(')','%29')+') ' if clean(body) else ''
     if re.fullmatch(r'h[1-6]',tag):return '\n\n'+'#'*int(tag[1])+' '+clean(body)+'\n\n'
@@ -74,6 +76,14 @@ def render(node, base):
     if tag=='img':return a.get('alt','')
     if tag in {'p','div','section','article','aside','details','summary','dl','dt','dd','ul','ol','nav','figure','figcaption'}:return '\n'+body.strip()+'\n'
     return body
+
+def strip_outbound_utm(href):
+    """Remove the utm_source=agentinfraindex added to outbound HTML links."""
+    parts=urlsplit(href)
+    if not parts.query: return href
+    kept=[pair for pair in parts.query.split('&') if pair != 'utm_source=agentinfraindex']
+    if len(kept)==len(parts.query.split('&')): return href
+    return urlunsplit((parts.scheme,parts.netloc,parts.path,'&'.join(kept),parts.fragment))
 
 def export_markdown(source, url):
     tree=Tree();tree.feed(source);main=tree.root.find('main')

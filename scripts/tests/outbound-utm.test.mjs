@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { withOutboundUtm, addOutboundUtmToHtml } from '../../site/src/lib/outbound-utm.mjs';
+import { execFileSync } from 'node:child_process';
 
 test('withOutboundUtm adds utm_source to outbound http(s) links and keeps query and hash', () => {
   assert.equal(withOutboundUtm('https://e2b.dev'), 'https://e2b.dev?utm_source=agentinfraindex');
@@ -95,4 +96,21 @@ test('built HTML pages tag outbound vendor links and keep other outputs clean', 
   for (const file of clean) assert.ok(!fs.readFileSync(file, 'utf8').includes('utm_source=agentinfraindex'), path.relative(dist, file));
   const generated = fileURLToPath(new URL('../../site/src/data/markdown.generated.json', import.meta.url));
   if (fs.existsSync(generated)) assert.ok(!fs.readFileSync(generated, 'utf8').includes('utm_source=agentinfraindex'), 'markdown bundle');
+});
+
+test('HTML fragments rendered at request time tag their official source links', () => {
+  for (const file of ['../../site/src/lib/solution-presentation.mjs', '../../site/src/lib/decisions.mjs']) {
+    const source = fs.readFileSync(new URL(file, import.meta.url), 'utf8');
+    const links = [...source.matchAll(/<a\b[^>]*href="\$\{escape\(([^}]+)\)/g)].map(m => m[1]);
+    assert.ok(links.length > 0, file);
+    for (const expression of links) assert.match(expression, /^withOutboundUtm\(/, `${file}: ${expression}`);
+  }
+});
+
+test('Markdown export removes the outbound tag and keeps other parameters', () => {
+  const script = 'import sys; sys.path.insert(0, "scripts"); import importlib.util; spec = importlib.util.spec_from_file_location("em", "scripts/export-markdown.py"); em = importlib.util.module_from_spec(spec); spec.loader.exec_module(em)\n' +
+    'cases = ["https://a.com/?utm_source=agentinfraindex", "https://a.com/x?utm_source=agentinfraindex#f", "https://a.com/?a=1&utm_source=agentinfraindex", "https://a.com/?utm_source=agentinfraindex&b=2", "https://a.com/?utm_source=badge", "https://a.com/p?x=1"]\n' +
+    'print("\\n".join(em.strip_outbound_utm(c) for c in cases))';
+  const out = execFileSync('python3', ['-c', script], { encoding: 'utf8' }).trim().split('\n');
+  assert.deepEqual(out, ['https://a.com/', 'https://a.com/x#f', 'https://a.com/?a=1', 'https://a.com/?b=2', 'https://a.com/?utm_source=badge', 'https://a.com/p?x=1']);
 });

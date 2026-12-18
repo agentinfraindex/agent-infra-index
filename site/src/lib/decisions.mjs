@@ -1,4 +1,5 @@
 import { claimState } from './claims.mjs';
+import { withOutboundUtm } from "./outbound-utm.mjs";
 
 export const measurementLimits = 'Saved results are small batches. Default resources and regions differ. Median times use completed samples and exclude teardown.';
 
@@ -114,14 +115,14 @@ export function decisionHtml(decision) {
   const cards = decision.options.map(option => {
     const batch = option.batch;
     const sample = batch ? `${batch.completed}/${batch.samples} completed. ${batch.p50 == null ? '' : `Median ${(batch.p50 / 1000).toFixed(2)} s. `}${batch.referenceErrors ? `${batch.referenceErrors} reference-page errors. ` : ''}Method v${batch.method}. Measured <time datetime="${batch.date}">${batch.date.slice(0, 10)} UTC</time>. <a href="${batch.url}">Saved result and limits</a>.` : 'No saved measurement for this workflow.';
-    const evidence = `<a data-analytics-evidence href="${escape(option.guide.url)}">Official setup source</a> · ${option.guide.verified_at ?? 'Unverified'} · review by ${option.guide.review_after ?? 'unknown'}`;
+    const evidence = `<a data-analytics-evidence href="${escape(withOutboundUtm(option.guide.url))}">Official setup source</a> · ${option.guide.verified_at ?? 'Unverified'} · review by ${option.guide.review_after ?? 'unknown'}`;
     return `<article class="content-card job-option" data-analytics-provider="${escape(option.id)}"><h2><a href="/p/${option.id}/">${escape(option.name)}</a></h2>
       <p>${escape(option.when ?? option.reasons.join(' '))}</p>
       <p class="muted">${evidence}</p><p>${sample}</p>
       ${batch?.stages ? `<p>Measured stages · ${escape(stagesText(batch))}</p>` : ''}
       <p>Documented access · ${escape(accessEvidenceText(option))}</p>
-      <p><a data-analytics-evidence href="${escape(option.freeAccess.url)}">Access source</a> · ${option.freeAccess.verified_at ?? 'Unverified'} · review by ${option.freeAccess.review_after ?? 'unknown'}${(option.freeAccess.sources ?? []).map(source => ` · <a data-analytics-evidence href="${escape(source.url)}">${escape(source.label)}</a>`).join('')}</p>
-      ${option.pricing ? `${Object.hasOwn(option.pricing, 'value') ? `<p>Pricing · ${escape(pricingEvidenceText(option))}</p>` : ''}<p><a data-analytics-evidence href="${escape(option.pricing.url)}">Pricing source</a> · ${option.pricing.verified_at ?? 'Unverified'} · review by ${option.pricing.review_after ?? 'unknown'}</p>` : ''}
+      <p><a data-analytics-evidence href="${escape(withOutboundUtm(option.freeAccess.url))}">Access source</a> · ${option.freeAccess.verified_at ?? 'Unverified'} · review by ${option.freeAccess.review_after ?? 'unknown'}${(option.freeAccess.sources ?? []).map(source => ` · <a data-analytics-evidence href="${escape(withOutboundUtm(source.url))}">${escape(source.label)}</a>`).join('')}</p>
+      ${option.pricing ? `${Object.hasOwn(option.pricing, 'value') ? `<p>Pricing · ${escape(pricingEvidenceText(option))}</p>` : ''}<p><a data-analytics-evidence href="${escape(withOutboundUtm(option.pricing.url))}">Pricing source</a> · ${option.pricing.verified_at ?? 'Unverified'} · review by ${option.pricing.review_after ?? 'unknown'}</p>` : ''}
       <p><a href="/p/${option.id}/pricing/">Dated pricing and free access</a></p></article>`;
   });
   const comparison = decision.options.length ? `<section class="content-card job-option">
@@ -131,7 +132,7 @@ export function decisionHtml(decision) {
         <thead><tr><th scope="col">Provider</th><th scope="col">Fit</th><th scope="col">Access</th><th scope="col">Saved batch</th></tr></thead>
         <tbody>${decision.options.map(option => `<tr><th scope="row">${escape(option.name)}</th>
           <td>${option.when ? 'Fits' : 'No confirmed fit'}</td><td>${escape(accessText(option))}</td>
-          <td>${option.batch ? `<a href="${escape(option.batch.url)}">${batchLabel(option.batch)}</a>` : batchLabel(null)}</td></tr>`).join('')}</tbody>
+          <td>${option.batch ? `<a href="${escape(withOutboundUtm(option.batch.url))}">${batchLabel(option.batch)}</a>` : batchLabel(null)}</td></tr>`).join('')}</tbody>
       </table>
     </div>
   </section>` : '';
@@ -139,7 +140,7 @@ export function decisionHtml(decision) {
   const costSection = Object.hasOwn(decision, 'costExample') ? `<section class="content-card job-option">
     <h2>What a short run could cost</h2>
     ${costs.length ? costs.map(cost => `<div><p>${escape(costText(cost))}</p>
-    <p><a data-analytics-evidence href="${escape(cost.source)}">Published rates</a>${cost.billing_source === cost.source ? '' : ` · <a data-analytics-evidence href="${escape(cost.billing_source)}">Billing details</a>`}</p></div>`).join('') : `<p>${costUnavailable}</p>`}
+    <p><a data-analytics-evidence href="${escape(withOutboundUtm(cost.source))}">Published rates</a>${cost.billing_source === cost.source ? '' : ` · <a data-analytics-evidence href="${escape(withOutboundUtm(cost.billing_source))}">Billing details</a>`}</p></div>`).join('') : `<p>${costUnavailable}</p>`}
     </section>` : '';
   return `${comparison}${cards.join('')}${costSection}`;
 }

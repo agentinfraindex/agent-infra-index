@@ -1,4 +1,5 @@
 import { capabilityLabels, capabilityValue } from "./capabilities.mjs";
+import { withOutboundUtm } from "./outbound-utm.mjs";
 const escape = (value) =>
   String(value ?? "").replace(
     /[&<>"']/g,
@@ -15,7 +16,7 @@ function evidenceHtml(evidence) {
     <p>
       <strong>${escape(field.replaceAll("_", " "))}</strong> · ${escape(claim.state.replaceAll("_", " "))}<br>
       Checked ${escape(claim.verified_at ?? "unknown")} · review by ${escape(claim.review_after ?? "unknown")}<br>
-      <a href="${escape(claim.source_url)}">Official source</a>
+      <a href="${escape(withOutboundUtm(claim.source_url))}">Official source</a>
     </p>`,
     )
     .join("");
@@ -32,7 +33,7 @@ function resultHtml(result) {
   const measurement = result.measurement
     ? `
     <p>Saved batch ${escape(result.measurement.measured_at)}.
-      <a href="${escape(result.measurement.results_url)}">Measurement and limits</a>
+      <a href="${escape(withOutboundUtm(result.measurement.results_url))}">Measurement and limits</a>
     </p>`
     : "";
   return `
@@ -46,7 +47,7 @@ function resultHtml(result) {
         ${escape(result.pricing.value ?? "Pricing unconfirmed")}<br>
         <small>${escape(result.pricing.state.replaceAll("_", " "))}</small>
       </p>
-      <details><summary>Sources and dates</summary>${evidenceHtml(result.evidence)}${(result.capabilities ?? []).map(capability => `<h4>${escape(capability.label)}: ${escape(capability.status)}</h4>${capability.evidence.map(record => `<p>${escape(record.scope)}<br>Saved evidence: ${escape(record.evidence.quote)}<br>${escape(record.state)} · checked ${escape(record.verified_at)} · review by ${escape(record.review_after)}<br><a href="${escape(record.evidence.url)}">Official source</a></p>`).join("") || "<p>No scoped evidence saved.</p>"}`).join("")}${measurement}</details>
+      <details><summary>Sources and dates</summary>${evidenceHtml(result.evidence)}${(result.capabilities ?? []).map(capability => `<h4>${escape(capability.label)}: ${escape(capability.status)}</h4>${capability.evidence.map(record => `<p>${escape(record.scope)}<br>Saved evidence: ${escape(record.evidence.quote)}<br>${escape(record.state)} · checked ${escape(record.verified_at)} · review by ${escape(record.review_after)}<br><a href="${escape(withOutboundUtm(record.evidence.url))}">Official source</a></p>`).join("") || "<p>No scoped evidence saved.</p>"}`).join("")}${measurement}</details>
       <div class="solution-actions">
         <a href="${result.setup_url}">Get started →</a>
         <button type="button" data-copy-setup="${result.id}" hidden>Copy agent instructions</button>
