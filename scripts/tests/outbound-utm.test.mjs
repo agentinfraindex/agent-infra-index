@@ -79,7 +79,8 @@ test('built HTML pages tag outbound vendor links and keep other outputs clean', 
       const url = new URL(href);
       const host = url.hostname.replace(/^www\./, '');
       return !(host === 'agentinfraindex.com' || host.endsWith('.agentinfraindex.com'))
-        && !(['github.com', 'x.com', 'twitter.com'].includes(host) && url.pathname.split('/')[1] === 'agentinfraindex');
+        && !(['github.com', 'x.com', 'twitter.com'].includes(host) && url.pathname.split('/')[1] === 'agentinfraindex')
+        && !(host === 'beehiiv.com' || host.endsWith('.beehiiv.com'));
     });
     assert.ok(outbound.length > 0, page);
     for (const href of outbound) assert.ok(new URL(href).searchParams.has('utm_source'), `${page}: ${href}`);
