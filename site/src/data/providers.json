@@ -10793,5 +10793,114 @@
         "reviewed_at": "2026-12-17"
       }
     }
+  },
+  {
+    "id": "agent-inspect",
+    "category": "observability-evals",
+    "name": "agent-inspect",
+    "homepage": "https://agentinspect.vercel.app/",
+    "pricing_url": "https://github.com/rajudandigam/agent-inspect",
+    "claims": {
+      "pricing": {
+        "value": "Free open-source software (MIT); no hosted plan",
+        "status": "confirmed",
+        "verified_at": "2026-12-17",
+        "review_after": "2026-12-24",
+        "scope": {
+          "offer": "The project site and npm describe the library and CLI as MIT licensed. The site says no account or collector is required.",
+          "costs": "The project runs locally on the user's own machine. Hardware and any model calls made by the agent are separate costs."
+        },
+        "evidence": {
+          "url": "https://agentinspect.vercel.app/",
+          "note": "Reviewed 2026-12-17. The project site, repository LICENSE and npm metadata state the MIT license. No install or run was performed for this review.",
+          "sources": [
+            {
+              "label": "Repository LICENSE",
+              "url": "https://github.com/rajudandigam/agent-inspect/blob/main/LICENSE"
+            },
+            {
+              "label": "Project llms.txt",
+              "url": "https://agentinspect.vercel.app/llms.txt"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-17"
+      },
+      "free_access": {
+        "value": "free_software",
+        "status": "confirmed",
+        "verified_at": "2026-12-17",
+        "review_after": "2026-12-24",
+        "scope": {
+          "included": "MIT-licensed TypeScript library and CLI that run locally.",
+          "account": "The project site says no account, collector or default upload is required.",
+          "limits": "The user's own machine and any model calls are not included."
+        },
+        "evidence": {
+          "url": "https://agentinspect.vercel.app/",
+          "note": "Reviewed 2026-12-17. The project site states no account is required, and the repository license is MIT.",
+          "sources": [
+            {
+              "label": "Repository LICENSE",
+              "url": "https://github.com/rajudandigam/agent-inspect/blob/main/LICENSE"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-17",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with agent-inspect public documentation\n- Project site: https://agentinspect.vercel.app/\n- Documentation: https://agentinspect.vercel.app/docs/\n- Project llms.txt: https://agentinspect.vercel.app/llms.txt\n- Public repository: https://github.com/rajudandigam/agent-inspect\n- CLI reference: https://github.com/rajudandigam/agent-inspect/blob/main/docs/CLI.md\n- MCP server docs: https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md\n- No-egress policy: https://github.com/rajudandigam/agent-inspect/blob/main/docs/NO-EGRESS-POLICY.md\n\nagent-inspect is an MIT-licensed TypeScript library and CLI for inspecting local agent runs. It records runs as local JSONL files under .agent-inspect/ and shows them as execution trees. Adapters cover LangChain and LangGraph, the Vercel AI SDK and OpenAI Agents JS, and existing structured logs or OpenInference and OTLP JSON files can be read.\n\nThe check command applies deterministic rules to a saved run, such as required or forbidden tools and tool order, and exits 1 when a rule fails. The diff command compares two local runs. Evidence bundles can be redacted and verified offline.\n\nThe @agent-inspect/mcp-server package runs a read-only MCP server over stdio on a local trace directory. The no-egress policy says the CLI and MCP server perform no default network I/O.\n\nFor ordinary review, use the public pages only. Installing or running the library is not part of this documentation review, which includes no benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-17",
+        "review_after": "2026-12-31",
+        "scope": {
+          "coverage": "Public documentation for capture, CLI checks, run comparison, evidence bundles, MCP server and network behavior."
+        },
+        "evidence": {
+          "url": "https://agentinspect.vercel.app/docs/",
+          "note": "Reviewed 2026-12-17. The documentation, CLI reference, MCP server docs and no-egress policy describe the library, CLI and local MCP server.",
+          "sources": [
+            {
+              "label": "Documentation",
+              "url": "https://agentinspect.vercel.app/docs/"
+            },
+            {
+              "label": "MCP server docs",
+              "url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-17"
+      },
+      "description": {
+        "value": "agent-inspect is an MIT-licensed TypeScript library and CLI that records local agent runs as execution trees, checks saved runs against tool and order rules, and compares runs.",
+        "status": "confirmed",
+        "verified_at": "2026-12-17",
+        "review_after": "2027-01-14",
+        "scope": {
+          "limits": "The site describes it as a local developer tool, not a hosted dashboard or production monitoring service. Behavior and performance were not tested."
+        },
+        "evidence": {
+          "url": "https://agentinspect.vercel.app/",
+          "note": "Reviewed 2026-12-17. The project site, llms.txt and repository README describe local trace capture, deterministic checks and run comparison.",
+          "sources": [
+            {
+              "label": "Repository README",
+              "url": "https://github.com/rajudandigam/agent-inspect"
+            },
+            {
+              "label": "CLI reference",
+              "url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/CLI.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-17"
+      }
+    }
   }
 ]
