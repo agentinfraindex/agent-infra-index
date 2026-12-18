@@ -21,6 +21,12 @@
     "id": "2026-12-17-blinkvm"
   },
   {
+    "date": "2026-12-17",
+    "provider": "agent-inspect",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-17-agent-inspect"
+  },
+  {
     "id": "2026-12-16-browser-hour",
     "date": "2026-12-16",
     "provider": "(all)",

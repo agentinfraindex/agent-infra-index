@@ -23118,6 +23118,282 @@
       ],
       "review_method": "Official documentation and public repository reviewed December 17, 2026. No account, key, sandbox or payment.",
       "review_outcome": "unknown"
+    },
+    {
+      "provider": "agent-inspect",
+      "field": "official",
+      "display": "Yes. agent-inspect publishes the read-only MCP server @agent-inspect/mcp-server in its repository. No official MCP Registry entry was found.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md"
+        },
+        {
+          "label": "Project llms.txt",
+          "url": "https://agentinspect.vercel.app/llms.txt"
+        }
+      ],
+      "review_method": "Official project site, documentation and public repository reviewed December 17, 2026. The library was not installed or run. No account or payment."
+    },
+    {
+      "provider": "agent-inspect",
+      "field": "deployment",
+      "display": "Local stdio server started with npx on the user's machine, reading a local trace directory.",
+      "value": [
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md"
+        },
+        {
+          "label": "No-egress policy",
+          "url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/NO-EGRESS-POLICY.md"
+        }
+      ],
+      "review_method": "Official project site, documentation and public repository reviewed December 17, 2026. The library was not installed or run. No account or payment."
+    },
+    {
+      "provider": "agent-inspect",
+      "field": "transport",
+      "display": "stdio. The no-egress policy says local MCP uses stdio only.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md"
+        },
+        {
+          "label": "No-egress policy",
+          "url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/NO-EGRESS-POLICY.md"
+        }
+      ],
+      "review_method": "Official project site, documentation and public repository reviewed December 17, 2026. The library was not installed or run. No account or payment."
+    },
+    {
+      "provider": "agent-inspect",
+      "field": "auth",
+      "display": "Runs locally over stdio with no authentication. The trace directory and redaction profile are set by environment variables.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md"
+        }
+      ],
+      "review_method": "Official project site, documentation and public repository reviewed December 17, 2026. The library was not installed or run. No account or payment."
+    },
+    {
+      "provider": "agent-inspect",
+      "field": "tools",
+      "display": "Read-only tools include list_recent_runs, get_execution_tree, get_first_causal_failure, get_contract_failures, compare_runs and create_share_checked_evidence, plus legacy names.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md"
+        }
+      ],
+      "review_method": "Official project site, documentation and public repository reviewed December 17, 2026. The library was not installed or run. No account or payment."
+    },
+    {
+      "provider": "agent-inspect",
+      "field": "plan",
+      "display": "The library and MCP server are MIT-licensed software with no account.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://agentinspect.vercel.app/",
+      "sources": [
+        {
+          "label": "Project llms.txt",
+          "url": "https://agentinspect.vercel.app/llms.txt"
+        }
+      ],
+      "review_method": "Official project site, documentation and public repository reviewed December 17, 2026. The library was not installed or run. No account or payment."
+    },
+    {
+      "provider": "agent-inspect",
+      "field": "write_access",
+      "display": "No changes to traces. The MCP docs say the server does not mutate traces. create_share_checked_evidence writes a local evidence bundle.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md"
+        }
+      ],
+      "review_method": "Official project site, documentation and public repository reviewed December 17, 2026. The library was not installed or run. No account or payment."
+    },
+    {
+      "provider": "agent-inspect",
+      "field": "delete_access",
+      "display": "No. The MCP docs say the server does not mutate traces.",
+      "value": "no",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md"
+        }
+      ],
+      "review_method": "Official project site, documentation and public repository reviewed December 17, 2026. The library was not installed or run. No account or payment."
+    },
+    {
+      "provider": "agent-inspect",
+      "field": "spend",
+      "display": "No metered usage. The server reads local files, and the no-egress policy says it performs no default network I/O.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md"
+        },
+        {
+          "label": "No-egress policy",
+          "url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/NO-EGRESS-POLICY.md"
+        }
+      ],
+      "review_method": "Official project site, documentation and public repository reviewed December 17, 2026. The library was not installed or run. No account or payment."
+    },
+    {
+      "provider": "agent-inspect",
+      "field": "read_only",
+      "display": "Yes. The MCP docs describe the server as read-only, and every first-party tool is annotated readOnlyHint true.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md"
+        }
+      ],
+      "review_method": "Official project site, documentation and public repository reviewed December 17, 2026. The library was not installed or run. No account or payment."
+    },
+    {
+      "provider": "agent-inspect",
+      "field": "scoped_token",
+      "display": "Not applicable in the reviewed docs. The local stdio server uses no token, and access is limited by the configured trace directory.",
+      "value": "not_applicable",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md"
+        }
+      ],
+      "review_method": "Official project site, documentation and public repository reviewed December 17, 2026. The library was not installed or run. No account or payment."
+    },
+    {
+      "provider": "agent-inspect",
+      "field": "token_lifetime",
+      "display": "Not applicable in the reviewed docs. The local stdio server uses no token.",
+      "value": "not_applicable",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md"
+        }
+      ],
+      "review_method": "Official project site, documentation and public repository reviewed December 17, 2026. The library was not installed or run. No account or payment."
+    },
+    {
+      "provider": "agent-inspect",
+      "field": "skills",
+      "display": "Unknown. The project publishes a skill file. Support for the MCP Skills extension was not established.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://agentinspect.vercel.app/llms.txt",
+      "sources": [
+        {
+          "label": "Project llms.txt",
+          "url": "https://agentinspect.vercel.app/llms.txt"
+        }
+      ],
+      "review_method": "Official project site, documentation and public repository reviewed December 17, 2026. The library was not installed or run. No account or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "agent-inspect",
+      "field": "prompts",
+      "display": "Unknown. Reviewed pages did not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md"
+        }
+      ],
+      "review_method": "Official project site, documentation and public repository reviewed December 17, 2026. The library was not installed or run. No account or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "agent-inspect",
+      "field": "resources",
+      "display": "Unknown. Reviewed pages did not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-17",
+      "review_after": "2027-01-14",
+      "source_url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md",
+      "sources": [
+        {
+          "label": "MCP server docs",
+          "url": "https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md"
+        }
+      ],
+      "review_method": "Official project site, documentation and public repository reviewed December 17, 2026. The library was not installed or run. No account or payment.",
+      "review_outcome": "unknown"
     }
   ]
 }
