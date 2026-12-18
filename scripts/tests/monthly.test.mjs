@@ -62,3 +62,33 @@ test('invalid hours, changed evidence and unconfirmed claims cannot produce a bi
   claim.status = 'unverified';
   assert.deepEqual(monthlyExample(p), {});
 });
+
+test('all sandbox listings have dated examples, including failed pricing reviews', () => {
+  const listed = providers.filter(p => !p.coverage.archived && p.coverage.categories.includes('sandboxes'));
+  const rows = sandboxHours(listed.map(p => ({ ...p, freshness: {} })));
+  assert.deepEqual(rows.map(r => r.id).sort(), listed.map(p => p.id).sort());
+  for (const id of ['runloop', 'codesandbox-sdk', 'sandbox0']) {
+    const p = structuredClone(listing(id));
+    const item = monthlyExample(p).monthly_example;
+    assert.equal(item.usd, null);
+    assert.equal(item.verified_at, null);
+    assert.equal(item.reviewed_at, p.claims.pricing.reviewed_at);
+    p.claims.pricing.scope.compute_hour = '$0.10';
+    assert.deepEqual(monthlyExample(p), {});
+  }
+});
+
+test('default VM pools precede the minimum and trial Pod-hours never recur', () => {
+  assert.equal(plan('freestyle').rate, 4 * 0.04032 + 8 * 0.0129);
+  assert.equal(cost('freestyle', 0), 50);
+  assert.equal(cost('freestyle', 50), 50);
+  assert.equal(cost('freestyle', 239), 50);
+  assert.equal(cost('freestyle', 240), 50.25);
+  assert.equal(cost('macswarm', 300), 99);
+  assert.equal(cost('macswarm', 301), 99.40);
+  for (const [id, key] of [['freestyle', 'paid_allowance'], ['freestyle', 'hourly_rates'], ['macswarm', 'hourly_rates']]) {
+    const p = structuredClone(listing(id));
+    p.claims.pricing.scope[key] = 'Terms changed';
+    assert.equal(monthlyExample(p).monthly_example.usd, null);
+  }
+});
