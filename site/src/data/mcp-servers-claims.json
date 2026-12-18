@@ -23394,6 +23394,204 @@
       ],
       "review_method": "Official project site, documentation and public repository reviewed December 17, 2026. The library was not installed or run. No account or payment.",
       "review_outcome": "unknown"
+    },
+    {
+      "provider": "skyvern",
+      "field": "official",
+      "display": "Yes. Skyvern documents a hosted MCP server at https://api.skyvern.com/mcp/ and a local stdio server. The official MCP Registry lists io.github.Skyvern-AI/skyvern.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-18",
+      "review_after": "2027-01-15",
+      "source_url": "https://www.skyvern.com/docs/developers/getting-started/mcp.md",
+      "sources": [],
+      "review_method": "Official Skyvern documentation and repository reviewed December 18, 2026. An unauthenticated request to the hosted MCP endpoint returned 401 with OAuth resource metadata. No account, key, trial, card or browser session was created."
+    },
+    {
+      "provider": "skyvern",
+      "field": "deployment",
+      "display": "Skyvern-hosted endpoint. A local stdio server runs against a self-hosted Skyvern instance.",
+      "value": [
+        "hosted",
+        "self_hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-18",
+      "review_after": "2027-01-15",
+      "source_url": "https://www.skyvern.com/docs/developers/getting-started/mcp.md",
+      "sources": [],
+      "review_method": "Official Skyvern documentation and repository reviewed December 18, 2026. An unauthenticated request to the hosted MCP endpoint returned 401 with OAuth resource metadata. No account, key, trial, card or browser session was created."
+    },
+    {
+      "provider": "skyvern",
+      "field": "transport",
+      "display": "Streamable HTTP for the hosted server. stdio for the local server.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-18",
+      "review_after": "2027-01-15",
+      "source_url": "https://www.skyvern.com/docs/developers/getting-started/mcp.md",
+      "sources": [],
+      "review_method": "Official Skyvern documentation and repository reviewed December 18, 2026. An unauthenticated request to the hosted MCP endpoint returned 401 with OAuth resource metadata. No account, key, trial, card or browser session was created."
+    },
+    {
+      "provider": "skyvern",
+      "field": "auth",
+      "display": "Most clients use browser sign-in (OAuth) with no API key. Other clients send the Skyvern API key in the x-api-key header.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-18",
+      "review_after": "2027-01-15",
+      "source_url": "https://www.skyvern.com/docs/developers/getting-started/mcp.md",
+      "sources": [],
+      "review_method": "Official Skyvern documentation and repository reviewed December 18, 2026. An unauthenticated request to the hosted MCP endpoint returned 401 with OAuth resource metadata. No account, key, trial, card or browser session was created."
+    },
+    {
+      "provider": "skyvern",
+      "field": "tools",
+      "display": "The MCP page says the hosted server gives 129 tools, and its scope table lists 131 for all. Tools cover browser sessions, page actions, extraction, screenshots, logins with stored credentials, agents, schedules, Ember and Findings.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-18",
+      "review_after": "2027-01-15",
+      "source_url": "https://www.skyvern.com/docs/developers/getting-started/mcp.md",
+      "sources": [],
+      "review_method": "Official Skyvern documentation and repository reviewed December 18, 2026. An unauthenticated request to the hosted MCP endpoint returned 401 with OAuth resource metadata. No account, key, trial, card or browser session was created."
+    },
+    {
+      "provider": "skyvern",
+      "field": "plan",
+      "display": "The organization holds no API key until it adds a card to start the 14-day trial. The trial has 30,000 credits, and without a paid plan runs stop on day 14.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-18",
+      "review_after": "2027-01-15",
+      "source_url": "https://www.skyvern.com/docs/cloud/account.md",
+      "sources": [
+        {
+          "label": "Account, team, API keys and billing",
+          "url": "https://www.skyvern.com/docs/cloud/account.md"
+        }
+      ],
+      "review_method": "Official Skyvern documentation and repository reviewed December 18, 2026. An unauthenticated request to the hosted MCP endpoint returned 401 with OAuth resource metadata. No account, key, trial, card or browser session was created."
+    },
+    {
+      "provider": "skyvern",
+      "field": "write_access",
+      "display": "Can act on pages, including clicks, typing, form options and file uploads, log in with stored credentials, and create, run and schedule agents.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-18",
+      "review_after": "2027-01-15",
+      "source_url": "https://www.skyvern.com/docs/developers/getting-started/mcp.md",
+      "sources": [],
+      "review_method": "Official Skyvern documentation and repository reviewed December 18, 2026. An unauthenticated request to the hosted MCP endpoint returned 401 with OAuth resource metadata. No account, key, trial, card or browser session was created."
+    },
+    {
+      "provider": "skyvern",
+      "field": "delete_access",
+      "display": "Unknown. The MCP page lists session close and other tools but does not establish deletion of agents, credentials or profiles through MCP.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-18",
+      "review_after": "2027-01-15",
+      "source_url": "https://www.skyvern.com/docs/developers/getting-started/mcp.md",
+      "sources": [],
+      "review_method": "Official Skyvern documentation and repository reviewed December 18, 2026. An unauthenticated request to the hosted MCP endpoint returned 401 with OAuth resource metadata. No account, key, trial, card or browser session was created.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "skyvern",
+      "field": "spend",
+      "display": "Browser sessions, actions and agent runs use the organization credits, which are metered. Skyvern checks credits before a run and returns 402 when they are not enough.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-18",
+      "review_after": "2027-01-15",
+      "source_url": "https://www.skyvern.com/docs/developers/getting-started/mcp.md",
+      "sources": [
+        {
+          "label": "Account, team, API keys and billing",
+          "url": "https://www.skyvern.com/docs/cloud/account.md"
+        }
+      ],
+      "review_method": "Official Skyvern documentation and repository reviewed December 18, 2026. An unauthenticated request to the hosted MCP endpoint returned 401 with OAuth resource metadata. No account, key, trial, card or browser session was created."
+    },
+    {
+      "provider": "skyvern",
+      "field": "read_only",
+      "display": "Scoped URLs and the X-Skyvern-Scope header serve smaller tool sets, such as browser or operate. A server-enforced read-only mode is not established.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-18",
+      "review_after": "2027-01-15",
+      "source_url": "https://www.skyvern.com/docs/developers/getting-started/mcp.md",
+      "sources": [],
+      "review_method": "Official Skyvern documentation and repository reviewed December 18, 2026. An unauthenticated request to the hosted MCP endpoint returned 401 with OAuth resource metadata. No account, key, trial, card or browser session was created."
+    },
+    {
+      "provider": "skyvern",
+      "field": "scoped_token",
+      "display": "An OAuth sign-in by an Admin or Member stores a key bound to that person, which acts as that person and cannot read or rotate the organization key. Billing Admins cannot sign in to MCP.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-18",
+      "review_after": "2027-01-15",
+      "source_url": "https://www.skyvern.com/docs/developers/getting-started/mcp.md",
+      "sources": [],
+      "review_method": "Official Skyvern documentation and repository reviewed December 18, 2026. An unauthenticated request to the hosted MCP endpoint returned 401 with OAuth resource metadata. No account, key, trial, card or browser session was created."
+    },
+    {
+      "provider": "skyvern",
+      "field": "token_lifetime",
+      "display": "Unknown. The MCP page says tokens expire and the client then repeats sign-in, but gives no MCP token lifetime.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-18",
+      "review_after": "2027-01-15",
+      "source_url": "https://www.skyvern.com/docs/developers/getting-started/mcp.md",
+      "sources": [],
+      "review_method": "Official Skyvern documentation and repository reviewed December 18, 2026. An unauthenticated request to the hosted MCP endpoint returned 401 with OAuth resource metadata. No account, key, trial, card or browser session was created.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "skyvern",
+      "field": "skills",
+      "display": "The project bundles a Skyvern skill for coding agents, installed with the CLI. Support for the MCP Skills extension is unknown.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-18",
+      "review_after": "2027-01-15",
+      "source_url": "https://www.skyvern.com/docs/developers/getting-started/mcp.md",
+      "sources": [],
+      "review_method": "Official Skyvern documentation and repository reviewed December 18, 2026. An unauthenticated request to the hosted MCP endpoint returned 401 with OAuth resource metadata. No account, key, trial, card or browser session was created.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "skyvern",
+      "field": "prompts",
+      "display": "Unknown. Reviewed pages did not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-18",
+      "review_after": "2027-01-15",
+      "source_url": "https://www.skyvern.com/docs/developers/getting-started/mcp.md",
+      "sources": [],
+      "review_method": "Official Skyvern documentation and repository reviewed December 18, 2026. An unauthenticated request to the hosted MCP endpoint returned 401 with OAuth resource metadata. No account, key, trial, card or browser session was created.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "skyvern",
+      "field": "resources",
+      "display": "Unknown. Reviewed pages did not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-18",
+      "review_after": "2027-01-15",
+      "source_url": "https://www.skyvern.com/docs/developers/getting-started/mcp.md",
+      "sources": [],
+      "review_method": "Official Skyvern documentation and repository reviewed December 18, 2026. An unauthenticated request to the hosted MCP endpoint returned 401 with OAuth resource metadata. No account, key, trial, card or browser session was created.",
+      "review_outcome": "unknown"
     }
   ]
 }

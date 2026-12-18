@@ -10892,5 +10892,115 @@
         "reviewed_at": "2026-12-17"
       }
     }
+  },
+  {
+    "id": "skyvern",
+    "category": "browser",
+    "name": "Skyvern",
+    "homepage": "https://www.skyvern.com",
+    "pricing_url": "https://www.skyvern.com/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Hobby $29/month (30,000 credits); Pro $149/month (150,000 credits). Enterprise custom. Both paid plans start with a 14-day free trial.",
+        "status": "confirmed",
+        "verified_at": "2026-12-18",
+        "review_after": "2026-12-25",
+        "scope": {
+          "plans": "Hobby costs $29/month with 30,000 credits and 10 concurrent agents. Pro costs $149/month with 150,000 credits and 25 concurrent agents. Enterprise is custom.",
+          "credits": "One credit is $0.001. An action costs 30 credits, a cached action 15, browser uptime 200 per hour ($0.20), and a one-time code read from email or SMS 10.",
+          "trial": "The 14-day trial gives 30,000 credits with Hobby limits. The account docs say to add a card to start it, and nothing is charged during the trial or when it ends unless a plan is picked.",
+          "self_hosted": "The GitHub repository is licensed AGPL-3.0. Self-hosting uses the operator's own servers and LLM keys.",
+          "browser_hour": "Unknown",
+          "browser_plan": "Hobby · $29/month",
+          "browser_meter": "Credits cover browser uptime at 200 credits per hour ($0.20) plus actions at 30 credits each (15 cached). Hours alone do not set the cost."
+        },
+        "evidence": {
+          "url": "https://www.skyvern.com/pricing",
+          "note": "Reviewed 2026-12-18. The pricing page lists the Hobby, Pro and Enterprise plans and the 14-day trial. The account docs give credit prices, trial credits and the card step. No trial, account or payment.",
+          "sources": [
+            {
+              "label": "Account, team, API keys and billing",
+              "url": "https://www.skyvern.com/docs/cloud/account.md"
+            },
+            {
+              "label": "Repository LICENSE",
+              "url": "https://github.com/Skyvern-AI/skyvern/blob/main/LICENSE"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-18"
+      },
+      "free_access": {
+        "value": "trial",
+        "status": "confirmed",
+        "verified_at": "2026-12-18",
+        "review_after": "2026-12-25",
+        "scope": {
+          "included": "14-day free trial with 30,000 credits and Hobby plan limits.",
+          "card": "The account docs say the organization holds no API key until it adds a card, and a credit or debit card is needed because prepaid cards do not start the trial.",
+          "expiry": "Without a paid plan, runs stop on day 14. Hobby is $29/month and Pro is $149/month."
+        },
+        "evidence": {
+          "url": "https://www.skyvern.com/pricing",
+          "note": "Reviewed 2026-12-18. The pricing page says Hobby and Pro start with a 14-day free trial. The account docs describe the card step and the credits. No trial was started.",
+          "sources": [
+            {
+              "label": "Account, team, API keys and billing",
+              "url": "https://www.skyvern.com/docs/cloud/account.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-18",
+        "card_required": "yes"
+      },
+      "agent_instructions": {
+        "value": "## Start with Skyvern public documentation\n- Documentation index: https://www.skyvern.com/docs/llms.txt\n- Quickstart: https://www.skyvern.com/docs/developers/getting-started/quickstart.md\n- Browser automation: https://www.skyvern.com/docs/developers/browser-automation.md\n- Browsers, sessions and profiles: https://www.skyvern.com/docs/browsers.md\n- MCP and coding agents: https://www.skyvern.com/docs/developers/getting-started/mcp.md\n- Self-host: https://www.skyvern.com/docs/developers/self-hosted/overview.md\n- Account, API keys and billing: https://www.skyvern.com/docs/cloud/account.md\n- Pricing: https://www.skyvern.com/pricing\n\nSkyvern runs browser automation in a cloud browser, or on a self-hosted server. Code can launch a Skyvern cloud browser from Python or TypeScript and use a Playwright page with added AI methods, or run tasks and agents through the REST API.\n\nBrowser sessions keep a live browser open across runs and expose a CDP URL. Browser profiles save signed-in state for reuse. Sessions are created with a timeout of at most 240 minutes and can be extended up to 6 hours in total.\n\nThe hosted MCP server is at https://api.skyvern.com/mcp/ over Streamable HTTP. Clients connect with browser sign-in (OAuth) or an x-api-key header. Scoped URLs such as /mcp/x/browser serve smaller tool sets. A local stdio server, started with python -m skyvern run mcp, talks to a self-hosted instance.\n\nSelf-hosted Skyvern runs the API server, browser and database on the operator's infrastructure with its own LLM keys, installed with pip, Docker Compose or Kubernetes. Telemetry is on by default and can be turned off.\n\nFor ordinary review, use the public pages only. Do not start a trial, add a card, create a key, connect MCP or launch a browser. This documentation review includes no live integration or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-18",
+        "review_after": "2027-01-01",
+        "scope": {
+          "coverage": "Public documentation for SDKs, cloud browsers, sessions, MCP server, self-hosting and billing."
+        },
+        "evidence": {
+          "url": "https://www.skyvern.com/docs/llms.txt",
+          "note": "Reviewed 2026-12-18. The documentation index, browser automation, sessions, MCP and self-host pages describe the developer interfaces.",
+          "sources": [
+            {
+              "label": "Documentation index",
+              "url": "https://www.skyvern.com/docs/llms.txt"
+            },
+            {
+              "label": "MCP and coding agents",
+              "url": "https://www.skyvern.com/docs/developers/getting-started/mcp.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-18"
+      },
+      "description": {
+        "value": "Skyvern runs browser automation in cloud browsers from Python, TypeScript or a REST API, connects coding agents over MCP, and can be self-hosted.",
+        "status": "confirmed",
+        "verified_at": "2026-12-18",
+        "review_after": "2027-01-15",
+        "scope": {
+          "limits": "AI actions, CAPTCHA solving and 2FA handling are vendor feature claims that were not tested."
+        },
+        "evidence": {
+          "url": "https://www.skyvern.com/docs/llms.txt",
+          "note": "Reviewed 2026-12-18. The documentation index describes running agents from Python, TypeScript or the REST API, connecting a coding agent over MCP, and self-hosting.",
+          "sources": [
+            {
+              "label": "Browser automation",
+              "url": "https://www.skyvern.com/docs/developers/browser-automation.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-18"
+      }
+    }
   }
 ]
