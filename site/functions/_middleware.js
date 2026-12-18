@@ -5,7 +5,6 @@ import { canonicalHostRedirect, createMiddleware, negotiatePage } from '../src/l
 import { decide, decisionHtml, decisionMarkdown, decisionSummaryHtml, readConstraints } from '../src/lib/decisions.mjs';
 import { readDecisionData } from '../src/lib/recommendation-request.mjs';
 import markdown from '../src/data/markdown.generated.json';
-import { withOutboundUtm } from '../src/lib/outbound-utm.mjs';
 
 
 const negotiate = createMiddleware(markdown);
@@ -13,20 +12,7 @@ const negotiate = createMiddleware(markdown);
 export async function onRequest(context) {
   const redirected = canonicalHostRedirect(context.request);
   if (redirected) return redirected;
-  return tagOutboundLinks(await route(context));
-}
-
-// Task search and task pages insert source links at request time. Tag outbound
-// links in HTML responses only; Markdown responses stay unchanged.
-function tagOutboundLinks(response) {
-  if (!response.headers.get('Content-Type')?.toLowerCase().includes('text/html')) return response;
-  return new HTMLRewriter().on('a[href]', {
-    element(element) {
-      const href = element.getAttribute('href');
-      const next = withOutboundUtm(href);
-      if (next !== href) element.setAttribute('href', next);
-    },
-  }).transform(response);
+  return route(context);
 }
 
 async function route(context) {
