@@ -4,6 +4,8 @@
 export const UTM_SOURCE = 'agentinfraindex';
 
 const OWN_HOST = 'agentinfraindex.com';
+// The site's own newsletter is hosted on Beehiiv; its links keep their own attribution.
+const OWN_NEWSLETTER_HOST = 'beehiiv.com';
 const OWN_ACCOUNTS = new Map([
   ['github.com', 'agentinfraindex'],
   ['x.com', 'agentinfraindex'],
@@ -21,6 +23,7 @@ export function withOutboundUtm(href) {
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return href;
   const host = bare(url.hostname);
   if (host === OWN_HOST || host.endsWith('.' + OWN_HOST)) return href;
+  if (host === OWN_NEWSLETTER_HOST || host.endsWith('.' + OWN_NEWSLETTER_HOST)) return href;
   const account = OWN_ACCOUNTS.get(host);
   if (account && url.pathname.split('/')[1]?.toLowerCase() === account) return href;
   if ([...url.searchParams.keys()].some(key => key.toLowerCase() === 'utm_source')) return href;
