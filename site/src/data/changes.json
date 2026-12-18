@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-18-sandbox-hours",
+    "date": "2026-12-18",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Compare hourly and monthly costs for all 23 sandboxes",
+    "url": "/pricing/",
+    "change": "Six listings have a time rate and a monthly estimate. The other 17 explain why hours alone cannot establish a price. Freestyle and Macswarm show how plan minimums and included hours affect the bill."
+  },
+  {
     "id": "2026-12-17-monthly-estimates",
     "date": "2026-12-17",
     "provider": "(all)",

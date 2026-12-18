@@ -36,10 +36,7 @@ const knownFacets = {
     interfaces: ['yes', 'Use the Durable Object container API for start() and exec()', 'agent_instructions'],
   },
   runloop: {
-    concurrency: ['yes', 'Trial sandbox limits (lifted on upgrade): 3 Running Devboxes / 5 blueprints / 10 snapshots / 3 objects', 'free_access', 'Trial'],
     persistence: ['yes', 'Give software-engineering agents development sandboxes with reusable templates and saved snapshots.', 'description'],
-    interfaces: ['yes', "Integration is straightforward through Runloop's Python and TypeScript SDKs and REST API.", 'pricing'],
-    self_host: ['yes', 'Deploy Runloop infrastructure directly into your own cloud account', 'pricing'],
   },
   'codesandbox-sdk': {
     persistence: ['yes', 'Create development sandboxes from code, with Docker support and snapshots you can restore or clone.', 'description'],
@@ -62,7 +59,6 @@ const knownFacets = {
     interfaces: ['yes', 'You can create a sandbox without a harness using doctl or the API.', 'agent_instructions'],
   },
   sandbox0: {
-    concurrency: ['yes', 'Active sandboxes 20 running at once Per team Paused sandboxes do not consume active capacity.', 'pricing', 'Default PAYG per team'],
     persistence: ['yes', 'Run long-lived AI agents in isolated cloud computers with a persistent, growth-enabled writable RootFS and pause/resume compute.', 'description'],
     interfaces: ['yes', 'Go Python TypeScript', 'agent_instructions'],
     self_host: ['no', 'Sandbox0 Cloud is the supported service. Self-hosting is no longer supported. Bring Your Own Cloud (BYOC) is planned and is not available yet.', 'agent_instructions'],
@@ -85,7 +81,7 @@ const knownFacets = {
     persistence: ['partial', 'Up to 16 vCPU · 64 GB RAM · 100 GB disk · snapshot + resume', 'pricing'],
   },
   'fly-sprites': {
-    concurrency: ['yes', 'Hero allows 100 concurrently running sprites and 100 warm sprites; cold sprites are unlimited, and higher tiers raise those ceilings.', 'pricing', 'Hero'],
+    concurrency: ['yes', 'Developer allows 100 running at once and Team 2,500, with no limit on how many you keep.', 'pricing', 'Developer and Team'],
     persistence: ['yes', 'A real disk that survives sleep. Install once and it is there every run.', 'pricing'],
     interfaces: ['yes', 'CLI Rest API Javascript Go Elixir Python', 'pricing'],
   },
@@ -109,12 +105,6 @@ const rateSpecs = {
   'northflank-sandboxes': { cpu: 0.01667, memory: 0.00833, memory_unit: 'GB-hour', mode: 'reserved',
     quote: 'CPU $0.01667/vCPU-hour plus memory $0.00833/GB-hour. Ephemeral storage included.',
     basis: 'USD Northflank Cloud rates; resource plans billed per second. BYOC has separate management and infrastructure costs.' },
-  runloop: { cpu: 0.108, memory: 0.0252, memory_unit: 'GB-hour', mode: 'reserved',
-    quote: 'CPU $0.108/CPU-hour plus memory $0.0252/GB-hour; storage and blueprint builds add charges.',
-    basis: 'Suspension stops CPU/RAM charges; stored data continues billing.' },
-  sandbox0: { cpu: 0, memory: 0.015, memory_unit: 'GiB-hour', mode: 'reserved',
-    quote: '$0.015 per GiB-hour, billed by the second from the configured running memory limit; there is no one-hour minimum.',
-    basis: '$0.015 per GiB-hour, billed by the second from the configured running memory limit; there is no one-hour minimum.' },
   'vercel-sandbox': { cpu: 0.128, memory: 0.0212, memory_unit: 'GB-hour', mode: 'active_cpu',
     quote: 'iad1 Pro active CPU $0.128/hour; provisioned memory $0.0212/GB-hour with a one-minute minimum. Other regions vary.',
     basis: 'iad1 Pro active CPU $0.128/hour; provisioned memory $0.0212/GB-hour with a one-minute minimum. Other regions vary.' },

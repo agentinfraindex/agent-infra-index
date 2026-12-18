@@ -5,6 +5,17 @@ export const limits = 'Each row assumes one plan with its full monthly allowance
 // plan only. The evidence fragments guard against reusing a calculation
 // after the underlying price, plan or allowance changes.
 const plans = {
+  freestyle: {
+    // Both free resource pools cover exactly 50 default VM hours.
+    base: 50, rate: 0.26448, included: 50 + 200 * 0.04032 + 400 * 0.0129,
+    terms: 'Hobby · $50/month covers $50 of usage after 200 vCPU-hours and 400 GiB-hours each month. At 4 vCPU and 8 GiB, the first 50 hours are free and further hours draw $0.26448 each against the minimum.',
+    evidence: ['Hobby costs $50/month with $50 of included usage.', '4 vCPU and 8 GiB.', '$0.04032/vCPU-hour plus $0.0129/GiB-hour', 'Every plan includes 200 vCPU-hours and 400 GiB-hours of RAM per month. Only excess usage counts toward the monthly minimum.'],
+  },
+  macswarm: {
+    base: 99, rate: 0.40, included: 300 * 0.40,
+    terms: 'Pro · $99/month includes 300 Pod-hours. Additional time costs $0.40 per Pod-hour. Include the ten billed minutes after the last session.',
+    evidence: ['Pro costs $99 a month with 300 Pod-hours included.', '$0.40 per extra Pod-hour on Pro.', 'ten minutes after the last session.'],
+  },
   e2b: {
     base: 0, rate: 0.1089,
     terms: 'Hobby · Base template at $0.1089/hour. No base fee.',
@@ -51,7 +62,7 @@ const plans = {
     evidence: ['Startup · $30/month', '30,000 credits per month', '100 credits per hour at $1 per 1,000 credits'],
   },
   kernel: {
-    base: 0, rate: 3600 * 0.0000166667, included: 5,
+    base: 0, rate: 3600 * 0.0000166667, quotedRate: 0.06, included: 5,
     terms: 'Free · $0 base with $5/month in credits. Active headless time costs about $0.06/hour. Standby is unbilled.',
     evidence: ['Free plus usage · $0/month', '$0.0000166667 headless', 'Monthly credits are $5 on Free'],
   },
@@ -76,10 +87,10 @@ export function monthlyPlan(id, claim, category) {
   const { scope } = claim;
   const hour = category === 'browser' ? scope.browser_hour : scope.compute_hour;
   if (hour.startsWith('Unknown')) return { terms: category === 'browser' ? scope.browser_meter : hour };
-  const plan = plans[id];
+  const plan = claim.status === 'confirmed' && claim.verified_at && plans[id];
   const saved = [claim.value, ...Object.values(scope)];
   const quotedRate = Number(hour.match(/\$([\d.]+)/)?.[1]);
-  if (!plan || quotedRate !== Number(plan.rate.toFixed(4)) || !plan.evidence.every(piece => saved.some(line => String(line).includes(piece)))) {
+  if (!plan || quotedRate !== (plan.quotedRate ?? plan.rate) || !plan.evidence.every(piece => saved.some(line => String(line).includes(piece)))) {
     return { terms: 'Unknown. The plan calculation needs review.' };
   }
   const { base, rate, included = 0, prepaidOnly = false, terms } = plan;
@@ -96,15 +107,22 @@ export function monthlyUsd(plan, hours) {
 const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 export const displayUsd = value => value === null ? 'Unknown' : dollars.format(value);
 
+// A failed review can explain an unknown, but cannot authorize a price.
+export function hasSandboxHour(claim) {
+  const { compute_hour, default_size, hourly_rates } = claim.scope;
+  return Boolean(compute_hour && default_size && hourly_rates &&
+    ((claim.status === 'confirmed' && claim.verified_at) ||
+      (claim.reviewed_at && compute_hour.startsWith('Unknown'))));
+}
+
 export function monthlyExample(provider) {
   const claim = provider.claims.pricing;
-  if (claim.status !== 'confirmed' || !claim.verified_at) return {};
   const s = claim.scope;
-  const category = s.browser_hour && s.browser_meter && s.browser_plan ? 'browser'
-    : s.compute_hour && s.default_size && s.hourly_rates ? 'sandboxes' : null;
+  const browser = claim.status === 'confirmed' && claim.verified_at && s.browser_hour && s.browser_meter && s.browser_plan;
+  const category = browser ? 'browser' : hasSandboxHour(claim) ? 'sandboxes' : null;
   if (!category || !provider.coverage.categories.includes(category)) return {};
   const plan = monthlyPlan(provider.id, claim, category);
   const hours = examples[category];
   return { monthly_example: { category, hours, usd: monthlyUsd(plan, hours), terms: plan.terms,
-    verified_at: claim.verified_at, source_url: claim.evidence.url, limits } };
+    verified_at: claim.verified_at, ...(!claim.verified_at && { reviewed_at: claim.reviewed_at }), source_url: claim.evidence.url, limits } };
 }

@@ -34,7 +34,7 @@ const groups = [
           <tr data-monthly={id} data-plan={JSON.stringify(plan)}>
             <th scope="row">
               <a href={claim.evidence.url}>{name}</a>
-              <time datetime={claim.verified_at}>{formatDay(claim.verified_at)}</time>
+              <time datetime={claim.verified_at ?? claim.reviewed_at}>{formatDay(claim.verified_at ?? claim.reviewed_at)}</time>
               {!status.current && <small>{status.label}</small>}
             </th>
             <td class="cost" data-label="Monthly USD">{displayUsd(monthlyUsd(plan, hours))}</td>

@@ -84,12 +84,12 @@ for (const path of ['/pricing/', '/free-tier/', '/free-tier/sandboxes/']) {
   const html = read(path);
   const rows = [...html.matchAll(/<tr\b[^>]*data-sandbox-hour="([^"]+)"[^>]*>(.*?)<\/tr>/gs)];
   const expected = pricingGroups(catalog.providers, catalog.categories).find(g => g.id === 'sandboxes')
-    .providers.filter(p => p.claims.pricing.scope.compute_hour && p.claims.pricing.status === 'confirmed');
+    .providers;
   assert.ok(expected.length > 0);
   assert.deepEqual(rows.map(r => r[1]), expected.map(p => p.id));
   rows.forEach(([, id, row], i) => {
-    const {scope, verified_at, evidence} = expected[i].claims.pricing;
-    assert.ok(row.includes(`href="${evidence.url}"`) && row.includes(`datetime="${verified_at}"`), id);
+    const {scope, verified_at, reviewed_at, evidence} = expected[i].claims.pricing;
+    assert.ok(row.includes(`href="${evidence.url}"`) && row.includes(`datetime="${verified_at ?? reviewed_at}"`), id);
     for (const field of ['compute_hour', 'default_size', 'hourly_rates']) assert.ok(text(row).includes(scope[field]), id);
   });
   assert.ok(html.includes('We did not run workloads or measure bills.'));
@@ -118,9 +118,9 @@ const examples = directory.providers.filter(p => p.monthly_example);
 assert.ok(examples.length);
 assert.deepEqual(monthlyRows.map(r => r[1]).sort(), examples.map(p => p.id).sort());
 for (const [, id, row] of monthlyRows) {
-  const { usd, terms, hours, verified_at, source_url } = examples.find(p => p.id === id).monthly_example;
+  const { usd, terms, hours, verified_at, reviewed_at, source_url } = examples.find(p => p.id === id).monthly_example;
   const amount = displayUsd(usd);
-  assert.ok(row.includes(`datetime="${verified_at}"`) && row.includes(`href="${source_url}"`), id);
+  assert.ok(row.includes(`datetime="${verified_at ?? reviewed_at}"`) && row.includes(`href="${source_url}"`), id);
   assert.ok(text(row).includes(amount) && text(row).includes(terms), id);
   assert.ok(markdown.includes(`${hours} billed hours`) && markdown.includes(`| ${amount} | ${terms}`), id);
 }

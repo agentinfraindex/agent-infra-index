@@ -12,6 +12,7 @@ const modal = rows.find(row => row.id === 'modal');
   <p>
     {base && <>E2B lists three template defaults. One hour costs {base.claim.scope.compute_hour} </>}
     {modal && <>Modal quotes {modal.claim.scope.compute_hour} </>}
+    {rows.filter(row => !row.claim.scope.compute_hour.startsWith('Unknown')).length} of {rows.length} listings have an hourly rate.
     With active CPU billing, elapsed time alone can’t tell you the bill.
   </p>
   <table>
@@ -20,7 +21,7 @@ const modal = rows.find(row => row.id === 'modal');
       <tr data-sandbox-hour={id}>
         <th scope="row">
           <a href={claim.evidence.url}>{name}</a>
-          <time datetime={claim.verified_at}>{formatDay(claim.verified_at)}</time>
+          <time datetime={claim.verified_at ?? claim.reviewed_at}>{formatDay(claim.verified_at ?? claim.reviewed_at)}</time>
           {!status.current && <small>{status.label}</small>}
         </th>
         <td class="cost">{claim.scope.compute_hour}</td>
@@ -29,5 +30,5 @@ const modal = rows.find(row => row.id === 'modal');
       </tr>
     ))}</tbody>
   </table>
-  <p class="limits">Published CPU and memory prices for 3,600 seconds, before plan fees, credits, storage, network, creation charges and taxes. GB and GiB follow each source. These are estimates from pricing pages. We did not run workloads or measure bills.</p>
+  <p class="limits">Published compute prices for 3,600 seconds, before plan fees, credits, storage, network, egress, proxies, creation charges and taxes. GB and GiB follow each source. These are estimates from pricing pages. We did not run workloads or measure bills.</p>
 </section>

@@ -1,3 +1,4 @@
+import { hasSandboxHour } from './monthly.mjs';
 import { ACCESS } from './claims.mjs';
 import { comparisonPairs } from './comparisons.mjs';
 import { loadWeekBenchmarks } from './benchmarks.mjs';
@@ -49,8 +50,7 @@ export function pricingPages(providers, snapshots, { coverageForWeek = loadWeekB
 export function sandboxHours(providers) {
   return pricingGroups(providers, { sandboxes: {} })[0]?.providers.flatMap(provider => {
     const { pricing: claim } = provider.claims;
-    if (claim.status !== 'confirmed' || !claim.verified_at || !claim.scope.compute_hour ||
-        !claim.scope.default_size || !claim.scope.hourly_rates) return [];
+    if (!hasSandboxHour(claim)) return [];
     return [{ id: provider.id, name: provider.name, claim, status: provider.freshness.pricing }];
   }) ?? [];
 }
