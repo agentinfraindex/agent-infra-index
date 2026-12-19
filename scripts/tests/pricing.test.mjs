@@ -128,3 +128,20 @@ test('browser hours distinguish metered time, prepaid credits, overages and unkn
   delete incomplete.claims.pricing.scope.browser_meter;
   assert.deepEqual(browserHours([incomplete]), []);
 });
+
+test('memory separates introductory credits, recurring allowances, software and unpublished rates', () => {
+  const rows = pricingGroups(providers, { memory: {} })[0].providers;
+  const byId = Object.fromEntries(rows.map(p => [p.id, p.claims]));
+  assert.equal(byId.cognee.free_access.value, 'intro_credit');
+  assert.equal(byId.supermemory.free_access.value, 'recurring_allowance');
+  for (const id of ['qdrant', 'mem0']) {
+    assert.match(byId[id].pricing.scope.entry_plan, /^Unknown/);
+    assert.match(byId[id].pricing.scope.usage_rate, /^Unknown/);
+  }
+  for (const id of ['langmem-langgraph-platform', 'chroma']) {
+    assert.match(byId[id].pricing.scope.entry_plan, /^Self-hosted/);
+    assert.equal(byId[id].free_access.value, 'free_software');
+  }
+  assert.match(byId.hindsight.pricing.scope.usage_rate, /input tokens.*output tokens/);
+  assert.match(byId['vaas-x'].pricing.scope.entry_plan, /£9\.99/);
+});

@@ -1,4 +1,5 @@
 ---
+import MemoryPricing from "../../components/MemoryPricing.astro";
 import SandboxHour from "../../components/SandboxHour.astro";
 import BrowserHour from "../../components/BrowserHour.astro";
 import Base from '../../layouts/Base.astro';
@@ -19,5 +20,9 @@ const { sheet } = Astro.props;
   {["sandboxes", "browser"].includes(sheet.id) && <p><a href="/pricing/#monthly-estimate">Estimate monthly sandbox and browser costs</a></p>}
   {sheet.id === 'sandboxes' && <SandboxHour />}
   {sheet.id === 'browser' && <BrowserHour />}
+  {sheet.id === 'memory' && <>
+    <p><a href="/pricing/#memory">See memory costs in the pricing hub</a></p>
+    <MemoryPricing />
+  </>}
   <FreeTierTable sheet={sheet} /><Newsletter freeTier />
 </Base>

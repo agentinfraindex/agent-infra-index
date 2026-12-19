@@ -6,7 +6,7 @@ import {mcpServers, mcpServersDataset, mcpServersRecords, mcpServersFields} from
 import {findSolutions} from '../../site/src/lib/solutions.mjs';
 import {callTool} from '../../site/src/lib/mcp.mjs';
 const providers=readCatalog(JSON.parse(fs.readFileSync(new URL('../../providers.json',import.meta.url)))).providers;
-const now=new Date('2026-12-18T15:00:00Z');
+const now=new Date('2026-12-19T15:00:00Z');
 const data=mcpServersDataset(providers,{items:[]},now);
 const rows=Object.fromEntries(data.rows.map(r=>[r.id,r]));
 
@@ -65,7 +65,7 @@ test('independent reviews validate dates and copied reviews retain source bindin
  for(const patch of [{verified_at:'2026-12-04'},{source_url:'https://example.com'},{review_ref:{...copied.review_ref,display:'Changed source'}}]){
   assert.equal(mcpServersDataset(providers,{items:[]},now,[{...copied,...patch}]).rows.find(r=>r.id===copied.provider).facts[copied.field].state,'unknown');
  }
- assert.equal(rows.zep.facts.plan.evidence[0].verified_at,'2026-11-17');
+ assert.equal(rows.zep.facts.plan.evidence[0].verified_at,providers.find(p=>p.id==='zep').claims.free_access.verified_at);
  assert.equal(rows.agentmail.facts.official.evidence[0].verified_at,'2026-12-03');
  assert.equal(rows.hindsight.facts.official.evidence[0].verified_at,'2026-12-01');
  const later=mcpServersDataset(providers,{items:[]},new Date('2030-01-01'));
