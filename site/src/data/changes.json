@@ -1,5 +1,89 @@
 [
   {
+    "date": "2026-12-19",
+    "provider": "Weave",
+    "change": "Added to the directory with source-linked documentation, pricing and access details.",
+    "id": "2026-12-19-wandb-weave"
+  },
+  {
+    "date": "2026-12-19",
+    "provider": "Terminal-Bench",
+    "change": "Added to the directory with source-linked documentation, pricing and access details.",
+    "id": "2026-12-19-terminal-bench"
+  },
+  {
+    "date": "2026-12-19",
+    "provider": "Lakera",
+    "change": "Added to the directory with source-linked documentation, pricing and access details.",
+    "id": "2026-12-19-lakera"
+  },
+  {
+    "date": "2026-12-19",
+    "provider": "Beads",
+    "change": "Added to the directory with source-linked documentation, pricing and access details.",
+    "id": "2026-12-19-beads"
+  },
+  {
+    "date": "2026-12-19",
+    "provider": "Stagehand",
+    "change": "Added to the directory with source-linked documentation, pricing and access details.",
+    "id": "2026-12-19-stagehand"
+  },
+  {
+    "date": "2026-12-19",
+    "provider": "Chrome DevTools MCP",
+    "change": "Added to the directory with source-linked documentation, pricing and access details.",
+    "id": "2026-12-19-chrome-devtools-mcp"
+  },
+  {
+    "date": "2026-12-19",
+    "provider": "InstaVM / CodeRunner",
+    "change": "Added to the directory with source-linked documentation, pricing and access details.",
+    "id": "2026-12-19-instavm"
+  },
+  {
+    "date": "2026-12-19",
+    "provider": "Anthropic Sandbox Runtime",
+    "change": "Added to the directory with source-linked documentation, pricing and access details.",
+    "id": "2026-12-19-anthropic-sandbox-runtime"
+  },
+  {
+    "date": "2026-12-19",
+    "provider": "Pydantic Monty",
+    "change": "Added to the directory with source-linked documentation, pricing and access details.",
+    "id": "2026-12-19-pydantic-monty"
+  },
+  {
+    "date": "2026-12-19",
+    "provider": "pgvector",
+    "change": "Added to the directory with source-linked documentation, pricing and access details.",
+    "id": "2026-12-19-pgvector"
+  },
+  {
+    "date": "2026-12-19",
+    "provider": "Zilliz Cloud",
+    "change": "Added to the directory with source-linked documentation, pricing and access details.",
+    "id": "2026-12-19-zilliz"
+  },
+  {
+    "date": "2026-12-19",
+    "provider": "LanceDB",
+    "change": "Added to the directory with source-linked documentation, pricing and access details.",
+    "id": "2026-12-19-lancedb"
+  },
+  {
+    "date": "2026-12-19",
+    "provider": "Vespa",
+    "change": "Added to the directory with source-linked documentation, pricing and access details.",
+    "id": "2026-12-19-vespa"
+  },
+  {
+    "date": "2026-12-19",
+    "provider": "txtai",
+    "change": "Added to the directory with source-linked documentation, pricing and access details.",
+    "id": "2026-12-19-txtai"
+  },
+  {
     "id": "2026-12-19-memory-pricing",
     "date": "2026-12-19",
     "provider": "(all)",

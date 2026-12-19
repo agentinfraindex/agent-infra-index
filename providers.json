@@ -10998,5 +10998,1493 @@
         "reviewed_at": "2026-12-18"
       }
     }
+  },
+  {
+    "category": "observability-evals",
+    "name": "Weave",
+    "homepage": "https://forge.coreweave.com/wandb",
+    "pricing_url": "https://coreweave.com/forge-pricing",
+    "id": "wandb-weave",
+    "claims": {
+      "pricing": {
+        "value": "Forge Free includes 1 GB/month of Weave ingestion. Pro starts at $60/month with 1.5 GB/month and $0.10 per additional MB.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "billing_unit": "MB of ingested data. Forge counts bytes received, processed and stored.",
+          "enterprise": "Custom plan with $0.20 per additional MB. The included Enterprise volume is unknown because the pricing table gives no amount."
+        },
+        "evidence": {
+          "url": "https://coreweave.com/forge-pricing",
+          "note": "Reviewed 2026-12-19. The Forge plan table publishes Weave allowances and additional ingestion prices.",
+          "sources": [
+            {
+              "label": "CoreWeave Forge pricing",
+              "url": "https://coreweave.com/forge-pricing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "free_access": {
+        "value": "recurring_allowance",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "included": "Forge Free includes 1 GB of Weave data ingestion each month.",
+          "card": "Unknown. Public plan terms do not specify a card requirement for Forge Free."
+        },
+        "evidence": {
+          "url": "https://coreweave.com/forge-pricing",
+          "note": "Reviewed 2026-12-19. The Forge plan table lists the allowance without specifying a card requirement.",
+          "sources": [
+            {
+              "label": "CoreWeave Forge pricing",
+              "url": "https://coreweave.com/forge-pricing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19",
+        "card_required": "unknown"
+      },
+      "agent_instructions": {
+        "value": "## Start with Weave public documentation\n- Weave documentation: https://docs.coreweave.com/products/wandb/weave\n- W&B MCP server: https://github.com/wandb/wandb-mcp-server\n- CoreWeave Forge pricing: https://coreweave.com/forge-pricing\n\nUse the Weave docs to choose agent tracing through an integration or OpenTelemetry, function tracing with the SDK, or dataset evaluations with custom scorers. The docs identify Agent Lens as the successor for agent tracing and say both services already receive that tracing data. The official W&B MCP server documents tools to query and count recorded Weave traces.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-02",
+        "scope": {
+          "coverage": "Public developer documentation. No live integration or benchmark."
+        },
+        "evidence": {
+          "url": "https://docs.coreweave.com/products/wandb/weave",
+          "note": "Reviewed 2026-12-19. These sources document the interfaces and operating requirements described here.",
+          "sources": [
+            {
+              "label": "Weave documentation",
+              "url": "https://docs.coreweave.com/products/wandb/weave"
+            },
+            {
+              "label": "W&B MCP server",
+              "url": "https://github.com/wandb/wandb-mcp-server"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "description": {
+        "value": "W&B Weave in CoreWeave Forge traces agent and model calls and runs evaluations for language-model applications.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-16",
+        "scope": {
+          "coverage": "Documented product capabilities."
+        },
+        "evidence": {
+          "url": "https://docs.coreweave.com/products/wandb/weave",
+          "note": "Reviewed 2026-12-19. The official documentation describes these capabilities.",
+          "sources": [
+            {
+              "label": "Weave documentation",
+              "url": "https://docs.coreweave.com/products/wandb/weave"
+            },
+            {
+              "label": "Weights & Biases Weave repository",
+              "url": "https://github.com/wandb/weave"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      }
+    }
+  },
+  {
+    "category": "observability-evals",
+    "name": "Terminal-Bench",
+    "homepage": "https://www.tbench.ai",
+    "pricing_url": "https://www.tbench.ai/run",
+    "id": "terminal-bench",
+    "claims": {
+      "pricing": {
+        "value": "Public benchmark and task catalog. Execution cost is unknown because it depends on the model, sandbox and compute usage.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "billing_unit": "The benchmark publishes tasks and a run guide. Execution costs depend on the selected model and sandbox provider."
+        },
+        "evidence": {
+          "url": "https://www.tbench.ai/run",
+          "note": "Reviewed 2026-12-19. The run guide documents Harbor and GPU sandbox requirements. It does not publish a benchmark service tariff.",
+          "sources": [
+            {
+              "label": "Benchmark run guide",
+              "url": "https://www.tbench.ai/run"
+            },
+            {
+              "label": "Public task catalog",
+              "url": "https://hub.harborframework.com/orgs/terminal-bench/datasets/terminal-bench/5/tasks"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "free_access": {
+        "value": "free_listing",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "included": "Read the benchmark and browse its public task catalog. Running tasks requires the chosen model and execution environment."
+        },
+        "evidence": {
+          "url": "https://www.tbench.ai/run",
+          "note": "Reviewed 2026-12-19. The public project site, run guide and task catalog are accessible without payment details.",
+          "sources": [
+            {
+              "label": "Benchmark run guide",
+              "url": "https://www.tbench.ai/run"
+            },
+            {
+              "label": "Public task catalog",
+              "url": "https://hub.harborframework.com/orgs/terminal-bench/datasets/terminal-bench/5/tasks"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with Terminal-Bench public documentation\n- Benchmark run guide: https://www.tbench.ai/run\n- Harbor repository: https://github.com/harbor-framework/harbor\n- Public task catalog: https://hub.harborframework.com/orgs/terminal-bench/datasets/terminal-bench/5/tasks\n\nUse the run guide to identify the versioned task bundle and the Harbor runner. The guide documents that some tasks require a GPU-capable sandbox. Harbor records the run results for inspection.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-02",
+        "scope": {
+          "coverage": "Public developer documentation. No live integration or benchmark."
+        },
+        "evidence": {
+          "url": "https://www.tbench.ai/run",
+          "note": "Reviewed 2026-12-19. These sources document the interfaces and operating requirements described here.",
+          "sources": [
+            {
+              "label": "Benchmark run guide",
+              "url": "https://www.tbench.ai/run"
+            },
+            {
+              "label": "Harbor repository",
+              "url": "https://github.com/harbor-framework/harbor"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "description": {
+        "value": "Terminal-Bench provides versioned terminal tasks and uses Harbor to evaluate agents on those tasks.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-16",
+        "scope": {
+          "coverage": "Documented product capabilities."
+        },
+        "evidence": {
+          "url": "https://www.tbench.ai/run",
+          "note": "Reviewed 2026-12-19. The official documentation describes these capabilities.",
+          "sources": [
+            {
+              "label": "Benchmark run guide",
+              "url": "https://www.tbench.ai/run"
+            },
+            {
+              "label": "Harbor repository",
+              "url": "https://github.com/harbor-framework/harbor"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      }
+    }
+  },
+  {
+    "category": "agent-ops",
+    "name": "Lakera",
+    "homepage": "https://www.lakera.ai",
+    "pricing_url": "https://platform.lakera.ai/pricing",
+    "id": "lakera",
+    "claims": {
+      "pricing": {
+        "value": "Community is $0/month with 10,000 requests/month. Enterprise is quoted.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "plans": "Community is SaaS. Enterprise offers SaaS or self-hosted deployment.",
+          "usage_rate": "Unknown. The plan comparison publishes no Community excess-request rate or Enterprise rate."
+        },
+        "evidence": {
+          "url": "https://platform.lakera.ai/pricing",
+          "note": "Reviewed 2026-12-19. The official comparison lists Community and Enterprise plans, monthly request limits and prompt sizes.",
+          "sources": [
+            {
+              "label": "Guard plans",
+              "url": "https://platform.lakera.ai/pricing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "free_access": {
+        "value": "recurring_allowance",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "included": "10,000 requests per month and a maximum prompt size of 8,000 tokens on Community.",
+          "card": "Unknown. The public plan comparison does not state whether a card is required."
+        },
+        "evidence": {
+          "url": "https://platform.lakera.ai/pricing",
+          "note": "Reviewed 2026-12-19. The Community column lists the allowance and prompt limit without specifying payment-card requirements.",
+          "sources": [
+            {
+              "label": "Guard plans",
+              "url": "https://platform.lakera.ai/pricing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19",
+        "card_required": "unknown"
+      },
+      "agent_instructions": {
+        "value": "## Start with Lakera public documentation\n- AI Guardrails quickstart: https://docs.lakera.ai/docs/quickstart\n- Guard plans: https://platform.lakera.ai/pricing\n\nRead the Guard API quickstart for API-key authentication, projects and assigned screening policies. The service screens user input, external content and model output. Review the policy and response fields before integrating screening into an application.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-02",
+        "scope": {
+          "coverage": "Public developer documentation. No live integration or benchmark."
+        },
+        "evidence": {
+          "url": "https://docs.lakera.ai/docs/quickstart",
+          "note": "Reviewed 2026-12-19. These sources document the interfaces and operating requirements described here.",
+          "sources": [
+            {
+              "label": "AI Guardrails quickstart",
+              "url": "https://docs.lakera.ai/docs/quickstart"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "description": {
+        "value": "Lakera provides policy-based screening for AI application inputs and outputs, including detection of prompt injection.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-16",
+        "scope": {
+          "coverage": "Documented product capabilities."
+        },
+        "evidence": {
+          "url": "https://docs.lakera.ai/docs/quickstart",
+          "note": "Reviewed 2026-12-19. The official documentation describes these capabilities.",
+          "sources": [
+            {
+              "label": "AI Guardrails quickstart",
+              "url": "https://docs.lakera.ai/docs/quickstart"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      }
+    }
+  },
+  {
+    "category": "agent-ops",
+    "name": "Beads",
+    "homepage": "https://github.com/gastownhall/beads",
+    "pricing_url": "https://github.com/gastownhall/beads/blob/main/LICENSE",
+    "id": "beads",
+    "claims": {
+      "pricing": {
+        "value": "Free MIT-licensed software. Operators supply their own environment and any shared database hosting.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "license": "MIT",
+          "billing_unit": "Operator-provided infrastructure"
+        },
+        "evidence": {
+          "url": "https://github.com/gastownhall/beads/blob/main/LICENSE",
+          "note": "Reviewed 2026-12-19. The project license permits free use of the software.",
+          "sources": [
+            {
+              "label": "MIT license",
+              "url": "https://github.com/gastownhall/beads/blob/main/LICENSE"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "free_access": {
+        "value": "free_software",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "included": "Run the Beads CLI and its issue database in your own environment."
+        },
+        "evidence": {
+          "url": "https://github.com/gastownhall/beads/blob/main/LICENSE",
+          "note": "Reviewed 2026-12-19. The repository documents local usage, and the license grants access to the software without a fee.",
+          "sources": [
+            {
+              "label": "MIT license",
+              "url": "https://github.com/gastownhall/beads/blob/main/LICENSE"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with Beads public documentation\n- Beads repository: https://github.com/gastownhall/beads\n- Official Beads MCP integration: https://github.com/gastownhall/beads/tree/main/integrations/beads-mcp\n- MIT license: https://github.com/gastownhall/beads/blob/main/LICENSE\n\nUse the project README for the bd CLI, ready work and dependency links. Beads stores issue state in Dolt. Its official MCP integration wraps the CLI so clients can read and update issues.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-02",
+        "scope": {
+          "coverage": "Public developer documentation. No live integration or benchmark."
+        },
+        "evidence": {
+          "url": "https://github.com/gastownhall/beads",
+          "note": "Reviewed 2026-12-19. These sources document the interfaces and operating requirements described here.",
+          "sources": [
+            {
+              "label": "Beads repository",
+              "url": "https://github.com/gastownhall/beads"
+            },
+            {
+              "label": "Official Beads MCP integration",
+              "url": "https://github.com/gastownhall/beads/tree/main/integrations/beads-mcp"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "description": {
+        "value": "Beads is a Dolt-backed issue tracker for coding agents that tracks task dependencies and identifies ready work.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-16",
+        "scope": {
+          "coverage": "Documented product capabilities."
+        },
+        "evidence": {
+          "url": "https://github.com/gastownhall/beads",
+          "note": "Reviewed 2026-12-19. The official documentation describes these capabilities.",
+          "sources": [
+            {
+              "label": "Beads repository",
+              "url": "https://github.com/gastownhall/beads"
+            },
+            {
+              "label": "Official Beads MCP integration",
+              "url": "https://github.com/gastownhall/beads/tree/main/integrations/beads-mcp"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      }
+    }
+  },
+  {
+    "category": "browser",
+    "name": "Stagehand",
+    "homepage": "https://www.stagehand.dev",
+    "pricing_url": "https://github.com/browserbase/stagehand",
+    "id": "stagehand",
+    "claims": {
+      "pricing": {
+        "value": "Free MIT-licensed SDK. Model usage and optional Browserbase hosting have their own rates.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "browser_hour": "Unknown",
+          "browser_plan": "Local SDK · free software",
+          "browser_meter": "Unknown. The SDK has no browser-hour meter. Local Chrome and model costs depend on the setup. Browserbase bills its hosted browsers separately."
+        },
+        "evidence": {
+          "url": "https://github.com/browserbase/stagehand",
+          "note": "Reviewed 2026-12-19. The Stagehand repository describes the MIT license. Browserbase publishes separate hosted pricing.",
+          "sources": [
+            {
+              "label": "Stagehand repository and license",
+              "url": "https://github.com/browserbase/stagehand"
+            },
+            {
+              "label": "Optional Browserbase pricing",
+              "url": "https://www.browserbase.com/pricing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "free_access": {
+        "value": "free_software",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "included": "Use the open-source SDK with a local Chrome browser. Model calls can have separate costs."
+        },
+        "evidence": {
+          "url": "https://github.com/browserbase/stagehand",
+          "note": "Reviewed 2026-12-19. The repository and quickstart document the local SDK and local Chrome setup.",
+          "sources": [
+            {
+              "label": "Stagehand repository and license",
+              "url": "https://github.com/browserbase/stagehand"
+            },
+            {
+              "label": "Optional Browserbase pricing",
+              "url": "https://www.browserbase.com/pricing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with Stagehand public documentation\n- Stagehand quickstart: https://docs.stagehand.dev/v4/first-steps/quickstart\n- Browserbase MCP integration with Stagehand: https://docs.browserbase.com/integrations/mcp/introduction\n- Stagehand repository and license: https://github.com/browserbase/stagehand\n- Optional Browserbase pricing: https://www.browserbase.com/pricing\n\nThe quickstart shows TypeScript, Python and Go integrations, with act, observe and extract operations over Chrome DevTools Protocol. A local browser is supported. Browserbase also documents its hosted MCP server built on Stagehand. The SDK and hosted server have separate setup and billing.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-02",
+        "scope": {
+          "coverage": "Public developer documentation. No live integration or benchmark."
+        },
+        "evidence": {
+          "url": "https://docs.stagehand.dev/v4/first-steps/quickstart",
+          "note": "Reviewed 2026-12-19. These sources document the interfaces and operating requirements described here.",
+          "sources": [
+            {
+              "label": "Stagehand quickstart",
+              "url": "https://docs.stagehand.dev/v4/first-steps/quickstart"
+            },
+            {
+              "label": "Browserbase MCP integration with Stagehand",
+              "url": "https://docs.browserbase.com/integrations/mcp/introduction"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "description": {
+        "value": "Stagehand is an SDK from Browserbase for programmatic browser automation, natural-language actions and structured page extraction.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-16",
+        "scope": {
+          "coverage": "Documented product capabilities."
+        },
+        "evidence": {
+          "url": "https://docs.stagehand.dev/v4/first-steps/quickstart",
+          "note": "Reviewed 2026-12-19. The official documentation describes these capabilities.",
+          "sources": [
+            {
+              "label": "Stagehand quickstart",
+              "url": "https://docs.stagehand.dev/v4/first-steps/quickstart"
+            },
+            {
+              "label": "Browserbase MCP integration with Stagehand",
+              "url": "https://docs.browserbase.com/integrations/mcp/introduction"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      }
+    }
+  },
+  {
+    "category": "browser",
+    "name": "Chrome DevTools MCP",
+    "homepage": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "pricing_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE",
+    "id": "chrome-devtools-mcp",
+    "claims": {
+      "pricing": {
+        "value": "Free open-source software under a BSD-style license. Supply your own Chrome browser and compute.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "browser_hour": "Unknown",
+          "browser_plan": "Local server · free software",
+          "browser_meter": "Unknown. The project ships a local MCP server and CLI with no browser-hour billing. Browser runtime costs depend on the environment you provide."
+        },
+        "evidence": {
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE",
+          "note": "Reviewed 2026-12-19. The license permits redistribution and use under its stated conditions.",
+          "sources": [
+            {
+              "label": "Repository license",
+              "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "free_access": {
+        "value": "free_software",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "included": "Local MCP server and CLI for Google Chrome and Chrome for Testing."
+        },
+        "evidence": {
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE",
+          "note": "Reviewed 2026-12-19. The official repository documents running the package locally. No service account or card is needed for the software.",
+          "sources": [
+            {
+              "label": "Repository license",
+              "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with Chrome DevTools MCP public documentation\n- Chrome DevTools MCP repository: https://github.com/ChromeDevTools/chrome-devtools-mcp\n- Repository license: https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE\n\nRead the supported Chrome versions and client setup in the README. The server can start Chrome or connect to a browser instance. Documented tools include navigation, screenshots, console and network inspection, and performance traces. The README documents usage statistics settings.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-02",
+        "scope": {
+          "coverage": "Public developer documentation. No live integration or benchmark."
+        },
+        "evidence": {
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+          "note": "Reviewed 2026-12-19. These sources document the interfaces and operating requirements described here.",
+          "sources": [
+            {
+              "label": "Chrome DevTools MCP repository",
+              "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "description": {
+        "value": "Chrome DevTools MCP gives agents browser controls and access to Chrome diagnostics such as console logs, network requests and performance traces.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-16",
+        "scope": {
+          "coverage": "Documented product capabilities."
+        },
+        "evidence": {
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+          "note": "Reviewed 2026-12-19. The official documentation describes these capabilities.",
+          "sources": [
+            {
+              "label": "Chrome DevTools MCP repository",
+              "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      }
+    }
+  },
+  {
+    "category": "sandboxes",
+    "name": "InstaVM / CodeRunner",
+    "homepage": "https://instavm.io",
+    "pricing_url": "https://instavm.io/pricing",
+    "id": "instavm",
+    "claims": {
+      "pricing": {
+        "value": "Free has a $0 base and $50 in starting credits. Pro is $100/month plus usage. Enterprise is quoted.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "compute_hour": "Unknown. The docs give the default RAM in MB and the rate in GB without defining the billing conversion. The published rates imply about $0.109 for one default compute hour, excluding storage.",
+          "hourly_rates": "$0.000014/vCPU-second and $0.0000045/GB RAM-second. Additional allocated volume storage is $0.0002/GB-hour after the first 10 GB.",
+          "default_size": "2 vCPUs and 512 MB RAM.",
+          "local": "The CodeRunner repository is Apache-2.0 licensed. Local execution uses operator-provided hardware."
+        },
+        "evidence": {
+          "url": "https://instavm.io/pricing",
+          "note": "Reviewed 2026-12-19. The pricing page gives compute and storage rates. One hour at 2 vCPUs and roughly half a GB of RAM is about $0.109. The sandbox docs supply the defaults.",
+          "sources": [
+            {
+              "label": "InstaVM pricing",
+              "url": "https://instavm.io/pricing"
+            },
+            {
+              "label": "Sandbox resource defaults",
+              "url": "https://instavm.io/docs/concepts/sandboxes"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "free_access": {
+        "value": "intro_credit",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "included": "$50 in starting credits, a $0 base, and 10 GB of allocated volume storage included on Free.",
+          "card": "Unknown. The pricing FAQ says a card is kept on file to start. The terms say to add a payment method to continue after the credits are exhausted."
+        },
+        "evidence": {
+          "url": "https://instavm.io/pricing",
+          "note": "Reviewed 2026-12-19. Pricing and the terms agree on the $50 introductory credit. They describe different points at which a payment method is required.",
+          "sources": [
+            {
+              "label": "InstaVM pricing",
+              "url": "https://instavm.io/pricing"
+            },
+            {
+              "label": "Sandbox resource defaults",
+              "url": "https://instavm.io/docs/concepts/sandboxes"
+            },
+            {
+              "label": "InstaVM terms",
+              "url": "https://instavm.io/terms"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19",
+        "card_required": "unknown"
+      },
+      "agent_instructions": {
+        "value": "## Start with InstaVM / CodeRunner public documentation\n- Sandbox resource defaults: https://instavm.io/docs/concepts/sandboxes\n- Local CodeRunner documentation: https://github.com/instavm/coderunner\n- InstaVM pricing: https://instavm.io/pricing\n\nUse the sandbox docs for cloud execution, resource limits and session lifetime. InstaVM documents Firecracker microVMs with separate kernels, filesystems and network stacks. The CodeRunner repository describes local execution using Apple container tooling or Docker, and its local MCP interfaces.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-02",
+        "scope": {
+          "coverage": "Public developer documentation. No live integration or benchmark."
+        },
+        "evidence": {
+          "url": "https://instavm.io/docs/concepts/sandboxes",
+          "note": "Reviewed 2026-12-19. These sources document the interfaces and operating requirements described here.",
+          "sources": [
+            {
+              "label": "Sandbox documentation",
+              "url": "https://instavm.io/docs/concepts/sandboxes"
+            },
+            {
+              "label": "Local CodeRunner documentation",
+              "url": "https://github.com/instavm/coderunner"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "description": {
+        "value": "InstaVM runs code in hosted Firecracker microVMs. Its CodeRunner project provides a local execution option.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-16",
+        "scope": {
+          "coverage": "Documented product capabilities."
+        },
+        "evidence": {
+          "url": "https://instavm.io/docs/concepts/sandboxes",
+          "note": "Reviewed 2026-12-19. The official documentation describes these capabilities.",
+          "sources": [
+            {
+              "label": "Sandbox documentation",
+              "url": "https://instavm.io/docs/concepts/sandboxes"
+            },
+            {
+              "label": "Local CodeRunner documentation",
+              "url": "https://github.com/instavm/coderunner"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      }
+    }
+  },
+  {
+    "category": "sandboxes",
+    "name": "Anthropic Sandbox Runtime",
+    "homepage": "https://github.com/anthropics/sandbox-runtime",
+    "pricing_url": "https://github.com/anthropics/sandbox-runtime/blob/main/LICENSE",
+    "id": "anthropic-sandbox-runtime",
+    "claims": {
+      "pricing": {
+        "value": "Free Apache-2.0 software. Execution uses the host's resources.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "compute_hour": "Unknown. The runtime has no compute-hour meter and uses operator-supplied hosts.",
+          "hourly_rates": "No software usage rate. Host costs depend on deployment.",
+          "default_size": "Host process with operator-configured restrictions. There is no provisioned VM size."
+        },
+        "evidence": {
+          "url": "https://github.com/anthropics/sandbox-runtime/blob/main/LICENSE",
+          "note": "Reviewed 2026-12-19. The license and README describe software operated on the host.",
+          "sources": [
+            {
+              "label": "Apache-2.0 license",
+              "url": "https://github.com/anthropics/sandbox-runtime/blob/main/LICENSE"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "free_access": {
+        "value": "free_software",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "included": "Run the srt process wrapper with filesystem and network restrictions on platforms described in the README."
+        },
+        "evidence": {
+          "url": "https://github.com/anthropics/sandbox-runtime/blob/main/LICENSE",
+          "note": "Reviewed 2026-12-19. The repository documents local execution and provides an Apache-2.0 license.",
+          "sources": [
+            {
+              "label": "Apache-2.0 license",
+              "url": "https://github.com/anthropics/sandbox-runtime/blob/main/LICENSE"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with Anthropic Sandbox Runtime public documentation\n- Sandbox Runtime repository: https://github.com/anthropics/sandbox-runtime\n- Apache-2.0 license: https://github.com/anthropics/sandbox-runtime/blob/main/LICENSE\n\nUse the repository documentation for platform requirements and the configuration schema. The srt CLI applies filesystem and network restrictions to commands using platform-specific controls. It can wrap an existing local MCP process.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-02",
+        "scope": {
+          "coverage": "Public developer documentation. No live integration or benchmark."
+        },
+        "evidence": {
+          "url": "https://github.com/anthropics/sandbox-runtime",
+          "note": "Reviewed 2026-12-19. These sources document the interfaces and operating requirements described here.",
+          "sources": [
+            {
+              "label": "Sandbox Runtime repository",
+              "url": "https://github.com/anthropics/sandbox-runtime"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "description": {
+        "value": "Anthropic Sandbox Runtime wraps processes with operating-system filesystem and network restrictions for agent workloads.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-16",
+        "scope": {
+          "coverage": "Documented product capabilities."
+        },
+        "evidence": {
+          "url": "https://github.com/anthropics/sandbox-runtime",
+          "note": "Reviewed 2026-12-19. The official documentation describes these capabilities.",
+          "sources": [
+            {
+              "label": "Sandbox Runtime repository",
+              "url": "https://github.com/anthropics/sandbox-runtime"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      }
+    }
+  },
+  {
+    "category": "sandboxes",
+    "name": "Pydantic Monty",
+    "homepage": "https://github.com/pydantic/monty",
+    "pricing_url": "https://pydantic.dev/logfire/agent-sandboxes",
+    "id": "pydantic-monty",
+    "claims": {
+      "pricing": {
+        "value": "Monty is MIT-licensed. Hosted Agent Sandboxes include 50,000 invocations per month on Logfire plans. Sandbox Pro is $49/month plus $0.10 per 1,000 invocations.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "compute_hour": "Unknown. Hosted pricing uses invocations. The local interpreter has no compute-hour meter.",
+          "hourly_rates": "No hourly rate is published. Hosted Sandbox Pro lists $0.10 per 1,000 invocations plus the monthly price.",
+          "default_size": "Hosted Sandbox Pro documents 50 ms of CPU per invocation and 20 MiB per session. Open-source Monty uses a local interpreter."
+        },
+        "evidence": {
+          "url": "https://pydantic.dev/logfire/agent-sandboxes",
+          "note": "Reviewed 2026-12-19. The Monty repository documents the license. Pydantic publishes hosted invocation allowances, Pro pricing and limits.",
+          "sources": [
+            {
+              "label": "Hosted Agent Sandboxes pricing",
+              "url": "https://pydantic.dev/logfire/agent-sandboxes"
+            },
+            {
+              "label": "Open-source Monty repository",
+              "url": "https://github.com/pydantic/monty"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "free_access": {
+        "value": "free_software",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "included": "Run the MIT-licensed interpreter locally. The hosted allowance is a separate Logfire benefit.",
+          "hosted_card": "Unknown. The Agent Sandboxes page does not specify whether Logfire requires a card for its included allowance."
+        },
+        "evidence": {
+          "url": "https://pydantic.dev/logfire/agent-sandboxes",
+          "note": "Reviewed 2026-12-19. The repository documents installing the local interpreter without a hosted subscription.",
+          "sources": [
+            {
+              "label": "Hosted Agent Sandboxes pricing",
+              "url": "https://pydantic.dev/logfire/agent-sandboxes"
+            },
+            {
+              "label": "Open-source Monty repository",
+              "url": "https://github.com/pydantic/monty"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with Pydantic Monty public documentation\n- Monty documentation: https://pydantic.dev/docs/monty/get-started/\n- Hosted Agent Sandboxes pricing: https://pydantic.dev/logfire/agent-sandboxes\n- Open-source Monty repository: https://github.com/pydantic/monty\n\nUse the Monty docs for language bindings, supported Python syntax and resource limits. The interpreter gives sandboxed code access to capabilities supplied by the host application. Pydantic also documents running the interpreter through its hosted Agent Sandboxes service.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-02",
+        "scope": {
+          "coverage": "Public developer documentation. No live integration or benchmark."
+        },
+        "evidence": {
+          "url": "https://pydantic.dev/docs/monty/get-started/",
+          "note": "Reviewed 2026-12-19. These sources document the interfaces and operating requirements described here.",
+          "sources": [
+            {
+              "label": "Monty documentation",
+              "url": "https://pydantic.dev/docs/monty/get-started/"
+            },
+            {
+              "label": "Hosted Agent Sandboxes",
+              "url": "https://pydantic.dev/logfire/agent-sandboxes"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "description": {
+        "value": "Pydantic Monty runs a subset of Python in an embeddable sandbox with explicit host functions and configurable resource limits.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-16",
+        "scope": {
+          "coverage": "Documented product capabilities."
+        },
+        "evidence": {
+          "url": "https://pydantic.dev/docs/monty/get-started/",
+          "note": "Reviewed 2026-12-19. The official documentation describes these capabilities.",
+          "sources": [
+            {
+              "label": "Monty documentation",
+              "url": "https://pydantic.dev/docs/monty/get-started/"
+            },
+            {
+              "label": "Hosted Agent Sandboxes",
+              "url": "https://pydantic.dev/logfire/agent-sandboxes"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      }
+    }
+  },
+  {
+    "category": "memory",
+    "name": "pgvector",
+    "homepage": "https://github.com/pgvector/pgvector",
+    "pricing_url": "https://github.com/pgvector/pgvector/blob/master/LICENSE",
+    "id": "pgvector",
+    "claims": {
+      "pricing": {
+        "value": "Self-hosted PostgreSQL extension under the PostgreSQL License.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "entry_plan": "Self-hosted / bring your own PostgreSQL.",
+          "billing_unit": "Operator-provided infrastructure",
+          "usage_rate": "No software meter. Deployment costs depend on the infrastructure used."
+        },
+        "evidence": {
+          "url": "https://github.com/pgvector/pgvector/blob/master/LICENSE",
+          "note": "Reviewed 2026-12-19. The license permits use and distribution of the extension without a fee.",
+          "sources": [
+            {
+              "label": "PostgreSQL license",
+              "url": "https://github.com/pgvector/pgvector/blob/master/LICENSE"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "free_access": {
+        "value": "free_software",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "included": "Exact and approximate vector search in a PostgreSQL installation you provide."
+        },
+        "evidence": {
+          "url": "https://github.com/pgvector/pgvector/blob/master/LICENSE",
+          "note": "Reviewed 2026-12-19. The repository documents enabling the extension on an existing database.",
+          "sources": [
+            {
+              "label": "PostgreSQL license",
+              "url": "https://github.com/pgvector/pgvector/blob/master/LICENSE"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with pgvector public documentation\n- pgvector repository: https://github.com/pgvector/pgvector\n- PostgreSQL license: https://github.com/pgvector/pgvector/blob/master/LICENSE\n\nRead the repository quickstart for enabling the vector extension, storing embeddings, querying by distance and choosing between HNSW and IVFFlat indexes. The PostgreSQL host determines capacity and cost.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-02",
+        "scope": {
+          "coverage": "Public developer documentation. No live integration or benchmark."
+        },
+        "evidence": {
+          "url": "https://github.com/pgvector/pgvector",
+          "note": "Reviewed 2026-12-19. These sources document the interfaces and operating requirements described here.",
+          "sources": [
+            {
+              "label": "pgvector repository",
+              "url": "https://github.com/pgvector/pgvector"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "description": {
+        "value": "pgvector is a PostgreSQL extension for storing vectors and running exact or approximate nearest-neighbor searches in SQL.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-16",
+        "scope": {
+          "coverage": "Documented product capabilities."
+        },
+        "evidence": {
+          "url": "https://github.com/pgvector/pgvector",
+          "note": "Reviewed 2026-12-19. The official documentation describes these capabilities.",
+          "sources": [
+            {
+              "label": "pgvector repository",
+              "url": "https://github.com/pgvector/pgvector"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      }
+    }
+  },
+  {
+    "category": "memory",
+    "name": "Zilliz Cloud",
+    "homepage": "https://zilliz.com",
+    "pricing_url": "https://zilliz.com/pricing",
+    "id": "zilliz",
+    "claims": {
+      "pricing": {
+        "value": "Standard Serverless starts at $0/month plus usage. Standard Dedicated starts at $126/month.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "entry_plan": "Standard Serverless starts at $0/month plus metered usage.",
+          "billing_unit": "Serverless read/write vCUs and storage. Dedicated uses cluster compute units.",
+          "usage_rate": "$4 per million read or write vCUs for Serverless. Storage is billed separately and depends on region, cluster type and plan."
+        },
+        "evidence": {
+          "url": "https://zilliz.com/pricing",
+          "note": "Reviewed 2026-12-19. The plan table lists monthly starting prices. The cost docs give the vCU rate and explain separate storage charges.",
+          "sources": [
+            {
+              "label": "Cloud pricing",
+              "url": "https://zilliz.com/pricing"
+            },
+            {
+              "label": "Serverless cluster costs",
+              "url": "https://docs.zilliz.com/docs/serverless-cluster-cost"
+            },
+            {
+              "label": "Free cluster payment requirements",
+              "url": "https://zilliz.com/learn/getting-started-with-zilliz-cloud"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "free_access": {
+        "value": "free_plan",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "included": "Free cluster with 5 GB storage, 2.5 million vCUs per month and up to five collections."
+        },
+        "evidence": {
+          "url": "https://zilliz.com/pricing",
+          "note": "Reviewed 2026-12-19. The pricing table lists the quotas. The getting-started guide says the Free cluster needs no payment information.",
+          "sources": [
+            {
+              "label": "Cloud pricing",
+              "url": "https://zilliz.com/pricing"
+            },
+            {
+              "label": "Serverless cluster costs",
+              "url": "https://docs.zilliz.com/docs/serverless-cluster-cost"
+            },
+            {
+              "label": "Free cluster payment requirements",
+              "url": "https://zilliz.com/learn/getting-started-with-zilliz-cloud"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with Zilliz Cloud public documentation\n- Serving cluster quickstart: https://docs.zilliz.com/docs/quick-start\n- Cloud pricing: https://zilliz.com/pricing\n- Serverless cluster costs: https://docs.zilliz.com/docs/serverless-cluster-cost\n- Free cluster payment requirements: https://zilliz.com/learn/getting-started-with-zilliz-cloud\n- Former MCP server status: https://github.com/zilliztech/zilliz-mcp-server\n\nUse the serving cluster quickstart for connecting to the managed service, creating collections, inserting vectors and searching them. The cost guide explains read and write accounting for Serverless. The former official MCP server repository is archived and directs users to the replacement plugin.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-02",
+        "scope": {
+          "coverage": "Public developer documentation. No live integration or benchmark."
+        },
+        "evidence": {
+          "url": "https://docs.zilliz.com/docs/quick-start",
+          "note": "Reviewed 2026-12-19. These sources document the interfaces and operating requirements described here.",
+          "sources": [
+            {
+              "label": "Serving cluster quickstart",
+              "url": "https://docs.zilliz.com/docs/quick-start"
+            },
+            {
+              "label": "Former MCP server status",
+              "url": "https://github.com/zilliztech/zilliz-mcp-server"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "description": {
+        "value": "Zilliz Cloud is a managed Milvus service with vector collections, indexing and similarity search through SDKs and APIs.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-16",
+        "scope": {
+          "coverage": "Documented product capabilities."
+        },
+        "evidence": {
+          "url": "https://docs.zilliz.com/docs/quick-start",
+          "note": "Reviewed 2026-12-19. The official documentation describes these capabilities.",
+          "sources": [
+            {
+              "label": "Serving cluster quickstart",
+              "url": "https://docs.zilliz.com/docs/quick-start"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      }
+    }
+  },
+  {
+    "category": "memory",
+    "name": "LanceDB",
+    "homepage": "https://www.lancedb.com",
+    "pricing_url": "https://www.lancedb.com/contact",
+    "id": "lancedb",
+    "claims": {
+      "pricing": {
+        "value": "Free Apache-2.0 software. Commercial pricing is unknown because the public site directs buyers to an inquiry form.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "entry_plan": "Self-hosted / bring your own infrastructure. Commercial entry price is unknown because the vendor requests an inquiry.",
+          "billing_unit": "Operator-provided compute and storage for open source. Commercial billing unit is unknown because the vendor publishes no unit on the inquiry page.",
+          "usage_rate": "No software meter for open source. Commercial usage rates are unknown because the public pricing URL redirects to the inquiry form."
+        },
+        "evidence": {
+          "url": "https://www.lancedb.com/contact",
+          "note": "Reviewed 2026-12-19. The repository publishes an Apache-2.0 license, and the public commercial pricing URL redirects to a contact page.",
+          "sources": [
+            {
+              "label": "Commercial inquiry",
+              "url": "https://www.lancedb.com/contact"
+            },
+            {
+              "label": "LanceDB open-source license",
+              "url": "https://github.com/lancedb/lancedb/blob/main/LICENSE"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "free_access": {
+        "value": "free_software",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "included": "Use the open-source software with Lance tables on local disk or object storage you provide."
+        },
+        "evidence": {
+          "url": "https://www.lancedb.com/contact",
+          "note": "Reviewed 2026-12-19. The repository describes local and object storage access and publishes the software license.",
+          "sources": [
+            {
+              "label": "Commercial inquiry",
+              "url": "https://www.lancedb.com/contact"
+            },
+            {
+              "label": "LanceDB open-source license",
+              "url": "https://github.com/lancedb/lancedb/blob/main/LICENSE"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with LanceDB public documentation\n- LanceDB repository: https://github.com/lancedb/lancedb\n- LanceDB documentation: https://docs.lancedb.com/\n- Reference MCP server: https://github.com/lancedb/lancedb-mcp-server\n- Commercial inquiry: https://www.lancedb.com/contact\n- LanceDB open-source license: https://github.com/lancedb/lancedb/blob/main/LICENSE\n\nUse the repository and docs for Lance tables, connections, and vector, full-text and hybrid search. The open-source package lets applications search data stored locally or in object storage. LanceDB also publishes a reference MCP server for ingesting and retrieving documents.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-02",
+        "scope": {
+          "coverage": "Public developer documentation. No live integration or benchmark."
+        },
+        "evidence": {
+          "url": "https://github.com/lancedb/lancedb",
+          "note": "Reviewed 2026-12-19. These sources document the interfaces and operating requirements described here.",
+          "sources": [
+            {
+              "label": "LanceDB repository",
+              "url": "https://github.com/lancedb/lancedb"
+            },
+            {
+              "label": "LanceDB reference MCP server",
+              "url": "https://github.com/lancedb/lancedb-mcp-server"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "description": {
+        "value": "LanceDB stores multimodal data in Lance tables and supports vector, full-text and hybrid retrieval.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-16",
+        "scope": {
+          "coverage": "Documented product capabilities."
+        },
+        "evidence": {
+          "url": "https://github.com/lancedb/lancedb",
+          "note": "Reviewed 2026-12-19. The official documentation describes these capabilities.",
+          "sources": [
+            {
+              "label": "LanceDB repository",
+              "url": "https://github.com/lancedb/lancedb"
+            },
+            {
+              "label": "LanceDB documentation",
+              "url": "https://docs.lancedb.com/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      }
+    }
+  },
+  {
+    "category": "memory",
+    "name": "Vespa",
+    "homepage": "https://vespa.ai",
+    "pricing_url": "https://vespa.ai/pricing/",
+    "id": "vespa",
+    "claims": {
+      "pricing": {
+        "value": "Vespa Cloud Startup charges for allocated resources by the hour. Open-source Vespa can be operated on your own infrastructure.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "entry_plan": "Vespa Cloud Startup uses resource rates. The monthly total is unknown without a resource allocation.",
+          "billing_unit": "Allocated vCPU-hours, memory GB-hours, disk GB-hours and GPU GB-hours.",
+          "usage_rate": "Startup hourly rates: $0.05 per vCPU, $0.005 per GB of RAM, $0.0002 per GB of disk and $0.03 per GB of GPU memory."
+        },
+        "evidence": {
+          "url": "https://vespa.ai/pricing/",
+          "note": "Reviewed 2026-12-19. The pricing page publishes Startup rates and distinguishes cloud, enterprise and open-source deployments.",
+          "sources": [
+            {
+              "label": "Vespa pricing",
+              "url": "https://vespa.ai/pricing/"
+            },
+            {
+              "label": "Vespa Cloud free trial",
+              "url": "https://vespa.ai/free-trial/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "free_access": {
+        "value": "trial",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "included": "Vespa Cloud trial includes $300 in usage credit. The trial page says service stops when the credit runs out. Open-source Vespa is also available."
+        },
+        "evidence": {
+          "url": "https://vespa.ai/pricing/",
+          "note": "Reviewed 2026-12-19. The trial page explicitly says no credit card is required and that no charges apply when the credit runs out.",
+          "sources": [
+            {
+              "label": "Vespa pricing",
+              "url": "https://vespa.ai/pricing/"
+            },
+            {
+              "label": "Vespa Cloud free trial",
+              "url": "https://vespa.ai/free-trial/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with Vespa public documentation\n- Nearest neighbor search documentation: https://docs.vespa.ai/en/querying/nearest-neighbor-search.html\n- Vespa open-source repository: https://github.com/vespa-engine/vespa\n- Vespa pricing: https://vespa.ai/pricing/\n- Vespa Cloud free trial: https://vespa.ai/free-trial/\n\nRead the nearest-neighbor search docs for tensor fields, distance metrics, query operators and HNSW indexing. Vespa can combine vector retrieval with other query and ranking features.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-02",
+        "scope": {
+          "coverage": "Public developer documentation. No live integration or benchmark."
+        },
+        "evidence": {
+          "url": "https://docs.vespa.ai/en/querying/nearest-neighbor-search.html",
+          "note": "Reviewed 2026-12-19. These sources document the interfaces and operating requirements described here.",
+          "sources": [
+            {
+              "label": "Nearest neighbor search documentation",
+              "url": "https://docs.vespa.ai/en/querying/nearest-neighbor-search.html"
+            },
+            {
+              "label": "Vespa open-source repository",
+              "url": "https://github.com/vespa-engine/vespa"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "description": {
+        "value": "Vespa indexes and retrieves structured data and vectors for applications that combine search, filtering and ranking.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-16",
+        "scope": {
+          "coverage": "Documented product capabilities."
+        },
+        "evidence": {
+          "url": "https://docs.vespa.ai/en/querying/nearest-neighbor-search.html",
+          "note": "Reviewed 2026-12-19. The official documentation describes these capabilities.",
+          "sources": [
+            {
+              "label": "Nearest neighbor search documentation",
+              "url": "https://docs.vespa.ai/en/querying/nearest-neighbor-search.html"
+            },
+            {
+              "label": "Vespa open-source repository",
+              "url": "https://github.com/vespa-engine/vespa"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      }
+    }
+  },
+  {
+    "category": "memory",
+    "name": "txtai",
+    "homepage": "https://github.com/neuml/txtai",
+    "pricing_url": "https://github.com/neuml/txtai",
+    "id": "txtai",
+    "claims": {
+      "pricing": {
+        "value": "Free Apache-2.0 software. Operators pay for their own runtime and any models or services they use.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "entry_plan": "Self-hosted / bring your own infrastructure.",
+          "billing_unit": "Operator-provided infrastructure",
+          "usage_rate": "No software meter. Deployment costs depend on the infrastructure used."
+        },
+        "evidence": {
+          "url": "https://github.com/neuml/txtai",
+          "note": "Reviewed 2026-12-19. The official repository documents open-source local operation.",
+          "sources": [
+            {
+              "label": "txtai repository and license",
+              "url": "https://github.com/neuml/txtai"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "free_access": {
+        "value": "free_software",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "included": "Run txtai on your own infrastructure for embeddings, indexing and search."
+        },
+        "evidence": {
+          "url": "https://github.com/neuml/txtai",
+          "note": "Reviewed 2026-12-19. The repository documents the open-source Python package and local execution.",
+          "sources": [
+            {
+              "label": "txtai repository and license",
+              "url": "https://github.com/neuml/txtai"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with txtai public documentation\n- txtai repository and license: https://github.com/neuml/txtai\n- txtai MCP documentation: https://neuml.github.io/txtai/api/mcp/\n\nUse the repository for configuring an embeddings index and running similarity searches. The MCP docs describe exposing selected REST endpoints as tools through the app or running a local stdio process.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-02",
+        "scope": {
+          "coverage": "Public developer documentation. No live integration or benchmark."
+        },
+        "evidence": {
+          "url": "https://github.com/neuml/txtai",
+          "note": "Reviewed 2026-12-19. These sources document the interfaces and operating requirements described here.",
+          "sources": [
+            {
+              "label": "txtai repository",
+              "url": "https://github.com/neuml/txtai"
+            },
+            {
+              "label": "txtai MCP documentation",
+              "url": "https://neuml.github.io/txtai/api/mcp/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "description": {
+        "value": "txtai is a Python framework for building embeddings indexes, running semantic search and exposing retrieval through APIs.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-16",
+        "scope": {
+          "coverage": "Documented product capabilities."
+        },
+        "evidence": {
+          "url": "https://github.com/neuml/txtai",
+          "note": "Reviewed 2026-12-19. The official documentation describes these capabilities.",
+          "sources": [
+            {
+              "label": "txtai repository",
+              "url": "https://github.com/neuml/txtai"
+            },
+            {
+              "label": "txtai MCP documentation",
+              "url": "https://neuml.github.io/txtai/api/mcp/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      }
+    }
   }
 ]
