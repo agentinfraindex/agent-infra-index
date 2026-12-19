@@ -24,6 +24,11 @@ const setups = {
   qdrant: ['Retrieval store · hosted or self-hosted', 'A cluster and application retrieval logic. Hosted Free is a single node. The saved review does not establish embedding or LLM allowances, or the cost of operating a self-hosted database.'],
   weaviate: ['Retrieval store · hosted or self-hosted', 'A database and application retrieval logic. The saved review gives managed storage/memory limits but does not establish included embedding or LLM usage. Self-hosted operating costs remain unmeasured.'],
   chroma: ['Retrieval store · self-hosted; Cloud separate', 'Local collections, embeddings and application retrieval logic. Free software does not supply hosting or model usage. Cloud terms and a complete operating budget are not established by the saved review.'],
+  pgvector: ['Retrieval store · self-hosted', 'Enable the vector extension in a PostgreSQL database you provide and store embeddings for similarity search. The PostgreSQL host determines capacity and cost. Embedding and model requirements are unknown.'],
+  zilliz: ['Retrieval store · hosted', 'Connect to a managed cluster and create a collection for inserting and searching vectors. Serverless bills reads, writes and storage. Included embedding or model usage is unknown.'],
+  lancedb: ['Retrieval store · self-hosted', 'Provide compute and local disk or object storage for Lance tables. Commercial pricing is unknown, as are embedding and model requirements.'],
+  vespa: ['Retrieval store · hosted or self-hosted', 'Configure tensor fields for vector search. Choose Vespa Cloud or provide your own infrastructure. Cloud Startup bills allocated resources by the hour. Embedding and model requirements are unknown.'],
+  txtai: ['Retrieval library · self-hosted', 'Run the Python package on your own infrastructure and configure an embeddings index. Budget for the runtime and any models or services you use. Specific model and resource requirements are unknown.'],
 };
 
 export function memoryGuideDataset(providers, queue = { items: [] }, now = new Date()) {
