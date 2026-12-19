@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-19-memory-pricing",
+    "date": "2026-12-19",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What agent memory costs",
+    "url": "/pricing/#memory",
+    "change": "Compare 13 free allowances, entry plans and billing units. Nine listings publish paid rates, two require your own infrastructure and two leave the price unknown."
+  },
+  {
     "id": "2026-12-18-sandbox-hours",
     "date": "2026-12-18",
     "provider": "(all)",

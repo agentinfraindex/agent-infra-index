@@ -69,7 +69,7 @@ for (const page of [{ url: '/pricing/', title: PRICING_HUB_TITLE, description: P
 }
 const hub = read('/pricing/');
 for (const group of pricingGroups(catalog.providers, catalog.categories)) {
-  const section = hub.match(new RegExp(`<section\\b[^>]*id="${group.id}"[^>]*>(.*?)</section>`, 's'))[1];
+  const section = hub.match(new RegExp(`<section\\b[^>]*id="${group.id === 'memory' ? 'memory-list' : group.id}"[^>]*>(.*?)</section>`, 's'))[1];
   assert.deepEqual([...section.matchAll(/data-pricing-provider="([^"]+)"/g)].map(m => m[1]), group.providers.map(p => p.id));
   const rows = [...section.matchAll(/<li\b[^>]*data-pricing-provider="([^"]+)"[^>]*>(.*?)<\/li>/gs)];
   for (const [, id, html] of rows) {
@@ -128,3 +128,20 @@ for (const route of ['/free-tier/sandboxes/', '/free-tier/browser/']) {
   assert.ok(read(route).includes('href="/pricing/#monthly-estimate"'));
 }
 console.log('Monthly examples match HTML, Markdown and provider JSON.');
+
+const memory = pricingGroups(catalog.providers, { memory: {} })[0].providers;
+for (const route of ['/pricing/', '/free-tier/memory/']) {
+  const html = read(route);
+  assert.equal(html.match(/ id="memory"/g)?.length, 1);
+  const rows = [...html.matchAll(/<tr\b[^>]*data-memory-price="([^"]+)"[^>]*>(.*?)<\/tr>/gs)];
+  assert.deepEqual(rows.map(row => row[1]), memory.map(p => p.id));
+  const md = fs.readFileSync(path.join(dist, route, 'index.md'), 'utf8');
+  for (const [index, [, id, row]] of rows.entries()) {
+    const { pricing, free_access } = memory[index].claims;
+    assert.ok(row.includes('href="' + pricing.evidence.url + '"') && row.includes('datetime="' + pricing.reviewed_at + '"'), id);
+    const { entry_plan, billing_unit, usage_rate } = pricing.scope;
+    for (const term of [free_access.scope.included, entry_plan, billing_unit, usage_rate]) {
+      assert.ok(term && text(row).includes(term) && md.includes(term), id + ' ' + term);
+    }
+  }
+}
