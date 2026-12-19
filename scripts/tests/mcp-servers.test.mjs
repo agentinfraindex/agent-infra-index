@@ -348,7 +348,7 @@ test('December 11 memory and workflow reviews keep grants, tool filters and down
 test('December 12 gateway and observability permissions cover every official offering in both categories', () => {
  const cohorts = [
   ['llm-gateways', {reviewed: 2, write_access: 2, read_only: 1, scoped_token: 1}],
-  ['observability-evals', {reviewed: 8, write_access: 8, read_only: 6, scoped_token: 5}],
+  ['observability-evals', {reviewed: 9, write_access: 9, read_only: 7, scoped_token: 5}],
  ];
  for (const [category, counts] of cohorts) {
   const cohort = mcpServersDataset(providers.filter(provider => provider.coverage.categories.includes(category)), {items: []}, now);
@@ -357,7 +357,7 @@ test('December 12 gateway and observability permissions cover every official off
   assert.deepEqual(cohort.permission_summary, counts);
   for (const row of official) {
    for (const field of ['auth','write_access','delete_access','spend','read_only','scoped_token','token_lifetime','skills','prompts','resources']) {
-    assert.equal(row.facts[field].evidence[0]?.verified_at, row.id === 'agent-inspect' ? '2026-12-17' : '2026-12-12', row.id + '.' + field);
+    assert.equal(row.facts[field].evidence[0]?.verified_at, row.id === 'wandb-weave' ? '2026-12-19' : row.id === 'agent-inspect' ? '2026-12-17' : '2026-12-12', row.id + '.' + field);
    }
   }
  }
@@ -374,7 +374,7 @@ test('December 13 permissions cover the four categories and preserve limits on r
  const cohorts = [
   ['inbox', {reviewed: 7, write_access: 7, read_only: 4, scoped_token: 6}],
   ['tools-mcp', {reviewed: 8, write_access: 8, read_only: 3, scoped_token: 4}],
-  ['agent-ops', {reviewed: 4, write_access: 4, read_only: 2, scoped_token: 3}],
+  ['agent-ops', {reviewed: 5, write_access: 5, read_only: 2, scoped_token: 3}],
   ['real-time-messaging', {reviewed: 3, write_access: 3, read_only: 3, scoped_token: 3}],
  ];
  for (const [category, counts] of cohorts) {
@@ -384,7 +384,7 @@ test('December 13 permissions cover the four categories and preserve limits on r
   assert.deepEqual(dataset.permission_summary, counts);
   for (const row of official) {
    for (const field of ['auth','write_access','delete_access','spend','read_only','scoped_token','token_lifetime','skills','prompts','resources']) {
-    assert.equal(row.facts[field].evidence[0]?.verified_at, row.id === 'api-market-mcp-gateway' ? '2026-12-17' : row.id === 'ontoloop' ? '2026-12-15' : ['openany', 'agent-barn', 'nitrosend'].includes(row.id) ? '2026-12-14' : '2026-12-13', row.id + '.' + field);
+    assert.equal(row.facts[field].evidence[0]?.verified_at, row.id === 'beads' ? '2026-12-19' : row.id === 'api-market-mcp-gateway' ? '2026-12-17' : row.id === 'ontoloop' ? '2026-12-15' : ['openany', 'agent-barn', 'nitrosend'].includes(row.id) ? '2026-12-14' : '2026-12-13', row.id + '.' + field);
    }
   }
  }

@@ -117,7 +117,7 @@ test('browser hours distinguish metered time, prepaid credits, overages and unkn
   assert.deepEqual(rows.map(r => r.id), expected.map(p => p.id));
   const costs = Object.fromEntries(rows.map(r => [r.id, r.claim.scope.browser_hour]));
   assert.deepEqual(Object.keys(costs).filter(id => costs[id] === 'Unknown').sort(),
-    ['anchor-browser', 'aside', 'bright-data-browser-api', 'easi-run', 'skyvern', 'staticbox']);
+    ['anchor-browser', 'aside', 'bright-data-browser-api', 'chrome-devtools-mcp', 'easi-run', 'skyvern', 'stagehand', 'staticbox']);
   assert.equal(costs.browserless, '$' + (3600 / 30 * 0.002).toFixed(2) + ' overage');
   assert.equal(costs['scrapfly-cloud-browser'], '$' + (3600 / 30 * 6 * 30 / 200000).toFixed(3) + ' in prepaid credits');
   assert.equal(costs.hyperbrowser, '$' + (100 / 1000).toFixed(2));
