@@ -24,7 +24,8 @@ export function getStaticPaths() {
     },
   }));
 }
-const { week, snapshots, reuse } = Astro.props;
+const { week, snapshots } = Astro.props;
+const reuse = Astro.props.reuse ?? benchmarkReuse(week, loadSnapshots(), listed);
 const coverage = loadWeekBenchmarks(week);
 ---
 <Base newsletterInPage title={`Saved ${week} benchmark results | Agent Infra Index`} description={`Saved ${week} sandbox and cloud-browser measurement batches, with original dates, sample counts, methods, limits and raw evidence.`} structuredData={reuse.dataset}>
