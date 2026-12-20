@@ -1,5 +1,11 @@
 [
   {
+    "id": "2026-12-19-noveum",
+    "date": "2026-12-19",
+    "provider": "Noveum",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states."
+  },
+  {
     "id": "2026-12-19-directory-listings",
     "date": "2026-12-19",
     "provider": "(all)",

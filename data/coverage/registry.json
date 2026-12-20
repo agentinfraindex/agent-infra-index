@@ -1074,6 +1074,14 @@
       ],
       "state": "active",
       "source_refresh_days": 7
+    },
+    {
+      "provider_id": "noveum",
+      "categories": [
+        "observability-evals"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
     }
   ]
 }

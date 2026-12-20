@@ -12486,5 +12486,116 @@
         "reviewed_at": "2026-12-19"
       }
     }
+  },
+  {
+    "id": "noveum",
+    "category": "observability-evals",
+    "name": "Noveum",
+    "homepage": "https://noveum.ai",
+    "pricing_url": "https://noveum.ai/en/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Free plan with 1,000 one-time trial credits for 30 days. Starter $99/month, Voice QA $299/month, Scale $599/month, Agency $749/month. Enterprise custom.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "plans": "Plans are priced per organization. Starter costs $99/month or $990/year with 9,900 credits a month. Voice QA costs $299/month or $2,995/year with 29,900 credits. Scale costs $599/month or $5,990/year with 59,900 credits. Agency costs $749/month or $8,990/year with 89,800 credits. Enterprise is custom.",
+          "credits": "One credit is $0.01. Credits pay for eval scoring with Premium scorers, NovaSynth voice and text testing, and NovaPilot analysis. Scorers labeled Free use no credits. Add-on packs cost $35 for 3,500 credits, $150 for 15,000 and $500 for 50,000, and never expire.",
+          "spans": "Monthly span capacity is 1M on Free, 50M on Starter, 100M on Voice QA and 500M on Scale and Agency. Usage hard-stops at enforced credit and span limits instead of accruing overage charges.",
+          "expiry": "Free trial credits expire after 30 days. Paid plan credits renew monthly, and unused monthly credits expire at the end of the credit period."
+        },
+        "evidence": {
+          "url": "https://noveum.ai/en/pricing",
+          "note": "Reviewed 2026-12-19. The pricing page lists the Free, Starter, Voice QA, Scale, Agency and Enterprise plans, credit prices, span limits and add-on packs. No account or payment.",
+          "sources": [
+            {
+              "label": "Pricing",
+              "url": "https://noveum.ai/en/pricing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "free_access": {
+        "value": "intro_credit",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2026-12-26",
+        "scope": {
+          "included": "Free plan with 1,000 one-time trial credits, valid for 30 days, 1M spans a month and 2 GB of attachment storage.",
+          "card": "The pricing page says no credit card is required to sign up, and a workspace can be created without a credit card.",
+          "software": "The noveum-trace Python SDK is Apache-2.0 licensed. Sending traces to Noveum uses a Noveum workspace."
+        },
+        "evidence": {
+          "url": "https://noveum.ai/en/pricing",
+          "note": "Reviewed 2026-12-19. The pricing page states the one-time trial credits, the 30-day validity and that no credit card is required. No account was created.",
+          "sources": [
+            {
+              "label": "Pricing FAQ",
+              "url": "https://noveum.ai/en/pricing"
+            },
+            {
+              "label": "noveum-trace LICENSE",
+              "url": "https://github.com/Noveum/noveum-trace/blob/main/LICENSE"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with Noveum public documentation\n- Documentation: https://noveum.ai/en/docs\n- Tracing SDK repository: https://github.com/Noveum/noveum-trace\n- MCP server: https://noveum.ai/en/mcp\n- MCP server reference: https://noveum.ai/en/docs/platform/mcp-server-reference\n- Agent instructions: https://noveum.ai/agents.md\n- Pricing: https://noveum.ai/en/pricing\n\nNoveum records traces from instrumented AI applications. The noveum-trace Python SDK records LLM calls, tool invocations, retrievals and agent steps as structured traces. The docs list framework guides for LangChain, LangGraph, CrewAI, LiveKit and Pipecat, and the SDK can also send data through REST ingest.\n\nNovaEval applies selected checks from a library that Noveum describes as 112 published scorers. NovaPilot analyzes evaluated dataset items and produces ranked recommendations for engineers to review. NovaSynth runs personas and scenarios against configured voice and chat agents over phone lines through SIP, LiveKit or HTTP.\n\nThe hosted MCP server is at https://noveum.ai/api/mcp over HTTP. Clients sign in with OAuth 2.1 or send a Noveum API key as a Bearer token. Its tools search and read traces, create datasets, run evaluations and start supported jobs. It also publishes resources and guided prompts. An unauthenticated request returns 401 with OAuth resource metadata.\n\nFor ordinary review, use the public pages only. Do not create an account, create a key, connect MCP or run evaluations or test calls. This documentation review includes no live integration or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-02",
+        "scope": {
+          "coverage": "Public documentation for the tracing SDK, evaluations, NovaSynth and the hosted MCP server. No live integration or benchmark."
+        },
+        "evidence": {
+          "url": "https://noveum.ai/en/docs",
+          "note": "Reviewed 2026-12-19. The documentation lists the framework guides and products. The MCP pages describe the endpoint, authentication, tools, resources and prompts.",
+          "sources": [
+            {
+              "label": "Documentation",
+              "url": "https://noveum.ai/en/docs"
+            },
+            {
+              "label": "MCP server",
+              "url": "https://noveum.ai/en/mcp"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      },
+      "description": {
+        "value": "Noveum traces instrumented chat and voice agent runs, runs evaluations with its scorer library, and tests voice and chat agents with synthetic calls.",
+        "status": "confirmed",
+        "verified_at": "2026-12-19",
+        "review_after": "2027-01-16",
+        "scope": {
+          "limits": "Scorer counts, failure analysis and test-call results are vendor claims that were not tested."
+        },
+        "evidence": {
+          "url": "https://noveum.ai/llms.txt",
+          "note": "Reviewed 2026-12-19. The llms.txt index and documentation describe tracing, evaluation, analysis, voice and chat testing, and the MCP server.",
+          "sources": [
+            {
+              "label": "Documentation",
+              "url": "https://noveum.ai/en/docs"
+            },
+            {
+              "label": "noveum-trace repository",
+              "url": "https://github.com/Noveum/noveum-trace"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-19"
+      }
+    }
   }
 ]
