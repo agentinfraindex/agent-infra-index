@@ -52,7 +52,7 @@ for (const snapshot of loadSnapshots()) {
 const snapshots = loadSnapshots();
 fs.mkdirSync(path.join(dest, 'weeks'), { recursive: true });
 for (const week of new Set(snapshots.map(s => s.week))) {
-  const reuse = benchmarkReuse(week, snapshots);
+  const reuse = benchmarkReuse(week, snapshots, catalog.providers);
   fs.writeFileSync(path.join(dest, 'weeks', `${week}.json`), JSON.stringify(reuse.data, null, 2) + '\n');
   fs.writeFileSync(path.join(dest, 'weeks', `${week}.csv`), reuse.summaryCsv);
 }

@@ -14,6 +14,7 @@ const modal = rows.find(row => row.id === 'modal');
     {modal && <>Modal quotes {modal.claim.scope.compute_hour} </>}
     {rows.filter(row => !row.claim.scope.compute_hour.startsWith('Unknown')).length} of {rows.length} listings have an hourly rate.
     With active CPU billing, elapsed time alone can’t tell you the bill.
+    <a href="/pricing/#monthly-sandboxes">Compare monthly sandbox costs</a>.
   </p>
   <table>
     <thead><tr><th scope="col">Pricing source</th><th scope="col">One hour in USD</th><th scope="col">Default size</th><th scope="col">Published rates</th></tr></thead>

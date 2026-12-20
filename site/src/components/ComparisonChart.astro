@@ -1,0 +1,115 @@
+---
+import './hour-table.css';
+import { comparisonCharts } from '../lib/comparison-charts.mjs';
+import { displayUsd } from '../lib/monthly.mjs';
+
+const { dataset } = Astro.props;
+const { id, rows, title, summary, checkpoints } = dataset;
+const panels = comparisonCharts(dataset);
+const plotted = rows.filter(row => !row.exclusion_reason);
+const resultLimits = plotted.filter(row => row.results_per_request && !row.derived);
+const conditional = plotted.find(row => row.prices?.some(price => price.kind === 'conditional'));
+const prepaid = plotted.find(row => row.prepaid_only);
+const alternative = plotted.find(row => row.alternative);
+const scatter = dataset.workflow === 'browser';
+const columns = scatter ? ['Median (s)', 'P90 (s)', 'Completed / recorded', 'Batch or exclusion']
+  : checkpoints ? [...checkpoints.map(hours => hours + ' h'), 'Plan, calculation or exclusion']
+  : id === 'web-data' ? ['Search mode', 'Min USD/1K', 'Max USD/1K', 'Basis or exclusion']
+  : ['Plan', 'Fixed per month', 'Commitment', 'Usage or exclusion'];
+const seconds = ms => ms === null ? 'Unknown' : (ms / 1000).toFixed(6);
+function cells(row) {
+  if (scatter) return [[seconds(row.total_ms_p50), seconds(row.total_ms_p90),
+    row.recorded == null ? 'Unknown' : row.completed + ' / ' + row.recorded, row.explanation ?? row.measured_at]];
+  if (checkpoints) return [[...checkpoints.map(h => displayUsd(row.points.find(p => p.hours === h)?.usd ?? null)),
+    row.explanation ?? [row.configuration, row.terms, row.alternative].filter(Boolean).join(' ')]];
+  if (id === 'web-data') return row.prices.map(p => [p.mode, p.min_usd ?? 'Unknown', p.max_usd ?? 'Unknown',
+    row.explanation ?? [row.plan, p.kind === 'conditional' ? 'Conditional' : row.normalization, row.assumptions].join(' · ')]);
+  return [[row.plan ?? 'Unknown', row.monthly_fixed_amount === null ? 'Unknown' :
+    (row.currency === 'GBP' ? '£' : '$') + row.monthly_fixed_amount, row.commitment_kind ?? 'Unknown',
+    row.explanation ?? row.entry_plan]];
+}
+---
+<figure class="comparison hour-table" data-comparison={id} aria-labelledby={id + '-title'}>
+  <figcaption>
+    <h3 id={id + '-title'}>{title}</h3>
+    <p><strong>{plotted.length} of {rows.length} providers plotted.</strong> {summary}</p>
+  </figcaption>
+  <div class:list={['panels', id]}>
+    {panels.map(panel => <div class="panel">
+      {panel.title && <h4>{panel.title}</h4>}
+      {panel.subtitle && <div class="subtitle">{panel.subtitle}</div>}
+      <div class:list={['plot', { wide: panel.mobile }]} set:html={panel.svg} />
+      {panel.mobile && <div class="plot narrow" set:html={panel.mobile} />}
+      {panel.notes?.length > 0 && <ul>
+        {panel.notes.map(note => <li>
+          <span><strong style={{color: note.color}}>{note.name}</strong><br />{note.plan}</span>
+          <span>{note.amount}</span>
+        </li>)}
+      </ul>}
+    </div>)}
+  </div>
+  {resultLimits.length > 0 && <p class="limits">{resultLimits.map(row => row.name + ' · ' + row.assumptions).join(' ')}</p>}
+  {conditional && <p class="limits">The hollow dot shows a conditional {conditional.name} rate. {conditional.assumptions}</p>}
+  {checkpoints && panels.length > 0 && <p class="limits">Diamonds mark where included usage runs out within 400 hours.
+    {prepaid && <> {prepaid.name} stops at about {prepaid.unknown_after_hours.toFixed(2)} hours. Extra credit pricing is unknown.</>}
+    {alternative && <> {alternative.name} uses headless time. Published hourly rates are {alternative.alternative.toLowerCase()}.</>}
+  </p>}
+  {scatter && <p class="limits">{dataset.limits}</p>}
+  <details>
+    <summary>Values, exclusions and sources</summary>
+    <table>
+      <caption>{title} · {checkpoints ? 'estimated monthly USD at billed hours' : summary}</caption>
+      <thead><tr><th scope="col">Provider and source</th>{columns.map(column => <th scope="col">{column}</th>)}</tr></thead>
+      <tbody>{rows.flatMap(row => cells(row).map(values => <tr>
+        <th scope="row">
+          {scatter ? (row.snapshot_url ? <a href={row.snapshot_url}>{row.name}</a> : row.name) : <>
+            <a href={row.source_url}>{row.name}</a>
+            {row.verified_at && <small> Verified {row.verified_at}</small>}
+            {!row.verified_at && row.reviewed_at && <small> Reviewed {row.reviewed_at}</small>}
+            {row.review_after && <small> Review due {row.review_after}</small>}
+          </>}
+        </th>
+        {values.map((value, index) => <td data-label={columns[index]}>{value}</td>)}
+      </tr>))}</tbody>
+    </table>
+  </details>
+  <a class="download" href={dataset.json_url}>Download {scatter ? 'weekly benchmark' : 'comparison'} JSON</a>
+</figure>
+<style>
+  .comparison { margin: 1.25rem 0 2rem; border: 1px solid var(--line); border-radius: var(--radius-panel); background: white; padding: clamp(16px, 2vw, 26px); }
+  figcaption { border-bottom: 1px solid var(--line); margin-bottom: 1rem; }
+  h3 { font-size: clamp(21px, 2.4vw, 28px); letter-spacing: -.03em; }
+  h4 { margin: 0 0 .25rem; font-size: 1.05rem; }
+  figcaption p, .subtitle, li, .download, summary { font-size: .94rem; line-height: 1.5; }
+  .subtitle { color: var(--muted); min-height: 3em; }
+  .panels { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+  .browser-monthly { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .sandbox-monthly { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .plot { margin: .5rem auto; max-width: 946px; }
+  .plot :global(svg) { display: block; width: 100%; height: auto; }
+  .narrow { display: none; }
+  .browser-monthly .plot { max-width: 420px; }
+  .sandbox-monthly .plot { max-width: 360px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; justify-content: space-between; gap: .5rem; border-top: 1px solid var(--line); padding: .5rem 0; font-size: .875rem; }
+  li span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  details { margin-top: 1rem; border-top: 1px solid var(--line); }
+  summary { padding: .85rem 0; cursor: pointer; font-weight: 600; }
+  caption { text-align: left; padding: .5rem 0; color: var(--muted); }
+  table { margin-bottom: 1rem; font-variant-numeric: tabular-nums; }
+  @media (min-width: 761px) {
+    .comparison :is(td, th) { padding: .6rem .45rem; font-size: .875rem; }
+    .comparison td:last-child { width: 36%; }
+  }
+  @media (max-width: 1040px) {
+    .sandbox-monthly { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+  @media (max-width: 760px) {
+    .comparison { padding: 14px 10px; }
+    .panels { grid-template-columns: minmax(0, 1fr); }
+    .wide { display: none; }
+    .narrow { display: block; max-width: 390px; }
+    .subtitle { min-height: 0; }
+    .panel + .panel { border-top: 1px solid var(--line); padding-top: 1rem; }
+  }
+</style>
