@@ -72,6 +72,12 @@ node ../scripts/render-pages-config.mjs YOUR_PROJECT > .wrangler-release.tmp &&
 
 Use `PAGES_KV_NAMESPACE_ID`, `PAGES_D1_DATABASE_ID`, and `PAGES_D1_DATABASE_NAME`. Keep the generated configuration out of commits.
 
+### Deploy and live smoke test
+
+`node scripts/deploy-pages.mjs` builds `site/`, deploys `site/dist` with `npx wrangler pages deploy dist --project-name agent-infra-index --branch main` from `site/`, and then runs the live smoke test. Wrangler looks for Pages Functions in `functions/` under its working directory, so deploying from the repository root would upload only static files. The script refuses to deploy if `site/functions/mcp.js` or `site/functions/_middleware.js` is missing. Use `--skip-build` to deploy an existing build, `--no-smoke` to skip the smoke test, and `--url` to smoke-test another host. It exits non-zero if the build, the deploy, or any smoke-test check fails.
+
+`node scripts/verify-live.mjs` runs the smoke test on its own against `https://agentinfraindex.com`, or against another deployment with `--url`. It checks the home page, Markdown negotiation, MCP `initialize` and `tools/list`, the read-only `/api/solutions`, `/api/recommendations` and `/api/setup` endpoints, `/pricing/`, and `/data/pricing/web-data.json`. It retries with increasing delays (`--attempts`, `--delay`) and exits non-zero if any check still fails.
+
 ### Reuse and attribution
 
 Code is available under [Apache 2.0](LICENSE). The catalog and published datasets are available under [CC BY 4.0](LICENSE-DATA.md). When reusing a result, credit **Agent Infra Index**, link to the dated batch, and keep the workload and sample size with the number.
