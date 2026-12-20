@@ -348,7 +348,7 @@ test('December 11 memory and workflow reviews keep grants, tool filters and down
 test('December 12 gateway and observability permissions cover every official offering in both categories', () => {
  const cohorts = [
   ['llm-gateways', {reviewed: 2, write_access: 2, read_only: 1, scoped_token: 1}],
-  ['observability-evals', {reviewed: 9, write_access: 9, read_only: 7, scoped_token: 5}],
+  ['observability-evals', {reviewed: 10, write_access: 10, read_only: 7, scoped_token: 6}],
  ];
  for (const [category, counts] of cohorts) {
   const cohort = mcpServersDataset(providers.filter(provider => provider.coverage.categories.includes(category)), {items: []}, now);
@@ -357,7 +357,7 @@ test('December 12 gateway and observability permissions cover every official off
   assert.deepEqual(cohort.permission_summary, counts);
   for (const row of official) {
    for (const field of ['auth','write_access','delete_access','spend','read_only','scoped_token','token_lifetime','skills','prompts','resources']) {
-    assert.equal(row.facts[field].evidence[0]?.verified_at, row.id === 'wandb-weave' ? '2026-12-19' : row.id === 'agent-inspect' ? '2026-12-17' : '2026-12-12', row.id + '.' + field);
+    assert.equal(row.facts[field].evidence[0]?.verified_at, ['wandb-weave', 'noveum'].includes(row.id) ? '2026-12-19' : row.id === 'agent-inspect' ? '2026-12-17' : '2026-12-12', row.id + '.' + field);
    }
   }
  }
