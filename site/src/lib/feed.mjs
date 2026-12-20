@@ -86,7 +86,7 @@ export function atomFeed(entries) {
   return `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <id>${FEED_URL}</id>
-  <title>Agent Infra Index — weekly results and directory changes</title>
+  <title>Agent Infra Index — saved results and directory changes</title>
   <subtitle>Dated benchmark evidence and directory updates. Preserve sample counts, methods and coverage limits.</subtitle>
   <updated>${updated}</updated>
   <author><name>Agent Infra Index</name><uri>${SITE}/</uri></author>

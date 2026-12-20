@@ -27,7 +27,7 @@ const savedWeeks = [...new Set(snapshots.map(snapshot => snapshot.week))].sort()
 const stopLabels = { cleanup_failed: "resource cleanup failed", quota_reached: "the account returned a quota or rate limit", credentials_rejected: "the account rejected authentication", three_consecutive_failures: "three consecutive samples failed", batch_runtime_limit: "the next sample exceeded the batch admission window" };
 ---
 
-<Base newsletterInPage title="Benchmark results & methodology | Agent Infra Index" description="Dated sandbox and cloud-browser measurements, raw samples and test limits. Separate workflows, alphabetical results, and saved weekly evidence." structuredData={[reuse?.dataset, benchmarkFaqSchema].filter(Boolean)}>
+<Base newsletterInPage title="Benchmark results & methodology | Agent Infra Index" description="Dated sandbox and cloud-browser measurements, raw samples and test limits. Separate workflows, alphabetical results, and saved dated evidence." structuredData={[reuse?.dataset, benchmarkFaqSchema].filter(Boolean)}>
   <div class="page-heading">
     <p class="eyebrow">MEASURE WHAT MATTERS</p>
     <h1>
@@ -48,12 +48,12 @@ const stopLabels = { cleanup_failed: "resource cleanup failed", quota_reached: "
   <section class="content-card first-looks" aria-labelledby="first-looks-title">
     <p class="eyebrow">FIRST LOOKS · SEPARATE FROM RANKINGS</p>
     <h2 id="first-looks-title">Small, scoped measurements</h2>
-    <p>First looks record a bounded local check that does not fit the comparable weekly workloads. They do not enter benchmark boards, provider comparisons, rankings, badges or saved benchmark summaries.</p>
+    <p>First looks record a bounded local check that does not fit the comparable benchmark workloads. They do not enter benchmark boards, provider comparisons, rankings, badges or saved benchmark summaries.</p>
   </section>
   <section id="results" class="bench-results" aria-labelledby="results-title">
     <div class="bench-summary">
       <div>
-        <p class="eyebrow">THE WEEKLY NOTEBOOK</p>
+        <p class="eyebrow">THE BENCHMARK NOTEBOOK</p>
         <h2 id="results-title">{latest ? `Results · ${latest.week}` : "The first results are on their way."}</h2>
         <p>{latest ? `${latest.results.length} of ${latest.expected} configured providers recorded. Alphabetical results, with every failure visible.` : "Our test method is below. We’ll publish the first raw samples here once a run completes."}</p>
       </div>

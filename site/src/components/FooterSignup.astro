@@ -4,7 +4,7 @@ const { linkOnly = false } = Astro.props;
 ---
 <aside class="footer-signup" aria-label="Newsletter signup">
   <div>
-    <h2>Weekly agent-infra benchmark results, free</h2>
+    <h2>Dated agent-infra benchmark results, free</h2>
     <p>Saved results with limits, new listings and pricing changes. <a href="/subscribe/">Read about the weekly brief</a>.</p>
   </div>
   {linkOnly ? <a class="footer-signup-link signup-fallback" data-signup-campaign="footer" href="https://agentinfraweekly.beehiiv.com/subscribe?utm_source=site&utm_medium=footer&utm_campaign=footer">Subscribe on Beehiiv <span aria-hidden="true">↗</span></a> : <BeehiivForm campaign="footer" source="site" medium="footer" />}

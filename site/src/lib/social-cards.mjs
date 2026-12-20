@@ -47,10 +47,10 @@ export function benchmarkCard(week, snapshots) {
 
 export function homeCard() {
   const body = text(64, 234, 'Infrastructure', 70, 700) + text(64, 318, 'for AI agents.', 70, 700)
-    + text(64, 396, 'Source-linked pricing.', 31) + text(64, 441, 'Dated benchmarks. Weekly updates.', 31)
+    + text(64, 396, 'Source-linked pricing.', 31) + text(64, 441, 'Dated benchmarks. Quarterly refresh.', 31)
     + text(64, 506, 'A little clarity for what comes next.', 25, 400, '#5d6870');
   return { key: 'home', svg: frame(body), mascot: true,
-    alt: 'Agent Infra Index. Infrastructure for AI agents. Source-linked pricing, dated benchmarks and weekly updates, with Jive the mascot.' };
+    alt: 'Agent Infra Index. Infrastructure for AI agents. Source-linked pricing, dated benchmarks refreshed quarterly, with Jive the mascot.' };
 }
 
 export function alternativesCard(provider) {

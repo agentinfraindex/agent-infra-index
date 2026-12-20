@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-20-benchmark-cadence",
+    "date": "2026-12-20",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Benchmark refresh wording",
+    "url": "/benchmarks/",
+    "change": "Benchmark descriptions now say dated benchmarks, refreshed quarterly and when new providers are added, instead of weekly. The benchmark pipeline shows the quarterly refresh instead of a fixed weekday time, and the MCP Registry metadata description and version 1.1.1 match."
+  },
+  {
     "id": "2026-12-20-comparison-charts",
     "date": "2026-12-20",
     "provider": "(all)",
