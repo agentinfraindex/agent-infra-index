@@ -1,0 +1,27 @@
+---
+import './hour-table.css';
+import { formatDay } from '../lib/claims.mjs';
+const { rows, category } = Astro.props;
+---
+<table>
+  <thead><tr>
+    <th scope="col">Source and review</th><th scope="col">Free allowance</th>
+    <th scope="col">Entry plan and included usage</th><th scope="col">Billing unit</th>
+    <th scope="col">Overage or pay as you go</th>
+  </tr></thead>
+  <tbody>{rows.map(({ id, name, claims: { pricing, free_access }, freshness }) => (
+    <tr {...{ [`data-${category}-price`]: id }}>
+      <th scope="row">
+        <a href={pricing.evidence.url}>{name}</a>
+        <time datetime={pricing.reviewed_at}>{formatDay(pricing.reviewed_at)}</time>
+        {pricing.evidence.sources?.map(source => <small><a href={source.url}>{source.label}</a></small>)}
+        {!freshness.pricing.current && <small>Pricing · {freshness.pricing.label}</small>}
+        {!freshness.free.current && <small>Free access · {freshness.free.label}</small>}
+      </th>
+      <td data-label="Free">{free_access.scope.included ?? 'Unknown'}</td>
+      <td class="cost" data-label="Entry plan">{pricing.scope.entry_plan ?? 'Unknown'}</td>
+      <td data-label="Unit">{pricing.scope.billing_unit ?? 'Unknown'}</td>
+      <td data-label="Usage">{pricing.scope.usage_rate ?? 'Unknown'}</td>
+    </tr>
+  ))}</tbody>
+</table>

@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-20-web-data-pricing",
+    "date": "2026-12-20",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What agent web-data & search APIs cost",
+    "url": "/pricing/#web-data",
+    "change": "Compare free allowances, entry plans and usage rates for ten search and extraction services. All ten publish paid rates. Linkup leaves renewal of its free queries unspecified."
+  },
+  {
     "id": "2026-12-19-noveum",
     "date": "2026-12-19",
     "provider": "Noveum",

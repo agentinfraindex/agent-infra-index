@@ -145,3 +145,16 @@ test('memory separates introductory credits, recurring allowances, software and 
   assert.match(byId.hindsight.pricing.scope.usage_rate, /input tokens.*output tokens/);
   assert.match(byId['vaas-x'].pricing.scope.entry_plan, /£9\.99/);
 });
+
+test('web data distinguishes monthly credits, starting grants, ambiguous access and billing units', () => {
+  const rows = pricingGroups(providers, { 'web-data': {} })[0].providers;
+  const claims = Object.fromEntries(rows.map(p => [p.id, p.claims]));
+  assert.equal(claims.firecrawl.free_access.value, 'recurring_allowance');
+  assert.match(claims.firecrawl.pricing.scope.billing_unit, /2 per 10 search results/);
+  assert.equal(claims['jina-reader'].free_access.value, 'intro_credit');
+  assert.match(claims['jina-reader'].pricing.scope.billing_unit, /output tokens/);
+  assert.equal(claims.linkup.free_access.value, 'unknown');
+  assert.equal(claims.linkup.free_access.verified_at, null);
+  assert.match(claims.linkup.pricing.scope.usage_rate, /Standard Fetch/);
+  assert.match(claims.crawl4ai.pricing.scope.entry_plan, /Cloud Starter.*Self-hosted/);
+});

@@ -1,0 +1,16 @@
+---
+import PlanTable from './PlanTable.astro';
+import { listed } from '../lib/data';
+import { pricingGroups } from '../lib/pricing.mjs';
+const rows = pricingGroups(listed, { 'web-data': {} })[0]?.providers ?? [];
+const firecrawl = rows.find(row => row.id === 'firecrawl');
+---
+<section class="hour-table" id="web-data" aria-labelledby="web-data-cost-title">
+  <h2 id="web-data-cost-title">What agent web-data &amp; search APIs cost</h2>
+  <p>
+    {firecrawl?.freshness.free.current && <>Firecrawl’s free plan gives you {firecrawl.claims.free_access.scope.included} </>}
+    For search, check how many results the price covers. For extraction, check whether you pay by URL, page or output token.
+  </p>
+  <p class="limits">Prices are in USD. Credits have different values across providers. Monthly prices assume monthly billing unless marked annual. Excludes add-ons, proxy and stealth upgrades, external model calls, self-hosting costs and tax. Unknown means the pricing page leaves a term open.</p>
+  <PlanTable rows={rows} category="web-data" />
+</section>

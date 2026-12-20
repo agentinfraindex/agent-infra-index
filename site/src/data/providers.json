@@ -4815,32 +4815,34 @@
     "id": "firecrawl",
     "claims": {
       "pricing": {
-        "value": "Free allowance available",
+        "value": "Hobby costs $19/month for 5,000 credits, or $16/month billed annually.",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-20",
+        "review_after": "2026-12-27",
+        "reviewed_at": "2026-12-20",
         "scope": {
-          "offer": "About 1,000 credits per month. The signup dashboard showed 1,025 credits on November 21."
+          "entry_plan": "Hobby costs $19/month for 5,000 credits, or $16/month billed annually.",
+          "billing_unit": "1 credit per basic page or 2 per 10 search results",
+          "usage_rate": "Optional Hobby top-ups cost $5 per 1,000 extra credits."
         },
         "evidence": {
           "url": "https://www.firecrawl.dev/pricing",
-          "note": "Signup checked November 21, 2026. About 1,000 credits per month. The signup dashboard showed 1,025 credits on November 21."
+          "note": "Official pricing review, Dec 20, 2026. Hobby costs $19/month for 5,000 credits, or $16/month billed annually. Optional Hobby top-ups cost $5 per 1,000 extra credits."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "recurring_allowance",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-20",
+        "review_after": "2026-12-27",
+        "reviewed_at": "2026-12-20",
         "scope": {
-          "included": "About 1,000 credits per month. The signup dashboard showed 1,025 credits on November 21."
+          "included": "1,000 credits/month for up to 1,000 basic pages or 500 searches."
         },
         "evidence": {
           "url": "https://www.firecrawl.dev/pricing",
-          "note": "Signup checked November 21, 2026. About 1,000 credits per month. The signup dashboard showed 1,025 credits on November 21."
+          "note": "Official pricing review, Dec 20, 2026. 1,000 credits/month for up to 1,000 basic pages or 500 searches."
         },
         "origin": "primary_source_review",
         "card_required": "no"
@@ -4891,32 +4893,34 @@
     "id": "exa",
     "claims": {
       "pricing": {
-        "value": "Free allowance available",
+        "value": "Lite Search starts at $4 per 1,000 requests.",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-20",
+        "review_after": "2026-12-27",
+        "reviewed_at": "2026-12-20",
         "scope": {
-          "offer": "The free balance starts at $10 and resets to $10 monthly. The first team can earn a separate onboarding bonus."
+          "entry_plan": "Developer is pay as you go with Starter benefits and no commitment.",
+          "billing_unit": "Search request with up to 10 results",
+          "usage_rate": "Per 1,000 searches, Lite costs $4, Auto $7 and Deep $12. Add $1 per 1,000 results beyond ten per request."
         },
         "evidence": {
           "url": "https://exa.ai/pricing",
-          "note": "Signup checked November 21, 2026. The free balance starts at $10 and resets to $10 monthly. The first team can earn a separate onboarding bonus."
+          "note": "Official pricing review, Dec 20, 2026. Developer is pay as you go with Starter benefits and no commitment. Per 1,000 searches, Lite costs $4, Auto $7 and Deep $12. Add $1 per 1,000 results beyond ten per request."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "recurring_allowance",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-20",
+        "review_after": "2026-12-27",
+        "reviewed_at": "2026-12-20",
         "scope": {
-          "included": "The free balance starts at $10 and resets to $10 monthly. The first team can earn a separate onboarding bonus."
+          "included": "Starter includes $10/month plus a separate $10 bonus."
         },
         "evidence": {
           "url": "https://exa.ai/pricing",
-          "note": "Signup checked November 21, 2026. The free balance starts at $10 and resets to $10 monthly. The first team can earn a separate onboarding bonus."
+          "note": "Official pricing review, Dec 20, 2026. Starter includes $10/month plus a separate $10 bonus."
         },
         "origin": "primary_source_review",
         "card_required": "no"
@@ -4967,32 +4971,34 @@
     "id": "tavily",
     "claims": {
       "pricing": {
-        "value": "Free allowance available",
+        "value": "Pay as you go costs $0.008 per credit.",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-20",
+        "review_after": "2026-12-27",
+        "reviewed_at": "2026-12-20",
         "scope": {
-          "offer": "Researcher includes 1,000 credits per month and allows 100 requests per minute."
+          "entry_plan": "Pay as you go has no fixed fee. Project costs $30/month for 4,000 credits.",
+          "billing_unit": "API credits vary by operation and complexity",
+          "usage_rate": "Pay as you go costs $0.008 per credit. Free requests stop when credits run out."
         },
         "evidence": {
           "url": "https://www.tavily.com/pricing",
-          "note": "Signup checked November 21, 2026. Researcher includes 1,000 credits per month and allows 100 requests per minute."
+          "note": "Official pricing review, Dec 20, 2026. Pay as you go has no fixed fee. Project costs $30/month for 4,000 credits. Pay as you go costs $0.008 per credit. Free requests stop when credits run out."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "recurring_allowance",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-20",
+        "review_after": "2026-12-27",
+        "reviewed_at": "2026-12-20",
         "scope": {
-          "included": "Researcher includes 1,000 credits per month and allows 100 requests per minute."
+          "included": "Researcher includes 1,000 credits/month, resetting on the first of the month."
         },
         "evidence": {
           "url": "https://www.tavily.com/pricing",
-          "note": "Signup checked November 21, 2026. Researcher includes 1,000 credits per month and allows 100 requests per minute."
+          "note": "Official pricing review, Dec 20, 2026. Researcher includes 1,000 credits/month, resetting on the first of the month."
         },
         "origin": "primary_source_review",
         "card_required": "no"
@@ -5043,32 +5049,35 @@
     "id": "parallel",
     "claims": {
       "pricing": {
-        "value": "Free allowance available",
+        "value": "Search starts at $1 per 1,000 requests.",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-20",
+        "review_after": "2026-12-27",
+        "reviewed_at": "2026-12-20",
         "scope": {
+          "entry_plan": "Build charges for usage after credits. No fixed monthly fee listed.",
+          "billing_unit": "Search request with 10 results or extracted URL",
+          "usage_rate": "Search starts at $1 per 1,000 requests plus $1 per 1,000 extra results. Extract starts at $1 per 1,000 URLs.",
           "offer": "Build API: $5/month with a card, plus up to $80 at signup. Personal Launch MCP search is free with variable limits."
         },
         "evidence": {
           "url": "https://parallel.ai/pricing",
-          "note": "Build API: $5/month with a card, plus up to $80 at signup. Personal Launch MCP search is free with variable limits."
+          "note": "Official pricing review, Dec 20, 2026. Build charges for usage after credits. No fixed monthly fee listed. Search starts at $1 per 1,000 requests plus $1 per 1,000 extra results. Extract starts at $1 per 1,000 URLs."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "recurring_allowance",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-20",
+        "review_after": "2026-12-27",
+        "reviewed_at": "2026-12-20",
         "scope": {
-          "included": "Build API: $5/month with a card, plus up to $80 at signup. Personal Launch MCP search is free with variable limits."
+          "included": "Build includes $5/month with a card plus up to $80 at signup. Personal Launch MCP search is free with variable limits."
         },
         "evidence": {
           "url": "https://parallel.ai/pricing",
-          "note": "Build API: $5/month with a card, plus up to $80 at signup. Personal Launch MCP search is free with variable limits."
+          "note": "Official pricing review, Dec 20, 2026. Build includes $5/month with a card plus up to $80 at signup. Personal Launch MCP search is free with variable limits."
         },
         "origin": "primary_source_review",
         "card_required": "yes"
@@ -5115,36 +5124,38 @@
     "category": "web-data",
     "name": "Jina Reader",
     "homepage": "https://jina.ai/reader/",
-    "pricing_url": "https://jina.ai/reader/",
+    "pricing_url": "https://jina.ai/api-dashboard/pricing/",
     "id": "jina-reader",
     "claims": {
       "pricing": {
-        "value": "Starting credit available",
+        "value": "Prepaid packs start at $50 for 1 billion tokens. No monthly bundle listed.",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-20",
+        "review_after": "2026-12-27",
+        "reviewed_at": "2026-12-20",
         "scope": {
-          "offer": "New API keys receive a starting token grant. The confirmed amount and expiry are unknown."
+          "entry_plan": "Prepaid packs start at $50 for 1 billion tokens. No monthly bundle listed.",
+          "billing_unit": "Reader output tokens. Search starts at 10,000 tokens per request.",
+          "usage_rate": "The entry pack costs $0.05 per million tokens."
         },
         "evidence": {
-          "url": "https://jina.ai/reader/",
-          "note": "New API keys receive a starting token grant. The confirmed amount and expiry are unknown."
+          "url": "https://jina.ai/api-dashboard/pricing/",
+          "note": "Official pricing review, Dec 20, 2026. Prepaid packs start at $50 for 1 billion tokens. No monthly bundle listed. The entry pack costs $0.05 per million tokens."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "intro_credit",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-20",
+        "review_after": "2026-12-27",
+        "reviewed_at": "2026-12-20",
         "scope": {
-          "included": "New API keys receive a starting token grant. The confirmed amount and expiry are unknown."
+          "included": "Reader allows 20 requests/minute without a key. Each new key starts with 10 million shared tokens."
         },
         "evidence": {
-          "url": "https://jina.ai/reader/",
-          "note": "New API keys receive a starting token grant. The confirmed amount and expiry are unknown."
+          "url": "https://jina.ai/api-dashboard/pricing/",
+          "note": "Official pricing review, Dec 20, 2026. Reader allows 20 requests/minute without a key. Each new key starts with 10 million shared tokens."
         },
         "origin": "primary_source_review",
         "card_required": "unknown"
@@ -5191,36 +5202,38 @@
     "category": "web-data",
     "name": "Crawl4AI",
     "homepage": "https://github.com/unclecode/crawl4ai",
-    "pricing_url": "https://github.com/unclecode/crawl4ai",
+    "pricing_url": "https://crawl4ai.com/pricing/",
     "id": "crawl4ai",
     "claims": {
       "pricing": {
-        "value": "Free allowance available",
+        "value": "Cloud Starter costs $10/month for 10,000 credits. Self-hosted / BYO infrastructure is separate.",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-20",
+        "review_after": "2026-12-27",
+        "reviewed_at": "2026-12-20",
         "scope": {
-          "offer": "Cloud includes 1,000 credits per month. The local Apache-licensed crawler uses your own compute."
+          "entry_plan": "Cloud Starter costs $10/month for 10,000 credits. Self-hosted / BYO infrastructure is separate.",
+          "billing_unit": "0.1 credit per plain page or 0.8 per browser page",
+          "usage_rate": "Starter charges $1 per 1,000 extra credits. Failed calls are free."
         },
         "evidence": {
-          "url": "https://github.com/unclecode/crawl4ai",
-          "note": "Cloud includes 1,000 credits per month. The local Apache-licensed crawler uses your own compute."
+          "url": "https://crawl4ai.com/pricing/",
+          "note": "Official pricing review, Dec 20, 2026. Cloud Starter costs $10/month for 10,000 credits. Self-hosted / BYO infrastructure is separate. Starter charges $1 per 1,000 extra credits. Failed calls are free."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "recurring_allowance",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-20",
+        "review_after": "2026-12-27",
+        "reviewed_at": "2026-12-20",
         "scope": {
-          "included": "Cloud includes 1,000 credits per month. The local Apache-licensed crawler uses your own compute."
+          "included": "Cloud includes 1,000 credits/month. The open-source crawler is free to self-host with your own infrastructure."
         },
         "evidence": {
-          "url": "https://github.com/unclecode/crawl4ai",
-          "note": "Cloud includes 1,000 credits per month. The local Apache-licensed crawler uses your own compute."
+          "url": "https://crawl4ai.com/pricing/",
+          "note": "Official pricing review, Dec 20, 2026. Cloud includes 1,000 credits/month. The open-source crawler is free to self-host with your own infrastructure."
         },
         "origin": "primary_source_review",
         "card_required": "no"
@@ -5271,17 +5284,19 @@
     "id": "linkup",
     "claims": {
       "pricing": {
-        "value": "Fetch from $0.001 per request",
+        "value": "Standard Fetch starts at $0.001 per request.",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-20",
+        "review_after": "2026-12-27",
+        "reviewed_at": "2026-12-20",
         "scope": {
-          "offer": "4,000 free queries advertised. Renewal, eligibility and expiry are unknown."
+          "entry_plan": "Pay as you go. No monthly fee or paid bundle listed.",
+          "billing_unit": "Fetch or search request",
+          "usage_rate": "Standard Fetch costs $0.001–$0.006 per request. Standard Search costs $0.005–$0.006 and Deep Search costs $0.05–$0.055."
         },
         "evidence": {
           "url": "https://www.linkup.so/pricing",
-          "note": "4,000 free queries advertised. Renewal, eligibility and expiry are unknown."
+          "note": "Official pricing review, Dec 20, 2026. Pay as you go. No monthly fee or paid bundle listed. Standard Fetch costs $0.001–$0.006 per request. Standard Search costs $0.005–$0.006 and Deep Search costs $0.05–$0.055."
         },
         "origin": "primary_source_review"
       },
@@ -5290,13 +5305,13 @@
         "status": "unverified",
         "verified_at": null,
         "review_after": null,
-        "reviewed_at": "2026-11-21",
+        "reviewed_at": "2026-12-20",
         "scope": {
-          "included": "4,000 free queries advertised. Renewal, eligibility and expiry are unknown."
+          "included": "4,000 free queries advertised. Eligibility, expiry and renewal are unknown."
         },
         "evidence": {
           "url": "https://www.linkup.so/pricing",
-          "note": "4,000 free queries advertised. Renewal, eligibility and expiry are unknown."
+          "note": "Official pricing review, Dec 20, 2026. 4,000 free queries advertised. Eligibility, expiry and renewal are unknown."
         },
         "origin": "primary_source_review",
         "card_required": "unknown"
@@ -5343,59 +5358,38 @@
     "category": "web-data",
     "name": "You.com",
     "homepage": "https://you.com/api",
-    "pricing_url": "https://you.com/pricing",
+    "pricing_url": "https://you.com/pricing/web-search-apis",
     "id": "you-com",
     "claims": {
       "pricing": {
-        "value": "Web Search from $5 per 1,000 calls with API credits",
+        "value": "Web Search costs $5 per 1,000 calls.",
         "status": "confirmed",
-        "verified_at": "2026-12-05",
-        "review_after": "2026-12-12",
-        "reviewed_at": "2026-12-05",
+        "verified_at": "2026-12-20",
+        "review_after": "2026-12-27",
+        "reviewed_at": "2026-12-20",
         "scope": {
-          "web_search": "Base search costs $5 per 1,000 calls with API credits. Pay-per-request search costs $0.005 per call with x402 or $0.01 with MPP.",
-          "extract": "Extract costs $0.90 per 1,000 URLs plus $0.50 per 1,000 PDF pages at the default standard parsing level.",
-          "research": "Per 1,000 Research tasks: $12 for lite, $50 for standard, $100 for deep, $450 for exhaustive, and $1,200 for frontier."
+          "entry_plan": "Pay as you go with no platform fee, minimum or monthly bundle.",
+          "billing_unit": "Search calls, extracted URLs and PDF pages",
+          "usage_rate": "Web Search costs $5 per 1,000 calls. Extract costs $0.90 per 1,000 URLs plus $0.50 per 1,000 PDF pages for Standard parsing."
         },
         "evidence": {
-          "url": "https://you.com/docs/administration/billing",
-          "note": "Billing lists the credit rates for Search, Extract and Research. The machine payments guide documents separate pay-per-request search rates.",
-          "sources": [
-            {
-              "label": "API pricing",
-              "url": "https://you.com/pricing"
-            },
-            {
-              "label": "Machine payments",
-              "url": "https://you.com/docs/administration/machine-payments"
-            }
-          ]
+          "url": "https://you.com/pricing/web-search-apis",
+          "note": "Official pricing review, Dec 20, 2026. Pay as you go with no platform fee, minimum or monthly bundle. Web Search costs $5 per 1,000 calls. Extract costs $0.90 per 1,000 URLs plus $0.50 per 1,000 PDF pages for Standard parsing."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "recurring_allowance",
         "status": "confirmed",
-        "verified_at": "2026-12-05",
-        "review_after": "2026-12-12",
-        "reviewed_at": "2026-12-05",
+        "verified_at": "2026-12-20",
+        "review_after": "2026-12-27",
+        "reviewed_at": "2026-12-20",
         "scope": {
-          "included": "The keyless MCP endpoint allows up to 100 queries per day across search, extraction and tool discovery. No account, API key or credit card is required.",
-          "signup_credits": "New accounts receive $10 in API credits at signup and another $90 after verification. These are one-time credits."
+          "included": "Up to 100 Web Search queries/day via keyless MCP. Signup adds $10 in API credit and verification adds $90. Free signup credits expire after 60 days."
         },
         "evidence": {
-          "url": "https://you.com/docs/agents/mcp-server",
-          "note": "The MCP documentation lists the keyless tools and daily allowance. The billing guide explains signup credits and verification.",
-          "sources": [
-            {
-              "label": "API billing and credits",
-              "url": "https://you.com/docs/administration/billing"
-            },
-            {
-              "label": "API pricing",
-              "url": "https://you.com/pricing"
-            }
-          ]
+          "url": "https://you.com/pricing/web-search-apis",
+          "note": "Official pricing review, Dec 20, 2026. Up to 100 Web Search queries/day via keyless MCP. Signup adds $10 in API credit and verification adds $90. Free signup credits expire after 60 days."
         },
         "origin": "primary_source_review",
         "card_required": "no"
@@ -5455,45 +5449,38 @@
     "pricing_url": "https://keenable.ai/pricing",
     "claims": {
       "pricing": {
-        "value": "Pay as you go costs $4 per 1,000 requests after 100K free requests per month. Dedicated capacity at 100+ RPS costs $1 per 1,000 requests.",
+        "value": "Cloud usage costs $4 per 1,000 requests after 100,000 free requests/month.",
         "status": "confirmed",
-        "verified_at": "2026-12-08",
-        "review_after": "2026-12-15",
+        "verified_at": "2026-12-20",
+        "review_after": "2026-12-27",
         "scope": {
-          "pay_as_you_go": "Pay as you go costs $4 per 1,000 requests after the monthly free allowance, cloud only.",
-          "dedicated": "Dedicated capacity for AI labs and inference platforms costs $1 per 1,000 requests at 100+ RPS, in the cloud or on-premises. Prices between $4 and $1 are quoted per organization.",
-          "per_call": "Agents without an account can pay $0.01 per search or fetch in USDC on Base over x402, with no key and no sign-up.",
-          "billing_unit": "One search or one fetch with an API key or while signed in counts as one billable request. Search, indexed fetch and live fetch each draw one credit per call. Keyless calls and pay-per-request calls do not use credits."
+          "entry_plan": "Cloud pay as you go starts after the free allowance. No fixed fee listed.",
+          "billing_unit": "1 request per search or fetch",
+          "usage_rate": "$4 per 1,000 requests. Dedicated capacity at 100 or more requests/second costs $1 per 1,000 for AI labs and inference platforms.",
+          "per_call": "Without an account, x402 costs $0.01 per search or fetch in USDC on Base."
         },
         "evidence": {
           "url": "https://keenable.ai/pricing",
-          "note": "Reviewed 2026-12-08. The pricing page lists pay-as-you-go and dedicated-capacity rates. The FAQ covers billable requests and per-call payment over x402.",
-          "sources": [
-            {
-              "label": "Agent documentation index",
-              "url": "https://docs.keenable.ai/llms.txt"
-            }
-          ]
+          "note": "Official pricing review, Dec 20, 2026. Cloud pay as you go starts after the free allowance. No fixed fee listed. $4 per 1,000 requests. Dedicated capacity at 100 or more requests/second costs $1 per 1,000 for AI labs and inference platforms."
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-08"
+        "reviewed_at": "2026-12-20"
       },
       "free_access": {
         "value": "recurring_allowance",
         "status": "confirmed",
-        "verified_at": "2026-12-08",
-        "review_after": "2026-12-15",
+        "verified_at": "2026-12-20",
+        "review_after": "2026-12-27",
         "scope": {
-          "included": "Every organization gets 100K requests per month at no cost. The allowance resets monthly on the organization's creation day, and free requests are spent before purchased ones.",
-          "keyless": "Without an account or key, calls draw on a shared public pool of 1,000 requests per hour and 10 RPS per IP address on each endpoint.",
-          "card": "The pricing FAQ says no credit card is needed to start and the 100K monthly requests are available immediately. A card is needed only to buy credits or turn on auto top-up."
+          "included": "100,000 requests/month per organization. The allowance resets on the monthly anniversary of signup.",
+          "keyless": "Keyless search and fetch share 1,000 requests per hour per IP address."
         },
         "evidence": {
           "url": "https://keenable.ai/pricing",
-          "note": "Reviewed 2026-12-08. The pricing FAQ states that every organization gets 100K requests per month at no cost, that no credit card is needed to start, and that keyless calls use a shared public pool."
+          "note": "Official pricing review, Dec 20, 2026. 100,000 requests/month per organization. The allowance resets on the monthly anniversary of signup."
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-08",
+        "reviewed_at": "2026-12-20",
         "card_required": "no"
       },
       "agent_instructions": {
@@ -10456,56 +10443,51 @@
     "pricing_url": "https://www.socialfetch.dev/pricing",
     "claims": {
       "pricing": {
-        "value": "Credit packs are one-time purchases from $14 for 1,000 credits to $379 for 230,000 credits, and pack credits never expire. Monthly plans are Starter $29, Growth $79 and Scale $225, with 18,000, 50,000 and 150,000 credits a month.",
+        "value": "Starter costs $29/month for 18,000 credits. One-time packs need no subscription.",
         "status": "confirmed",
-        "verified_at": "2026-12-16",
-        "review_after": "2026-12-23",
+        "verified_at": "2026-12-20",
+        "review_after": "2026-12-27",
         "scope": {
-          "packs": "Packs: Starter 1,000 credits for $14, Project 5,000 for $29, Growth 25,000 for $59, Scale 230,000 for $379.",
-          "plans": "Annual plan prices are Starter $310, Growth $850 and Scale $2,430. Included plan credits reset each billing period. Annual plans carry unused credits into the next month, up to one month of allowance; monthly plans do not roll over.",
-          "metering": "Each endpoint lists its credit cost. A lookup that ends not_found, private or restricted still costs credits, except a web screenshot that hits a bot challenge, which is charged 0. An empty balance returns 402 insufficient_credits.",
-          "seats": "Seats depend on plan: 1 on Starter, 5 on Growth and 25 on Scale. Growth and Scale can add seats for $5 each a month.",
-          "operator": "The terms name Social Freak Ltd, company no. 14659411, registered in England and Wales."
+          "entry_plan": "Starter costs $29/month for 18,000 credits. One-time packs need no subscription.",
+          "billing_unit": "Credits per endpoint, with costs varying by operation",
+          "usage_rate": "Prepaid packs start at $14 for 1,000 credits and never expire. Starter refills start at $10 for 1,000 credits.",
+          "packs": "Other packs cost $29 for 5,000 credits, $59 for 25,000 or $379 for 230,000.",
+          "plans": "Growth costs $79/month for 50,000 credits and Scale costs $225/month for 150,000. Monthly credits do not roll over.",
+          "metering": "A missing, private or restricted result can still cost credits. Check automatic refill settings before buying."
         },
         "evidence": {
-          "url": "https://www.socialfetch.dev/pricing.mdx",
-          "note": "Reviewed 2026-12-16. The pricing markdown and pricing.json list the packs, plans and credit rules. No account was created and nothing was bought.",
+          "url": "https://www.socialfetch.dev/pricing",
+          "note": "Official pricing review, Dec 20, 2026. Starter costs $29/month for 18,000 credits. One-time packs need no subscription. Prepaid packs start at $14 for 1,000 credits and never expire. Starter refills start at $10 for 1,000 credits.",
           "sources": [
             {
-              "label": "Pricing JSON",
-              "url": "https://www.socialfetch.dev/pricing.json"
-            },
-            {
-              "label": "Terms of service",
-              "url": "https://www.socialfetch.dev/terms"
+              "url": "https://www.socialfetch.dev/pricing.mdx",
+              "label": "Pack prices"
             }
           ]
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-16"
+        "reviewed_at": "2026-12-20"
       },
       "free_access": {
         "value": "intro_credit",
         "status": "confirmed",
-        "verified_at": "2026-12-16",
-        "review_after": "2026-12-23",
+        "verified_at": "2026-12-20",
+        "review_after": "2026-12-27",
         "scope": {
-          "included": "New accounts get 100 free credits on signup, and the pricing page says no card is required.",
-          "bonus": "The pricing page says 250 more credits are added if a card is saved, and nothing is charged.",
-          "boundary": "No account was created."
+          "included": "100 credits at signup without a card. Saving a card adds 250 credits."
         },
         "evidence": {
-          "url": "https://www.socialfetch.dev/pricing.mdx",
-          "note": "Reviewed 2026-12-16. The pricing markdown and pricing.json state 100 free credits on signup with no card required.",
+          "url": "https://www.socialfetch.dev/pricing",
+          "note": "Official pricing review, Dec 20, 2026. 100 credits at signup without a card. Saving a card adds 250 credits.",
           "sources": [
             {
-              "label": "Pricing JSON",
-              "url": "https://www.socialfetch.dev/pricing.json"
+              "url": "https://www.socialfetch.dev/pricing.mdx",
+              "label": "Pack prices"
             }
           ]
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-16",
+        "reviewed_at": "2026-12-20",
         "card_required": "no"
       },
       "agent_instructions": {
