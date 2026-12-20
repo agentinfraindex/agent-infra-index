@@ -67,7 +67,7 @@ for (const page of pages) {
       assert.ok(markdown.includes(a.batch.data.week) && markdown.includes(a.result), 'Markdown evidence');
     }
   }
-  assert.ok(html.includes('Weekly agent-infra benchmark results, free') && html.includes('data-public-subscribe-link'), 'footer signup');
+  assert.ok(html.includes('Dated agent-infra benchmark results, free') && html.includes('data-public-subscribe-link'), 'footer signup');
   assert.ok(main.includes('href="/subscribe/"'), 'subscribe discovery');
 }
 console.log(`Verified ${pages.length} alternatives pages: exact membership/order, saved numbers/status/claims, metadata, social previews, discovery and signup`);

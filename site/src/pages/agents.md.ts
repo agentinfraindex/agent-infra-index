@@ -1,4 +1,3 @@
-import { weeklyBatchTime } from '../lib/test-schedule.mjs';
 const vendorSection = '## Contributions\n\nUse repository issue forms or pull requests with dated public sources. See CONTRIBUTING.md. Listings cannot be bought.';
 import { providerResultsPages } from '../lib/provider-results.mjs';
 import { loadSnapshots } from '../lib/benchmark-snapshots.mjs';

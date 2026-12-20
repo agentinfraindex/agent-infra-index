@@ -11,5 +11,5 @@ for (const [id, row] of Object.entries(testSchedule)) {
   row.first_week = adapters[id]?.first_week ?? null;
 }
 
-export const weeklyBatchTime = 'unscheduled';
-export const cadenceText = 'This repository contains dated public measurements. Reproduce a workload explicitly with your own provider credentials; no automatic benchmark schedule is included.';
+export const refreshCadence = 'Quarterly refresh';
+export const cadenceText = 'Benchmarks are dated measurements, refreshed quarterly and when new providers are added. Reproduce a workload explicitly with your own provider credentials; no automatic benchmark schedule is included.';

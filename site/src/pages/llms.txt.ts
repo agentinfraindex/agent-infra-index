@@ -1,4 +1,3 @@
-import { weeklyBatchTime } from '../lib/test-schedule.mjs';
 const vendorSection = '## Contributing\nSee CONTRIBUTING.md in the repository. Use dated public sources for corrections and additions.';
 import { hasAlternatives } from '../lib/alternatives.mjs';
 import { listed as all, ACTIVE_CATS as CATS } from '../lib/data';
@@ -58,9 +57,9 @@ ${readDiscoveryWeeks().map(week => `- [Discovery ${week.week}](${SITE}${week.url
 - [Give your agent memory](${SITE}/jobs/give-your-agent-memory/index.md): claims-only hosted versus self-hosted requirements, model/embedding/storage cost drivers, saved free-tier limits and independent review dates. [Saved guide JSON](${SITE}/data/memory-guide.json). No memory benchmark; overdue terms need rechecking.
 - [Recommendations API](${SITE}/api/recommendations): supported task IDs and live evidence checks.
 - [Pricing and free tiers](${SITE}/pricing/index.md): alphabetical listings by category with saved access types, independent verification dates and scoped vendor evidence.
-- [Atom feed](${SITE}/feed.xml): weekly saved benchmark results and directory changes, newest first, with original dates and coverage limits.
+- [Atom feed](${SITE}/feed.xml): saved benchmark results and directory changes, newest first, with original dates and coverage limits.
 - [Benchmarks and methods](${SITE}/benchmarks/index.md): dated results, separate workloads, saved batch links, limits and raw samples.
-- [Provider test schedule](${SITE}/data/benchmarks/schedule.json): weekly batches run on Mondays at ${weeklyBatchTime}. The schedule lists each provider’s last public measurement, next due date, re-test quarter and enrollment.
+- [Provider test schedule](${SITE}/data/benchmarks/schedule.json): dated benchmarks are refreshed quarterly and when new providers are added. The schedule lists each provider’s last public measurement, next due date, re-test quarter and enrollment.
 - [Latest benchmark JSON](${SITE}/data/benchmarks/latest.json): replaceable latest results; cite saved result snapshots for a fixed batch.
 - [Latest benchmark CSV](${SITE}/data/benchmarks/latest.csv)
 - [Provider directory CSV](${SITE}/data/providers.csv): stable IDs, dated pricing/eligibility/description snapshots and source links.
@@ -98,7 +97,7 @@ ${all.map(p => `- [${p.name} pricing and free tier](${SITE}/p/${p.id}/pricing/in
 - [Terms of Service](${SITE}/terms/index.md)
 - [Privacy](${SITE}/privacy/index.md)
 - [Index changelog](${SITE}/changes/index.md)
-- [Subscribe to Agent Infra Weekly](${SITE}/subscribe/index.md): free weekly saved results with limits, new listings and pricing changes.
+- [Subscribe to Agent Infra Weekly](${SITE}/subscribe/index.md): free saved results with limits, new listings and pricing changes.
 - [Newsletter](${SITE}/newsletter/index.md)
 - [Agent Infra Weekly 2026-W50](${SITE}/newsletter/2026-W50/index.md): which agent infra tools now have an official MCP server, a first sandbox boundary scorecard, free-tier fine print and new listings.
 - [Sitemap](${SITE}/sitemap.xml)
