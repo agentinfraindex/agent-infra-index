@@ -3,13 +3,18 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import data from '../../providers.json' with { type: 'json' };
 import { readCatalog } from '../../site/src/lib/catalog.mjs';
+import { providerClaims } from '../../site/src/lib/claims.mjs';
 import { loadSnapshots, snapshotSlug } from '../../site/src/lib/benchmark-snapshots.mjs';
 import { browserLatency } from '../../site/src/lib/browser-latency.mjs';
 import { pricingComparison, pricingDatasets } from '../../site/src/lib/pricing-comparisons.mjs';
 import { comparisonCharts } from '../../site/src/lib/comparison-charts.mjs';
 import { monthlyPlan, monthlyUsd } from '../../site/src/lib/monthly.mjs';
 
-const { providers } = readCatalog(data);
+// Mirror the site's data loader, including any local review queue that marks claims for review.
+const queuePath = new URL('../../data/review/queue.json', import.meta.url);
+const queue = fs.existsSync(queuePath) ? JSON.parse(fs.readFileSync(queuePath, 'utf8')) : { items: [] };
+const { providers: catalogProviders } = readCatalog(data);
+const providers = catalogProviders.map(p => ({ ...p, freshness: providerClaims(p, queue) }));
 const snapshots = loadSnapshots();
 const day = '2026-12-20';
 const pricing = id => pricingComparison(id, providers, day);
