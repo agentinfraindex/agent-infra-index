@@ -36,6 +36,7 @@ const definitions = accessDefinitions(listed);
   </details>
   {groups.map(group => <section id={listId(group.id)} class="pricing-category" aria-labelledby={`${group.id}-heading`}>
     <h2 id={`${group.id}-heading`}><a href={`/c/${group.id}/`}>{group.title}</a></h2>
+    {group.id === 'sandboxes' && <p><a href="#monthly-sandboxes">Compare monthly costs by configuration</a></p>}
     <ul>{group.providers.map(p => <li class="content-card pricing-row" data-pricing-provider={p.id}>
       <h3><a href={pricingUrl(p.id)}>{p.name} pricing</a></h3>
       <div>

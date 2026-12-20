@@ -1,4 +1,6 @@
 ---
+import ComparisonChart from './ComparisonChart.astro';
+import { pricingComparison } from '../lib/pricing-comparisons.mjs';
 import './hour-table.css';
 import { listed } from '../lib/data';
 import { formatDay } from '../lib/claims.mjs';
@@ -21,6 +23,7 @@ const groups = [
   {groups.map(({ category, title, hours, rows }) => (
     <section id={`monthly-${category}`} data-estimator>
       <h3>{title} time</h3>
+      <ComparisonChart dataset={pricingComparison(category === 'browser' ? 'browser-monthly' : 'sandbox-monthly', listed)} />
       <div class="controls" hidden>
         <label>{title} hours per month
           <input type="number" min="0" max="1000000" step="any" value={hours} required inputmode="decimal" />

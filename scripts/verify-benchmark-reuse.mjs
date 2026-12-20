@@ -1,18 +1,20 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { readCatalog } from '../site/src/lib/catalog.mjs';
 import { loadSnapshots } from '../site/src/lib/benchmark-snapshots.mjs';
 import { loadBenchmarks } from '../site/src/lib/benchmarks.mjs';
 import { benchmarkReuse, chartWidth, chartHeight, reusePermission } from '../site/src/lib/benchmark-reuse.mjs';
 
 const root = path.resolve(process.argv[2] ?? 'site/dist');
+const catalog = readCatalog(JSON.parse(fs.readFileSync(new URL('../providers.json', import.meta.url))));
 const snapshots = loadSnapshots();
 const weeks = [...new Set(snapshots.map(s => s.week))];
 const pages = weeks.map(week => [`/benchmarks/weeks/${week}/`, week]);
 const latest = loadBenchmarks();
 if (latest) pages.push(['/benchmarks/', latest.week]);
 for (const [route, week] of pages) {
-  const reuse = benchmarkReuse(week, snapshots);
+  const reuse = benchmarkReuse(week, snapshots, catalog.providers);
   const html = fs.readFileSync(path.join(root, route, 'index.html'), 'utf8');
   const md = fs.readFileSync(path.join(root, route, 'index.md'), 'utf8');
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(([, text]) => JSON.parse(text));

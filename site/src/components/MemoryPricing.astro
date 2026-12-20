@@ -1,4 +1,6 @@
 ---
+import ComparisonChart from './ComparisonChart.astro';
+import { pricingComparison } from '../lib/pricing-comparisons.mjs';
 import PlanTable from './PlanTable.astro';
 import { listed } from '../lib/data';
 import { pricingGroups } from '../lib/pricing.mjs';
@@ -14,5 +16,6 @@ const letta = rows.find(row => row.id === 'letta');
     Compare the included usage first. A million tokens can cover very different work depending on whether you store or retrieve them.
   </p>
   <p class="limits">Compare monthly plans and pay-as-you-go rates in the currencies shown. M means million. BYO means you supply the infrastructure. Prices exclude egress, tax and external model or embedding calls unless bundled. Unknown means the source gives no applicable rate.</p>
+  <ComparisonChart dataset={pricingComparison('memory-entry', listed)} />
   <PlanTable rows={rows} category="memory" />
 </section>

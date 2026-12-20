@@ -2,6 +2,7 @@ import { testSchedule } from './test-schedule.mjs';
 import { snapshotSlug } from './benchmark-snapshots.mjs';
 import { benchmarkCard, cardSlug } from './social-cards.mjs';
 import { SITE, publisher } from './seo.mjs';
+import { browserLatency } from './browser-latency.mjs';
 import { csv } from './csv.mjs';
 
 export const reusePermission = 'Free to use with credit and a link to the week page';
@@ -11,7 +12,7 @@ export const chartHeight = 675;
 
 // Every saved batch is represented, including revisions. Do not substitute the
 // moving latest export or pool timings across workflows, methods or batches.
-export function benchmarkReuse(week, snapshots) {
+export function benchmarkReuse(week, snapshots, providersForComparison) {
   const saved = snapshots.filter(s => s.week === week).sort((a, b) =>
     a.provider.name.localeCompare(b.provider.name) || a.result.date.localeCompare(b.result.date) || snapshotSlug(a).localeCompare(snapshotSlug(b)));
   if (!saved.length) return null;
@@ -54,6 +55,7 @@ export function benchmarkReuse(week, snapshots) {
   };
   const data = { schema_version: 1, week, current_test_schedule: Object.fromEntries(providers.map(p => [p.id, testSchedule[p.id]])), temporalCoverage, recorded, completed, citation,
     reuse_permission: reusePermission, license, limits, batch_note: batchNote,
+    ...(providersForComparison && { browser_latency: browserLatency(week, snapshots, providersForComparison) }),
     batches: saved.map(s => ({ snapshot_url: `${SITE}/data/benchmarks/snapshots/${snapshotSlug(s)}.json`, ...s })) };
   const metrics = ['create_ms_p50', 'create_ms_p90', 'total_ms_p50', 'total_ms_p90'];
   const summaryCsv = csv(['week', 'provider', 'workload', 'measured_at', 'methodology_version', 'recorded', 'successful', ...metrics, 'error_counts', 'stop_reason', 'snapshot_url'],
