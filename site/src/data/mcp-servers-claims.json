@@ -1370,12 +1370,12 @@
     {
       "provider": "you-com",
       "field": "plan",
-      "display": "The keyless MCP endpoint allows up to 100 queries per day across search, extraction and tool discovery. No account, API key or credit card is required.",
+      "display": "Keyless MCP allows up to 100 Web Search queries per day.",
       "saved_refs": [
         {
           "field": "free_access",
           "path": "scope.included",
-          "quote": "The keyless MCP endpoint allows up to 100 queries per day across search, extraction and tool discovery. No account, API key or credit card is required."
+          "quote": "Up to 100 Web Search queries/day via keyless MCP. Signup adds $10 in API credit and verification adds $90. Free signup credits expire after 60 days."
         }
       ]
     },

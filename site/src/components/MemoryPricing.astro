@@ -1,7 +1,6 @@
 ---
-import './hour-table.css';
+import PlanTable from './PlanTable.astro';
 import { listed } from '../lib/data';
-import { formatDay } from '../lib/claims.mjs';
 import { pricingGroups } from '../lib/pricing.mjs';
 const rows = pricingGroups(listed, { memory: {} })[0]?.providers ?? [];
 const cognee = rows.find(row => row.id === 'cognee');
@@ -15,26 +14,5 @@ const letta = rows.find(row => row.id === 'letta');
     Compare the included usage first. A million tokens can cover very different work depending on whether you store or retrieve them.
   </p>
   <p class="limits">Compare monthly plans and pay-as-you-go rates in the currencies shown. M means million. BYO means you supply the infrastructure. Prices exclude egress, tax and external model or embedding calls unless bundled. Unknown means the source gives no applicable rate.</p>
-  <table>
-    <thead><tr>
-      <th scope="col">Source and review</th><th scope="col">Free allowance</th>
-      <th scope="col">Entry plan and included usage</th><th scope="col">Billing unit</th>
-      <th scope="col">Overage or pay as you go</th>
-    </tr></thead>
-    <tbody>{rows.map(({ id, name, claims: { pricing, free_access }, freshness }) => (
-      <tr data-memory-price={id}>
-        <th scope="row">
-          <a href={pricing.evidence.url}>{name}</a>
-          <time datetime={pricing.reviewed_at}>{formatDay(pricing.reviewed_at)}</time>
-          {pricing.evidence.sources?.map(source => <small><a href={source.url}>{source.label}</a></small>)}
-          {!freshness.pricing.current && <small>Pricing · {freshness.pricing.label}</small>}
-          {!freshness.free.current && <small>Free access · {freshness.free.label}</small>}
-        </th>
-        <td data-label="Free">{free_access.scope.included ?? 'Unknown'}</td>
-        <td class="cost" data-label="Entry plan">{pricing.scope.entry_plan ?? 'Unknown'}</td>
-        <td data-label="Unit">{pricing.scope.billing_unit ?? 'Unknown'}</td>
-        <td data-label="Usage">{pricing.scope.usage_rate ?? 'Unknown'}</td>
-      </tr>
-    ))}</tbody>
-  </table>
+  <PlanTable rows={rows} category="memory" />
 </section>

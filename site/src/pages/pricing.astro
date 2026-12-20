@@ -1,4 +1,5 @@
 ---
+import WebDataPricing from "../components/WebDataPricing.astro";
 import MemoryPricing from "../components/MemoryPricing.astro";
 import MonthlyEstimate from "../components/MonthlyEstimate.astro";
 import SandboxHour from "../components/SandboxHour.astro";
@@ -9,6 +10,7 @@ import ClaimStatus from '../components/ClaimStatus.astro';
 import { listed, CATS } from '../lib/data';
 import { ACCESS, formatDay } from '../lib/claims.mjs';
 import { pricingGroups, accessDefinitions, pricingUrl, PRICING_NOTICE, PRICING_HUB_TITLE, PRICING_HUB_DESCRIPTION } from '../lib/pricing.mjs';
+const listId = (id: string) => ['memory', 'web-data'].includes(id) ? id + '-list' : id;
 const groups = pricingGroups(listed, CATS);
 const definitions = accessDefinitions(listed);
 ---
@@ -19,19 +21,20 @@ const definitions = accessDefinitions(listed);
     <p class="lead">Explore saved free plans, allowances, starter credits and trials for your agent workflow.</p>
     <p class="intro">{PRICING_NOTICE} Listings appear alphabetically within each category, including paid access and unresolved eligibility. Published plan terms do not establish a remaining account balance or permission to spend.</p>
   </div>
-  <nav class="category-links" aria-label="Pricing categories">{groups.map(group => <a href={`#${group.id}`}>{group.short}</a>)}</nav>
-  <p><a href="#monthly-estimate">Monthly estimate</a> · <a href="#sandbox-hour">One sandbox hour</a> · <a href="#browser-hour">One browser hour</a></p>
+  <nav class="category-links" aria-label="Pricing categories">{groups.map(group => <a href={`#${listId(group.id)}`}>{group.short}</a>)}</nav>
+  <p><a href="#monthly-estimate">Monthly estimate</a> · <a href="#sandbox-hour">One sandbox hour</a> · <a href="#browser-hour">One browser hour</a> · <a href="#memory">Memory</a> · <a href="#web-data">Web data &amp; search</a></p>
   <MonthlyEstimate />
   <SandboxHour />
   <BrowserHour />
   <MemoryPricing />
+  <WebDataPricing />
   <JobLinks />
   <details class="content-card definitions">
     <summary>What the saved free-access types mean</summary>
     <p>Free plans and free allowances describe ongoing access with provider-specific limits. Starter credits and trials are starting offers; free software and free listings describe a different scope. Check eligibility means the saved claim is unresolved. Read each dated scope before relying on an offer.</p>
     <dl>{definitions.map(def => <div><dt>{def.label} <code>({def.value})</code></dt><dd>{def.example ? <>Saved example — <a href={def.example.url}>{def.example.name}</a>: {def.example.text} {def.example.renewal}</> : def.label}</dd></div>)}</dl>
   </details>
-  {groups.map(group => <section id={group.id === 'memory' ? 'memory-list' : group.id} class="pricing-category" aria-labelledby={`${group.id}-heading`}>
+  {groups.map(group => <section id={listId(group.id)} class="pricing-category" aria-labelledby={`${group.id}-heading`}>
     <h2 id={`${group.id}-heading`}><a href={`/c/${group.id}/`}>{group.title}</a></h2>
     <ul>{group.providers.map(p => <li class="content-card pricing-row" data-pricing-provider={p.id}>
       <h3><a href={pricingUrl(p.id)}>{p.name} pricing</a></h3>
