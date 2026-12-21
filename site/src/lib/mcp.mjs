@@ -169,7 +169,7 @@ export async function mcpResponse(request, data, observeTool = null) {
     if (message.method === 'initialize') {
       if (typeof params.protocolVersion !== 'string' || !object(params.capabilities) || !object(params.clientInfo) || typeof params.clientInfo.name !== 'string' || typeof params.clientInfo.version !== 'string') invalid('initialize requires protocolVersion, capabilities and clientInfo');
       result = { protocolVersion: protocolVersions.includes(params.protocolVersion) ? params.protocolVersion : protocolVersions[0],
-        capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'agent-infra-index', version: '1.1.0', websiteUrl: site + '/mcp/' },
+        capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'agent-infra-index', version: '1.1.1', websiteUrl: site + '/mcp/' },
         instructions: researchLimits + ' Use source URLs, original claim/test dates and limits in citations. Reuse downloads instead of polling.' };
     } else if (message.method === 'ping') result = {};
     else if (message.method === 'tools/list') {
