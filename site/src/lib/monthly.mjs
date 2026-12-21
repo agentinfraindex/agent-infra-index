@@ -26,6 +26,11 @@ const plans = {
     terms: 'Starter · $0 base with $30/month of compute. Default reservation at $0.0207/hour. Bursting costs extra.',
     evidence: ['Starter $0 + compute', '$30/mo included compute', '$0.0207 at the default reservation'],
   },
+  heaven: {
+    base: 0, rate: 0.0324,
+    terms: 'Prepaid pay as you go · $0 base. Default Medium size at $0.0324/hour while running. Paused time and saved storage are free.',
+    evidence: ['$0.0324 for the default Medium size', 'Medium, 4 vCPUs and 8 GiB.'],
+  },
   blinkvm: {
     base: 0, rate: 0.0576,
     terms: 'Pay as you go · $0 base. Default small-x64 size at $0.0576/hour while running. Paused time pays no compute.',

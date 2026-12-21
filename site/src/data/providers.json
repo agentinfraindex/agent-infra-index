@@ -11930,6 +11930,125 @@
     }
   },
   {
+    "id": "heaven",
+    "category": "sandboxes",
+    "name": "Heaven",
+    "homepage": "https://heaven.dev",
+    "pricing_url": "https://heaven.dev/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Prepaid pay as you go, billed per second while a sandbox runs. Small (2 vCPUs, 4 GiB, 25 GiB disk) $0.0162/hour; Medium, the default (4 vCPUs, 8 GiB, 50 GiB disk) $0.0324/hour; Large (8 vCPUs, 16 GiB, 100 GiB disk) $0.0648/hour. Paused time and saved storage are free.",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "scope": {
+          "sizes": "Small 2 vCPUs, 4 GiB RAM and 25 GiB disk at $0.0162 an hour. Medium 4 vCPUs, 8 GiB RAM and 50 GiB disk at $0.0324 an hour. Large 8 vCPUs, 16 GiB RAM and 100 GiB disk at $0.0648 an hour. One rate covers CPU, memory and disk.",
+          "billing": "Billing starts when the VM is ready and ends when it stops, pauses or is deleted. Queue time is free. Each run's charge is rounded up to the nearest $0.000001. An idle VM is billed until it stops or an idle timeout pauses it.",
+          "paused": "Paused time and storage for saved sandboxes, saved files and named snapshots are free, with no expiration. Heaven says it will email at least 30 days before introducing storage charges or retention limits.",
+          "credit": "Projects in a workspace share prepaid credit. Credit is added in Workspace Billing starting at $0.50, with $20, $50 and $100 presets. Heaven reserves credit for the requested time and releases the unused part when the run settles. Automatic credit recharge is preselected at the first eligible card checkout.",
+          "compute_hour": "$0.0324 for the default Medium size (4 vCPUs and 8 GiB), as published in dollars an hour.",
+          "default_size": "Medium, 4 vCPUs and 8 GiB.",
+          "hourly_rates": "$0.0324 per hour for Medium, which is $0.000009 per second.",
+          "operator": "The terms of service, privacy policy and about page name Open Mesa Corporation."
+        },
+        "evidence": {
+          "url": "https://heaven.dev/pricing",
+          "note": "Reviewed December 21, 2026. The pricing page and spending docs list the sizes, hourly rates, per-second billing, free paused time and storage, and prepaid credit from $0.50. No account was created and nothing was bought.",
+          "sources": [
+            {
+              "label": "Spending docs",
+              "url": "https://heaven.dev/docs/spending"
+            },
+            {
+              "label": "Terms of service",
+              "url": "https://heaven.dev/terms"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21"
+      },
+      "free_access": {
+        "value": "paid_only",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "scope": {
+          "included": "The spending docs say a new workspace starts with $0, and Heaven's own comparison table marks Heaven as offering no free credit or trial to start. Usage is paid from prepaid credit, with a minimum credit purchase of $0.50.",
+          "conditions": "The privacy policy mentions a welcome credit that a user can ask for, checked once per device, but the reviewed pricing and spending pages do not state its amount or eligibility.",
+          "boundary": "No account was created and no card was added."
+        },
+        "evidence": {
+          "url": "https://heaven.dev/docs/spending",
+          "note": "Reviewed December 21, 2026. The spending docs say a new workspace starts with $0. The privacy policy refers to a welcome credit without stating an amount.",
+          "sources": [
+            {
+              "label": "Pricing page",
+              "url": "https://heaven.dev/pricing"
+            },
+            {
+              "label": "Privacy policy",
+              "url": "https://heaven.dev/privacy"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21",
+        "card_required": "unknown"
+      },
+      "agent_instructions": {
+        "value": "## Start with Heaven public documentation\n- Provider website: https://heaven.dev\n- Getting started: https://heaven.dev/docs/getting-started\n- SDKs: https://heaven.dev/docs/sdks\n- HTTP API: https://heaven.dev/docs/http-api\n- MCP server docs: https://heaven.dev/docs/mcp\n- Pricing: https://heaven.dev/pricing\n- Spending docs: https://heaven.dev/docs/spending\n- Terms of service: https://heaven.dev/terms\n\nHeaven runs Linux VM sandboxes for agents. Each sandbox has its own Linux kernel and writable disk, and commands run as root inside the VM. Sandboxes are created through the CLI (`hvn`), the HTTP API, SDKs for Python (`heaven-sdk` on PyPI), TypeScript (`@heavendotdev/sdk` on npm), Ruby, Go and Java, or a hosted MCP server at https://heaven.dev/mcp.\n\nThe docs say sandboxes default to Medium, with 4 vCPUs, 8 GiB of RAM and a 50 GiB disk. Stop keeps files for a fresh boot. Pause also keeps memory and running processes. Pause, stop and delete end compute charges.\n\nThe Python SDK creates a sandbox with `Heaven().sandboxes.create(...)` and deletes it when a `with` block ends or `destroy()` is called. The SDK reads `HEAVEN_API_KEY` from the environment or uses a saved CLI login.\n\nThe hosted MCP server supports browser sign-in or a project key. Access starts read-only, and `?read_only=true` restricts the tools available to the client.\n\nUsage is paid from prepaid credit. The spending docs say a new workspace starts with $0.\n\nThe about page, terms and privacy policy name Open Mesa Corporation.\n\nFor ordinary review, use the public pages only. Do not create an account, add credit, create a key or start a sandbox. This documentation review includes no live sandbox or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2027-01-04",
+        "scope": {
+          "coverage": "Public documentation for sandbox creation, SDKs, MCP server, lifecycle, billing and the operator."
+        },
+        "evidence": {
+          "url": "https://heaven.dev/docs/sdks",
+          "note": "Reviewed December 21, 2026. The SDK docs, getting started, MCP docs and spending docs describe the interfaces, default size, lifecycle and billing.",
+          "sources": [
+            {
+              "label": "SDK docs",
+              "url": "https://heaven.dev/docs/sdks"
+            },
+            {
+              "label": "MCP docs",
+              "url": "https://heaven.dev/docs/mcp"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21"
+      },
+      "description": {
+        "value": "Heaven runs Linux VM sandboxes for agents, each with its own kernel and disk, through a CLI, HTTP API, SDKs or a hosted MCP server, billed per second.",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2027-01-18",
+        "scope": {
+          "limits": "Heaven also sells GitHub Actions runners. Isolation and performance were not tested, and vendor-published benchmark comparisons were not adopted as directory measurements."
+        },
+        "evidence": {
+          "url": "https://heaven.dev/",
+          "note": "Reviewed December 21, 2026. The homepage, SDK docs, MCP docs and pricing page describe the sandbox product and per-second billing.",
+          "sources": [
+            {
+              "label": "SDK docs",
+              "url": "https://heaven.dev/docs/sdks"
+            },
+            {
+              "label": "Pricing page",
+              "url": "https://heaven.dev/pricing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21"
+      }
+    }
+  },
+  {
     "category": "memory",
     "name": "pgvector",
     "homepage": "https://github.com/pgvector/pgvector",

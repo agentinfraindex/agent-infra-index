@@ -24505,6 +24505,290 @@
       "source_url": "https://noveum.ai/en/mcp",
       "sources": [],
       "review_method": "Official public documentation reviewed December 19, 2026. No server connection or tool call."
+    },
+    {
+      "provider": "heaven",
+      "field": "official",
+      "display": "Yes. Heaven hosts an official MCP server for sandboxes, listed as dev.heaven/mcp in the MCP Registry.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://heaven.dev/docs/mcp",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://heaven.dev/docs/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "heaven",
+      "field": "deployment",
+      "display": "Hosted remote server at https://heaven.dev/mcp.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://heaven.dev/docs/mcp",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://heaven.dev/docs/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "heaven",
+      "field": "transport",
+      "display": "Streamable HTTP. Older clients can use initialize with MCP 2025-11-25, 2025-06-18 or 2025-03-26.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://heaven.dev/docs/mcp",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://heaven.dev/docs/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "heaven",
+      "field": "auth",
+      "display": "Browser sign-in with OAuth, or a project key sent as a bearer token.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://heaven.dev/docs/mcp",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://heaven.dev/docs/mcp"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://heaven.dev/docs/keys"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "heaven",
+      "field": "tools",
+      "display": "Documented tools include sandbox_create, sandbox_status, sandbox_result, sandbox_fork, sandbox_stop, sandbox_start, sandbox_suspend, sandbox_resume, sandbox_upload and sandbox_download. Running sandboxes use the project's available credit.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://heaven.dev/docs/mcp",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://heaven.dev/docs/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "heaven",
+      "field": "plan",
+      "display": "Usage is paid from prepaid credit. The spending docs say a new workspace starts with $0, and credit is added from $0.50.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://heaven.dev/pricing",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://heaven.dev/docs/mcp"
+        },
+        {
+          "label": "Pricing page",
+          "url": "https://heaven.dev/pricing"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "heaven",
+      "field": "write_access",
+      "display": "Yes. When changes are allowed, the agent can run commands, edit files, create sandboxes and control when they run. Browser sign-in access starts read-only until Allow changes is selected.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://heaven.dev/docs/mcp",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://heaven.dev/docs/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "heaven",
+      "field": "delete_access",
+      "display": "Yes. When changes are allowed, the agent may delete sandboxes. The API keys docs list a destroy permission for deleting a sandbox.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://heaven.dev/docs/mcp",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://heaven.dev/docs/mcp"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://heaven.dev/docs/keys"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "heaven",
+      "field": "spend",
+      "display": "Metered. Running sandboxes use the project's available prepaid credit, billed per second while a sandbox runs.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://heaven.dev/docs/mcp",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://heaven.dev/docs/mcp"
+        },
+        {
+          "label": "Pricing page",
+          "url": "https://heaven.dev/pricing"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "heaven",
+      "field": "read_only",
+      "display": "Yes. Access starts read-only, and ?read_only=true restricts the tools available to the client even with a broader key. Read-only tools can still expose job output and files.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://heaven.dev/docs/mcp",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://heaven.dev/docs/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "heaven",
+      "field": "scoped_token",
+      "display": "Yes. Project keys can use Custom permissions limited to selected actions, such as status only. A connection can be approved for one project or all projects.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://heaven.dev/docs/mcp",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://heaven.dev/docs/mcp"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://heaven.dev/docs/keys"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "heaven",
+      "field": "token_lifetime",
+      "display": "Browser sign-in access expires after 90 days. Project keys have no expiration date by default, and an expiration can be set.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://heaven.dev/docs/mcp",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://heaven.dev/docs/mcp"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://heaven.dev/docs/keys"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "heaven",
+      "field": "skills",
+      "display": "Unknown. Reviewed pages did not establish the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://heaven.dev/docs/mcp",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://heaven.dev/docs/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "heaven",
+      "field": "prompts",
+      "display": "Unknown. The docs mention a read-only MCP prompt for users to paste, but do not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://heaven.dev/docs/mcp",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://heaven.dev/docs/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "heaven",
+      "field": "resources",
+      "display": "Unknown. Reviewed pages did not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://heaven.dev/docs/mcp",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://heaven.dev/docs/mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
     }
   ]
 }
