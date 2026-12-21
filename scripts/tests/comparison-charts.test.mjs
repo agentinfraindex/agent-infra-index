@@ -17,7 +17,9 @@ const { providers: catalogProviders } = readCatalog(data);
 const providers = catalogProviders.map(p => ({ ...p, freshness: providerClaims(p, queue) }));
 const snapshots = loadSnapshots();
 const day = '2026-12-20';
-const pricing = id => pricingComparison(id, providers, day);
+// Fixed-date examples use claim windows as of that day. Keep current queue
+// alerts in the built-page checks below and test flagged evidence separately.
+const pricing = id => pricingComparison(id, catalogProviders, day);
 const row = (dataset, id) => dataset.rows.find(r => r.provider_id === id);
 const plotted = dataset => dataset.rows.filter(r => !r.exclusion_reason);
 const latency = (week, batches = snapshots) => browserLatency(week, batches, providers);

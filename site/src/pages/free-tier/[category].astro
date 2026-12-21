@@ -1,5 +1,6 @@
 ---
 import WebDataPricing from "../../components/WebDataPricing.astro";
+import ObservabilityPricing from "../../components/ObservabilityPricing.astro";
 import MemoryPricing from "../../components/MemoryPricing.astro";
 import SandboxHour from "../../components/SandboxHour.astro";
 import BrowserHour from "../../components/BrowserHour.astro";
@@ -28,6 +29,10 @@ const { sheet } = Astro.props;
   {sheet.id === 'web-data' && <>
     <p><a href="/pricing/#web-data">See web data and search costs in the pricing hub</a></p>
     <WebDataPricing />
+  </>}
+  {sheet.id === 'observability-evals' && <>
+    <p><a href="/pricing/#observability-evals">See observability and eval costs in the pricing hub</a></p>
+    <ObservabilityPricing />
   </>}
   <FreeTierTable sheet={sheet} /><Newsletter freeTier />
 </Base>

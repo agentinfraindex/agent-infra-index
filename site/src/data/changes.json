@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-21-observability-evals-pricing",
+    "date": "2026-12-21",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What agent observability and evals cost",
+    "url": "/pricing/#observability-evals",
+    "change": "Compare 11 tools by free allowance, entry plan and extra usage. Seven publish paid rates, three have self-hosted options without public paid rates and Terminal-Bench execution costs depend on your setup."
+  },
+  {
     "date": "2026-12-21",
     "provider": "Boat",
     "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",

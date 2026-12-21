@@ -1,5 +1,6 @@
 ---
 import WebDataPricing from "../components/WebDataPricing.astro";
+import ObservabilityPricing from "../components/ObservabilityPricing.astro";
 import MemoryPricing from "../components/MemoryPricing.astro";
 import MonthlyEstimate from "../components/MonthlyEstimate.astro";
 import SandboxHour from "../components/SandboxHour.astro";
@@ -10,7 +11,7 @@ import ClaimStatus from '../components/ClaimStatus.astro';
 import { listed, CATS } from '../lib/data';
 import { ACCESS, formatDay } from '../lib/claims.mjs';
 import { pricingGroups, accessDefinitions, pricingUrl, PRICING_NOTICE, PRICING_HUB_TITLE, PRICING_HUB_DESCRIPTION } from '../lib/pricing.mjs';
-const listId = (id: string) => ['memory', 'web-data'].includes(id) ? id + '-list' : id;
+const listId = (id: string) => ['memory', 'web-data', 'observability-evals'].includes(id) ? id + '-list' : id;
 const groups = pricingGroups(listed, CATS);
 const definitions = accessDefinitions(listed);
 ---
@@ -22,12 +23,13 @@ const definitions = accessDefinitions(listed);
     <p class="intro">{PRICING_NOTICE} Listings appear alphabetically within each category, including paid access and unresolved eligibility. Published plan terms do not establish a remaining account balance or permission to spend.</p>
   </div>
   <nav class="category-links" aria-label="Pricing categories">{groups.map(group => <a href={`#${listId(group.id)}`}>{group.short}</a>)}</nav>
-  <p><a href="#monthly-estimate">Monthly estimate</a> · <a href="#sandbox-hour">One sandbox hour</a> · <a href="#browser-hour">One browser hour</a> · <a href="#memory">Memory</a> · <a href="#web-data">Web data &amp; search</a></p>
+  <p><a href="#monthly-estimate">Monthly estimate</a> · <a href="#sandbox-hour">One sandbox hour</a> · <a href="#browser-hour">One browser hour</a> · <a href="#memory">Memory</a> · <a href="#web-data">Web data &amp; search</a> · <a href="#observability-evals">Observability &amp; evals</a></p>
   <MonthlyEstimate />
   <SandboxHour />
   <BrowserHour />
   <MemoryPricing />
   <WebDataPricing />
+  <ObservabilityPricing />
   <JobLinks />
   <details class="content-card definitions">
     <summary>What the saved free-access types mean</summary>

@@ -1,0 +1,17 @@
+---
+import PlanTable from './PlanTable.astro';
+import { listed } from '../lib/data';
+import { pricingGroups } from '../lib/pricing.mjs';
+const category = 'observability-evals';
+const rows = pricingGroups(listed, { [category]: {} })[0]?.providers ?? [];
+const opik = rows.find(row => row.id === 'opik');
+---
+<section class="hour-table" id={category} aria-labelledby="observability-cost-title">
+  <h2 id="observability-cost-title">What agent observability &amp; evals cost</h2>
+  <p>
+    {opik?.freshness.pricing.current && <>Opik {opik.claims.pricing.scope.entry_plan} </>}
+    A single trace can contain many spans. Count spans, data volume and scores separately before comparing plans.
+  </p>
+  <p class="limits">Monthly prices in USD unless marked CHF. Excludes LLM judge and other evaluation model calls, self-hosting, enterprise SSO, retention add-ons and tax. Unknown means the source gives no public rate. BYO means you supply the resources.</p>
+  <PlanTable rows={rows} category={category} />
+</section>

@@ -69,7 +69,7 @@ for (const page of [{ url: '/pricing/', title: PRICING_HUB_TITLE, description: P
 }
 const hub = read('/pricing/');
 for (const group of pricingGroups(catalog.providers, catalog.categories)) {
-  const section = hub.match(new RegExp(`<section\\b[^>]*id="${['memory', 'web-data'].includes(group.id) ? group.id + '-list' : group.id}"[^>]*>(.*?)</section>`, 's'))[1];
+  const section = hub.match(new RegExp(`<section\\b[^>]*id="${['memory', 'web-data', 'observability-evals'].includes(group.id) ? group.id + '-list' : group.id}"[^>]*>(.*?)</section>`, 's'))[1];
   assert.deepEqual([...section.matchAll(/data-pricing-provider="([^"]+)"/g)].map(m => m[1]), group.providers.map(p => p.id));
   const rows = [...section.matchAll(/<li\b[^>]*data-pricing-provider="([^"]+)"[^>]*>(.*?)<\/li>/gs)];
   for (const [, id, html] of rows) {
@@ -129,7 +129,7 @@ for (const route of ['/free-tier/sandboxes/', '/free-tier/browser/']) {
 }
 console.log('Monthly examples match HTML, Markdown and provider JSON.');
 
-for (const category of ['memory', 'web-data']) {
+for (const category of ['memory', 'web-data', 'observability-evals']) {
   const expected = pricingGroups(catalog.providers, { [category]: {} })[0].providers;
   assert.ok(hub.includes(`href="#${category}"`));
   assert.ok(read(`/free-tier/${category}/`).includes(`href="/pricing/#${category}"`));
@@ -142,6 +142,9 @@ for (const category of ['memory', 'web-data']) {
     for (const [index, [, id, row]] of rows.entries()) {
       const { pricing, free_access } = expected[index].claims;
       assert.ok(row.includes('href="' + pricing.evidence.url + '"') && row.includes('datetime="' + pricing.reviewed_at + '"'), id);
+      if (pricing.verified_at && pricing.verified_at !== pricing.reviewed_at) {
+        assert.ok(row.includes('datetime="' + pricing.verified_at + '"'), id);
+      }
       const { entry_plan, billing_unit, usage_rate } = pricing.scope;
       for (const term of [free_access.scope.included, entry_plan, billing_unit, usage_rate]) {
         assert.ok(term && text(row).includes(term) && md.includes(term), id + ' ' + term);
