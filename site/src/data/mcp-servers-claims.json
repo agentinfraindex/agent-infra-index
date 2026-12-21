@@ -24789,6 +24789,1258 @@
       ],
       "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
       "review_outcome": "unknown"
+    },
+    {
+      "provider": "boat",
+      "field": "official",
+      "display": "Yes. Boat hosts an official MCP server for sandboxes at https://mcp.boat.dev/mcp.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.boat.dev/boat-mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://docs.boat.dev/boat-mcp.md"
+        },
+        {
+          "label": "MCP permissions",
+          "url": "https://docs.boat.dev/boat-mcp/tools.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "boat",
+      "field": "deployment",
+      "display": "Hosted remote server at https://mcp.boat.dev/mcp.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.boat.dev/boat-mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://docs.boat.dev/boat-mcp.md"
+        },
+        {
+          "label": "MCP permissions",
+          "url": "https://docs.boat.dev/boat-mcp/tools.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "boat",
+      "field": "transport",
+      "display": "Streamable HTTP.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.boat.dev/boat-mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://docs.boat.dev/boat-mcp.md"
+        },
+        {
+          "label": "MCP permissions",
+          "url": "https://docs.boat.dev/boat-mcp/tools.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "boat",
+      "field": "auth",
+      "display": "OAuth with PKCE through boat sign-in. No API key is pasted into chat.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.boat.dev/boat-mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://docs.boat.dev/boat-mcp.md"
+        },
+        {
+          "label": "MCP permissions",
+          "url": "https://docs.boat.dev/boat-mcp/tools.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "boat",
+      "field": "tools",
+      "display": "Documented tools include boat_list, boat_info, boat_create, boat_resume, boat_fork, boat_stop, boat_exec, boat_read_file, boat_write_file, boat_screenshot and boat_delete.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.boat.dev/boat-mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://docs.boat.dev/boat-mcp.md"
+        },
+        {
+          "label": "MCP permissions",
+          "url": "https://docs.boat.dev/boat-mcp/tools.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "boat",
+      "field": "plan",
+      "display": "The first plan starts with a 7-day free trial that requires a card. Plans start at $20 a month.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.boat.dev/boat-mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://docs.boat.dev/boat-mcp.md"
+        },
+        {
+          "label": "MCP permissions",
+          "url": "https://docs.boat.dev/boat-mcp/tools.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "boat",
+      "field": "write_access",
+      "display": "Yes. With Manage sandboxes, the app can start, resume, fork, stop or restart sandboxes. With Run commands and agents, it can run commands and write files.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.boat.dev/boat-mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://docs.boat.dev/boat-mcp.md"
+        },
+        {
+          "label": "MCP permissions",
+          "url": "https://docs.boat.dev/boat-mcp/tools.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "boat",
+      "field": "delete_access",
+      "display": "Yes. boat_delete permanently removes a sandbox and its automatic snapshots. The hosted connection can delete only sandboxes it created.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.boat.dev/boat-mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://docs.boat.dev/boat-mcp.md"
+        },
+        {
+          "label": "MCP permissions",
+          "url": "https://docs.boat.dev/boat-mcp/tools.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "boat",
+      "field": "spend",
+      "display": "Metered. A start, resume or fork can cost money, billed per second while a sandbox runs.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.boat.dev/boat-mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://docs.boat.dev/boat-mcp.md"
+        },
+        {
+          "label": "MCP permissions",
+          "url": "https://docs.boat.dev/boat-mcp/tools.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "boat",
+      "field": "read_only",
+      "display": "Yes. View sandboxes and usage starts selected, and other permissions are added at sign-in.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.boat.dev/boat-mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://docs.boat.dev/boat-mcp.md"
+        },
+        {
+          "label": "MCP permissions",
+          "url": "https://docs.boat.dev/boat-mcp/tools.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "boat",
+      "field": "scoped_token",
+      "display": "Yes. At sign-in you choose the wallets, environments, sandboxes and actions the app can use. If you select only individual sandboxes, the app cannot start new ones.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.boat.dev/boat-mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://docs.boat.dev/boat-mcp.md"
+        },
+        {
+          "label": "MCP permissions",
+          "url": "https://docs.boat.dev/boat-mcp/tools.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "boat",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed MCP pages do not state token lifetime.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.boat.dev/boat-mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://docs.boat.dev/boat-mcp.md"
+        },
+        {
+          "label": "MCP permissions",
+          "url": "https://docs.boat.dev/boat-mcp/tools.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "boat",
+      "field": "skills",
+      "display": "Unknown. Reviewed MCP pages did not establish the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.boat.dev/boat-mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://docs.boat.dev/boat-mcp.md"
+        },
+        {
+          "label": "MCP permissions",
+          "url": "https://docs.boat.dev/boat-mcp/tools.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "boat",
+      "field": "prompts",
+      "display": "Unknown. Reviewed MCP pages did not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.boat.dev/boat-mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://docs.boat.dev/boat-mcp.md"
+        },
+        {
+          "label": "MCP permissions",
+          "url": "https://docs.boat.dev/boat-mcp/tools.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "boat",
+      "field": "resources",
+      "display": "Unknown. Reviewed MCP pages did not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.boat.dev/boat-mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://docs.boat.dev/boat-mcp.md"
+        },
+        {
+          "label": "MCP permissions",
+          "url": "https://docs.boat.dev/boat-mcp/tools.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "instabox",
+      "field": "official",
+      "display": "Yes. InstaBox documents an official MCP server for machines, hosted and as a local CLI server.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://instabox.sh/docs/integrations/mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://instabox.sh/docs/integrations/mcp.md"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://instabox.sh/docs/security/api-keys.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "instabox",
+      "field": "deployment",
+      "display": "Hosted remote server at https://api.instabox.sh/mcp, or a local stdio server started by the CLI.",
+      "value": [
+        "hosted",
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://instabox.sh/docs/integrations/mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://instabox.sh/docs/integrations/mcp.md"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://instabox.sh/docs/security/api-keys.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "instabox",
+      "field": "transport",
+      "display": "Streamable HTTP for the hosted server. The server keeps no session and answers each request with JSON.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://instabox.sh/docs/integrations/mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://instabox.sh/docs/integrations/mcp.md"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://instabox.sh/docs/security/api-keys.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "instabox",
+      "field": "auth",
+      "display": "An API key sent as X-API-Key or Authorization: Bearer, or a signed-in CLI access token as a bearer token.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://instabox.sh/docs/integrations/mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://instabox.sh/docs/integrations/mcp.md"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://instabox.sh/docs/security/api-keys.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "instabox",
+      "field": "tools",
+      "display": "Documented tools include list_machines, get_machine, create_machine, exec, read_file, write_file, suspend_machine, resume_machine, save_snapshot, list_snapshots, delete_machine and get_usage.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://instabox.sh/docs/integrations/mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://instabox.sh/docs/integrations/mcp.md"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://instabox.sh/docs/security/api-keys.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "instabox",
+      "field": "plan",
+      "display": "A tool call applies the key's scopes, plan, quotas and rate limits. The Free plan includes one machine that is never billed.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://instabox.sh/docs/integrations/mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://instabox.sh/docs/integrations/mcp.md"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://instabox.sh/docs/security/api-keys.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "instabox",
+      "field": "write_access",
+      "display": "Yes. create_machine, exec, write_file, suspend_machine and resume_machine need machines:write.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://instabox.sh/docs/integrations/mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://instabox.sh/docs/integrations/mcp.md"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://instabox.sh/docs/security/api-keys.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "instabox",
+      "field": "delete_access",
+      "display": "Yes. delete_machine deletes a machine for good and needs machines:delete. confirm must be the machine's ID or name.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://instabox.sh/docs/integrations/mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://instabox.sh/docs/integrations/mcp.md"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://instabox.sh/docs/security/api-keys.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "instabox",
+      "field": "spend",
+      "display": "Metered on paid plans. Running machines are billed per second. A free machine is never billed.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://instabox.sh/docs/integrations/mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://instabox.sh/docs/integrations/mcp.md"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://instabox.sh/docs/security/api-keys.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "instabox",
+      "field": "read_only",
+      "display": "Yes. A Restricted key can be limited to scopes such as machines:read.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://instabox.sh/docs/integrations/mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://instabox.sh/docs/integrations/mcp.md"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://instabox.sh/docs/security/api-keys.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "instabox",
+      "field": "scoped_token",
+      "display": "Yes. A Restricted key picks scopes, and each tool lists the scope it needs.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://instabox.sh/docs/integrations/mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://instabox.sh/docs/integrations/mcp.md"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://instabox.sh/docs/security/api-keys.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "instabox",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed MCP pages do not state key lifetime.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://instabox.sh/docs/integrations/mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://instabox.sh/docs/integrations/mcp.md"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://instabox.sh/docs/security/api-keys.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "instabox",
+      "field": "skills",
+      "display": "Unknown. Reviewed MCP pages did not establish the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://instabox.sh/docs/integrations/mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://instabox.sh/docs/integrations/mcp.md"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://instabox.sh/docs/security/api-keys.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "instabox",
+      "field": "prompts",
+      "display": "Unknown. Reviewed MCP pages did not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://instabox.sh/docs/integrations/mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://instabox.sh/docs/integrations/mcp.md"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://instabox.sh/docs/security/api-keys.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "instabox",
+      "field": "resources",
+      "display": "Unknown. Reviewed MCP pages did not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://instabox.sh/docs/integrations/mcp.md",
+      "sources": [
+        {
+          "label": "MCP docs",
+          "url": "https://instabox.sh/docs/integrations/mcp.md"
+        },
+        {
+          "label": "API keys docs",
+          "url": "https://instabox.sh/docs/security/api-keys.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "archil",
+      "field": "official",
+      "display": "Unknown. The docs index, docs search, pricing pages and the archil-data GitHub repositories did not establish an official Archil MCP server.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.archil.com/llms.txt",
+      "sources": [
+        {
+          "label": "SDK overview",
+          "url": "https://docs.archil.com/sdks/overview.md"
+        },
+        {
+          "label": "Archil GitHub repositories",
+          "url": "https://github.com/archil-data"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "beam",
+      "field": "official",
+      "display": "Yes. Beam documents an official workspace MCP server for apps, databases and virtual machines, hosted and as a local CLI bridge.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.beam.cloud/v2/operations/mcp.md",
+      "sources": [
+        {
+          "label": "Workspace MCP docs",
+          "url": "https://docs.beam.cloud/v2/operations/mcp.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "beam",
+      "field": "deployment",
+      "display": "Hosted remote server at https://app.beam.cloud/api/v1/mcp, or a local bridge set up with beam setup agent.",
+      "value": [
+        "hosted",
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.beam.cloud/v2/operations/mcp.md",
+      "sources": [
+        {
+          "label": "Workspace MCP docs",
+          "url": "https://docs.beam.cloud/v2/operations/mcp.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "beam",
+      "field": "transport",
+      "display": "Unknown. The reviewed MCP docs do not name the transport.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.beam.cloud/v2/operations/mcp.md",
+      "sources": [
+        {
+          "label": "Workspace MCP docs",
+          "url": "https://docs.beam.cloud/v2/operations/mcp.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "beam",
+      "field": "auth",
+      "display": "OAuth browser sign-in with workspace selection, or a workspace API token sent as Authorization: Bearer.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.beam.cloud/v2/operations/mcp.md",
+      "sources": [
+        {
+          "label": "Workspace MCP docs",
+          "url": "https://docs.beam.cloud/v2/operations/mcp.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "beam",
+      "field": "tools",
+      "display": "The docs say the client discovers the available tools and name whoami and VM tools such as create_vm and vm_exec. Sandbox-specific tools were not listed on the reviewed page.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.beam.cloud/v2/operations/mcp.md",
+      "sources": [
+        {
+          "label": "Workspace MCP docs",
+          "url": "https://docs.beam.cloud/v2/operations/mcp.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "beam",
+      "field": "plan",
+      "display": "Usage draws on workspace credits. whoami checks the workspace and credits. The Developer plan is $20 a month with $20 of usage.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.beam.cloud/v2/operations/mcp.md",
+      "sources": [
+        {
+          "label": "Workspace MCP docs",
+          "url": "https://docs.beam.cloud/v2/operations/mcp.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "beam",
+      "field": "write_access",
+      "display": "Yes. The docs describe creating a VM and running code, and the local bridge adds deployments, image builds and file transfer.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.beam.cloud/v2/operations/mcp.md",
+      "sources": [
+        {
+          "label": "Workspace MCP docs",
+          "url": "https://docs.beam.cloud/v2/operations/mcp.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "beam",
+      "field": "delete_access",
+      "display": "Unknown. The docs say deletions and other destructive operations require confirmation, but do not list a delete tool.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.beam.cloud/v2/operations/mcp.md",
+      "sources": [
+        {
+          "label": "Workspace MCP docs",
+          "url": "https://docs.beam.cloud/v2/operations/mcp.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "beam",
+      "field": "spend",
+      "display": "Metered. Workloads use workspace credits.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.beam.cloud/v2/operations/mcp.md",
+      "sources": [
+        {
+          "label": "Workspace MCP docs",
+          "url": "https://docs.beam.cloud/v2/operations/mcp.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "beam",
+      "field": "read_only",
+      "display": "Yes. ?readonly=true limits the hosted server to read-only access.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.beam.cloud/v2/operations/mcp.md",
+      "sources": [
+        {
+          "label": "Workspace MCP docs",
+          "url": "https://docs.beam.cloud/v2/operations/mcp.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "beam",
+      "field": "scoped_token",
+      "display": "Documented. Workspace permissions and approved OAuth scopes apply to every call. ?features=vm,core limits the tool groups.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.beam.cloud/v2/operations/mcp.md",
+      "sources": [
+        {
+          "label": "Workspace MCP docs",
+          "url": "https://docs.beam.cloud/v2/operations/mcp.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "beam",
+      "field": "token_lifetime",
+      "display": "Unknown. The docs say the client refreshes access tokens automatically but do not state a lifetime.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.beam.cloud/v2/operations/mcp.md",
+      "sources": [
+        {
+          "label": "Workspace MCP docs",
+          "url": "https://docs.beam.cloud/v2/operations/mcp.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "beam",
+      "field": "skills",
+      "display": "Unknown. Reviewed MCP pages did not establish the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.beam.cloud/v2/operations/mcp.md",
+      "sources": [
+        {
+          "label": "Workspace MCP docs",
+          "url": "https://docs.beam.cloud/v2/operations/mcp.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "beam",
+      "field": "prompts",
+      "display": "Unknown. Reviewed MCP pages did not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.beam.cloud/v2/operations/mcp.md",
+      "sources": [
+        {
+          "label": "Workspace MCP docs",
+          "url": "https://docs.beam.cloud/v2/operations/mcp.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "beam",
+      "field": "resources",
+      "display": "Unknown. Reviewed MCP pages did not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://docs.beam.cloud/v2/operations/mcp.md",
+      "sources": [
+        {
+          "label": "Workspace MCP docs",
+          "url": "https://docs.beam.cloud/v2/operations/mcp.md"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "luxor",
+      "field": "official",
+      "display": "Yes. Luxor publishes an official Sandbox MCP server, listed as io.github.LuxorLabs/luxor-mcp in the MCP Registry.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://github.com/LuxorLabs/tenki-mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/LuxorLabs/tenki-mcp"
+        },
+        {
+          "label": "MCP Registry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=luxor-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "luxor",
+      "field": "deployment",
+      "display": "Local stdio server from npm @luxorai/mcp, or a hosted remote server at https://mcp.luxor.ai/mcp.",
+      "value": [
+        "hosted",
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://github.com/LuxorLabs/tenki-mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/LuxorLabs/tenki-mcp"
+        },
+        {
+          "label": "MCP Registry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=luxor-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "luxor",
+      "field": "transport",
+      "display": "stdio for the local package. HTTP for the hosted server.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://github.com/LuxorLabs/tenki-mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/LuxorLabs/tenki-mcp"
+        },
+        {
+          "label": "MCP Registry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=luxor-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "luxor",
+      "field": "auth",
+      "display": "The local server uses a Luxor API key in LUXOR_API_KEY. The hosted server uses browser authorization and workspace selection.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://github.com/LuxorLabs/tenki-mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/LuxorLabs/tenki-mcp"
+        },
+        {
+          "label": "MCP Registry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=luxor-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "luxor",
+      "field": "tools",
+      "display": "The repository describes 84 tools, including create, get, list, pause and terminate sandbox, run code, file, git, snapshot, volume and preview URL tools.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://github.com/LuxorLabs/tenki-mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/LuxorLabs/tenki-mcp"
+        },
+        {
+          "label": "MCP Registry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=luxor-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "luxor",
+      "field": "plan",
+      "display": "Sandbox usage is billed per second. New accounts get $100 in free credits when they add a payment method.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://github.com/LuxorLabs/tenki-mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/LuxorLabs/tenki-mcp"
+        },
+        {
+          "label": "MCP Registry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=luxor-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "luxor",
+      "field": "write_access",
+      "display": "Yes. Tools create sandboxes, run code and write files.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://github.com/LuxorLabs/tenki-mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/LuxorLabs/tenki-mcp"
+        },
+        {
+          "label": "MCP Registry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=luxor-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "luxor",
+      "field": "delete_access",
+      "display": "Yes. Tools terminate a sandbox, terminate sandboxes in bulk, and delete snapshots, volumes and templates.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://github.com/LuxorLabs/tenki-mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/LuxorLabs/tenki-mcp"
+        },
+        {
+          "label": "MCP Registry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=luxor-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "luxor",
+      "field": "spend",
+      "display": "Metered. Sandbox compute is billed per second while a session runs.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://github.com/LuxorLabs/tenki-mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/LuxorLabs/tenki-mcp"
+        },
+        {
+          "label": "MCP Registry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=luxor-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "luxor",
+      "field": "read_only",
+      "display": "Yes. LUXOR_MCP_READONLY=1 registers only read tools, with no create, run, delete or spend.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://github.com/LuxorLabs/tenki-mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/LuxorLabs/tenki-mcp"
+        },
+        {
+          "label": "MCP Registry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=luxor-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment."
+    },
+    {
+      "provider": "luxor",
+      "field": "scoped_token",
+      "display": "Unknown. The reviewed pages do not establish scoped API keys for the MCP server.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://github.com/LuxorLabs/tenki-mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/LuxorLabs/tenki-mcp"
+        },
+        {
+          "label": "MCP Registry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=luxor-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "luxor",
+      "field": "token_lifetime",
+      "display": "Unknown. The reviewed pages do not state token lifetime.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://github.com/LuxorLabs/tenki-mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/LuxorLabs/tenki-mcp"
+        },
+        {
+          "label": "MCP Registry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=luxor-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "luxor",
+      "field": "skills",
+      "display": "Unknown. Reviewed MCP pages did not establish the MCP Skills extension.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://github.com/LuxorLabs/tenki-mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/LuxorLabs/tenki-mcp"
+        },
+        {
+          "label": "MCP Registry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=luxor-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "luxor",
+      "field": "prompts",
+      "display": "Unknown. Reviewed MCP pages did not establish MCP prompt templates.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://github.com/LuxorLabs/tenki-mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/LuxorLabs/tenki-mcp"
+        },
+        {
+          "label": "MCP Registry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=luxor-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
+    },
+    {
+      "provider": "luxor",
+      "field": "resources",
+      "display": "Unknown. Reviewed MCP pages did not establish MCP resources.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-21",
+      "review_after": "2027-01-18",
+      "source_url": "https://github.com/LuxorLabs/tenki-mcp",
+      "sources": [
+        {
+          "label": "MCP repository",
+          "url": "https://github.com/LuxorLabs/tenki-mcp"
+        },
+        {
+          "label": "MCP Registry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=luxor-mcp"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
+      "review_outcome": "unknown"
     }
   ]
 }

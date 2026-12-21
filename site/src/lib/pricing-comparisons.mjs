@@ -106,6 +106,11 @@ function memoryRow(id, scope, issue) {
 const configurations = {
   blinkvm: ['small-x64, 2 vCPUs and 2 GiB.', 2, 2, 'GiB'],
   heaven: ['Medium, 4 vCPUs and 8 GiB.', 4, 8, 'GiB'],
+  boat: ['default, 4 vCPU and 8 GB.', 4, 8, 'GB'],
+  instabox: ['4 vCPU / 8 GiB', 4, 8, 'GiB'],
+  archil: ['1 vCPU and 2 GiB', 1, 2, 'GiB'],
+  beam: ['1 vCPU and 1 GiB', 1, 1, 'GiB'],
+  luxor: ['2 vCPU, 4096 MB', 2, 4096, 'MB'],
   e2b: ['Base template, 2 vCPUs and 512 MiB.', 2, 512, 'MiB'],
   freestyle: ['4 vCPU and 8 GiB.', 4, 8, 'GiB'],
   macswarm: ['One running Pod, regardless of agent count.', null, null, null],

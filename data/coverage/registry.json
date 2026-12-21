@@ -1090,6 +1090,46 @@
       ],
       "state": "active",
       "source_refresh_days": 7
+    },
+    {
+      "provider_id": "boat",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "instabox",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "archil",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "beam",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "luxor",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
     }
   ]
 }

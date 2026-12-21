@@ -31,6 +31,31 @@ const plans = {
     terms: 'Prepaid pay as you go · $0 base. Default Medium size at $0.0324/hour while running. Paused time and saved storage are free.',
     evidence: ['$0.0324 for the default Medium size', 'Medium, 4 vCPUs and 8 GiB.'],
   },
+  boat: {
+    base: 20, rate: 0.036, included: 20,
+    terms: '$20 plan · $20/month includes $20 of VM time. Default size at $0.036/hour while running. A stopped sandbox costs no machine time.',
+    evidence: ['default (4 vCPU, 8 GB, 51 GB disk) $0.036/hour', 'The $20 plan includes $20 of VM time'],
+  },
+  instabox: {
+    base: 20, rate: 0.034, included: 20,
+    terms: 'Pro · $20/month includes $20 of monthly credits. Default 4 vCPU / 8 GiB machine at $0.034/hour while running. Paused or stopped machines pay only for disk.',
+    evidence: ['$0.034 for the default 4 vCPU / 8 GiB machine', 'Pro $20/month + usage: $20 / month free credits'],
+  },
+  archil: {
+    base: 10, rate: 0.095, included: 10,
+    terms: 'Developer · $10 monthly minimum covers $10 of usage. Default sandbox (1 vCPU and 2 GiB) at $0.095/hour while running. Storage is billed separately.',
+    evidence: ['$0.095 for the default sandbox (1 vCPU and 2 GiB)', 'Developer monthly minimum $10'],
+  },
+  beam: {
+    base: 20, rate: 0.06, included: 20,
+    terms: 'Developer · $20/month includes $20 of usage. 1 vCPU and 1 GiB sandbox on Performance at $0.06/hour while running.',
+    evidence: ['$0.06 for 1 vCPU and 1 GiB on Performance', 'Developer $20/month includes $20 of usage every month'],
+  },
+  luxor: {
+    base: 0, rate: 0.1656,
+    terms: 'Starter · $0 base, pay as you go. Default session (2 vCPU and 4 GiB) at $0.1656/hour while running. One-time signup credit excluded.',
+    evidence: ['$0.1656 for the default session (2 vCPU and 4 GiB)', 'Starter $0, self-serve, pay as you go'],
+  },
   blinkvm: {
     base: 0, rate: 0.0576,
     terms: 'Pay as you go · $0 base. Default small-x64 size at $0.0576/hour while running. Paused time pays no compute.',

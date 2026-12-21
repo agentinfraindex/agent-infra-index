@@ -12698,5 +12698,580 @@
         "reviewed_at": "2026-12-19"
       }
     }
+  },
+  {
+    "id": "boat",
+    "category": "sandboxes",
+    "name": "Boat",
+    "homepage": "https://boat.dev",
+    "pricing_url": "https://docs.boat.dev/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Plans start at $20 a month, and the plan price comes back as VM time. Sandboxes are billed per second while running; a stopped sandbox costs no machine time. small (2 vCPU, 4 GB, 51 GB disk) $0.018/hour; default (4 vCPU, 8 GB, 51 GB disk) $0.036/hour; large (8 vCPU, 16 GB, 111 GB disk, $100+ plan) $0.072/hour; xlarge (16 vCPU, 32 GB, 251 GB disk, $250+ plan) $0.200/hour.",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "scope": {
+          "sizes": "small 2 vCPU, 4 GB RAM and 51 GB disk at $0.018 an hour. default 4 vCPU, 8 GB RAM and 51 GB disk at $0.036 an hour. large 8 vCPU, 16 GB RAM and 111 GB disk at $0.072 an hour on the $100 plan or higher. xlarge 16 vCPU, 32 GB RAM and 251 GB disk at $0.200 an hour on the $250 plan or higher.",
+          "billing": "You pay per second, only while a sandbox runs. A stopped sandbox costs no machine time and keeps its disk for at least 14 days. Network traffic is not billed.",
+          "plans": "The $20 plan includes $20 of VM time, 555 h of default. Larger plans add bonus VM time, from +5% on $100 to +12.5% on $2000. Included VM time expires at the end of the billing period.",
+          "starts": "Create, fork and resume each count as one start. Above the included starts, a start costs $0.03 to $0.07.",
+          "compute_hour": "$0.036 for the default size (4 vCPU and 8 GB), as published in dollars an hour.",
+          "default_size": "default, 4 vCPU and 8 GB.",
+          "hourly_rates": "$0.036 per hour for default.",
+          "operator": "The terms of service and privacy policy name Dedale AI, Corp."
+        },
+        "evidence": {
+          "url": "https://docs.boat.dev/pricing.md",
+          "note": "Reviewed December 21, 2026. The pricing docs list the sizes, hourly rates, per-second billing and plans. No account was created and nothing was bought.",
+          "sources": [
+            {
+              "label": "Free trial docs",
+              "url": "https://docs.boat.dev/free-trial.md"
+            },
+            {
+              "label": "Terms of service",
+              "url": "https://boat.dev/terms"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21"
+      },
+      "free_access": {
+        "value": "trial",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "scope": {
+          "included": "Your first plan starts with a free 7-day trial with 25 hours of compute, 2 concurrent sandboxes, 2-hour auto-stop and no large sizes.",
+          "conditions": "Checkout asks for a card. There is no free tier without a card. Organizations get no trial.",
+          "boundary": "No account was created and no card was added."
+        },
+        "evidence": {
+          "url": "https://docs.boat.dev/free-trial.md",
+          "note": "Reviewed December 21, 2026. The free trial docs say the first plan starts with a 7-day trial, a card is required, and there is no free tier without a card.",
+          "sources": [
+            {
+              "label": "Pricing docs",
+              "url": "https://docs.boat.dev/pricing.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21",
+        "card_required": "yes"
+      },
+      "agent_instructions": {
+        "value": "## Start with Boat public documentation\n- Provider website: https://boat.dev\n- Docs index: https://docs.boat.dev/llms.txt\n- Pricing: https://docs.boat.dev/pricing\n- Free trial: https://docs.boat.dev/free-trial\n- MCP docs: https://docs.boat.dev/boat-mcp\n- Terms of service: https://boat.dev/terms\n\nBoat runs cloud VM sandboxes for agents. Each sandbox is its own VM with its own kernel, disk and IP address. Sandboxes are managed from a desktop app, the `boat` CLI, an API, SDKs for Python (`boat-sdk` on PyPI) and TypeScript (`@boatdev/sdk` on npm), or a hosted MCP server at https://mcp.boat.dev/mcp with OAuth.\n\nSizes are small, default (4 vCPU and 8 GB), large and xlarge. Usage is billed per second while a sandbox runs. A stopped sandbox keeps its disk for at least 14 days.\n\nThe hosted MCP connection uses boat sign-in and selectable permissions. `boat_delete` permanently removes a sandbox, and the hosted connection can delete only sandboxes it created.\n\nThe first plan starts with a 7-day free trial that requires a card. The terms and privacy policy name Dedale AI, Corp.\n\nFor ordinary review, use the public pages only. Do not create an account, add a card, create a key or start a sandbox. This documentation review includes no live sandbox or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2027-01-04",
+        "scope": {
+          "coverage": "Public documentation for sandbox creation, SDKs, MCP server, lifecycle, billing, trial and the operator."
+        },
+        "evidence": {
+          "url": "https://docs.boat.dev/boat-mcp.md",
+          "note": "Reviewed December 21, 2026. The docs index, pricing docs, MCP docs and terms describe the interfaces, sizes, trial and operator.",
+          "sources": [
+            {
+              "label": "MCP docs",
+              "url": "https://docs.boat.dev/boat-mcp.md"
+            },
+            {
+              "label": "Pricing docs",
+              "url": "https://docs.boat.dev/pricing.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21"
+      },
+      "description": {
+        "value": "Boat runs Linux VM sandboxes for agents, each with its own kernel and disk, through a CLI, API, SDKs or a hosted MCP server, billed per second while running.",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2027-01-18",
+        "scope": {
+          "limits": "Isolation and performance were not tested, and vendor-published benchmark comparisons were not adopted as directory measurements."
+        },
+        "evidence": {
+          "url": "https://boat.dev/",
+          "note": "Reviewed December 21, 2026. The homepage, pricing docs and MCP docs describe the sandbox product and per-second billing.",
+          "sources": [
+            {
+              "label": "Pricing docs",
+              "url": "https://docs.boat.dev/pricing.md"
+            },
+            {
+              "label": "MCP docs",
+              "url": "https://docs.boat.dev/boat-mcp.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21"
+      }
+    }
+  },
+  {
+    "id": "instabox",
+    "category": "sandboxes",
+    "name": "InstaBox",
+    "homepage": "https://instabox.sh",
+    "pricing_url": "https://instabox.sh/docs/account/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Free $0 with 1 machine. Pro $20/month + usage with $20 / month free credits; Builder $100/month + usage; Team $500/month + usage; Enterprise custom. Usage is billed per second while a machine runs. vCPU $0.004 per vCPU-hour, memory $0.00225 per GiB-hour, storage $0.00011 per GiB-hour. The default machine is 4 vCPU / 8 GiB.",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "scope": {
+          "plans": "Free $0: 1 machine, 4 vCPU / 8 GiB, 20 GiB disk, 5 snapshots, 100 GiB egress / month. Pro $20/month + usage: $20 / month free credits, up to 8 vCPU / 16 GiB. Builder $100/month + usage. Team $500/month + usage. Enterprise custom.",
+          "unit_prices": "vCPU $0.004 per vCPU-hour. Memory $0.00225 per GiB-hour. Storage $0.00011 per GiB-hour. Egress $0.02 per GiB beyond the included amount. Snapshots are free.",
+          "billing": "You pay for a machine's vCPUs and memory only while it runs, by the second. A paused or stopped machine costs only its disk. A free machine is never billed.",
+          "compute_hour": "$0.034 for the default 4 vCPU / 8 GiB machine: $0.016 for 4 vCPU-hours plus $0.018 for 8 GiB-hours, from the published unit prices.",
+          "default_size": "4 vCPU / 8 GiB, the only size on Free.",
+          "hourly_rates": "$0.004 per vCPU-hour and $0.00225 per GiB-hour.",
+          "operator": "The terms and privacy policy name InsForge AI, Inc."
+        },
+        "evidence": {
+          "url": "https://instabox.sh/docs/account/pricing.md",
+          "note": "Reviewed December 21, 2026. The pricing docs list the plans, included credits and unit prices. No account was created and nothing was bought.",
+          "sources": [
+            {
+              "label": "Billing docs",
+              "url": "https://instabox.sh/docs/account/billing.md"
+            },
+            {
+              "label": "Limits docs",
+              "url": "https://instabox.sh/docs/account/limits.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21"
+      },
+      "free_access": {
+        "value": "free_plan",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "scope": {
+          "included": "Free $0: 1 machine, 4 vCPU / 8 GiB, 20 GiB disk, 5 snapshots and 100 GiB egress / month. A free machine is never billed, so a free month is $0.00.",
+          "limits": "On Free, idle pause is 30 minutes and fixed. Each run starts at 120 minutes and grows while the machine is in use, up to 480 minutes. Free starts are limited to 3 per minute, 50 per hour and 100 per day.",
+          "card": "The reviewed pages do not say whether a card is needed for the Free plan."
+        },
+        "evidence": {
+          "url": "https://instabox.sh/docs/account/pricing.md",
+          "note": "Reviewed December 21, 2026. The pricing docs list a Free plan at $0, and the billing docs say a free machine is never billed.",
+          "sources": [
+            {
+              "label": "Limits docs",
+              "url": "https://instabox.sh/docs/account/limits.md"
+            },
+            {
+              "label": "Billing docs",
+              "url": "https://instabox.sh/docs/account/billing.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21",
+        "card_required": "unknown"
+      },
+      "agent_instructions": {
+        "value": "## Start with InstaBox public documentation\n- Provider website: https://instabox.sh\n- Docs index: https://instabox.sh/docs/llms.txt\n- Pricing: https://instabox.sh/docs/account/pricing\n- Limits: https://instabox.sh/docs/account/limits\n- MCP docs: https://instabox.sh/docs/integrations/mcp\n- Terms of service: https://instabox.sh/terms\n\nInstaBox runs cloud computers for AI agents. Each machine is a Firecracker microVM. The default machine has 4 vCPU and 8 GiB. Machines are managed from the `instabox` CLI, an HTTP API, SDKs for Python (`instabox-sdk` on PyPI) and TypeScript (`@insforge/instabox-sdk` on npm), or MCP.\n\nThe hosted MCP server at https://api.instabox.sh/mcp takes an API key. The CLI can also run a local server with `instabox mcp start`. A separate public server at https://instabox.sh/mcp only reads the docs.\n\nUsage is billed per second while a machine runs. A paused or stopped machine pays only for disk. The Free plan includes one machine that is never billed.\n\nThe terms and privacy policy name InsForge AI, Inc.\n\nFor ordinary review, use the public pages only. Do not create an account, create a key or start a machine. This documentation review includes no live sandbox or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2027-01-04",
+        "scope": {
+          "coverage": "Public documentation for machine creation, SDKs, MCP servers, lifecycle, billing and the operator."
+        },
+        "evidence": {
+          "url": "https://instabox.sh/docs/integrations/mcp.md",
+          "note": "Reviewed December 21, 2026. The docs index, pricing docs and MCP docs describe the interfaces, default size, billing and plans.",
+          "sources": [
+            {
+              "label": "MCP docs",
+              "url": "https://instabox.sh/docs/integrations/mcp.md"
+            },
+            {
+              "label": "Pricing docs",
+              "url": "https://instabox.sh/docs/account/pricing.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21"
+      },
+      "description": {
+        "value": "InstaBox runs Firecracker microVM cloud computers for AI agents through a CLI, API, SDKs or MCP servers, billed per second while a machine runs.",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2027-01-18",
+        "scope": {
+          "limits": "InstaBox also offers macOS, Windows and GPU machines. Isolation and performance were not tested."
+        },
+        "evidence": {
+          "url": "https://instabox.sh/",
+          "note": "Reviewed December 21, 2026. The homepage, pricing docs and MCP docs describe the product and billing.",
+          "sources": [
+            {
+              "label": "Pricing docs",
+              "url": "https://instabox.sh/docs/account/pricing.md"
+            },
+            {
+              "label": "MCP docs",
+              "url": "https://instabox.sh/docs/integrations/mcp.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21"
+      }
+    }
+  },
+  {
+    "id": "archil",
+    "category": "sandboxes",
+    "name": "Archil",
+    "homepage": "https://archil.com",
+    "pricing_url": "https://archil.com/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Sandbox compute on Developer and Team costs $0.055 per vCPU-hour and $0.020 per GiB-hour while a sandbox runs; pausing or stopping ends compute charges. A sandbox with 1 vCPU and 2 GiB costs $0.095 per hour. Free $0; Developer monthly minimum $10; Team monthly minimum $500; Enterprise custom. Active storage $0.200 per GiB-month.",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "scope": {
+          "plans": "Free $0 with 5 concurrent sandboxes. Developer monthly minimum $10 with 20 concurrent sandboxes. Team monthly minimum $500 with 250 concurrent sandboxes. Enterprise custom. On Developer and Team, usage counts toward the monthly minimum.",
+          "unit_prices": "Sandbox CPU $0.055 per vCPU-hour. Sandbox memory $0.020 per GiB-hour. Active storage $0.200 per GiB-month.",
+          "billing": "Archil meters allocated CPU and memory every minute while a sandbox runs. Pausing or stopping ends compute charges. Storage charges continue.",
+          "compute_hour": "$0.095 for the default sandbox (1 vCPU and 2 GiB), as published in dollars an hour.",
+          "default_size": "1 vCPU and 2 GiB, the API defaults for vcpu_count and mem_size_mib.",
+          "hourly_rates": "$0.055 per vCPU-hour and $0.020 per GiB-hour.",
+          "operator": "The terms of service name Archil, Inc."
+        },
+        "evidence": {
+          "url": "https://docs.archil.com/administration/billing.md",
+          "note": "Reviewed December 21, 2026. The pricing and billing docs list the plans, monthly minimums, sandbox rates and Free allowances. No account was created and nothing was bought.",
+          "sources": [
+            {
+              "label": "Sandbox docs",
+              "url": "https://docs.archil.com/compute/sandboxes/introduction.md"
+            },
+            {
+              "label": "Create sandbox API",
+              "url": "https://docs.archil.com/api-reference/sandboxes/create-sandbox.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21"
+      },
+      "free_access": {
+        "value": "free_plan",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "scope": {
+          "included": "Free includes 1,000 tool calls and 1 hour of default sandbox compute (1 vCPU-hour and 2 GiB-hours) each month. Free allows 5 concurrent sandboxes.",
+          "limits": "On Free, sessions last up to 30 minutes and use a managed allowlist for network access.",
+          "card": "No credit card or overages."
+        },
+        "evidence": {
+          "url": "https://docs.archil.com/administration/billing.md",
+          "note": "Reviewed December 21, 2026. The billing docs describe the Free plan with monthly sandbox compute and no credit card.",
+          "sources": [
+            {
+              "label": "Pricing page",
+              "url": "https://archil.com/pricing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with Archil public documentation\n- Provider website: https://archil.com\n- Docs index: https://docs.archil.com/llms.txt\n- Sandboxes: https://docs.archil.com/compute/sandboxes/introduction\n- Pricing: https://docs.archil.com/administration/billing\n- SDKs: https://docs.archil.com/sdks/overview\n- Terms of service: https://archil.com/terms\n\nArchil runs persistent sandboxes for untrusted, AI-generated code. Each sandbox is a dedicated Firecracker microVM with its own Linux kernel, and its root filesystem lives on a durable Archil disk. Sandboxes can pause and resume with memory intact, fork, and use an egress firewall.\n\nThe API defaults are 1 vCPU and 2,048 MiB of memory, and sandboxes range from 1 to 32 vCPU and 0.25 to 64 GiB. Sandboxes are managed with SDKs for TypeScript (npm `archil` or `disk`) and Python (`archil` on PyPI), the `archil` CLI or the HTTP API.\n\nThe reviewed docs and the Archil GitHub organization did not establish an official MCP server.\n\nCompute is billed while a sandbox runs. The Free plan includes 1 hour of default sandbox compute each month with no credit card. The terms name Archil, Inc.\n\nFor ordinary review, use the public pages only. Do not create an account, create a key or start a sandbox. This documentation review includes no live sandbox or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2027-01-04",
+        "scope": {
+          "coverage": "Public documentation for sandbox creation, SDKs, lifecycle, billing, free plan and the operator."
+        },
+        "evidence": {
+          "url": "https://docs.archil.com/sdks/overview.md",
+          "note": "Reviewed December 21, 2026. The sandbox docs, billing docs, SDK docs and API reference describe the product, defaults and billing.",
+          "sources": [
+            {
+              "label": "SDK overview",
+              "url": "https://docs.archil.com/sdks/overview.md"
+            },
+            {
+              "label": "Billing docs",
+              "url": "https://docs.archil.com/administration/billing.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21"
+      },
+      "description": {
+        "value": "Archil runs persistent Firecracker microVM sandboxes for untrusted code, with durable disks, through SDKs, a CLI or an API, billed while a sandbox runs.",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2027-01-18",
+        "scope": {
+          "limits": "Archil also sells disks, serverless execution, CI runners and git hosting. Isolation and performance were not tested."
+        },
+        "evidence": {
+          "url": "https://docs.archil.com/compute/sandboxes/introduction.md",
+          "note": "Reviewed December 21, 2026. The sandbox docs, homepage and billing docs describe the sandbox product and billing.",
+          "sources": [
+            {
+              "label": "Homepage",
+              "url": "https://archil.com/"
+            },
+            {
+              "label": "Billing docs",
+              "url": "https://docs.archil.com/administration/billing.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21"
+      }
+    }
+  },
+  {
+    "id": "beam",
+    "category": "sandboxes",
+    "name": "Beam",
+    "homepage": "https://www.beam.cloud",
+    "pricing_url": "https://www.beam.cloud/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Sandboxes are billed by the millisecond while running, at CPU pricing tier rates. Performance, the default tier: $0.05 per vCPU-hour and $0.01 per GiB-hour, so 1 vCPU and 1 GiB costs $0.06/hour. Shared: $0.011 per vCPU-hour and $0.0055 per GiB-hour. Spot: $0.0063 per vCPU-hour and $0.00135 per GiB-hour. Plans: Developer $20/month with $20 of usage every month, Team $89 a month plus usage, Growth contact.",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "scope": {
+          "tiers": "Performance $0.05 per vCPU-hour and $0.01 per GiB-hour, one vCPU per hardware thread. Shared $0.011 per vCPU-hour and $0.0055 per GiB-hour, up to 8 vCPU / 16 GiB. Spot $0.0063 per vCPU-hour and $0.00135 per GiB-hour, may be interrupted. New accounts default to Performance.",
+          "billing": "Pay by the millisecond, only when the sandbox is running. Egress is free. Storage is not billed yet.",
+          "plans": "Developer $20/month includes $20 of usage every month. Team $89 a month plus usage. Growth contact. Unused monthly credits expire at renewal.",
+          "minimum": "Tiered VM-backed sandboxes require at least 1 vCPU / 1 GiB. The Python Sandbox otherwise defaults to 1 CPU and 128 MiB of memory.",
+          "compute_hour": "$0.06 for 1 vCPU and 1 GiB on Performance, as published in dollars an hour.",
+          "default_size": "1 vCPU and 1 GiB, the minimum for tiered VM-backed sandboxes and the size the pricing page uses for sandbox rates.",
+          "hourly_rates": "$0.05 per vCPU-hour and $0.01 per GiB-hour on Performance.",
+          "operator": "The terms of service name Smartshare, Inc., doing business as Beam."
+        },
+        "evidence": {
+          "url": "https://www.beam.cloud/pricing",
+          "note": "Reviewed December 21, 2026. The pricing page lists the tiers, sandbox rates and plans. No account was created and nothing was bought.",
+          "sources": [
+            {
+              "label": "Pricing and billing docs",
+              "url": "https://docs.beam.cloud/v2/resources/pricing-and-billing.md"
+            },
+            {
+              "label": "Sandbox configuration",
+              "url": "https://docs.beam.cloud/v2/sandbox/configuration.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21"
+      },
+      "free_access": {
+        "value": "paid_only",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "scope": {
+          "included": "The pricing page lists Developer at $20/month with $20 of usage every month, and states no free plan, free monthly allowance or signup credit.",
+          "boundary": "No account was created, so credits offered only inside signup were not checked."
+        },
+        "evidence": {
+          "url": "https://www.beam.cloud/pricing",
+          "note": "Reviewed December 21, 2026. The pricing page lists Developer, Team and Growth plans and states no free tier or signup credit.",
+          "sources": [
+            {
+              "label": "Pricing and billing docs",
+              "url": "https://docs.beam.cloud/v2/resources/pricing-and-billing.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21",
+        "card_required": "unknown"
+      },
+      "agent_instructions": {
+        "value": "## Start with Beam public documentation\n- Provider website: https://www.beam.cloud\n- Docs index: https://docs.beam.cloud/llms.txt\n- Sandboxes: https://docs.beam.cloud/v2/sandbox/overview\n- Pricing: https://www.beam.cloud/pricing\n- MCP docs: https://docs.beam.cloud/v2/operations/mcp\n- Terms of service: https://docs.beam.cloud/v2/security/terms-and-conditions\n\nBeam runs sandboxes for untrusted or agent-generated code, plus persistent VMs, serverless GPU endpoints and CI runners. The sandbox overview describes a sandbox as a container controlled through process, filesystem, networking and snapshot APIs. Sandboxes can use CPUs or GPUs and fork from snapshots.\n\nSandboxes are managed with the Beam CLI, the Python SDK (`beam-client` on PyPI) or the JavaScript SDK (`@beamcloud/beam-js` on npm). Workloads choose a CPU tier: Spot, Shared or Performance. New accounts default to Performance.\n\nBeam documents a workspace MCP server, hosted at https://app.beam.cloud/api/v1/mcp or run locally with `beam setup agent`, for apps, databases and virtual machines.\n\nSandboxes are billed by the millisecond while running. The terms name Smartshare, Inc., doing business as Beam.\n\nFor ordinary review, use the public pages only. Do not create an account, buy credits or start a sandbox. This documentation review includes no live sandbox or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2027-01-04",
+        "scope": {
+          "coverage": "Public documentation for sandbox creation, SDKs, MCP server, CPU tiers, billing and the operator."
+        },
+        "evidence": {
+          "url": "https://docs.beam.cloud/v2/operations/mcp.md",
+          "note": "Reviewed December 21, 2026. The sandbox docs, pricing page, MCP docs and terms describe the interfaces, tiers, billing and operator.",
+          "sources": [
+            {
+              "label": "MCP docs",
+              "url": "https://docs.beam.cloud/v2/operations/mcp.md"
+            },
+            {
+              "label": "Pricing page",
+              "url": "https://www.beam.cloud/pricing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21"
+      },
+      "description": {
+        "value": "Beam runs sandboxes for untrusted or agent code, with CPU tiers, GPUs and snapshots, through a CLI, Python and JavaScript SDKs, billed by the millisecond.",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2027-01-18",
+        "scope": {
+          "limits": "Beam also sells persistent VMs, serverless GPUs, reserved machines and CI runners. The sandbox overview describes a sandbox as a container. Isolation and performance were not tested."
+        },
+        "evidence": {
+          "url": "https://docs.beam.cloud/v2/sandbox/overview.md",
+          "note": "Reviewed December 21, 2026. The sandbox docs, homepage and pricing page describe the sandbox product and billing.",
+          "sources": [
+            {
+              "label": "Homepage",
+              "url": "https://www.beam.cloud/"
+            },
+            {
+              "label": "Pricing page",
+              "url": "https://www.beam.cloud/pricing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21"
+      }
+    }
+  },
+  {
+    "id": "luxor",
+    "category": "sandboxes",
+    "name": "Luxor Agent Cloud",
+    "homepage": "https://luxor.ai",
+    "pricing_url": "https://luxor.ai/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Starter $0, self-serve pay as you go at list rates; Growth and Enterprise custom. Sandbox vCPU $0.00084 per vCPU-minute and memory $0.00027 per GiB-minute, billed per second while a session runs. Disk: 5 GiB free, then $0.0000018 per GiB-minute. Storage $0.20 per GiB-month. Unset options use service defaults of 2 vCPU, 4096 MB and a 5 GiB root disk.",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "scope": {
+          "plans": "Starter $0, self-serve, pay as you go, with 250 concurrent vCPUs and machines up to 16 cores and 64 GiB RAM. Growth and Enterprise custom.",
+          "unit_prices": "vCPU $0.00084 per vCPU-minute. Memory $0.00027 per GiB-minute. Disk 5 GiB free, then $0.0000018 per GiB-minute. Storage $0.20 per GiB-month.",
+          "billing": "Sandbox compute is quoted per minute and billed per second while a session runs. No monthly fee on Starter.",
+          "compute_hour": "$0.1656 for the default session (2 vCPU and 4 GiB): $0.1008 for 2 vCPU plus $0.0648 for 4 GiB per hour, from the published per-minute rates.",
+          "default_size": "2 vCPU, 4096 MB and a 5 GiB root disk, the service defaults.",
+          "hourly_rates": "$0.0504 per vCPU-hour and $0.0162 per GiB-hour.",
+          "operator": "The terms of service name Luxor Agent Cloud, LLC, a wholly owned subsidiary of Luxor Technology Corporation."
+        },
+        "evidence": {
+          "url": "https://luxor.ai/pricing",
+          "note": "Reviewed December 21, 2026. The pricing page lists the plans and sandbox rates. No account was created and nothing was bought.",
+          "sources": [
+            {
+              "label": "Pricing docs",
+              "url": "https://luxor.ai/docs/pricing.md"
+            },
+            {
+              "label": "Sessions docs",
+              "url": "https://luxor.ai/docs/sandbox/sessions.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21"
+      },
+      "free_access": {
+        "value": "intro_credit",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "scope": {
+          "included": "New accounts get $100 in free credits the first time they add a payment method. The credit is given once per account owner and once per card, and prepaid cards don't qualify.",
+          "conditions": "Adding the payment method also turns on auto-reload, which adds $20 whenever the balance drops below $5. Until the workspace purchases credits, new sandboxes have a restricted network.",
+          "boundary": "No account was created and no card was added."
+        },
+        "evidence": {
+          "url": "https://luxor.ai/docs/account/free-credits.md",
+          "note": "Reviewed December 21, 2026. The free credits docs say new accounts get $100 in free credits the first time they add a payment method.",
+          "sources": [
+            {
+              "label": "Pricing page",
+              "url": "https://luxor.ai/pricing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21",
+        "card_required": "yes"
+      },
+      "agent_instructions": {
+        "value": "## Start with Luxor Agent Cloud public documentation\n- Provider website: https://luxor.ai\n- Docs index: https://luxor.ai/llms.txt\n- Sandbox sessions: https://luxor.ai/docs/sandbox/sessions\n- Pricing: https://luxor.ai/pricing\n- MCP server: https://github.com/LuxorLabs/tenki-mcp\n- Terms of service: https://luxor.ai/docs/terms-of-service\n\nLuxor Agent Cloud Sandbox runs disposable full Linux VMs for coding agents and untrusted code. Each sandbox is a hardware-isolated VM with its own kernel. Sessions can pause and resume, and snapshots capture disk and memory.\n\nUnset options use service defaults of 2 vCPU, 4096 MB and a 5 GiB root disk. The default lifetime is 30 minutes and can be extended. Sessions are managed with the `luxor` CLI or SDKs for TypeScript (`@luxorai/sandbox`), Python (`luxor-ai`) and Go.\n\nThe official MCP server runs locally from npm `@luxorai/mcp` with an API key, and a hosted server is at https://mcp.luxor.ai/mcp with browser sign-in. A separate docs server at https://luxor.ai/mcp only reads the docs.\n\nCompute is billed per second while a session runs. The terms name Luxor Agent Cloud, LLC.\n\nFor ordinary review, use the public pages only. Do not create an account, add a card, create a key or start a session. This documentation review includes no live sandbox or benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2027-01-04",
+        "scope": {
+          "coverage": "Public documentation for session creation, SDKs, MCP server, lifecycle, billing and the operator."
+        },
+        "evidence": {
+          "url": "https://luxor.ai/docs/sandbox/sessions.md",
+          "note": "Reviewed December 21, 2026. The docs index, sessions docs, pricing page and MCP repository describe the interfaces, defaults, billing and operator.",
+          "sources": [
+            {
+              "label": "Sessions docs",
+              "url": "https://luxor.ai/docs/sandbox/sessions.md"
+            },
+            {
+              "label": "MCP repository",
+              "url": "https://github.com/LuxorLabs/tenki-mcp"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21"
+      },
+      "description": {
+        "value": "Luxor Agent Cloud runs hardware-isolated Linux VM sandboxes for agents through a CLI, SDKs for TypeScript, Python and Go, or an MCP server, billed per second.",
+        "status": "confirmed",
+        "verified_at": "2026-12-21",
+        "review_after": "2027-01-18",
+        "scope": {
+          "limits": "Luxor Agent Cloud also sells GitHub Actions runners and AI code review. Isolation and performance were not tested."
+        },
+        "evidence": {
+          "url": "https://luxor.ai/products/sandbox.md",
+          "note": "Reviewed December 21, 2026. The sandbox product page, pricing page and MCP repository describe the product and billing.",
+          "sources": [
+            {
+              "label": "Pricing page",
+              "url": "https://luxor.ai/pricing"
+            },
+            {
+              "label": "MCP repository",
+              "url": "https://github.com/LuxorLabs/tenki-mcp"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-21"
+      }
+    }
   }
 ]
