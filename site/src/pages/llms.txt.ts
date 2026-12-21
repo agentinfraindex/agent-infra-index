@@ -99,6 +99,7 @@ ${all.map(p => `- [${p.name} pricing and free tier](${SITE}/p/${p.id}/pricing/in
 - [Index changelog](${SITE}/changes/index.md)
 - [Subscribe to Agent Infra Weekly](${SITE}/subscribe/index.md): free saved results with limits, new listings and pricing changes.
 - [Newsletter](${SITE}/newsletter/index.md)
+- [Agent Infra Weekly 2026-W52](${SITE}/newsletter/2026-W52/index.md): Heaven joins the sandbox benchmark board, why observability billing units do not match, 100-hour sandbox cost math and 30 new listings.
 - [Agent Infra Weekly 2026-W50](${SITE}/newsletter/2026-W50/index.md): which agent infra tools now have an official MCP server, a first sandbox boundary scorecard, free-tier fine print and new listings.
 - [Sitemap](${SITE}/sitemap.xml)
 `;

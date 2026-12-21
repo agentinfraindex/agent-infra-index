@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-21-newsletter-2026-w52-archive",
+    "date": "2026-12-21",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Agent Infra Weekly 2026-W52 web archive",
+    "url": "/newsletter/2026-W52/",
+    "change": "Published the 2026-W52 issue of Agent Infra Weekly as a web archive page: the first Heaven sandbox benchmark (10 of 10 samples, 1.02 s create and 3.28 s total p50), verified pricing across five categories and notable new listings."
+  },
+  {
     "id": "2026-12-21-heaven-sandbox-benchmark",
     "date": "2026-12-21",
     "provider": "(all)",

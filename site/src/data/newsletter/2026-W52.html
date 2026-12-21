@@ -1,0 +1,96 @@
+<p>Two big updates hit the index this week: a fourth sandbox entered the benchmark notebook, and we shipped verified pricing tables across five categories. The directory also crossed <strong>141 listed tools</strong> (up from 111 last week).</p>
+<h2>Measured this week: Heaven (sandbox, method v2)</h2>
+<p>On Dec 21, 2026 UTC, we ran our first public sandbox benchmark for <strong><a href="https://agentinfraindex.com/p/heaven/">Heaven</a></strong> on the method v2 workload (create a fresh sandbox via the official SDK, install <code>requests</code>, SHA-256 hash 50 MB, write and read a 100 MB file, then destroy the sandbox).</p>
+<ul>
+<li><strong>Completed:</strong> 10 of 10 runs (0 errors)</li>
+<li><strong>Create:</strong> <strong>1.02 s</strong> p50 · 1.30 s p90</li>
+<li><strong>Total (excl. teardown):</strong> <strong>3.28 s</strong> p50 · 3.73 s p90</li>
+<li><strong>Exec breakdown (p50):</strong> 2.35 s total exec (867 ms pip, 270 ms CPU, 568 ms disk I/O)</li>
+<li><strong>Config:</strong> Default Medium VM (4 vCPUs, 8 GiB RAM), official Python SDK, 420-second limit, explicit deletion per sample. The SDK polls for readiness and command completion.</li>
+</ul>
+<p>All four saved sandbox batches, alphabetical:</p>
+<div class="issue-table-wrap"><table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Test date (UTC)</th>
+<th>Completed</th>
+<th>Create p50</th>
+<th>Total p50</th>
+<th>Total p90</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://agentinfraindex.com/p/daytona/results/">Daytona</a></td>
+<td>2026-10-20 (W43)</td>
+<td>10 / 10</td>
+<td>0.96 s</td>
+<td>2.94 s</td>
+<td>4.29 s</td>
+</tr>
+<tr>
+<td><a href="https://agentinfraindex.com/p/e2b/results/">E2B</a></td>
+<td>2026-10-20 (W43)</td>
+<td>10 / 10</td>
+<td>0.18 s</td>
+<td>2.06 s</td>
+<td>2.24 s</td>
+</tr>
+<tr>
+<td><a href="https://agentinfraindex.com/p/heaven/results/">Heaven</a></td>
+<td>2026-12-21 (W52)</td>
+<td>10 / 10</td>
+<td>1.02 s</td>
+<td>3.28 s</td>
+<td>3.73 s</td>
+</tr>
+<tr>
+<td><a href="https://agentinfraindex.com/p/modal/results/">Modal</a></td>
+<td>2026-10-20 (W43)</td>
+<td>10 / 10</td>
+<td>0.10 s</td>
+<td>2.00 s</td>
+<td>2.57 s</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Limits:</strong> Ten runs are a small sample, test dates differ (W43 vs W52), default VM sizes and regions differ, and costs are not measured. Not a ranked leaderboard.</p>
+<p><a href="https://agentinfraindex.com/benchmarks/sandboxes/">Sandbox benchmark board →</a> · <a href="https://agentinfraindex.com/data/benchmarks/2026-W52/sandbox-heaven.json">Raw Heaven JSON →</a></p>
+<h2>Verified pricing: 5 categories, two traps</h2>
+<p>We expanded verified pricing tables, monthly estimators, and JSON exports across sandboxes, cloud browsers, agent memory, web-data APIs, and observability &#x26; evals. Two findings stand out:</p>
+<p><strong>1. Observability &#x26; eval vendors don't meter the same unit.</strong>
+Across <strong>11 observability &#x26; eval listings</strong> reviewed Dec 21, 7 publish paid rates, 3 are self-hosted without public paid rates, and Terminal-Bench costs depend on your setup:</p>
+<ul>
+<li><strong><a href="https://agentinfraindex.com/p/langfuse/">Langfuse</a>:</strong> 50,000 units/mo free; Core <strong>$29/mo</strong> (100,000 units) — traces, observations, scores, and facet results each count as a unit.</li>
+<li><strong><a href="https://agentinfraindex.com/p/opik/">Opik</a>:</strong> 25,000 spans/mo free; Pro Cloud <strong>$19/mo</strong> (100,000 spans). One trace can hold many spans.</li>
+<li><strong><a href="https://agentinfraindex.com/p/langsmith/">LangSmith</a>:</strong> $0 Developer (5,000 base traces/mo); Plus <strong>$39/seat/mo</strong> (10,000 base traces, $5/1,000 extra at 0.005 LSU/trace).</li>
+<li><strong><a href="https://agentinfraindex.com/p/braintrust/">Braintrust</a>:</strong> $0 Starter (10 credits, 1 GB, 10,000 scores/mo); Pro <strong>$249/mo</strong> (100 credits, 5 GB, 50,000 scores).</li>
+<li><strong><a href="https://agentinfraindex.com/p/noveum/">Noveum</a>:</strong> 1M spans/mo free + 1,000 one-time 30-day credits; Starter <strong>$99/mo</strong>.</li>
+<li><strong><a href="https://agentinfraindex.com/p/neomundi/">NeoMundi</a>:</strong> Prepaid CHF from <strong>CHF 0.0075/observation</strong> (1,000-observation min top-up; 500 trial observations).</li>
+</ul>
+<p><strong>2. At 100 sandbox hours/month, pay-as-you-go beats plan minimums.</strong>
+Of 32 sandbox listings, <strong>9</strong> have verified current estimates at 100 billed hours:</p>
+<ul>
+<li><strong>Pay-as-you-go ($0 base):</strong> <a href="https://agentinfraindex.com/p/heaven/">Heaven</a> ($0.0324/hr → <strong>$3.24</strong>), <a href="https://agentinfraindex.com/p/blinkvm/">BlinkVM</a> ($0.0576/hr → <strong>$5.76</strong>), <a href="https://agentinfraindex.com/p/luxor/">Luxor Agent Cloud</a> ($0.1656/hr → <strong>$16.56</strong>).</li>
+<li><strong>Plan minimums with included usage:</strong> <a href="https://agentinfraindex.com/p/archil/">Archil</a> (<strong>$10.00</strong>), <a href="https://agentinfraindex.com/p/testmu-embody/">TestMu Embody</a> (<strong>$17.00</strong>), <a href="https://agentinfraindex.com/p/boat/">Boat</a> (<strong>$20.00</strong>), <a href="https://agentinfraindex.com/p/instabox/">InstaBox</a> (<strong>$20.00</strong>), <a href="https://agentinfraindex.com/p/beam/">Beam</a> (<strong>$20.00</strong>), <a href="https://agentinfraindex.com/p/freestyle/">Freestyle</a> (<strong>$50.00</strong>).</li>
+</ul>
+<p>Source-diff checks also flagged text changes on several other sandbox pricing pages (including E2B, Modal, Daytona, and Vercel Sandbox); those rows stay marked <strong>Unknown</strong> until re-verified. Also live: <strong>10 web-data &#x26; search APIs</strong> (all 10 publish paid rates) and <strong>13 agent memory tools</strong> (9 publish paid rates, 2 self-hosted, 2 unknown).</p>
+<p><a href="https://agentinfraindex.com/pricing/">Compare all pricing tables →</a> · <a href="https://agentinfraindex.com/data/pricing/sandbox-monthly.json">Sandbox monthly JSON →</a></p>
+<h2>Notable new tools (30 added this week)</h2>
+<ul>
+<li><strong><a href="https://agentinfraindex.com/p/heaven/">Heaven</a></strong> (sandboxes): Linux VM sandboxes with dedicated kernels/disks via CLI, API, SDKs, or hosted MCP. Prepaid from $0.0162/hr (Small) or $0.0324/hr (Medium); paused time and saved storage are free.</li>
+<li><strong><a href="https://agentinfraindex.com/p/blinkvm/">BlinkVM</a></strong> (sandboxes): Linux microVMs via REST, TypeScript/Python SDKs, or local MCP. $0 base, $0.0576/hr default (2 vCPU, 2 GiB), no compute charge while paused.</li>
+<li><strong><a href="https://agentinfraindex.com/p/pydantic-monty/">Pydantic Monty</a></strong> (sandboxes): MIT-licensed embeddable Python-subset sandbox with explicit host functions and resource limits; hosted Agent Sandboxes include 50,000 invocations/mo on Logfire plans (Sandbox Pro $49/mo + $0.10/1,000).</li>
+<li><strong><a href="https://agentinfraindex.com/p/anthropic-sandbox-runtime/">Anthropic Sandbox Runtime</a></strong> (sandboxes): Free Apache-2.0 wrapper applying OS-level filesystem and network restrictions to local agent processes.</li>
+<li><strong><a href="https://agentinfraindex.com/p/skyvern/">Skyvern</a></strong> (cloud browsers): Cloud or self-hosted browser automation over Python, TypeScript, REST, or MCP. Hobby $29/mo (30,000 credits) or Pro $149/mo (150,000 credits), 14-day free trial.</li>
+<li><strong><a href="https://agentinfraindex.com/p/noveum/">Noveum</a></strong> (observability &#x26; evals): Tracing, evals, and synthetic voice/chat testing; 1M spans/mo free + 1,000 30-day credits; Starter $99/mo.</li>
+</ul>
+<p>Building something agents use? <a href="https://agentinfraindex.com/submit/">Suggest it →</a></p>
+<h2>Sponsor this slot</h2>
+<p>This slot is open. Want your infra in front of people building agents? Newsletter sponsorships start at <strong>$49 an issue</strong>, and the price goes up $10 after each one sells. Featured listings are <strong>$49 a month</strong>, or <strong>$89 for both</strong>. Every price is public. Sponsors are always labeled and never affect benchmark methods or results. <a href="https://agentinfraindex.com/sponsor/">See the sponsor page →</a></p>
+<h2>Your turn</h2>
+<p>When you price out an agent stack, which meter surprises you most — spans/traces, idle sandbox minutes, or browser session time? Hit reply. We read every answer.</p>
+<p><a href="https://agentinfraindex.com/">Explore all 141 tools →</a> · <a href="https://agentinfraindex.com/pricing/">Pricing &#x26; free tiers →</a> · <a href="https://agentinfraindex.com/benchmarks/">Benchmarks →</a></p>
+<p>Independent and source-linked. Paid placements are always labeled and never change benchmark methods or results.</p>
+<p>— Agent Infra Index</p>

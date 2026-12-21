@@ -1,0 +1,38 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BeehiivForm from '../../../components/BeehiivForm.astro';
+import body from '../../../data/newsletter/2026-W52.html?raw';
+const title = 'A fourth sandbox on the benchmark board, and why infra pricing is still hard to compare';
+const description = 'Agent Infra Weekly, 2026-W52: Heaven joins the sandbox benchmark board (1.02 s create, 3.28 s total p50), why observability billing units do not match, 100-hour sandbox cost math and 30 new listings.';
+---
+<Base newsletterInPage title={`${title} | Agent Infra Weekly 2026-W52`} description={description}>
+  <article class="newsletter-issue narrow-content">
+    <header class="page-heading">
+      <p class="eyebrow">AGENT INFRA WEEKLY · 2026-W52 · WEB ARCHIVE</p>
+      <h1>{title}</h1>
+      <p class="issue-byline">By Agent Infra Index</p>
+    </header>
+    <div class="issue-body" set:html={body} />
+    <aside class="issue-signup" aria-label="Subscribe to Agent Infra Weekly">
+      <h2>Get the next issue</h2>
+      <p>Agent Infra Weekly covers dated benchmark results, pricing changes and new providers, once a week.</p>
+      <BeehiivForm />
+    </aside>
+    <p class="issue-back"><a href="/newsletter/">← All Agent Infra Weekly issues</a></p>
+  </article>
+</Base>
+
+<style>
+  .newsletter-issue { max-width: 760px; }
+  .issue-byline { margin-top: 10px; color: var(--muted, #5b564c); }
+  .issue-body :global(h2) { margin-top: 40px; }
+  .issue-body :global(p), .issue-body :global(li) { margin-top: 14px; }
+  .issue-body :global(ul) { padding-left: 22px; }
+  .issue-body :global(.issue-table-wrap) { margin-top: 18px; overflow-x: auto; }
+  .issue-body :global(table) { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .issue-body :global(th), .issue-body :global(td) { border-bottom: 1px solid #dfd4c1; padding: 8px 10px; text-align: left; white-space: nowrap; }
+  .issue-body :global(th) { font-weight: 600; }
+  .issue-signup { margin-top: 48px; padding: 22px; background: #f2ebde; border: 1px solid #dfd4c1; border-radius: 13px; }
+  .issue-signup p { margin-top: 10px; }
+  .issue-back { margin-top: 28px; }
+</style>
