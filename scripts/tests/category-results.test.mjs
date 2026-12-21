@@ -51,7 +51,7 @@ test('category boards include one latest saved row per workflow/provider with ex
   }
   const browsers = categoryResults('browsers', snapshots);
   assert.equal(browsers.rows.length, 7);
-  assert.equal(categoryResults('sandboxes', snapshots).rows.length, 3);
+  assert.equal(categoryResults('sandboxes', snapshots).rows.length, 4);
   assert.match(browsers.dateNote, /2026-10-20 to 2026-11-23 UTC; weeks differ/);
   assert.equal(browsers.rows.find(row => row.provider === 'solari').completed, 9);
   assert.equal(browsers.rows.find(row => row.provider === 'solari').error_counts.reference, 1);

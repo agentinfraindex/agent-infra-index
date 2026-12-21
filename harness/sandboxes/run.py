@@ -128,6 +128,18 @@ def freestyle():
         return workload_result(start, ready, result.get("stdout", ""), result.get("statusCode"))
 
 
+def heaven():
+    import shlex
+    from heaven import Heaven
+    api = Heaven().sandboxes
+    start = now_ms()
+    box = api.create(seconds=420)
+    with managed(box, lambda resource: resource.delete()):
+        ready = now_ms()
+        job = box.exec("python3 -c " + shlex.quote(WORKLOAD), timeout=300)
+        return workload_result(start, ready, job.text, job.exit_code)
+
+
 ADAPTERS = {  # provider: (required env var, fn)
     "e2b": ("E2B_API_KEY", e2b),
     "daytona": ("DAYTONA_API_KEY", daytona),
@@ -135,6 +147,7 @@ ADAPTERS = {  # provider: (required env var, fn)
     "upstash-box": ("UPSTASH_BOX_API_KEY", upstash_box),
     "freestyle": ("FREESTYLE_API_KEY", freestyle),
     "tensorlake": ("TENSORLAKE_API_KEY", tensorlake),
+    "heaven": ("HEAVEN_API_KEY", heaven),
     # TODO adapters: vercel-sandbox, blaxel, runloop, northflank, cloudflare
 }
 
