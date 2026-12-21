@@ -14,6 +14,8 @@ const { rows, category } = Astro.props;
       <th scope="row">
         <a href={pricing.evidence.url}>{name}</a>
         <time datetime={pricing.reviewed_at}>{formatDay(pricing.reviewed_at)}</time>
+        {pricing.verified_at && pricing.verified_at !== pricing.reviewed_at &&
+          <small>Last verified <time datetime={pricing.verified_at}>{formatDay(pricing.verified_at)}</time></small>}
         {pricing.evidence.sources?.map(source => <small><a href={source.url}>{source.label}</a></small>)}
         {!freshness.pricing.current && <small>Pricing · {freshness.pricing.label}</small>}
         {!freshness.free.current && <small>Free access · {freshness.free.label}</small>}

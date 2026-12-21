@@ -5915,36 +5915,38 @@
       "pricing": {
         "value": "Hobby free. Core $29/month and Pro $199/month plus overages.",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "reviewed_at": "2026-12-21",
         "scope": {
-          "offer": "Hobby includes 50,000 units per month and 30 days of data access."
+          "entry_plan": "Core costs $29/month for 100,000 units and 90 days of access.",
+          "billing_unit": "Each trace, observation, score or facet result counts as one unit.",
+          "usage_rate": "Per additional 100,000 units, $8 up to 1M, $7 to 10M, $6.50 to 50M and $6 above 50M."
         },
         "evidence": {
           "url": "https://langfuse.com/pricing",
-          "note": "Reviewed December 15, 2026. Hobby includes 50,000 monthly units and 30 days of data access."
+          "note": "Official pricing reviewed December 21, 2026. Core costs $29/month for 100,000 units and 90 days of access. Per additional 100,000 units, $8 up to 1M, $7 to 10M, $6.50 to 50M and $6 above 50M."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_plan",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "reviewed_at": "2026-12-21",
         "scope": {
-          "included": "Hobby includes 50,000 units per month and 30 days of data access."
+          "included": "Hobby includes 50,000 units/month, two users and 30 days of data access."
         },
         "evidence": {
           "url": "https://langfuse.com/pricing",
-          "note": "Reviewed December 15, 2026. Hobby includes 50,000 monthly units and 30 days of data access."
+          "note": "Official pricing reviewed December 21, 2026. Hobby includes 50,000 units/month, two users and 30 days of data access."
         },
         "origin": "primary_source_review",
         "card_required": "no"
       },
       "agent_instructions": {
-        "value": "## Start with the vendor sources\n- Langfuse documentation: https://langfuse.com/docs\n- Offer and limits: https://langfuse.com/pricing\n\n## Plan a first check\nCompare a small set of synthetic traces or evaluation cases. Use the documentation to identify the required permissions and the unit of usage before starting.\n\n## Included access\nHobby includes 50,000 units per month and 30 days of data access.",
+        "value": "## Start with the vendor sources\n- Langfuse documentation: https://langfuse.com/docs\n- Offer and limits: https://langfuse.com/pricing\n\n## Plan a first check\nCompare a small set of synthetic traces or evaluation cases. Use the documentation to identify the required permissions and the unit of usage before starting.\n\n## Included access\nHobby includes 50,000 units/month, two users and 30 days of data access.",
         "status": "confirmed",
         "verified_at": "2026-11-21",
         "review_after": "2026-12-19",
@@ -5991,36 +5993,38 @@
       "pricing": {
         "value": "Starter $0/month plus overages. Pro $249/month.",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "reviewed_at": "2026-12-21",
         "scope": {
-          "offer": "Starter includes 10 Braintrust credits, 1 GB of processed data, 10,000 scores and 14-day retention. Extra data costs $4/GB and extra scores cost $2.50 per thousand."
+          "entry_plan": "Starter has no base fee. Pro costs $249/month for 100 credits, 5 GB and 50,000 scores.",
+          "billing_unit": "Braintrust credits, GB processed and scores.",
+          "usage_rate": "Starter costs $4/GB and $2.50/1,000 scores beyond quota. Pro charges $3 and $1.50 respectively. Both charge $1 per extra credit."
         },
         "evidence": {
           "url": "https://www.braintrust.dev/pricing",
-          "note": "Reviewed December 15, 2026. Starter lists 10 Braintrust credits. Separate data and score overages apply."
+          "note": "Official pricing reviewed December 21, 2026. Starter has no base fee. Pro costs $249/month for 100 credits, 5 GB and 50,000 scores. Starter costs $4/GB and $2.50/1,000 scores beyond quota. Pro charges $3 and $1.50 respectively. Both charge $1 per extra credit."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_plan",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "reviewed_at": "2026-12-21",
         "scope": {
-          "included": "Starter includes 10 Braintrust credits, 1 GB of processed data, 10,000 scores and 14-day retention. Extra data costs $4/GB and extra scores cost $2.50 per thousand."
+          "included": "Starter includes 10 credits, 1 GB processed and 10,000 scores per month with 14-day retention."
         },
         "evidence": {
           "url": "https://www.braintrust.dev/pricing",
-          "note": "Reviewed December 15, 2026. Starter lists 10 Braintrust credits. Separate data and score overages apply."
+          "note": "Official pricing reviewed December 21, 2026. Starter includes 10 credits, 1 GB processed and 10,000 scores per month with 14-day retention."
         },
         "origin": "primary_source_review",
         "card_required": "no"
       },
       "agent_instructions": {
-        "value": "## Start with the vendor sources\n- Braintrust documentation: https://www.braintrust.dev/docs\n- Offer and limits: https://www.braintrust.dev/pricing\n\n## Plan a first check\nCompare a small set of synthetic traces or evaluation cases. Use the documentation to identify the required permissions and the unit of usage before starting.\n\n## Included access\nStarter includes $10 in model credits, 1 GB of processed data and 10,000 scores per month.",
+        "value": "## Start with the vendor sources\n- Braintrust documentation: https://www.braintrust.dev/docs\n- Offer and limits: https://www.braintrust.dev/pricing\n\n## Plan a first check\nCompare a small set of synthetic traces or evaluation cases. Use the documentation to identify the required permissions and the unit of usage before starting.\n\n## Included access\nStarter includes 10 credits, 1 GB processed and 10,000 scores per month with 14-day retention.",
         "status": "confirmed",
         "verified_at": "2026-11-21",
         "review_after": "2026-12-19",
@@ -6061,42 +6065,44 @@
     "category": "observability-evals",
     "name": "Arize Phoenix",
     "homepage": "https://arize.com/phoenix/",
-    "pricing_url": "https://phoenix.arize.com/",
+    "pricing_url": "https://arize.com/pricing/",
     "id": "phoenix",
     "claims": {
       "pricing": {
         "value": "Free self-hosted software",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "reviewed_at": "2026-12-21",
         "scope": {
-          "offer": "Run Phoenix locally or self-host. Hosting and model calls use your own resources."
+          "entry_plan": "Self-hosted. Arize prices its AX service separately.",
+          "billing_unit": "BYO compute and storage.",
+          "usage_rate": "No Phoenix usage tariff listed. Your infrastructure costs apply."
         },
         "evidence": {
-          "url": "https://phoenix.arize.com/",
-          "note": "Run Phoenix locally or self-host. Hosting and model calls use your own resources."
+          "url": "https://arize.com/pricing/",
+          "note": "Official pricing reviewed December 21, 2026. Self-hosted. Arize prices its AX service separately. No Phoenix usage tariff listed. Your infrastructure costs apply."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_software",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "reviewed_at": "2026-12-21",
         "scope": {
-          "included": "Run Phoenix locally or self-host. Hosting and model calls use your own resources."
+          "included": "Phoenix is open source and runs locally on your infrastructure."
         },
         "evidence": {
-          "url": "https://phoenix.arize.com/",
-          "note": "Run Phoenix locally or self-host. Hosting and model calls use your own resources."
+          "url": "https://arize.com/pricing/",
+          "note": "Official pricing reviewed December 21, 2026. Phoenix is open source and runs locally on your infrastructure."
         },
         "origin": "primary_source_review",
         "card_required": "no"
       },
       "agent_instructions": {
-        "value": "## Start with the vendor sources\n- Arize Phoenix documentation: https://arize.com/docs/phoenix\n- Offer and limits: https://phoenix.arize.com/\n\n## Plan a first check\nCompare a small set of synthetic traces or evaluation cases. Use the documentation to identify the required permissions and the unit of usage before starting.\n\n## Included access\nRun Phoenix locally or self-host. Hosting and model calls use your own resources.",
+        "value": "## Start with the vendor sources\n- Arize Phoenix documentation: https://arize.com/docs/phoenix\n- Offer and limits: https://arize.com/pricing/\n\n## Plan a first check\nCompare a small set of synthetic traces or evaluation cases. Use the documentation to identify the required permissions and the unit of usage before starting.\n\n## Included access\nPhoenix is open source and runs locally on your infrastructure.",
         "status": "confirmed",
         "verified_at": "2026-11-21",
         "review_after": "2026-12-19",
@@ -6137,42 +6143,44 @@
     "category": "observability-evals",
     "name": "Opik",
     "homepage": "https://www.comet.com/site/products/opik/",
-    "pricing_url": "https://www.comet.com/site/products/opik/",
+    "pricing_url": "https://www.comet.com/site/pricing/",
     "id": "opik",
     "claims": {
       "pricing": {
-        "value": "Free plan available",
+        "value": "Free Cloud or self-hosted. Pro Cloud costs $19/month plus span overages.",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "reviewed_at": "2026-12-21",
         "scope": {
-          "offer": "Free hosted plan and self-hosted software. Hosted allowance and card requirement are unknown."
+          "entry_plan": "Pro Cloud costs $19/month for 100,000 spans and up to 50 members.",
+          "billing_unit": "Spans recorded across traces.",
+          "usage_rate": "Pro Cloud charges $5 per additional 100,000 spans."
         },
         "evidence": {
-          "url": "https://www.comet.com/site/products/opik/",
-          "note": "Reviewed December 15, 2026. The product page describes both a free cloud plan and open-source deployment without a numeric hosted quota."
+          "url": "https://www.comet.com/site/pricing/",
+          "note": "Official pricing reviewed December 21, 2026. Pro Cloud costs $19/month for 100,000 spans and up to 50 members. Pro Cloud charges $5 per additional 100,000 spans."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_plan",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "reviewed_at": "2026-12-21",
         "scope": {
-          "included": "Free hosted plan and self-hosted software. Hosted allowance and card requirement are unknown."
+          "included": "Free Cloud includes 25,000 spans/month, up to 10 members and 60-day retention. Self-hosting is available."
         },
         "evidence": {
-          "url": "https://www.comet.com/site/products/opik/",
-          "note": "Reviewed December 15, 2026. The product page describes both a free cloud plan and open-source deployment without a numeric hosted quota."
+          "url": "https://www.comet.com/site/pricing/",
+          "note": "Official pricing reviewed December 21, 2026. Free Cloud includes 25,000 spans/month, up to 10 members and 60-day retention. Self-hosting is available."
         },
         "origin": "primary_source_review",
         "card_required": "unknown"
       },
       "agent_instructions": {
-        "value": "## Start with the vendor sources\n- Opik documentation: https://www.comet.com/docs/opik/\n- Offer and limits: https://www.comet.com/site/products/opik/\n\n## Plan a first check\nCompare a small set of synthetic traces or evaluation cases. Use the documentation to identify the required permissions and the unit of usage before starting.\n\n## Included access\nFree hosted plan and self-hosted software. Hosted allowance and card requirement are unknown.",
+        "value": "## Start with the vendor sources\n- Opik documentation: https://www.comet.com/docs/opik/\n- Offer and limits: https://www.comet.com/site/pricing/\n\n## Plan a first check\nCompare a small set of synthetic traces or evaluation cases. Use the documentation to identify the required permissions and the unit of usage before starting.\n\n## Included access\nFree Cloud includes 25,000 spans/month, up to 10 members and 60-day retention. Self-hosting is available.",
         "status": "confirmed",
         "verified_at": "2026-11-21",
         "review_after": "2026-12-19",
@@ -6213,42 +6221,44 @@
     "category": "observability-evals",
     "name": "promptfoo",
     "homepage": "https://www.promptfoo.dev",
-    "pricing_url": "https://www.promptfoo.dev/docs/intro/",
+    "pricing_url": "https://www.promptfoo.dev/pricing/",
     "id": "promptfoo",
     "claims": {
       "pricing": {
-        "value": "Free self-hosted software",
+        "value": "Community is free to run locally. Enterprise and On-Premise require quotes.",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "reviewed_at": "2026-12-21",
         "scope": {
-          "offer": "Local CLI and library. Model calls and hosting can have separate costs."
+          "entry_plan": "Self-hosted Community is free. Enterprise and On-Premise rates are Unknown (custom quotes).",
+          "billing_unit": "BYO compute and models. Red teaming counts probes.",
+          "usage_rate": "Unknown. Custom probe limits have no published unit price."
         },
         "evidence": {
-          "url": "https://www.promptfoo.dev/docs/intro/",
-          "note": "Reviewed December 15, 2026. The official introduction describes an open-source CLI and local execution. Model costs depend on configuration."
+          "url": "https://www.promptfoo.dev/pricing/",
+          "note": "Official pricing reviewed December 21, 2026. Self-hosted Community is free. Enterprise and On-Premise rates are Unknown (custom quotes). Unknown. Custom probe limits have no published unit price."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_software",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "reviewed_at": "2026-12-21",
         "scope": {
-          "included": "Local CLI and library. Model calls and hosting can have separate costs."
+          "included": "Community includes local evals and 10,000 red-team probes/month."
         },
         "evidence": {
-          "url": "https://www.promptfoo.dev/docs/intro/",
-          "note": "Reviewed December 15, 2026. The official introduction describes an open-source CLI and local execution. Model costs depend on configuration."
+          "url": "https://www.promptfoo.dev/pricing/",
+          "note": "Official pricing reviewed December 21, 2026. Community includes local evals and 10,000 red-team probes/month."
         },
         "origin": "primary_source_review",
         "card_required": "no"
       },
       "agent_instructions": {
-        "value": "## Start with the vendor sources\n- promptfoo documentation: https://www.promptfoo.dev/docs/intro/\n- Offer and limits: https://www.promptfoo.dev/docs/intro/\n\n## Plan a first check\nCompare a small set of synthetic traces or evaluation cases. Use the documentation to identify the required permissions and the unit of usage before starting.\n\n## Included access\nLocal CLI and library. Model calls and hosting can have separate costs.",
+        "value": "## Start with the vendor sources\n- promptfoo documentation: https://www.promptfoo.dev/docs/intro/\n- Offer and limits: https://www.promptfoo.dev/pricing/\n\n## Plan a first check\nCompare a small set of synthetic traces or evaluation cases. Use the documentation to identify the required permissions and the unit of usage before starting.\n\n## Included access\nCommunity includes local evals and 10,000 red-team probes/month.",
         "status": "confirmed",
         "verified_at": "2026-11-21",
         "review_after": "2026-12-19",
@@ -6295,36 +6305,38 @@
       "pricing": {
         "value": "Developer $0 per seat and Plus $39 per seat monthly, plus usage.",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "reviewed_at": "2026-12-21",
         "scope": {
-          "offer": "Developer includes one seat and 5,000 base traces per month. Additional usage is billed."
+          "entry_plan": "Developer has no base fee. Plus costs $39/seat/month with 10,000 base traces/month across the team.",
+          "billing_unit": "Seats and traces in LangChain Standard Units (LSU).",
+          "usage_rate": "Both charge 0.005 LSU per extra base trace ($5/1,000 at $1/LSU)."
         },
         "evidence": {
           "url": "https://www.langchain.com/pricing",
-          "note": "Reviewed December 15, 2026. Developer includes one seat and up to 5,000 monthly base traces before usage charges."
+          "note": "Official pricing reviewed December 21, 2026. Developer has no base fee. Plus costs $39/seat/month with 10,000 base traces/month across the team. Both charge 0.005 LSU per extra base trace ($5/1,000 at $1/LSU)."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_plan",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
+        "reviewed_at": "2026-12-21",
         "scope": {
-          "included": "Developer includes one seat and 5,000 base traces per month. Additional usage is billed."
+          "included": "Developer includes one seat and 5,000 base traces/month."
         },
         "evidence": {
           "url": "https://www.langchain.com/pricing",
-          "note": "Reviewed December 15, 2026. Developer includes one seat and up to 5,000 monthly base traces before usage charges."
+          "note": "Official pricing reviewed December 21, 2026. Developer includes one seat and 5,000 base traces/month."
         },
         "origin": "primary_source_review",
         "card_required": "unknown"
       },
       "agent_instructions": {
-        "value": "## Start with the vendor sources\n- LangSmith documentation: https://docs.langchain.com/langsmith/home\n- Offer and limits: https://www.langchain.com/pricing\n\n## Plan a first check\nCompare a small set of synthetic traces or evaluation cases. Use the documentation to identify the required permissions and the unit of usage before starting.\n\n## Included access\nDeveloper includes one seat and 5,000 base traces per month. Additional usage is billed.",
+        "value": "## Start with the vendor sources\n- LangSmith documentation: https://docs.langchain.com/langsmith/home\n- Offer and limits: https://www.langchain.com/pricing\n\n## Plan a first check\nCompare a small set of synthetic traces or evaluation cases. Use the documentation to identify the required permissions and the unit of usage before starting.\n\n## Included access\nDeveloper includes one seat and 5,000 base traces/month.",
         "status": "confirmed",
         "verified_at": "2026-11-21",
         "review_after": "2026-12-19",
@@ -9579,55 +9591,37 @@
     "pricing_url": "https://controltower.neomundi.io/pricing",
     "claims": {
       "pricing": {
-        "value": "Trial account with 100 measurement requests, no card. Paid tiers are priced per request in CHF: Tier 01 0.0075, Tier 02 0.015, Tier 03 0.03.",
+        "value": "500 trial observations. Prepaid rates start at CHF 0.0075 per observation.",
         "status": "confirmed",
-        "verified_at": "2026-12-11",
-        "review_after": "2026-12-18",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
         "scope": {
-          "payments": "The public billing configuration at https://api.neomundi.io/v1/billing/config returned payments_enabled false on 2026-12-11. The pricing page text says no payment is possible at present and credits are granted on request.",
-          "tiers": "The pricing page prices paid tiers per measurement request from a prepaid wallet in CHF. The trial tier is described as G-Score only, no exports, 100 requests maximum.",
-          "operator": "The MCP repository says access is offered by NeoMundi Recherche and nothing is sold."
+          "entry_plan": "Tier 01 starts at CHF 0.0075 per observation. Prepay at least 1,000 observations per top-up.",
+          "billing_unit": "Observations billed in CHF. Unused credit carries over.",
+          "usage_rate": "Indicative rates per observation are CHF 0.0075, 0.015 and 0.030 for tiers 01, 02 and 03."
         },
         "evidence": {
           "url": "https://controltower.neomundi.io/pricing",
-          "note": "Reviewed 2026-12-11. The Control Tower pricing page states the trial includes 100 measurement requests with no credit card, and the public billing configuration lists the three per-request tier prices in CHF and payments disabled.",
-          "sources": [
-            {
-              "label": "Public billing configuration",
-              "url": "https://api.neomundi.io/v1/billing/config"
-            },
-            {
-              "label": "Measurement MCP README",
-              "url": "https://github.com/neomundi-io/neomundi-measurement-mcp"
-            }
-          ]
+          "note": "Official pricing reviewed December 21, 2026. Tier 01 starts at CHF 0.0075 per observation. Prepay at least 1,000 observations per top-up. Indicative rates per observation are CHF 0.0075, 0.015 and 0.030 for tiers 01, 02 and 03."
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-11"
+        "reviewed_at": "2026-12-21"
       },
       "free_access": {
         "value": "trial",
         "status": "confirmed",
-        "verified_at": "2026-12-11",
-        "review_after": "2026-12-18",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
         "scope": {
-          "included": "A trial account includes 100 measurement requests. The pricing page says no credit card is required.",
-          "limits": "The trial tier is described as G-Score only, no exports, 100 requests maximum.",
-          "more_credit": "Further test credits are granted on request. The pricing page says credits granted during this phase have no monetary value."
+          "included": "Trial includes 500 observations. Card requirement unknown."
         },
         "evidence": {
           "url": "https://controltower.neomundi.io/pricing",
-          "note": "Reviewed 2026-12-11. The pricing page states 100 measurement requests are included with no credit card required. No account was created.",
-          "sources": [
-            {
-              "label": "Measurement MCP README",
-              "url": "https://github.com/neomundi-io/neomundi-measurement-mcp"
-            }
-          ]
+          "note": "Official pricing reviewed December 21, 2026. Trial includes 500 observations. Card requirement unknown."
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-11",
-        "card_required": "no"
+        "reviewed_at": "2026-12-21",
+        "card_required": "unknown"
       },
       "agent_instructions": {
         "value": "## Start with NeoMundi's public documentation\n- Product page: https://neomundi.io/product/\n- Organization profile and component overview: https://github.com/neomundi-io/.github/blob/main/profile/README.md\n- REST quickstart: https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/QUICKSTART.md\n- Python SDK: https://github.com/neomundi-io/neomundi-python-sdk\n- Evidence verifier: https://github.com/neomundi-io/neomundi-evidence-gateway\n- Measurement MCP: https://github.com/neomundi-io/neomundi-measurement-mcp\n- Pricing: https://controltower.neomundi.io/pricing\n\nNeoMundi measures AI interactions that an application submits through its SDK, REST API (POST https://api.neomundi.io/v1/govern) or a streaming generation proxy, and records each measurement with version and provenance fields. Signed interoperability contracts can be requested for a measurement, and verification routes need no API key. Measurement calls need a NeoMundi API key.\n\nThe documentation says a missing signal is reported as null or unmeasured, not as zero, and that the governance decision field is advisory output rather than an action. Verification shows that a record was emitted by the platform and not altered; it does not show that an answer was true.\n\nIntegrations are published for several AI frameworks. The MCP connector runs locally over stdio or as a self-hosted authenticated Streamable HTTP server.\n\nFor ordinary review, use the public pages only. Do not create an account, submit prompts or responses, or request credits. Report the sources and any unknown terms. This documentation review includes no live integration or benchmark.",
@@ -10775,8 +10769,9 @@
         "verified_at": "2026-12-17",
         "review_after": "2026-12-24",
         "scope": {
-          "offer": "The project site and npm describe the library and CLI as MIT licensed. The site says no account or collector is required.",
-          "costs": "The project runs locally on the user's own machine. Hardware and any model calls made by the agent are separate costs."
+          "entry_plan": "Self-hosted. No hosted plan listed.",
+          "billing_unit": "Local runs on your hardware.",
+          "usage_rate": "No software usage fee. Model calls and compute are separate."
         },
         "evidence": {
           "url": "https://agentinspect.vercel.app/",
@@ -10793,7 +10788,8 @@
           ]
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-17"
+        "reviewed_at": "2026-12-21",
+        "review_note": "December 21 pricing check found no separate public tariff. The earlier project evidence and verification date still apply."
       },
       "free_access": {
         "value": "free_software",
@@ -10801,7 +10797,7 @@
         "verified_at": "2026-12-17",
         "review_after": "2026-12-24",
         "scope": {
-          "included": "MIT-licensed TypeScript library and CLI that run locally.",
+          "included": "MIT-licensed local library and CLI. Bring your own machine.",
           "account": "The project site says no account, collector or default upload is required.",
           "limits": "The user's own machine and any model calls are not included."
         },
@@ -10816,8 +10812,9 @@
           ]
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-17",
-        "card_required": "no"
+        "reviewed_at": "2026-12-21",
+        "card_required": "no",
+        "review_note": "December 21 pricing check found no separate public tariff. The earlier project evidence and verification date still apply."
       },
       "agent_instructions": {
         "value": "## Start with agent-inspect public documentation\n- Project site: https://agentinspect.vercel.app/\n- Documentation: https://agentinspect.vercel.app/docs/\n- Project llms.txt: https://agentinspect.vercel.app/llms.txt\n- Public repository: https://github.com/rajudandigam/agent-inspect\n- CLI reference: https://github.com/rajudandigam/agent-inspect/blob/main/docs/CLI.md\n- MCP server docs: https://github.com/rajudandigam/agent-inspect/blob/main/docs/MCP.md\n- No-egress policy: https://github.com/rajudandigam/agent-inspect/blob/main/docs/NO-EGRESS-POLICY.md\n\nagent-inspect is an MIT-licensed TypeScript library and CLI for inspecting local agent runs. It records runs as local JSONL files under .agent-inspect/ and shows them as execution trees. Adapters cover LangChain and LangGraph, the Vercel AI SDK and OpenAI Agents JS, and existing structured logs or OpenInference and OTLP JSON files can be read.\n\nThe check command applies deterministic rules to a saved run, such as required or forbidden tools and tool order, and exits 1 when a rule fails. The diff command compares two local runs. Evidence bundles can be redacted and verified offline.\n\nThe @agent-inspect/mcp-server package runs a read-only MCP server over stdio on a local trace directory. The no-egress policy says the CLI and MCP server perform no default network I/O.\n\nFor ordinary review, use the public pages only. Installing or running the library is not part of this documentation review, which includes no benchmark.",
@@ -10991,46 +10988,36 @@
       "pricing": {
         "value": "Forge Free includes 1 GB/month of Weave ingestion. Pro starts at $60/month with 1.5 GB/month and $0.10 per additional MB.",
         "status": "confirmed",
-        "verified_at": "2026-12-19",
-        "review_after": "2026-12-26",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
         "scope": {
-          "billing_unit": "MB of ingested data. Forge counts bytes received, processed and stored.",
+          "entry_plan": "Forge Pro starts at $60/month with 1.5 GB/month of Weave ingestion.",
+          "billing_unit": "MB of data ingested.",
+          "usage_rate": "Pro charges $0.10 per additional MB.",
           "enterprise": "Custom plan with $0.20 per additional MB. The included Enterprise volume is unknown because the pricing table gives no amount."
         },
         "evidence": {
           "url": "https://coreweave.com/forge-pricing",
-          "note": "Reviewed 2026-12-19. The Forge plan table publishes Weave allowances and additional ingestion prices.",
-          "sources": [
-            {
-              "label": "CoreWeave Forge pricing",
-              "url": "https://coreweave.com/forge-pricing"
-            }
-          ]
+          "note": "Official pricing reviewed December 21, 2026. Forge Pro starts at $60/month with 1.5 GB/month of Weave ingestion. Pro charges $0.10 per additional MB."
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-19"
+        "reviewed_at": "2026-12-21"
       },
       "free_access": {
         "value": "recurring_allowance",
         "status": "confirmed",
-        "verified_at": "2026-12-19",
-        "review_after": "2026-12-26",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
         "scope": {
-          "included": "Forge Free includes 1 GB of Weave data ingestion each month.",
+          "included": "Forge Free includes 1 GB of Weave ingestion/month.",
           "card": "Unknown. Public plan terms do not specify a card requirement for Forge Free."
         },
         "evidence": {
           "url": "https://coreweave.com/forge-pricing",
-          "note": "Reviewed 2026-12-19. The Forge plan table lists the allowance without specifying a card requirement.",
-          "sources": [
-            {
-              "label": "CoreWeave Forge pricing",
-              "url": "https://coreweave.com/forge-pricing"
-            }
-          ]
+          "note": "Official pricing reviewed December 21, 2026. Forge Free includes 1 GB of Weave ingestion/month."
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-19",
+        "reviewed_at": "2026-12-21",
         "card_required": "unknown"
       },
       "agent_instructions": {
@@ -11098,7 +11085,9 @@
         "verified_at": "2026-12-19",
         "review_after": "2026-12-26",
         "scope": {
-          "billing_unit": "The benchmark publishes tasks and a run guide. Execution costs depend on the selected model and sandbox provider."
+          "entry_plan": "Unknown. The project provides tasks without a published run price.",
+          "billing_unit": "BYO model and sandbox time, including GPU access where required.",
+          "usage_rate": "Unknown. Rates depend on the model and execution environment."
         },
         "evidence": {
           "url": "https://www.tbench.ai/run",
@@ -11115,7 +11104,8 @@
           ]
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-19"
+        "reviewed_at": "2026-12-21",
+        "review_note": "December 21 pricing check found no separate public tariff. The earlier project evidence and verification date still apply."
       },
       "free_access": {
         "value": "free_listing",
@@ -11123,7 +11113,7 @@
         "verified_at": "2026-12-19",
         "review_after": "2026-12-26",
         "scope": {
-          "included": "Read the benchmark and browse its public task catalog. Running tasks requires the chosen model and execution environment."
+          "included": "Public benchmark tasks. Execution requires your own model and sandbox."
         },
         "evidence": {
           "url": "https://www.tbench.ai/run",
@@ -11140,8 +11130,9 @@
           ]
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-19",
-        "card_required": "no"
+        "reviewed_at": "2026-12-21",
+        "card_required": "no",
+        "review_note": "December 21 pricing check found no separate public tariff. The earlier project evidence and verification date still apply."
       },
       "agent_instructions": {
         "value": "## Start with Terminal-Bench public documentation\n- Benchmark run guide: https://www.tbench.ai/run\n- Harbor repository: https://github.com/harbor-framework/harbor\n- Public task catalog: https://hub.harborframework.com/orgs/terminal-bench/datasets/terminal-bench/5/tasks\n\nUse the run guide to identify the versioned task bundle and the Harbor runner. The guide documents that some tasks require a GPU-capable sandbox. Harbor records the run results for inspection.",
@@ -12598,9 +12589,12 @@
       "pricing": {
         "value": "Free plan with 1,000 one-time trial credits for 30 days. Starter $99/month, Voice QA $299/month, Scale $599/month, Agency $749/month. Enterprise custom.",
         "status": "confirmed",
-        "verified_at": "2026-12-19",
-        "review_after": "2026-12-26",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
         "scope": {
+          "entry_plan": "Starter costs $99 per organization/month for 9,900 credits, 50M spans and 50 GB of attachments.",
+          "billing_unit": "Organization, credits and spans.",
+          "usage_rate": "Hard limits. Credit packs start at $35 for 3,500 credits ($0.01 each).",
           "plans": "Plans are priced per organization. Starter costs $99/month or $990/year with 9,900 credits a month. Voice QA costs $299/month or $2,995/year with 29,900 credits. Scale costs $599/month or $5,990/year with 59,900 credits. Agency costs $749/month or $8,990/year with 89,800 credits. Enterprise is custom.",
           "credits": "One credit is $0.01. Credits pay for eval scoring with Premium scorers, NovaSynth voice and text testing, and NovaPilot analysis. Scorers labeled Free use no credits. Add-on packs cost $35 for 3,500 credits, $150 for 15,000 and $500 for 50,000, and never expire.",
           "spans": "Monthly span capacity is 1M on Free, 50M on Starter, 100M on Voice QA and 500M on Scale and Agency. Usage hard-stops at enforced credit and span limits instead of accruing overage charges.",
@@ -12608,43 +12602,26 @@
         },
         "evidence": {
           "url": "https://noveum.ai/en/pricing",
-          "note": "Reviewed 2026-12-19. The pricing page lists the Free, Starter, Voice QA, Scale, Agency and Enterprise plans, credit prices, span limits and add-on packs. No account or payment.",
-          "sources": [
-            {
-              "label": "Pricing",
-              "url": "https://noveum.ai/en/pricing"
-            }
-          ]
+          "note": "Official pricing reviewed December 21, 2026. Starter costs $99 per organization/month for 9,900 credits, 50M spans and 50 GB of attachments. Hard limits. Credit packs start at $35 for 3,500 credits ($0.01 each)."
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-19"
+        "reviewed_at": "2026-12-21"
       },
       "free_access": {
         "value": "intro_credit",
         "status": "confirmed",
-        "verified_at": "2026-12-19",
-        "review_after": "2026-12-26",
+        "verified_at": "2026-12-21",
+        "review_after": "2026-12-28",
         "scope": {
-          "included": "Free plan with 1,000 one-time trial credits, valid for 30 days, 1M spans a month and 2 GB of attachment storage.",
-          "card": "The pricing page says no credit card is required to sign up, and a workspace can be created without a credit card.",
-          "software": "The noveum-trace Python SDK is Apache-2.0 licensed. Sending traces to Noveum uses a Noveum workspace."
+          "included": "Free includes 1M spans/month, 2 GB of attachments and 1,000 one-time credits valid for 30 days.",
+          "card": "The pricing page says no credit card is required to sign up, and a workspace can be created without a credit card."
         },
         "evidence": {
           "url": "https://noveum.ai/en/pricing",
-          "note": "Reviewed 2026-12-19. The pricing page states the one-time trial credits, the 30-day validity and that no credit card is required. No account was created.",
-          "sources": [
-            {
-              "label": "Pricing FAQ",
-              "url": "https://noveum.ai/en/pricing"
-            },
-            {
-              "label": "noveum-trace LICENSE",
-              "url": "https://github.com/Noveum/noveum-trace/blob/main/LICENSE"
-            }
-          ]
+          "note": "Official pricing reviewed December 21, 2026. Free includes 1M spans/month, 2 GB of attachments and 1,000 one-time credits valid for 30 days."
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-19",
+        "reviewed_at": "2026-12-21",
         "card_required": "no"
       },
       "agent_instructions": {
@@ -12763,7 +12740,7 @@
         "card_required": "yes"
       },
       "agent_instructions": {
-        "value": "## Start with Boat public documentation\n- Provider website: https://boat.dev\n- Docs index: https://docs.boat.dev/llms.txt\n- Pricing: https://docs.boat.dev/pricing\n- Free trial: https://docs.boat.dev/free-trial\n- MCP docs: https://docs.boat.dev/boat-mcp\n- Terms of service: https://boat.dev/terms\n\nBoat runs cloud VM sandboxes for agents. Each sandbox is its own VM with its own kernel, disk and IP address. Sandboxes are managed from a desktop app, the `boat` CLI, an API, SDKs for Python (`boat-sdk` on PyPI) and TypeScript (`@boatdev/sdk` on npm), or a hosted MCP server at https://mcp.boat.dev/mcp with OAuth.\n\nSizes are small, default (4 vCPU and 8 GB), large and xlarge. Usage is billed per second while a sandbox runs. A stopped sandbox keeps its disk for at least 14 days.\n\nThe hosted MCP connection uses boat sign-in and selectable permissions. `boat_delete` permanently removes a sandbox, and the hosted connection can delete only sandboxes it created.\n\nThe first plan starts with a 7-day free trial that requires a card. The terms and privacy policy name Dedale AI, Corp.\n\nFor ordinary review, use the public pages only. Do not create an account, add a card, create a key or start a sandbox. This documentation review includes no live sandbox or benchmark.",
+        "value": "## Start with Boat public documentation\n- Provider website: https://boat.dev\n- Docs index: https://docs.boat.dev/llms.txt\n- Pricing: https://docs.boat.dev/pricing.md\n- Free trial: https://docs.boat.dev/free-trial\n- MCP docs: https://docs.boat.dev/boat-mcp.md\n- Terms of service: https://boat.dev/terms\n\nBoat runs cloud VM sandboxes for agents. Each sandbox is its own VM with its own kernel, disk and IP address. Sandboxes are managed from a desktop app, the `boat` CLI, an API, SDKs for Python (`boat-sdk` on PyPI) and TypeScript (`@boatdev/sdk` on npm), or a hosted MCP server at https://mcp.boat.dev/mcp with OAuth.\n\nSizes are small, default (4 vCPU and 8 GB), large and xlarge. Usage is billed per second while a sandbox runs. A stopped sandbox keeps its disk for at least 14 days.\n\nThe hosted MCP connection uses boat sign-in and selectable permissions. `boat_delete` permanently removes a sandbox, and the hosted connection can delete only sandboxes it created.\n\nThe first plan starts with a 7-day free trial that requires a card. The terms and privacy policy name Dedale AI, Corp.\n\nFor ordinary review, use the public pages only. Do not create an account, add a card, create a key or start a sandbox. This documentation review includes no live sandbox or benchmark.",
         "status": "confirmed",
         "verified_at": "2026-12-21",
         "review_after": "2027-01-04",
@@ -12881,7 +12858,7 @@
         "card_required": "unknown"
       },
       "agent_instructions": {
-        "value": "## Start with InstaBox public documentation\n- Provider website: https://instabox.sh\n- Docs index: https://instabox.sh/docs/llms.txt\n- Pricing: https://instabox.sh/docs/account/pricing\n- Limits: https://instabox.sh/docs/account/limits\n- MCP docs: https://instabox.sh/docs/integrations/mcp\n- Terms of service: https://instabox.sh/terms\n\nInstaBox runs cloud computers for AI agents. Each machine is a Firecracker microVM. The default machine has 4 vCPU and 8 GiB. Machines are managed from the `instabox` CLI, an HTTP API, SDKs for Python (`instabox-sdk` on PyPI) and TypeScript (`@insforge/instabox-sdk` on npm), or MCP.\n\nThe hosted MCP server at https://api.instabox.sh/mcp takes an API key. The CLI can also run a local server with `instabox mcp start`. A separate public server at https://instabox.sh/mcp only reads the docs.\n\nUsage is billed per second while a machine runs. A paused or stopped machine pays only for disk. The Free plan includes one machine that is never billed.\n\nThe terms and privacy policy name InsForge AI, Inc.\n\nFor ordinary review, use the public pages only. Do not create an account, create a key or start a machine. This documentation review includes no live sandbox or benchmark.",
+        "value": "## Start with InstaBox public documentation\n- Provider website: https://instabox.sh\n- Docs index: https://instabox.sh/docs/llms.txt\n- Pricing: https://instabox.sh/docs/account/pricing.md\n- Limits: https://instabox.sh/docs/account/limits\n- MCP docs: https://instabox.sh/docs/integrations/mcp.md\n- Terms of service: https://instabox.sh/terms\n\nInstaBox runs cloud computers for AI agents. Each machine is a Firecracker microVM. The default machine has 4 vCPU and 8 GiB. Machines are managed from the `instabox` CLI, an HTTP API, SDKs for Python (`instabox-sdk` on PyPI) and TypeScript (`@insforge/instabox-sdk` on npm), or MCP.\n\nThe hosted MCP server at https://api.instabox.sh/mcp takes an API key. The CLI can also run a local server with `instabox mcp start`. A separate public server at https://instabox.sh/mcp only reads the docs.\n\nUsage is billed per second while a machine runs. A paused or stopped machine pays only for disk. The Free plan includes one machine that is never billed.\n\nThe terms and privacy policy name InsForge AI, Inc.\n\nFor ordinary review, use the public pages only. Do not create an account, create a key or start a machine. This documentation review includes no live sandbox or benchmark.",
         "status": "confirmed",
         "verified_at": "2026-12-21",
         "review_after": "2027-01-04",
@@ -12995,7 +12972,7 @@
         "card_required": "no"
       },
       "agent_instructions": {
-        "value": "## Start with Archil public documentation\n- Provider website: https://archil.com\n- Docs index: https://docs.archil.com/llms.txt\n- Sandboxes: https://docs.archil.com/compute/sandboxes/introduction\n- Pricing: https://docs.archil.com/administration/billing\n- SDKs: https://docs.archil.com/sdks/overview\n- Terms of service: https://archil.com/terms\n\nArchil runs persistent sandboxes for untrusted, AI-generated code. Each sandbox is a dedicated Firecracker microVM with its own Linux kernel, and its root filesystem lives on a durable Archil disk. Sandboxes can pause and resume with memory intact, fork, and use an egress firewall.\n\nThe API defaults are 1 vCPU and 2,048 MiB of memory, and sandboxes range from 1 to 32 vCPU and 0.25 to 64 GiB. Sandboxes are managed with SDKs for TypeScript (npm `archil` or `disk`) and Python (`archil` on PyPI), the `archil` CLI or the HTTP API.\n\nThe reviewed docs and the Archil GitHub organization did not establish an official MCP server.\n\nCompute is billed while a sandbox runs. The Free plan includes 1 hour of default sandbox compute each month with no credit card. The terms name Archil, Inc.\n\nFor ordinary review, use the public pages only. Do not create an account, create a key or start a sandbox. This documentation review includes no live sandbox or benchmark.",
+        "value": "## Start with Archil public documentation\n- Provider website: https://archil.com\n- Docs index: https://docs.archil.com/llms.txt\n- Sandboxes: https://docs.archil.com/compute/sandboxes/introduction\n- Pricing: https://docs.archil.com/administration/billing.md\n- SDKs: https://docs.archil.com/sdks/overview.md\n- Terms of service: https://archil.com/terms\n\nArchil runs persistent sandboxes for untrusted, AI-generated code. Each sandbox is a dedicated Firecracker microVM with its own Linux kernel, and its root filesystem lives on a durable Archil disk. Sandboxes can pause and resume with memory intact, fork, and use an egress firewall.\n\nThe API defaults are 1 vCPU and 2,048 MiB of memory, and sandboxes range from 1 to 32 vCPU and 0.25 to 64 GiB. Sandboxes are managed with SDKs for TypeScript (npm `archil` or `disk`) and Python (`archil` on PyPI), the `archil` CLI or the HTTP API.\n\nThe reviewed docs and the Archil GitHub organization did not establish an official MCP server.\n\nCompute is billed while a sandbox runs. The Free plan includes 1 hour of default sandbox compute each month with no credit card. The terms name Archil, Inc.\n\nFor ordinary review, use the public pages only. Do not create an account, create a key or start a sandbox. This documentation review includes no live sandbox or benchmark.",
         "status": "confirmed",
         "verified_at": "2026-12-21",
         "review_after": "2027-01-04",

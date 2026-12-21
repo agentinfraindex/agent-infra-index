@@ -158,3 +158,19 @@ test('web data distinguishes monthly credits, starting grants, ambiguous access 
   assert.match(claims.linkup.pricing.scope.usage_rate, /Standard Fetch/);
   assert.match(claims.crawl4ai.pricing.scope.entry_plan, /Cloud Starter.*Self-hosted/);
 });
+
+test('observability distinguishes traces, spans, prepaid usage and BYO execution', () => {
+  const rows = pricingGroups(providers, { 'observability-evals': {} })[0].providers;
+  const claims = Object.fromEntries(rows.map(p => [p.id, p.claims]));
+  assert.match(claims.opik.pricing.scope.usage_rate, /\$5 per additional 100,000 spans/);
+  assert.match(claims.langsmith.pricing.scope.usage_rate, /0\.005 LSU per extra base trace/);
+  assert.match(claims.neomundi.pricing.scope.entry_plan, /CHF 0\.0075/);
+  assert.equal(claims.neomundi.free_access.value, 'trial');
+  assert.match(claims.noveum.free_access.scope.included, /one-time/);
+  for (const id of ['phoenix', 'promptfoo', 'agent-inspect']) {
+    assert.match(claims[id].pricing.scope.entry_plan, /^Self-hosted/);
+    assert.equal(claims[id].free_access.value, 'free_software');
+  }
+  assert.match(claims['terminal-bench'].pricing.scope.entry_plan, /^Unknown/);
+  assert.equal(claims['terminal-bench'].free_access.value, 'free_listing');
+});
