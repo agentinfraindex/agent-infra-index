@@ -16,7 +16,7 @@ const queue = fs.existsSync(queuePath) ? JSON.parse(fs.readFileSync(queuePath, '
 const { providers: catalogProviders } = readCatalog(data);
 const providers = catalogProviders.map(p => ({ ...p, freshness: providerClaims(p, queue) }));
 const snapshots = loadSnapshots();
-const day = '2026-12-20';
+const day = '2026-12-21';
 // Fixed-date examples use claim windows as of that day. Keep current queue
 // alerts in the built-page checks below and test flagged evidence separately.
 const pricing = id => pricingComparison(id, catalogProviders, day);
@@ -26,7 +26,7 @@ const latency = (week, batches = snapshots) => browserLatency(week, batches, pro
 const [w43] = latency('2026-W43');
 
 test('all four pricing datasets include every listing, dated evidence and explicit exclusions', () => {
-  const counts = { 'web-data': [10, 6], 'memory-entry': [18, 9], 'browser-monthly': [18, 9], 'sandbox-monthly': [32, 6] };
+  const counts = { 'web-data': [10, 6], 'memory-entry': [18, 9], 'browser-monthly': [18, 9], 'sandbox-monthly': [32, 12] };
   assert.deepEqual([...pricingDatasets].sort(), Object.keys(counts).sort());
   for (const id of pricingDatasets) {
     const dataset = pricing(id);
@@ -125,7 +125,10 @@ test('monthly curves sample the existing models, including allowances, plan mini
   assert.equal(row(browser, 'browserbase').points.find(p => p.hours === 150).usd, 26);
   const sandbox = pricing('sandbox-monthly');
   assert.match(row(sandbox, 'modal').configuration, /0.125 physical cores and 128 MiB/);
-  assert.deepEqual(plotted(sandbox).map(r => r.points.at(-1).usd), [23.04, 43.56, 92.57, 139, 0, 71]);
+  assert.deepEqual(Object.fromEntries(plotted(sandbox).map(r => [r.provider_id, r.points.at(-1).usd])), {
+    archil: 38, beam: 24, blinkvm: 23.04, boat: 20, e2b: 43.56, freestyle: 92.57,
+    heaven: 12.96, instabox: 20, luxor: 66.24, macswarm: 139, modal: 0, 'testmu-embody': 71,
+  });
 });
 
 test('overdue, unverified, flagged and changed evidence removes marks without dropping listings', () => {
@@ -194,7 +197,7 @@ test('scatter requires two distinct providers in the same workflow, week and met
 test('all five charts use static, labelled, escaped SVG with marks only for eligible providers', () => {
   for (const dataset of [...pricingDatasets.map(pricing), structuredClone(w43)]) {
     const panels = comparisonCharts(dataset);
-    assert.equal(panels.length, dataset.id === 'browser-monthly' ? 2 : dataset.id === 'sandbox-monthly' ? 6 : 1);
+    assert.equal(panels.length, dataset.id === 'browser-monthly' ? 2 : dataset.id === 'sandbox-monthly' ? plotted(dataset).length : 1);
     const svg = panels.map(p => p.svg).join('');
     for (const r of dataset.rows) assert.equal(svg.includes('data-series="' + r.provider_id + '"'), !r.exclusion_reason);
     for (const chart of panels.flatMap(p => [p.svg, p.mobile].filter(Boolean))) {
