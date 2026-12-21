@@ -1,6 +1,36 @@
 [
   {
     "date": "2026-12-21",
+    "provider": "Boat",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-21-boat"
+  },
+  {
+    "date": "2026-12-21",
+    "provider": "InstaBox",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-21-instabox"
+  },
+  {
+    "date": "2026-12-21",
+    "provider": "Archil",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-21-archil"
+  },
+  {
+    "date": "2026-12-21",
+    "provider": "Beam",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-21-beam"
+  },
+  {
+    "date": "2026-12-21",
+    "provider": "Luxor Agent Cloud",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-21-luxor"
+  },
+  {
+    "date": "2026-12-21",
     "provider": "Heaven",
     "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
     "id": "2026-12-21-heaven"
