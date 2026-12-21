@@ -121,6 +121,7 @@
     "name": "Heaven",
     "slug": "heaven",
     "kind": "sandbox",
+    "first_week": "2026-W52",
     "caveat": "Default Medium size (4 vCPUs and 8 GiB) through the official Python SDK, with a 420-second run limit and explicit deletion after each sample. The SDK polls for readiness and command completion."
   }
 }
