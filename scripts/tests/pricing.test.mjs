@@ -174,3 +174,17 @@ test('observability distinguishes traces, spans, prepaid usage and BYO execution
   assert.match(claims['terminal-bench'].pricing.scope.entry_plan, /^Unknown/);
   assert.equal(claims['terminal-bench'].free_access.value, 'free_listing');
 });
+
+test('tool and MCP prices distinguish calls, connected users, MAUs and conditional offers', () => {
+  const rows = pricingGroups(providers, { 'tools-mcp': {} })[0].providers;
+  const claims = Object.fromEntries(rows.map(p => [p.id, p.claims]));
+  assert.match(claims.arcade.pricing.scope.usage_rate, /0\.01 per call/);
+  assert.match(claims.composio.pricing.evidence.url, /pricing\/platform/);
+  assert.match(claims.pipedream.pricing.scope.entry_plan, /billed annually.*monthly.*external users/);
+  assert.match(claims.workos.pricing.scope.billing_unit, /MAUs/);
+  assert.equal(claims.openany.free_access.value, 'intro_credit');
+  assert.equal(claims['api-market-mcp-gateway'].free_access.value, 'trial');
+  assert.match(claims.klavis.pricing.scope.entry_plan, /Unknown.*BYO/);
+  assert.equal(claims.ontoloop.free_access.value, 'unknown');
+  assert.equal(claims.ontoloop.pricing.verified_at, null);
+});

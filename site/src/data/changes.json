@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-22-tools-mcp-pricing",
+    "date": "2026-12-22",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What agent tools and MCP platforms cost",
+    "url": "/pricing/#tools-mcp",
+    "change": "Compare eight platforms by free allowance, paid plan and extra usage. See which count tool calls, which charge for users and which set prices separately for each API. The same table appears on the tools and MCP free-tier page."
+  },
+  {
     "id": "2026-12-21-newsletter-2026-w52-archive",
     "date": "2026-12-21",
     "provider": "(all)",
