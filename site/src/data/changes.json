@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-22",
+    "provider": "OfoxAI",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-22-ofoxai"
+  },
+  {
     "id": "2026-12-22-tools-mcp-pricing",
     "date": "2026-12-22",
     "provider": "(all)",

@@ -9406,6 +9406,131 @@
     }
   },
   {
+    "id": "ofoxai",
+    "category": "llm-gateways",
+    "name": "OfoxAI",
+    "homepage": "https://ofox.ai",
+    "pricing_url": "https://ofox.ai/models",
+    "claims": {
+      "pricing": {
+        "value": "Prepaid pay as you go, billed per token for text models, with no monthly fee and no minimum spend. Rates differ by provider route. Some routes are priced below the model maker's list price, and the direct OpenAI route adds a 5% service fee.",
+        "status": "confirmed",
+        "verified_at": "2026-12-22",
+        "review_after": "2026-12-29",
+        "scope": {
+          "examples": "Model-page rates on 2026-12-22, in USD per 1 million tokens (input / output): anthropic/claude-sonnet-5 $2.00 / $10.00 on the Anthropic route; openai/gpt-6-astra $8.50 / $42.50 on the Azure route (list $10.00 / $50.00) and $10.50 / $52.50 on the OpenAI route; google/gemini-3.8-flash $0.75 / $3.75 on the Vertex route (catalog $1.50 / $7.50); ofox/deepseek-v4-pro $0.528 / $1.584 on the Ofox Hosted route.",
+          "routes": "Each model page lists rates per provider route. A request can pin a route with provider.type; otherwise Ofox distributes requests by weight across the channels serving that model.",
+          "discounts": "The holiday sale page says 29 GPT models and Gemini 4 Hydrogen and Argon are 15% off eligible rates through 23:59 on December 31, 2026 (UTC+8). Ofox Hosted model IDs (ofox/ prefix) are separate routes priced below the model maker's direct rate. The discounted-models page says promotions follow vendor changes and may end at any time.",
+          "billing": "The pricing docs say billing is pay as you go with no subscriptions, plans, monthly fees or minimum spend, and that balance never expires. The holiday sale FAQ says requests that return an error are not charged. The terms say fees are non-refundable unless the service failure is attributable to OfoxAI.",
+          "operator": "The terms, privacy policy and site footer name NICE TALK PTE. LTD. (UEN 202116203K), Singapore."
+        },
+        "evidence": {
+          "url": "https://ofox.ai/models",
+          "note": "Reviewed December 22, 2026. Model pages list per-route rates, the pricing docs describe pay-as-you-go billing, and the holiday sale page states the 15% offer and its end date. Public model list GET https://api.ofox.ai/v1/models returned 151 models. No account was created and nothing was bought.",
+          "sources": [
+            {
+              "label": "Pricing docs",
+              "url": "https://ofox.ai/docs/develop/observability/pricing"
+            },
+            {
+              "label": "Holiday sale",
+              "url": "https://ofox.ai/promo/gpt-api-december-2026"
+            },
+            {
+              "label": "GPT-6 Astra model page",
+              "url": "https://ofox.ai/models/openai/gpt-6-astra"
+            },
+            {
+              "label": "Provider routing",
+              "url": "https://ofox.ai/docs/develop/advanced/provider-routing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-22"
+      },
+      "free_access": {
+        "value": "paid_only",
+        "status": "confirmed",
+        "verified_at": "2026-12-22",
+        "review_after": "2026-12-29",
+        "scope": {
+          "included": "The pricing docs describe pay-as-you-go billing from a topped-up balance. No free plan, free models or signup credit was found on the reviewed pages.",
+          "conditions": "The partner program page offers a $3 bonus credited after the first top-up. The terms say OfoxAI may require a card to activate service; whether a card is needed to sign up is not stated.",
+          "boundary": "No account was created and no card was added."
+        },
+        "evidence": {
+          "url": "https://ofox.ai/docs/develop/observability/pricing",
+          "note": "Reviewed December 22, 2026. The pricing docs describe top-up billing. The partner page states the $3 first top-up bonus.",
+          "sources": [
+            {
+              "label": "Partner program",
+              "url": "https://ofox.ai/partner"
+            },
+            {
+              "label": "Terms of service",
+              "url": "https://ofox.ai/terms-of-service"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-22",
+        "card_required": "unknown"
+      },
+      "agent_instructions": {
+        "value": "## Start with OfoxAI public documentation\n- Provider website: https://ofox.ai\n- Documentation: https://ofox.ai/docs\n- Full documentation for agents: https://ofox.ai/llms-full.txt\n- Model catalog and per-route prices: https://ofox.ai/models\n- Provider routing: https://ofox.ai/docs/develop/advanced/provider-routing\n- Pricing docs: https://ofox.ai/docs/develop/observability/pricing\n- Terms of service: https://ofox.ai/terms-of-service\n\nOfoxAI is a hosted gateway that routes requests to third-party model providers. It speaks three protocols natively:\n- OpenAI-compatible clients use https://api.ofox.ai/v1 with an Authorization bearer token or api-key header.\n- Anthropic-compatible clients use https://api.ofox.ai/anthropic and can send the key in x-api-key.\n- Gemini-compatible clients use https://api.ofox.ai/gemini and can send the key as the key query parameter.\n\nVideo generation uses the asynchronous POST /v1/videos endpoint. Model IDs include the vendor prefix, for example openai/gpt-6-astra. Ofox Hosted routes use the ofox/ prefix, for example ofox/kimi-k3. GET https://api.ofox.ai/v1/models lists models with pricing and needs no key.\n\nA request can pin a provider route with extra_body.provider.type on chat models; without it, Ofox distributes requests by weight across the channels serving that model. Keys are created in the console at https://app.ofox.ai and can be limited by source IP and model.\n\nUsage is paid from a prepaid balance. The terms, privacy policy and site footer name NICE TALK PTE. LTD., Singapore.\n\nFor ordinary review, use the public pages only. Do not create an account, add credit, create a key or call a model. This documentation review includes no live gateway test.",
+        "status": "confirmed",
+        "verified_at": "2026-12-22",
+        "review_after": "2027-01-05",
+        "scope": {
+          "coverage": "Documented protocol base URLs, authentication headers, model IDs, provider routing, billing and the operator."
+        },
+        "evidence": {
+          "url": "https://ofox.ai/llms-full.txt",
+          "note": "Reviewed December 22, 2026. The full documentation lists protocol base URLs, authentication headers and endpoints. The provider routing docs describe route pinning.",
+          "sources": [
+            {
+              "label": "Full documentation",
+              "url": "https://ofox.ai/llms-full.txt"
+            },
+            {
+              "label": "Provider routing",
+              "url": "https://ofox.ai/docs/develop/advanced/provider-routing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-22"
+      },
+      "description": {
+        "value": "OfoxAI routes text, image and video model requests to multiple providers through OpenAI-, Anthropic- and Gemini-compatible APIs, billed from a prepaid balance.",
+        "status": "confirmed",
+        "verified_at": "2026-12-22",
+        "review_after": "2027-01-19",
+        "scope": {
+          "service": "Hosted gateway for model inference.",
+          "upstreams": "The provider routing docs list official model APIs and cloud model platforms, including OpenAI, Anthropic, Google AI, Azure AI Foundry, Amazon Bedrock, Vertex AI, Alibaba Cloud, Volcengine, BytePlus, DeepSeek, Moonshot AI, Zhipu AI, MiniMax and xAI. The subprocessors page lists the model providers that can process request content."
+        },
+        "evidence": {
+          "url": "https://ofox.ai",
+          "note": "Reviewed December 22, 2026. The homepage and full documentation describe the gateway, supported protocols and model types. Routing and performance were not tested.",
+          "sources": [
+            {
+              "label": "Full documentation",
+              "url": "https://ofox.ai/llms-full.txt"
+            },
+            {
+              "label": "Subprocessors",
+              "url": "https://ofox.ai/trust/subprocessors"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-22"
+      }
+    }
+  },
+  {
     "id": "staticbox",
     "category": "browser",
     "name": "StaticBox",
