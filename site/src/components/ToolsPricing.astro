@@ -1,0 +1,18 @@
+---
+import PlanTable from './PlanTable.astro';
+import { listed } from '../lib/data';
+import { pricingGroups } from '../lib/pricing.mjs';
+const category = 'tools-mcp';
+const rows = pricingGroups(listed, { [category]: {} })[0]?.providers ?? [];
+const arcade = rows.find(row => row.id === 'arcade');
+---
+<section class="hour-table" id={category} aria-labelledby="tools-cost-title">
+  <h2 id="tools-cost-title">What agent tools and MCP platforms cost</h2>
+  <p>
+    {arcade?.freshness.pricing.current && <>Arcade {arcade.claims.pricing.value} </>}
+    For a monthly estimate, count tool calls, connected users and compute time separately.
+    One user can connect several accounts and make many calls.
+  </p>
+  <p class="limits">Prices in USD. Excludes third-party SaaS and API charges, your hosting costs, enterprise SSO and compliance add-ons, and tax. Unknown means the source gives no common rate or the terms could not be verified.</p>
+  <PlanTable rows={rows} category={category} />
+</section>

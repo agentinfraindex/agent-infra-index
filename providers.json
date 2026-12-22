@@ -5531,36 +5531,38 @@
     "category": "tools-mcp",
     "name": "Composio",
     "homepage": "https://composio.dev",
-    "pricing_url": "https://composio.dev/pricing",
+    "pricing_url": "https://composio.dev/pricing/platform",
     "id": "composio",
     "claims": {
       "pricing": {
-        "value": "Free $0. Standard is marked coming soon at $18 per seat per month.",
+        "value": "Platform Pro costs $29/month with the Hobby quotas and $29 in monthly usage credit.",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-22",
+        "review_after": "2026-12-29",
+        "reviewed_at": "2026-12-22",
         "scope": {
-          "offer": "10,000 app tool calls per month. A separate $2 credit is issued once."
+          "entry_plan": "Platform Pro costs $29/month with the Hobby quotas and $29 in monthly usage credit.",
+          "billing_unit": "Tool executions and delivered events. Managed apps have separate limits.",
+          "usage_rate": "$0.0003 per extra call and $0.003 per extra event. Managed app rates and execution surcharges can also apply."
         },
         "evidence": {
-          "url": "https://composio.dev/pricing",
-          "note": "Reviewed December 15, 2026. The monthly tool allowance and one-time credit have different renewal terms."
+          "url": "https://composio.dev/pricing/platform",
+          "note": "Official pricing reviewed December 22, 2026. Platform Pro costs $29/month with the Hobby quotas and $29 in monthly usage credit. $0.0003 per extra call and $0.003 per extra event. Managed app rates and execution surcharges can also apply."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_plan",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-22",
+        "review_after": "2026-12-29",
+        "reviewed_at": "2026-12-22",
         "scope": {
-          "included": "10,000 app tool calls per month. A separate $2 credit is issued once."
+          "included": "Platform Hobby includes 100,000 calls/month, up to 20,000 on managed apps, and 50,000 trigger events/month. Three members and $2 starter credit."
         },
         "evidence": {
-          "url": "https://composio.dev/pricing",
-          "note": "Reviewed December 15, 2026. The monthly tool allowance and one-time credit have different renewal terms."
+          "url": "https://composio.dev/pricing/platform",
+          "note": "Official pricing reviewed December 22, 2026. Platform Hobby includes 100,000 calls/month, up to 20,000 on managed apps, and 50,000 trigger events/month. Three members and $2 starter credit."
         },
         "origin": "primary_source_review",
         "card_required": "no"
@@ -5611,32 +5613,34 @@
     "id": "arcade",
     "claims": {
       "pricing": {
-        "value": "Free plan available",
+        "value": "Team costs $25/month plus $0.01 per tool call.",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-22",
+        "review_after": "2026-12-29",
+        "reviewed_at": "2026-12-22",
         "scope": {
-          "offer": "2,000 managed tool calls per month."
+          "entry_plan": "Team costs $25/month plus usage.",
+          "billing_unit": "Tool calls.",
+          "usage_rate": "Team charges $0.01 per call."
         },
         "evidence": {
           "url": "https://www.arcade.dev/pricing/",
-          "note": "2,000 managed tool calls per month."
+          "note": "Official pricing reviewed December 22, 2026. Team costs $25/month plus usage. Team charges $0.01 per call."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_plan",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-22",
+        "review_after": "2026-12-29",
+        "reviewed_at": "2026-12-22",
         "scope": {
-          "included": "2,000 managed tool calls per month."
+          "included": "2,000 tool calls/month on Arcade Cloud."
         },
         "evidence": {
           "url": "https://www.arcade.dev/pricing/",
-          "note": "2,000 managed tool calls per month."
+          "note": "Official pricing reviewed December 22, 2026. 2,000 tool calls/month on Arcade Cloud."
         },
         "origin": "primary_source_review",
         "card_required": "no"
@@ -5683,39 +5687,53 @@
     "category": "tools-mcp",
     "name": "Klavis",
     "homepage": "https://github.com/Klavis-AI/klavis",
-    "pricing_url": "https://github.com/Klavis-AI/klavis",
+    "pricing_url": "https://www.klavis.ai/faq",
     "id": "klavis",
     "claims": {
       "pricing": {
-        "value": "Free self-hosted software",
+        "value": "Pro price Unknown. The open-source MCP software is self-hosted (BYO infrastructure).",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-22",
+        "review_after": "2026-12-29",
+        "reviewed_at": "2026-12-22",
         "scope": {
-          "offer": "Self-hosted software uses your own infrastructure. The repository is archived. Current hosted terms are unknown."
+          "entry_plan": "Pro price Unknown. The open-source MCP software is self-hosted (BYO infrastructure).",
+          "billing_unit": "Unknown for hosted MCP.",
+          "usage_rate": "Unknown. Self-hosting costs depend on your infrastructure."
         },
         "evidence": {
-          "url": "https://github.com/Klavis-AI/klavis",
-          "note": "Reviewed December 15, 2026. The archived repository lists Apache 2.0. Current hosted access remains unknown."
+          "url": "https://www.klavis.ai/faq",
+          "note": "The MCP pricing FAQ lists basic, Pro and Enterprise access. The pricing page covers training environments and gives no MCP rates. Self-hosting refers to the archived software in the directory.",
+          "sources": [
+            {
+              "label": "Enterprise pricing",
+              "url": "https://www.klavis.ai/pricing"
+            }
+          ]
         },
         "origin": "primary_source_review"
       },
       "free_access": {
-        "value": "free_software",
+        "value": "free_plan",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-22",
+        "review_after": "2026-12-29",
+        "reviewed_at": "2026-12-22",
         "scope": {
-          "included": "Self-hosted software uses your own infrastructure. The repository is archived. Current hosted terms are unknown."
+          "included": "The MCP FAQ lists basic access for free. Quota and current hosted availability Unknown."
         },
         "evidence": {
-          "url": "https://github.com/Klavis-AI/klavis",
-          "note": "Reviewed December 15, 2026. The archived repository lists Apache 2.0. Current hosted access remains unknown."
+          "url": "https://www.klavis.ai/faq",
+          "note": "The MCP pricing FAQ lists basic, Pro and Enterprise access. The pricing page covers training environments and gives no MCP rates. Self-hosting refers to the archived software in the directory.",
+          "sources": [
+            {
+              "label": "Enterprise pricing",
+              "url": "https://www.klavis.ai/pricing"
+            }
+          ]
         },
         "origin": "primary_source_review",
-        "card_required": "no"
+        "card_required": "unknown"
       },
       "agent_instructions": {
         "value": "## Start with the vendor sources\n- Klavis documentation: https://github.com/Klavis-AI/klavis\n- Offer and limits: https://github.com/Klavis-AI/klavis\n\n## Plan a first check\nCheck the OAuth scopes and permissions needed for one read-only tool. Use the documentation to identify the required permissions and the unit of usage before starting.\n\n## Included access\nSelf-hosted software uses your own infrastructure. The repository is archived. Current hosted terms are unknown.",
@@ -5763,32 +5781,34 @@
     "id": "pipedream",
     "claims": {
       "pricing": {
-        "value": "Free plan available",
+        "value": "Startup costs $99/month billed annually or $150 monthly for 100 external users and 10,000 credits/month.",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-22",
+        "review_after": "2026-12-29",
+        "reviewed_at": "2026-12-22",
         "scope": {
-          "offer": "Connect tools and test integrations in development. Production access requires a paid plan."
+          "entry_plan": "Startup costs $99/month billed annually or $150 monthly for 100 external users and 10,000 credits/month.",
+          "billing_unit": "Distinct connected users. One credit per 30 seconds of compute per MCP call.",
+          "usage_rate": "$2 per extra user/month and $0.012 per extra credit."
         },
         "evidence": {
           "url": "https://pipedream.com/pricing",
-          "note": "Connect tools and test integrations in development. Production access requires a paid plan."
+          "note": "Official pricing reviewed December 22, 2026. Startup costs $99/month billed annually or $150 monthly for 100 external users and 10,000 credits/month. $2 per extra user/month and $0.012 per extra credit."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_plan",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-22",
+        "review_after": "2026-12-29",
+        "reviewed_at": "2026-12-22",
         "scope": {
-          "included": "Connect tools and test integrations in development. Production access requires a paid plan."
+          "included": "Connect development and testing only. Production requires a paid plan."
         },
         "evidence": {
           "url": "https://pipedream.com/pricing",
-          "note": "Connect tools and test integrations in development. Production access requires a paid plan."
+          "note": "Official pricing reviewed December 22, 2026. Connect development and testing only. Production requires a paid plan."
         },
         "origin": "primary_source_review",
         "card_required": "no"
@@ -5835,36 +5855,38 @@
     "category": "tools-mcp",
     "name": "WorkOS AuthKit",
     "homepage": "https://workos.com/authkit",
-    "pricing_url": "https://workos.com/authkit",
+    "pricing_url": "https://workos.com/pricing",
     "id": "workos",
     "claims": {
       "pricing": {
-        "value": "Free plan available",
+        "value": "User Management costs $2,500/month per additional million active users.",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-22",
+        "review_after": "2026-12-29",
+        "reviewed_at": "2026-12-22",
         "scope": {
-          "offer": "AuthKit user management includes the first 1 million monthly active users. Additional products have separate terms."
+          "entry_plan": "User Management costs $2,500/month per additional million active users.",
+          "billing_unit": "Monthly active users (MAUs).",
+          "usage_rate": "$2,500 per additional million MAUs per month. SSO connections cost extra."
         },
         "evidence": {
-          "url": "https://workos.com/authkit",
-          "note": "AuthKit user management includes the first 1 million monthly active users. Additional products have separate terms."
+          "url": "https://workos.com/pricing",
+          "note": "Official pricing reviewed December 22, 2026. User Management costs $2,500/month per additional million active users. $2,500 per additional million MAUs per month. SSO connections cost extra."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_plan",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-22",
+        "review_after": "2026-12-29",
+        "reviewed_at": "2026-12-22",
         "scope": {
-          "included": "AuthKit user management includes the first 1 million monthly active users. Additional products have separate terms."
+          "included": "AuthKit includes 1 million monthly active users. No card needed for staging."
         },
         "evidence": {
-          "url": "https://workos.com/authkit",
-          "note": "AuthKit user management includes the first 1 million monthly active users. Additional products have separate terms."
+          "url": "https://workos.com/pricing",
+          "note": "Official pricing reviewed December 22, 2026. AuthKit includes 1 million monthly active users. No card needed for staging."
         },
         "origin": "primary_source_review",
         "card_required": "unknown"
@@ -9789,57 +9811,37 @@
     "pricing_url": "https://openany.si/pricing/",
     "claims": {
       "pricing": {
-        "value": "Pay as you go with prepaid USD credits and no subscription. Each model or API route is billed at its own published rate and unit. New email accounts receive $0.10 after verification.",
+        "value": "Prepaid usage without a subscription. Minimum spend Unknown.",
         "status": "confirmed",
-        "verified_at": "2026-12-14",
-        "review_after": "2026-12-21",
+        "verified_at": "2026-12-22",
+        "review_after": "2026-12-29",
         "scope": {
-          "units": "The pricing page lists text models per 1M tokens with separate input and output rates, image, video and audio models by the unit on the listing, APIs per call or usage unit and callable Skills per call.",
-          "free_credit": "The pricing page says new email accounts receive $0.10 after email verification, once per account and subject to campaign availability. It says free registration does not include free calls.",
-          "funding": "Card, USDC and x402 top-ups fund one shared balance. The pages say to inspect the quote for fees and net credits. Credits are non-transferable and non-withdrawable.",
-          "refunds": "The terms say refund requests are handled separately under the terms and applicable law, through OpenAny support.",
-          "seller": "The terms say customers buy service usage from Alephant AI LLC, and upstream suppliers may supply the models, data or tools."
+          "entry_plan": "Prepaid usage without a subscription. Minimum spend Unknown.",
+          "billing_unit": "API calls, tokens or media units by route.",
+          "usage_rate": "Unknown across routes. Each listing sets its own rate."
         },
         "evidence": {
           "url": "https://openany.si/pricing/",
-          "note": "Reviewed 2026-12-14. The pricing page states the pay-as-you-go model, billing units, signup credit and payment routes. The terms page names the seller and credit rules. No account was created and no call was made.",
-          "sources": [
-            {
-              "label": "Terms of service",
-              "url": "https://openany.si/terms/"
-            },
-            {
-              "label": "AI information",
-              "url": "https://openany.si/ai-info/"
-            }
-          ]
+          "note": "Official pricing reviewed December 22, 2026. Prepaid usage without a subscription. Minimum spend Unknown. Unknown across routes. Each listing sets its own rate."
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-14"
+        "reviewed_at": "2026-12-22"
       },
       "free_access": {
         "value": "intro_credit",
         "status": "confirmed",
-        "verified_at": "2026-12-14",
-        "review_after": "2026-12-21",
+        "verified_at": "2026-12-22",
+        "review_after": "2026-12-29",
         "scope": {
-          "included": "New email accounts receive $0.10 in credit after email verification, once per account and subject to campaign availability. The page says no coupon or manual claim is required.",
-          "limits": "The pages say a free account or API key does not include free resource usage unless a trial or promotion says so. Browsing the catalog, documentation, account registration and API-key creation are free.",
-          "discovery": "The MCP server answers initialize, tools/list and catalog search and price checks without a key. Execution needs an API key and balance."
+          "included": "$0.10 once per new verified email account while the promotion runs."
         },
         "evidence": {
           "url": "https://openany.si/pricing/",
-          "note": "Reviewed 2026-12-14. The pricing page and terms state the signup credit and what is free. A keyless MCP initialize and tools/list succeeded on 2026-12-14. No account was created.",
-          "sources": [
-            {
-              "label": "Terms of service",
-              "url": "https://openany.si/terms/"
-            }
-          ]
+          "note": "Official pricing reviewed December 22, 2026. $0.10 once per new verified email account while the promotion runs."
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-14",
-        "card_required": "no"
+        "reviewed_at": "2026-12-22",
+        "card_required": "unknown"
       },
       "agent_instructions": {
         "value": "## Start with OpenAny's public documentation\n- Agent documentation index: https://openany.si/llms.txt\n- MCP setup guide: https://openany.si/mcp/\n- Public MCP repository and agent guide: https://github.com/siopenany/openany-mcp\n- Agent authentication and key management: https://openany.si/AUTH.md\n- Product facts and limitations: https://openany.si/ai-info/\n- Pricing: https://openany.si/pricing/\n- Terms of service: https://openany.si/terms/\n\nThe MCP endpoint is https://mcp.openany.si/ over Streamable HTTP. The documentation says discovery and price checks need no key, while execution and personal account reads need an OpenAny API key sent as a Bearer header. The docs say there is no OAuth flow and that connecting and listing tools does not verify a key or authorize spending.\n\nThe documented workflow is to search the catalog, read the selected API or model with get_api for its schema, price and version, and run it with run_api only after the price is confirmed. The pages say a prompt budget is not a server-enforced cap, that a missing record does not prove a request was not charged, and that uncertain paid requests should not be retried automatically.\n\nThe seller of service credits is Alephant AI LLC, which the terms name as operator. Underlying models, data and tools may come from other suppliers. Tool calls run in supplier-operated environments.\n\nFor ordinary review, use the public pages only. Do not create an account, connect with a key, call run_api or top up a balance. This documentation review includes no live integration or benchmark beyond a keyless MCP initialize and tools/list.",
@@ -10223,48 +10225,34 @@
       "pricing": {
         "value": null,
         "status": "unverified",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
+        "verified_at": null,
+        "review_after": null,
         "scope": {
-          "access": "The app homepage labels the product as early access and offers a request for early access.",
-          "terms": "The user agreement on the app is marked as a draft pending legal review. It says self-created companies can try the service free for 14 days, then become read-only, and its price and activation terms are marked as still to be added.",
-          "unresolved": "No pricing page or fee schedule is published. The pricing paths on the site and app return 404."
+          "entry_plan": "Unknown. No public price found.",
+          "billing_unit": "Unknown.",
+          "usage_rate": "Unknown."
         },
         "evidence": {
           "url": "https://app.ontoloop.ai/terms",
-          "note": "Reviewed 2026-12-15. The draft user agreement and the app homepage were read. Pricing remains unpublished and unverified. No account or early-access request was made.",
-          "sources": [
-            {
-              "label": "App homepage",
-              "url": "https://app.ontoloop.ai/en"
-            }
-          ]
+          "note": "The site and app pricing paths returned 404 on December 22, 2026. The prior draft terms are linked for context only. Neither a fee nor trial eligibility is verified."
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-15"
+        "reviewed_at": "2026-12-22"
       },
       "free_access": {
         "value": "unknown",
         "status": "unverified",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
+        "verified_at": null,
+        "review_after": null,
         "scope": {
-          "access": "Early access is requested through the app. The draft user agreement says self-created companies can try the service free for 14 days, after which the organization becomes read-only.",
-          "unresolved": "The agreement is marked as a draft, and no final free plan, trial terms or card conditions are published.",
-          "boundary": "No account or early-access request was made."
+          "included": "Unknown. The previously listed draft trial is unconfirmed."
         },
         "evidence": {
           "url": "https://app.ontoloop.ai/terms",
-          "note": "Reviewed 2026-12-15. The draft user agreement describes a 14-day free trial. Free-access terms remain unverified because the agreement is a draft.",
-          "sources": [
-            {
-              "label": "App homepage",
-              "url": "https://app.ontoloop.ai/en"
-            }
-          ]
+          "note": "The site and app pricing paths returned 404 on December 22, 2026. The prior draft terms are linked for context only. Neither a fee nor trial eligibility is verified."
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-15",
+        "reviewed_at": "2026-12-22",
         "card_required": "unknown"
       },
       "agent_instructions": {
@@ -10542,57 +10530,36 @@
     "pricing_url": "https://api.market/faq",
     "claims": {
       "pricing": {
-        "value": "Each API on API.market sets its own plans and rates: a one-time free trial on some APIs, monthly plans with a set quota, or pay as you go from a prepaid wallet. Connecting the MCP gateway is free.",
+        "value": "Prepaid usage without a monthly fee or a monthly quota plan. Minimum price Unknown.",
         "status": "confirmed",
-        "verified_at": "2026-12-17",
-        "review_after": "2026-12-24",
+        "verified_at": "2026-12-22",
+        "review_after": "2026-12-29",
         "scope": {
-          "models": "The FAQ lists pay as you go charged per request, or per second of output for some media APIs, from a wallet topped up in advance; monthly plans with a quota that resets each billing cycle and does not roll over; and free trial plans with a small one-time quota.",
-          "limits": "Free trial plans always have a hard limit. Other plans set a hard or soft limit, and soft-limit overages are charged at the plan overage rate.",
-          "wallet": "The wallet guide says a payment card must be added before the wallet is topped up. Wallet balance can pay for plan subscriptions.",
-          "mcp": "The MCP page says OAuth does not bypass API subscriptions or usage charges. A first call can start an unused free trial, and only the All APIs and Media groups can also start a pay-as-you-go plan on the first call.",
-          "operator": "The terms name MagicAPI Inc, doing business as API.market, 548 Market St PMB 49761, San Francisco, CA."
+          "entry_plan": "Prepaid usage without a monthly fee or a monthly quota plan. Minimum price Unknown.",
+          "billing_unit": "Requests or output seconds, depending on the API.",
+          "usage_rate": "Unknown across APIs. Soft limits bill extra units at the plan rate. Hard limits stop usage."
         },
         "evidence": {
           "url": "https://api.market/faq",
-          "note": "Reviewed 2026-12-17. The FAQ describes the pricing models, the wallet guide describes card top-ups, and the MCP page describes plan starts on a first call. No account was created and nothing was bought.",
-          "sources": [
-            {
-              "label": "Wallet guide",
-              "url": "https://docs.api.market/how-to-use-wallet"
-            },
-            {
-              "label": "MCP gateway page",
-              "url": "https://api.market/mcp"
-            }
-          ]
+          "note": "Official pricing reviewed December 22, 2026. Prepaid usage without a monthly fee or a monthly quota plan. Minimum price Unknown. Unknown across APIs. Soft limits bill extra units at the plan rate. Hard limits stop usage."
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-17"
+        "reviewed_at": "2026-12-22"
       },
       "free_access": {
         "value": "trial",
         "status": "confirmed",
-        "verified_at": "2026-12-17",
-        "review_after": "2026-12-24",
+        "verified_at": "2026-12-22",
+        "review_after": "2026-12-29",
         "scope": {
-          "included": "The FAQ says some APIs offer a free trial plan with a small, one-time quota, usable once per API, and free trial plans always have a hard limit. The MCP page says most APIs have free tiers.",
-          "mcp": "The MCP page says setup can be viewed without signing in and that a first call can start an unused free trial.",
-          "card": "The reviewed pages do not say whether a card is needed to start a free trial.",
-          "boundary": "No account was created and no trial was started."
+          "included": "Some APIs offer a one-time trial with a hard cap. Quota varies by API."
         },
         "evidence": {
           "url": "https://api.market/faq",
-          "note": "Reviewed 2026-12-17. The FAQ describes one-time free trial plans on some APIs, and the MCP page mentions free tiers on most APIs.",
-          "sources": [
-            {
-              "label": "MCP gateway page",
-              "url": "https://api.market/mcp"
-            }
-          ]
+          "note": "Official pricing reviewed December 22, 2026. Some APIs offer a one-time trial with a hard cap. Quota varies by API."
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-17",
+        "reviewed_at": "2026-12-22",
         "card_required": "unknown"
       },
       "agent_instructions": {
