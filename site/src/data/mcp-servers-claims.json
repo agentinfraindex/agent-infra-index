@@ -5244,6 +5244,24 @@
       "review_outcome": "unknown"
     },
     {
+      "provider": "ofoxai",
+      "field": "official",
+      "display": "Unknown. The documentation, full agent documentation and integration guides describe protocol base URLs, SDKs and coding-tool setup. An official OfoxAI MCP server remains unconfirmed.",
+      "value": "unknown",
+      "status": "confirmed",
+      "verified_at": "2026-12-22",
+      "review_after": "2027-01-19",
+      "source_url": "https://ofox.ai/llms-full.txt",
+      "sources": [
+        {
+          "label": "Documentation",
+          "url": "https://ofox.ai/docs"
+        }
+      ],
+      "review_method": "Official documentation reviewed December 22, 2026. No provider installation, account access, model call or MCP connection.",
+      "review_outcome": "unknown"
+    },
+    {
       "provider": "a2a-registry",
       "field": "official",
       "display": "Unknown. The registry indexes MCP manifests and documents an A2A meta-agent and REST search. These pages leave an MCP server for the registry itself unconfirmed.",
