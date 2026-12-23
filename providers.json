@@ -1705,6 +1705,88 @@
   },
   {
     "category": "inbox",
+    "name": "Humanless",
+    "homepage": "https://usehumanless.com",
+    "pricing_url": "https://usehumanless.com/pricing.md",
+    "id": "humanless",
+    "claims": {
+      "pricing": {
+        "value": "Free plan and prepaid credits from $10",
+        "status": "confirmed",
+        "verified_at": "2026-12-23",
+        "review_after": "2026-12-30",
+        "scope": {
+          "plans": "Email and authenticator identities.",
+          "limits": "Dedicated US SMS numbers are priced separately."
+        },
+        "evidence": {
+          "url": "https://usehumanless.com/pricing.md",
+          "note": "Reviewed December 23, 2026. Pricing lists a free tier and prepaid credits."
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-23"
+      },
+      "free_access": {
+        "value": "free_plan",
+        "status": "confirmed",
+        "verified_at": "2026-12-23",
+        "review_after": "2026-12-30",
+        "scope": {
+          "included": "25 email or TOTP identities per month, at most two active at once.",
+          "eligibility": "Verified email. No card required.",
+          "account": "The no-account sandbox is separate and only receives demo messages."
+        },
+        "evidence": {
+          "url": "https://usehumanless.com/pricing.md",
+          "note": "Reviewed December 23, 2026. The free tier lists monthly and concurrent identity limits."
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-23"
+      },
+      "agent_instructions": {
+        "value": "Help me connect Humanless to an authorized agent workflow.\n\nRead https://usehumanless.com/docs/mcp and https://usehumanless.com/docs/approvals first. Confirm which account the operator authorizes, its sign-in method and who reviews requests. Use a scoped key from the approved secret store or the documented OAuth flow.\n\nFor a first run use the demo sandbox and synthetic messages. For recurring work, reuse the assigned identity. Stop on denial or expiry. Keep keys, message contents and sign-in codes out of logs. Check current limits at https://usehumanless.com/pricing.md.",
+        "status": "confirmed",
+        "verified_at": "2026-12-23",
+        "review_after": "2026-12-30",
+        "scope": {
+          "coverage": "MCP connection and review flow for authorized accounts."
+        },
+        "evidence": {
+          "url": "https://usehumanless.com/docs/mcp",
+          "note": "Reviewed December 23, 2026. The MCP guide covers connection and identity selection. The approval guide explains owner review.",
+          "sources": [
+            {
+              "label": "Connection guide",
+              "url": "https://usehumanless.com/docs/mcp"
+            },
+            {
+              "label": "Owner approval",
+              "url": "https://usehumanless.com/docs/approvals"
+            }
+          ]
+        },
+        "origin": "documentation_review",
+        "reviewed_at": "2026-12-23"
+      },
+      "description": {
+        "value": "Provides agent inboxes for email verification and supports authenticator apps and owner approval for authorized sign-ins.",
+        "status": "confirmed",
+        "verified_at": "2026-12-23",
+        "review_after": "2026-12-30",
+        "scope": {
+          "coverage": "Documented inbox and approval capabilities."
+        },
+        "evidence": {
+          "url": "https://usehumanless.com/docs/mcp",
+          "note": "Reviewed December 23, 2026. The MCP guide documents email identities, authenticator enrollment and approval handling."
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-23"
+      }
+    }
+  },
+  {
+    "category": "inbox",
     "name": "AgentMail",
     "homepage": "https://www.agentmail.to",
     "pricing_url": "https://www.agentmail.to/pricing",
