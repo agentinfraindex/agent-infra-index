@@ -1,6 +1,29 @@
 [
   {
     "date": "2026-12-22",
+    "provider": "Bitpont",
+    "kind": "provider_change",
+    "title": "Adaptive MCP and 13 MCP connection URLs added to the listing",
+    "url": "/p/bitpont/#pricing-availability",
+    "change": "The Bitpont listing now documents Bitpont Adaptive MCP, which starts with 12 tools and loads individual tool schemas on demand, and groups all 13 Streamable HTTP connection URLs of Bitpont’s hosted MCP service: Adaptive, Complete (1,253 tools), five data and discovery endpoints and six wallet-authorized execution endpoints. Adaptive and Complete can reach wallet actions; connecting an endpoint does not authorize spending.",
+    "id": "2026-12-22-bitpont-adaptive-mcp-endpoints",
+    "review": {
+      "status": "accepted",
+      "reviewed_at": "2026-12-22",
+      "sources": [
+        {
+          "url": "https://www.bitpont.com/developers/mcp-endpoints/",
+          "label": "Official MCP endpoint guide"
+        },
+        {
+          "url": "https://www.bitpont.com/developers/mcp-endpoints/adaptive/",
+          "label": "Bitpont Adaptive MCP guide"
+        }
+      ]
+    }
+  },
+  {
+    "date": "2026-12-22",
     "provider": "OfoxAI",
     "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
     "id": "2026-12-22-ofoxai"
