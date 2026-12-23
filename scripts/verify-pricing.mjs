@@ -69,7 +69,7 @@ for (const page of [{ url: '/pricing/', title: PRICING_HUB_TITLE, description: P
 }
 const hub = read('/pricing/');
 for (const group of pricingGroups(catalog.providers, catalog.categories)) {
-  const section = hub.match(new RegExp(`<section\\b[^>]*id="${['memory', 'web-data', 'observability-evals', 'tools-mcp'].includes(group.id) ? group.id + '-list' : group.id}"[^>]*>(.*?)</section>`, 's'))[1];
+  const section = hub.match(new RegExp(`<section\\b[^>]*id="${['memory', 'web-data', 'observability-evals', 'tools-mcp', 'voice-agents'].includes(group.id) ? group.id + '-list' : group.id}"[^>]*>(.*?)</section>`, 's'))[1];
   assert.deepEqual([...section.matchAll(/data-pricing-provider="([^"]+)"/g)].map(m => m[1]), group.providers.map(p => p.id));
   const rows = [...section.matchAll(/<li\b[^>]*data-pricing-provider="([^"]+)"[^>]*>(.*?)<\/li>/gs)];
   for (const [, id, html] of rows) {
@@ -129,7 +129,7 @@ for (const route of ['/free-tier/sandboxes/', '/free-tier/browser/']) {
 }
 console.log('Monthly examples match HTML, Markdown and provider JSON.');
 
-for (const category of ['memory', 'web-data', 'observability-evals', 'tools-mcp']) {
+for (const category of ['memory', 'web-data', 'observability-evals', 'tools-mcp', 'voice-agents']) {
   const expected = pricingGroups(catalog.providers, { [category]: {} })[0].providers;
   assert.ok(hub.includes(`href="#${category}"`));
   assert.ok(read(`/free-tier/${category}/`).includes(`href="/pricing/#${category}"`));

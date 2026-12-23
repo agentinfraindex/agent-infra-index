@@ -1,5 +1,6 @@
 ---
 import ToolsPricing from "../../components/ToolsPricing.astro";
+import VoicePricing from "../../components/VoicePricing.astro";
 import WebDataPricing from "../../components/WebDataPricing.astro";
 import ObservabilityPricing from "../../components/ObservabilityPricing.astro";
 import MemoryPricing from "../../components/MemoryPricing.astro";
@@ -38,6 +39,10 @@ const { sheet } = Astro.props;
   {sheet.id === 'tools-mcp' && <>
     <p><a href="/pricing/#tools-mcp">See tool and MCP costs in the pricing hub</a></p>
     <ToolsPricing />
+  </>}
+  {sheet.id === 'voice-agents' && <>
+    <p><a href="/pricing/#voice-agents">Compare voice agent costs in the pricing hub</a></p>
+    <VoicePricing />
   </>}
   <FreeTierTable sheet={sheet} /><Newsletter freeTier />
 </Base>
