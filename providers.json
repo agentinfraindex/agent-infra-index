@@ -7010,39 +7010,42 @@
     "category": "voice-agents",
     "name": "LiveKit",
     "homepage": "https://livekit.io",
-    "pricing_url": "https://livekit.io/pricing",
+    "pricing_url": "https://livekit.com/pricing",
     "id": "livekit",
     "claims": {
       "pricing": {
-        "value": "Build $0/month. Ship starts at $50/month and Scale at $500/month.",
+        "value": "Ship starts at $50/month for 5,000 agent session minutes, then $0.01/min.",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-23",
+        "review_after": "2026-12-30",
+        "reviewed_at": "2026-12-23",
         "scope": {
-          "offer": "Build includes 1,000 agent session minutes per month. Telephony and inference have separate meters."
+          "entry_plan": "Ship starts at $50/month with 5,000 minutes and 20 concurrent sessions.",
+          "billing_unit": "Agent session minute on LiveKit Cloud.",
+          "usage_rate": "$0.01 per extra Ship minute. Inference and telephony have separate allowances.",
+          "scale": "Scale starts at $500/month for 50,000 session minutes, then $0.01/min."
         },
         "evidence": {
-          "url": "https://livekit.io/pricing",
-          "note": "Reviewed December 15, 2026. Build includes 1,000 agent session minutes. Telephony and inference are separate."
+          "url": "https://livekit.com/pricing",
+          "note": "Official pricing reviewed December 23, 2026. Ship starts at $50/month with 5,000 minutes and 20 concurrent sessions. $0.01 per extra Ship minute. Inference and telephony have separate allowances."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_plan",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-23",
+        "review_after": "2026-12-30",
+        "reviewed_at": "2026-12-23",
         "scope": {
-          "included": "Build includes 1,000 agent session minutes per month. Telephony and inference have separate meters."
+          "included": "Build includes 1,000 session minutes/month, 5 concurrent sessions and $2.50 in inference credits."
         },
         "evidence": {
-          "url": "https://livekit.io/pricing",
-          "note": "Reviewed December 15, 2026. Build includes 1,000 agent session minutes. Telephony and inference are separate."
+          "url": "https://livekit.com/pricing",
+          "note": "Official pricing reviewed December 23, 2026. Build includes 1,000 session minutes/month, 5 concurrent sessions and $2.50 in inference credits."
         },
         "origin": "primary_source_review",
-        "card_required": "no"
+        "card_required": "unknown"
       },
       "agent_instructions": {
         "value": "## Start with the vendor sources\n- LiveKit documentation: https://docs.livekit.io/agents/\n- Offer and limits: https://livekit.io/pricing\n\n## Plan a first check\nCheck session minutes, speech processing and model charges separately. Use the documentation to identify the required permissions and the unit of usage before starting.\n\n## Included access\nBuild includes 1,000 agent session minutes per month. Telephony and inference have separate meters.",
@@ -7090,32 +7093,34 @@
     "id": "vapi",
     "claims": {
       "pricing": {
-        "value": "Starting credit available",
+        "value": "Vapi charges $0.05/min for prepaid hosting without a subscription. Model charges pass through at cost.",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-23",
+        "review_after": "2026-12-30",
+        "reviewed_at": "2026-12-23",
         "scope": {
-          "offer": "$5 in starting credit. Credit expiry and card requirement are unknown."
+          "entry_plan": "Pay as you go with 4 concurrent calls. Optional Core costs $29/month for 10 concurrent calls.",
+          "billing_unit": "Hosting minute and extra concurrent lines.",
+          "usage_rate": "$0.05/min for hosting plus model costs. Each extra concurrent line costs $10/month."
         },
         "evidence": {
           "url": "https://vapi.ai/pricing",
-          "note": "$5 in starting credit. Credit expiry and card requirement are unknown."
+          "note": "Official pricing reviewed December 23, 2026. Pay as you go with 4 concurrent calls. Optional Core costs $29/month for 10 concurrent calls. $0.05/min for hosting plus model costs. Each extra concurrent line costs $10/month."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "intro_credit",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-23",
+        "review_after": "2026-12-30",
+        "reviewed_at": "2026-12-23",
         "scope": {
-          "included": "$5 in starting credit. Credit expiry and card requirement are unknown."
+          "included": "$5 starter credit. Expiry Unknown."
         },
         "evidence": {
           "url": "https://vapi.ai/pricing",
-          "note": "$5 in starting credit. Credit expiry and card requirement are unknown."
+          "note": "Official pricing reviewed December 23, 2026. $5 starter credit. Expiry Unknown."
         },
         "origin": "primary_source_review",
         "card_required": "unknown"
@@ -7166,37 +7171,37 @@
     "id": "retell-ai",
     "claims": {
       "pricing": {
-        "value": "Pay as you go from $0.07 to $0.44 per voice minute.",
+        "value": "Pay as you go at $0.07–$0.44 per voice minute with no monthly minimum.",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-23",
+        "review_after": "2026-12-30",
+        "reviewed_at": "2026-12-23",
         "scope": {
-          "offer": "The first 20 concurrent call slots are free. Call minutes, telephony and optional features have separate charges."
+          "entry_plan": "Pay as you go with no subscription or minimum. Includes 20 concurrent calls.",
+          "billing_unit": "Voice minute and extra concurrent call slots.",
+          "usage_rate": "$0.07–$0.44/min depending on model, voice and add-ons. Extra capacity costs $8 per slot/month."
         },
         "evidence": {
           "url": "https://www.retellai.com/pricing",
-          "note": "Reviewed December 15, 2026. The $10 allowance appears under quality assurance. Free concurrent slots do not establish a free calling balance."
+          "note": "Official pricing reviewed December 23, 2026. Pay as you go with no subscription or minimum. Includes 20 concurrent calls. $0.07–$0.44/min depending on model, voice and add-ons. Extra capacity costs $8 per slot/month."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
-        "value": "unknown",
-        "status": "unverified",
-        "verified_at": null,
-        "review_after": null,
-        "reviewed_at": "2026-12-15",
+        "value": "intro_credit",
+        "status": "confirmed",
+        "verified_at": "2026-12-23",
+        "review_after": "2026-12-30",
+        "reviewed_at": "2026-12-23",
         "scope": {
-          "unresolved": "The $10 credit applies to AI Quality Assurance. No general starting balance for voice minutes is confirmed. Free concurrency covers capacity only."
+          "included": "$10 signup credit. Expiry Unknown. The 20 included slots limit simultaneous calls."
         },
         "evidence": {
           "url": "https://www.retellai.com/pricing",
-          "note": "Reviewed December 15, 2026. The $10 allowance appears under quality assurance. Free concurrent slots do not establish a free calling balance."
+          "note": "Official pricing reviewed December 23, 2026. $10 signup credit. Expiry Unknown. The 20 included slots limit simultaneous calls."
         },
         "origin": "primary_source_review",
-        "card_required": "unknown",
-        "review_note": "The $10 credit applies to AI Quality Assurance. No general starting balance for voice minutes is confirmed. Free concurrency covers capacity only.",
-        "sheet_note": "The $10 credit applies to AI Quality Assurance. No general starting balance for voice minutes is confirmed. Free concurrency covers capacity only."
+        "card_required": "no"
       },
       "agent_instructions": {
         "value": "## Start with the vendor sources\n- Retell AI documentation: https://docs.retellai.com/\n- Offer and limits: https://www.retellai.com/pricing\n\n## Plan a first check\nCheck session minutes, speech processing and model charges separately. Use the documentation to identify the required permissions and the unit of usage before starting.\n\n## Included access\n$10 in starting credit on pay-as-you-go. Expiry and card requirement are unknown.",
@@ -7240,36 +7245,38 @@
     "category": "voice-agents",
     "name": "Pipecat",
     "homepage": "https://pipecat.ai",
-    "pricing_url": "https://pipecat.ai/",
+    "pricing_url": "https://www.daily.co/pricing/pipecat-cloud/",
     "id": "pipecat",
     "claims": {
       "pricing": {
-        "value": "Free self-hosted software",
+        "value": "Self-host the open-source framework or pay $0.01/active minute for Pipecat Cloud agent-1x.",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-23",
+        "review_after": "2026-12-30",
+        "reviewed_at": "2026-12-23",
         "scope": {
-          "offer": "Self-host the framework. Transport, model and speech services can charge separately."
+          "entry_plan": "Self-hosted open source (BYO infrastructure). Optional Pipecat Cloud agent-1x bills by usage.",
+          "billing_unit": "Active and reserved agent minutes on Cloud.",
+          "usage_rate": "Cloud agent-1x costs $0.01 per active minute and $0.0005 per reserved minute. BYO costs vary."
         },
         "evidence": {
-          "url": "https://pipecat.ai/",
-          "note": "Reviewed December 15, 2026. The project describes self-hosted open-source Python software. External services have their own terms."
+          "url": "https://www.daily.co/pricing/pipecat-cloud/",
+          "note": "Official pricing reviewed December 23, 2026. Self-hosted open source (BYO infrastructure). Optional Pipecat Cloud agent-1x bills by usage. Cloud agent-1x costs $0.01 per active minute and $0.0005 per reserved minute. BYO costs vary."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_software",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-23",
+        "review_after": "2026-12-30",
+        "reviewed_at": "2026-12-23",
         "scope": {
-          "included": "Self-host the framework. Transport, model and speech services can charge separately."
+          "included": "Free software. Cloud includes 1:1 WebRTC voice transport. Free hosting minutes Unknown."
         },
         "evidence": {
-          "url": "https://pipecat.ai/",
-          "note": "Reviewed December 15, 2026. The project describes self-hosted open-source Python software. External services have their own terms."
+          "url": "https://www.daily.co/pricing/pipecat-cloud/",
+          "note": "Official pricing reviewed December 23, 2026. Free software. Cloud includes 1:1 WebRTC voice transport. Free hosting minutes Unknown."
         },
         "origin": "primary_source_review",
         "card_required": "no"
@@ -7320,32 +7327,34 @@
     "id": "elevenlabs-agents",
     "claims": {
       "pricing": {
-        "value": "Free $0/month. Starter lists $6/month after the first-month promotion.",
+        "value": "Starter costs $6/month for 75 call minutes after the $1 first month.",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-23",
+        "review_after": "2026-12-30",
+        "reviewed_at": "2026-12-23",
         "scope": {
-          "offer": "Free plan includes 15 call minutes per month. Model usage has separate terms."
+          "entry_plan": "Starter includes 75 minutes and 6 concurrent calls. Monthly billing starts at $1 for the first month, then $6/month. Annual billing costs $60/year.",
+          "billing_unit": "Credits for call minutes and concurrent call limits.",
+          "usage_rate": "$0.08 per extra minute. Burst calls cost $0.16/min. Model usage and telephony cost extra."
         },
         "evidence": {
           "url": "https://elevenlabs.io/pricing/agents",
-          "note": "Reviewed December 15, 2026. Free includes 15 call minutes. The first-month Starter promotion is separate."
+          "note": "Official pricing reviewed December 23, 2026. Starter includes 75 minutes and 6 concurrent calls. Monthly billing starts at $1 for the first month, then $6/month. Annual billing costs $60/year. $0.08 per extra minute. Burst calls cost $0.16/min. Model usage and telephony cost extra."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_plan",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-23",
+        "review_after": "2026-12-30",
+        "reviewed_at": "2026-12-23",
         "scope": {
-          "included": "Free plan includes 15 call minutes per month. Model usage has separate terms."
+          "included": "15 call minutes/month and 4 concurrent calls."
         },
         "evidence": {
           "url": "https://elevenlabs.io/pricing/agents",
-          "note": "Reviewed December 15, 2026. Free includes 15 call minutes. The first-month Starter promotion is separate."
+          "note": "Official pricing reviewed December 23, 2026. 15 call minutes/month and 4 concurrent calls."
         },
         "origin": "primary_source_review",
         "card_required": "unknown"
@@ -8010,53 +8019,39 @@
     "pricing_url": "https://getdial.ai/pricing",
     "claims": {
       "pricing": {
-        "value": "Pay as you go: Virtual $3/month, Local $35/month, All channels $300/month; voice $0.13/min self-hosted or $0.22/min managed",
+        "value": "Virtual numbers cost $3/month plus $0.13/min with your LLM or $0.22/min managed.",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
+        "verified_at": "2026-12-23",
+        "review_after": "2026-12-30",
+        "reviewed_at": "2026-12-23",
         "scope": {
-          "currency": "USD.",
-          "base_terms": "Dial publishes no base fee, minimums or contract for its pay-as-you-go service.",
-          "numbers": "Virtual numbers are $3.00/month, Local numbers are $35.00/month, and All channels numbers are $300.00/month. The published call rates apply to every number type.",
-          "voice": "Self-hosted voice (bring your own LLM over WebSocket) is $0.13/minute. Managed voice (a Dial-hosted voice agent) is $0.22/minute.",
-          "local_add_ons": "On Local, iMessage costs an additional $215/month and WhatsApp costs an additional $115/month.",
-          "sms_registration": "Sending SMS from a Virtual number to US numbers requires one-time 10DLC registration at $25 per number; Dial estimates 3–5 business days."
+          "entry_plan": "Pay as you go. Virtual numbers start at $3/month with no base fee or minimum.",
+          "billing_unit": "Number per month and call minute.",
+          "usage_rate": "$0.13/min with your own LLM over WebSocket or $0.22/min for a managed agent.",
+          "numbers": "Local numbers cost $35/month and All channels numbers cost $300/month. The same call rates apply across number types.",
+          "local_add_ons": "Local adds $215/month for iMessage or $115/month for WhatsApp.",
+          "sms_registration": "Virtual numbers require a one-time $25 per number for US 10DLC registration. Allow 3–5 business days."
         },
         "evidence": {
           "url": "https://getdial.ai/pricing",
-          "note": "Reviewed December 15, 2026. The rate table lists separate iMessage and WhatsApp add-ons. The $5 starter credit has no published expiry in the visible terms.",
-          "sources": [
-            {
-              "label": "Dial homepage",
-              "url": "https://getdial.ai/"
-            }
-          ]
+          "note": "Official pricing reviewed December 23, 2026. Pay as you go. Virtual numbers start at $3/month with no base fee or minimum. $0.13/min with your own LLM over WebSocket or $0.22/min for a managed agent."
         },
-        "origin": "primary_source_review",
-        "reviewed_at": "2026-12-15"
+        "origin": "primary_source_review"
       },
       "free_access": {
         "value": "intro_credit",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
+        "verified_at": "2026-12-23",
+        "review_after": "2026-12-30",
+        "reviewed_at": "2026-12-23",
         "scope": {
-          "included": "The pricing page advertises $5 in starting credit and no credit card requirement.",
-          "expiry": "The public pricing page does not clearly state an expiry for the $5 starter credit; expiry is unknown.",
-          "billing_boundary": "This is introductory credit, not a recurring free plan. No account, available balance, eligibility or payment flow was tested."
+          "included": "$5 starter credit. Expires after 12 consecutive months of account inactivity."
         },
         "evidence": {
           "url": "https://getdial.ai/pricing",
-          "note": "Reviewed December 15, 2026. The rate table lists separate iMessage and WhatsApp add-ons. The $5 starter credit has no published expiry in the visible terms.",
-          "sources": [
-            {
-              "label": "Dial phone-call guide",
-              "url": "https://getdial.ai/blog/how-to-let-an-ai-agent-make-phone-calls"
-            }
-          ]
+          "note": "Official pricing reviewed December 23, 2026. $5 starter credit. Expires after 12 consecutive months of account inactivity."
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-15",
         "card_required": "no"
       },
       "agent_instructions": {

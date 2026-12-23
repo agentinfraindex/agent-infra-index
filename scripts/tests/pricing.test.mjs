@@ -188,3 +188,16 @@ test('tool and MCP prices distinguish calls, connected users, MAUs and condition
   assert.equal(claims.ontoloop.free_access.value, 'unknown');
   assert.equal(claims.ontoloop.pricing.verified_at, null);
 });
+
+test('voice prices separate signup credit, simultaneous calls and metered minutes', () => {
+  const rows = pricingGroups(providers, { 'voice-agents': {} })[0].providers;
+  const claims = Object.fromEntries(rows.map(p => [p.id, p.claims]));
+  assert.equal(claims['retell-ai'].free_access.value, 'intro_credit');
+  assert.match(claims['retell-ai'].free_access.scope.included, /\$10 signup credit/);
+  assert.match(claims.dial.free_access.scope.included, /12 consecutive months of account inactivity/);
+  assert.match(claims['elevenlabs-agents'].pricing.scope.usage_rate, /0\.08.*0\.16/);
+  assert.match(claims.livekit.pricing.scope.entry_plan, /5,000 minutes and 20 concurrent sessions/);
+  assert.equal(claims.pipecat.free_access.value, 'free_software');
+  assert.match(claims.pipecat.pricing.scope.usage_rate, /0\.01 per active minute.*0\.0005 per reserved minute/);
+  assert.match(claims.vapi.pricing.scope.usage_rate, /0\.05\/min for hosting plus model costs/);
+});

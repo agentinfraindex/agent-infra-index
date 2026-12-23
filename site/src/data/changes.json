@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-23-voice-agents-pricing",
+    "date": "2026-12-23",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What voice agent platforms cost",
+    "url": "/pricing/#voice-agents",
+    "change": "Compare six voice platforms by monthly allowance, signup credit, entry plan and per-minute charges. The pricing and free-tier tables distinguish call capacity from included minutes and show which costs depend on your models or carrier."
+  },
+  {
     "date": "2026-12-22",
     "provider": "Bitpont",
     "kind": "provider_change",
