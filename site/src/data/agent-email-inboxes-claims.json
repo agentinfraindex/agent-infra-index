@@ -4,286 +4,281 @@
     {
       "provider": "agentmail",
       "field": "pricing",
-      "display": "Free $0 (3 inboxes); Developer $20/mo. Monthly base prices: Free $0 for three inboxes; Developer $20. Capacity and add-ons are plan-specific; no account allowance inferred.",
-      "plan": "Published plans named in this cell; account entitlement and all-in cost unverified.",
+      "display": "Developer costs $20/month for 10 inboxes and 10,000 emails/month, capped at 1,000/day. Inbox and email capacity. $1/month per extra inbox. Each block of 1,000 more monthly sends costs $2/month. Separate inbound rate Unknown.",
+      "plan": "Published plan prices. Actual account charges are unverified.",
       "saved_refs": [
         {
           "field": "pricing",
-          "path": "value",
-          "quote": "Free $0 (3 inboxes); Developer $20/mo"
+          "path": "scope.entry_plan",
+          "quote": "Developer costs $20/month for 10 inboxes and 10,000 emails/month, capped at 1,000/day."
         },
         {
           "field": "pricing",
-          "path": "scope.plans",
-          "quote": "Monthly base prices: Free $0 for three inboxes; Developer $20."
+          "path": "scope.billing_unit",
+          "quote": "Inbox and email capacity."
         },
         {
           "field": "pricing",
-          "path": "scope.limits",
-          "quote": "Capacity and add-ons are plan-specific; no account allowance inferred."
+          "path": "scope.usage_rate",
+          "quote": "$1/month per extra inbox. Each block of 1,000 more monthly sends costs $2/month. Separate inbound rate Unknown."
         }
       ]
     },
     {
       "provider": "agentmail",
       "field": "free",
-      "display": "Three inboxes, up to 3,000 emails per month and up to 100 per day on Free. No credit card required. Daily and monthly statements must not be converted into a larger entitlement; actual remaining allowance and enforcement are not measured.",
-      "plan": "Published free access only; actual remaining account allowance unmeasured.",
+      "display": "3 inboxes and 3 GB. Up to 100 emails/day and 3,000/month. No card required. Both the daily and monthly email limits apply on Free.",
+      "plan": "Published free access. Remaining account allowance is unmeasured.",
       "saved_refs": [
         {
           "field": "free_access",
           "path": "scope.included",
-          "quote": "Three inboxes, up to 3,000 emails per month and up to 100 per day on Free."
+          "quote": "3 inboxes and 3 GB. Up to 100 emails/day and 3,000/month."
         },
         {
           "field": "free_access",
-          "path": "scope.eligibility",
-          "quote": "No credit card required."
-        },
-        {
-          "field": "free_access",
-          "path": "scope.account",
-          "quote": "Daily and monthly statements must not be converted into a larger entitlement; actual remaining allowance and enforcement are not measured."
+          "path": "scope.limits",
+          "quote": "No card required. Both the daily and monthly email limits apply on Free."
         }
       ]
     },
     {
       "provider": "resend-inbound",
       "field": "pricing",
-      "display": "Free 3,000 emails/mo; Pro $20/mo (50,000 emails). USD monthly. Scale $90/month includes 100,000 emails; Pro/Scale extra emails $0.90/1,000 with paid pay-as-you-go enabled. Sent and received emails share the transactional quota. Every plan includes 3 inboxes; paid PAYG additional inboxes cost $1/inbox/month without a separate email allowance.",
-      "plan": "Published plans named in this cell; account entitlement and all-in cost unverified.",
+      "display": "Pro costs $20/month for 50,000 emails and 3 inboxes with no daily cap. Transactional emails and additional inboxes. With pay as you go enabled, Pro charges $0.90 per 1,000 extra emails, billed in blocks, and $1/month per extra inbox. Scale starts at $90/month for 100,000 emails. Each plan includes 3 inboxes without a separate email allowance. Sent and received emails share the transactional quota.",
+      "plan": "Published plan prices. Actual account charges are unverified.",
       "saved_refs": [
         {
           "field": "pricing",
-          "path": "value",
-          "quote": "Free 3,000 emails/mo; Pro $20/mo (50,000 emails)"
+          "path": "scope.entry_plan",
+          "quote": "Pro costs $20/month for 50,000 emails and 3 inboxes with no daily cap."
         },
         {
           "field": "pricing",
-          "path": "scope.currency",
-          "quote": "USD monthly. Scale $90/month includes 100,000 emails; Pro/Scale extra emails $0.90/1,000 with paid pay-as-you-go enabled."
+          "path": "scope.billing_unit",
+          "quote": "Transactional emails and additional inboxes."
         },
         {
           "field": "pricing",
-          "path": "scope.meter",
-          "quote": "Sent and received emails share the transactional quota. Every plan includes 3 inboxes; paid PAYG additional inboxes cost $1/inbox/month without a separate email allowance."
+          "path": "scope.usage_rate",
+          "quote": "With pay as you go enabled, Pro charges $0.90 per 1,000 extra emails, billed in blocks, and $1/month per extra inbox."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.scale",
+          "quote": "Scale starts at $90/month for 100,000 emails."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.inboxes",
+          "quote": "Each plan includes 3 inboxes without a separate email allowance. Sent and received emails share the transactional quota."
         }
       ]
     },
     {
       "provider": "resend-inbound",
       "field": "free",
-      "display": "3,000 transactional emails/month shared by sent and received mail; 100 emails/day. Includes 3 domains, 3 inboxes and 30-day data retention. Inbox mail has no separate email allowance. PAYG overages and additional paid inboxes require a paid subscription; no card or account balance verified.",
-      "plan": "Published free access only; actual remaining account allowance unmeasured.",
+      "display": "3 inboxes. Sent and received mail share 3,000 emails/month and a 100/day limit. Free includes three domains and 30 days of retention. Each inbox draws from the same transactional allowance. Card requirement Unknown.",
+      "plan": "Published free access. Remaining account allowance is unmeasured.",
       "saved_refs": [
         {
           "field": "free_access",
           "path": "scope.included",
-          "quote": "3,000 transactional emails/month shared by sent and received mail; 100 emails/day. Includes 3 domains, 3 inboxes and 30-day data retention."
+          "quote": "3 inboxes. Sent and received mail share 3,000 emails/month and a 100/day limit."
         },
         {
           "field": "free_access",
           "path": "scope.limits",
-          "quote": "Inbox mail has no separate email allowance. PAYG overages and additional paid inboxes require a paid subscription; no card or account balance verified."
+          "quote": "Free includes three domains and 30 days of retention. Each inbox draws from the same transactional allowance. Card requirement Unknown."
         }
       ]
     },
     {
       "provider": "postmark-inbound",
       "field": "pricing",
-      "display": "Free: 100 emails/mo; inbound Pro from $16.50/mo. USD monthly at 10,000 sent/received emails: Basic $15, Pro $16.50, Platform $18. The HTML feature matrix includes Inbound Email on Free, Pro and Platform, but excludes Basic. Do not recommend Basic for inbound. At the 10K tier, Pro extra emails $1.30/1,000 and Platform $1.20/1,000; rates vary with volume. Free has no overages; unused emails do not roll over.",
-      "plan": "Published plans named in this cell; account entitlement and all-in cost unverified.",
+      "display": "Pro costs $16.50/month for 10,000 emails. The $15 Basic plan excludes inbound email. Sent and received emails combined. $1.30 per 1,000 extra emails on the 10,000-email Pro tier. Rates vary by volume. Inbound email is included on Free, Pro and Platform and excluded on Basic.",
+      "plan": "Published plan prices. Actual account charges are unverified.",
       "saved_refs": [
         {
           "field": "pricing",
-          "path": "value",
-          "quote": "Free: 100 emails/mo; inbound Pro from $16.50/mo"
+          "path": "scope.entry_plan",
+          "quote": "Pro costs $16.50/month for 10,000 emails. The $15 Basic plan excludes inbound email."
         },
         {
           "field": "pricing",
-          "path": "scope.currency",
-          "quote": "USD monthly at 10,000 sent/received emails: Basic $15, Pro $16.50, Platform $18."
+          "path": "scope.billing_unit",
+          "quote": "Sent and received emails combined."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.usage_rate",
+          "quote": "$1.30 per 1,000 extra emails on the 10,000-email Pro tier. Rates vary by volume."
         },
         {
           "field": "pricing",
           "path": "scope.inbound",
-          "quote": "The HTML feature matrix includes Inbound Email on Free, Pro and Platform, but excludes Basic. Do not recommend Basic for inbound."
-        },
-        {
-          "field": "pricing",
-          "path": "scope.overage",
-          "quote": "At the 10K tier, Pro extra emails $1.30/1,000 and Platform $1.20/1,000; rates vary with volume. Free has no overages; unused emails do not roll over."
+          "quote": "Inbound email is included on Free, Pro and Platform and excluded on Basic."
         }
       ]
     },
     {
       "provider": "postmark-inbound",
       "field": "free",
-      "display": "Developer Free includes 100 emails/month, never expires, requires no credit card and allows no overages. Inbound Email is included on Free; paid Basic excludes inbound, while Pro and Platform include it. Sent and received messages share the monthly volume. Unused emails do not roll over; account approval and actual allowance were not tested.",
-      "plan": "Published free access only; actual remaining account allowance unmeasured.",
+      "display": "100 sent and received emails/month including inbound processing. No overages. Free has no expiry and requires no card. Its 100-email monthly cap covers sending and receiving together.",
+      "plan": "Published free access. Remaining account allowance is unmeasured.",
       "saved_refs": [
         {
           "field": "free_access",
           "path": "scope.included",
-          "quote": "Developer Free includes 100 emails/month, never expires, requires no credit card and allows no overages."
-        },
-        {
-          "field": "free_access",
-          "path": "scope.inbound",
-          "quote": "Inbound Email is included on Free; paid Basic excludes inbound, while Pro and Platform include it. Sent and received messages share the monthly volume."
+          "quote": "100 sent and received emails/month including inbound processing. No overages."
         },
         {
           "field": "free_access",
           "path": "scope.limits",
-          "quote": "Unused emails do not roll over; account approval and actual allowance were not tested."
+          "quote": "Free has no expiry and requires no card. Its 100-email monthly cap covers sending and receiving together."
         }
       ]
     },
     {
       "provider": "mailgun-routes",
       "field": "pricing",
-      "display": "Free: 1 inbound route; Basic $15/mo: 5 routes. USD monthly. Basic includes 10,000 emails/month; Foundation $35/month includes 50,000, and Scale $90/month includes 100,000, after their one-month trial. Free has 1 inbound route; Basic 5; Foundation/Scale full inbound routing. Sending allowances are not promises of unlimited received messages or retained storage.",
-      "plan": "Published plans named in this cell; account entitlement and all-in cost unverified.",
+      "display": "Basic starts at $15/month with 5 inbound routes and 10,000 emails/month. Inbound routes and plan email volume. Basic extra emails start at $1.80 per 1,000. Separate inbound volume and extra route rates Unknown. Foundation and Scale offer full inbound routing.",
+      "plan": "Published plan prices. Actual account charges are unverified.",
       "saved_refs": [
         {
           "field": "pricing",
-          "path": "value",
-          "quote": "Free: 1 inbound route; Basic $15/mo: 5 routes"
+          "path": "scope.entry_plan",
+          "quote": "Basic starts at $15/month with 5 inbound routes and 10,000 emails/month."
         },
         {
           "field": "pricing",
-          "path": "scope.currency",
-          "quote": "USD monthly. Basic includes 10,000 emails/month; Foundation $35/month includes 50,000, and Scale $90/month includes 100,000, after their one-month trial."
+          "path": "scope.billing_unit",
+          "quote": "Inbound routes and plan email volume."
         },
         {
           "field": "pricing",
-          "path": "scope.inbound",
-          "quote": "Free has 1 inbound route; Basic 5; Foundation/Scale full inbound routing. Sending allowances are not promises of unlimited received messages or retained storage."
+          "path": "scope.usage_rate",
+          "quote": "Basic extra emails start at $1.80 per 1,000. Separate inbound volume and extra route rates Unknown."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.routes",
+          "quote": "Foundation and Scale offer full inbound routing."
         }
       ]
     },
     {
       "provider": "mailgun-routes",
       "field": "free",
-      "display": "Standing Free $0/month includes 1 inbound route, 1 custom sending domain, 1 API key and 1-day logs. 100 emails/day is the stated sending cap; no separate unlimited incoming-volume or storage allowance inferred. Card requirement and actual account restrictions unverified. Foundation/Scale one-month trials are separate.",
-      "plan": "Published free access only; actual remaining account allowance unmeasured.",
+      "display": "1 inbound route. The Send plan lists 100 emails/day and 3,000/month. Inbound volume Unknown. Free includes one inbound route, one custom sending domain and one day of logs. Separate inbound volume and card requirements are Unknown.",
+      "plan": "Published free access. Remaining account allowance is unmeasured.",
       "saved_refs": [
         {
           "field": "free_access",
           "path": "scope.included",
-          "quote": "Standing Free $0/month includes 1 inbound route, 1 custom sending domain, 1 API key and 1-day logs."
-        },
-        {
-          "field": "free_access",
-          "path": "scope.meter",
-          "quote": "100 emails/day is the stated sending cap; no separate unlimited incoming-volume or storage allowance inferred."
-        },
-        {
-          "field": "free_access",
-          "path": "scope.eligibility",
-          "quote": "Card requirement and actual account restrictions unverified. Foundation/Scale one-month trials are separate."
-        }
-      ]
-    },
-    {
-      "provider": "cloudflare-email-routing-workers",
-      "field": "pricing",
-      "display": "Routing free; arbitrary-recipient sending requires Workers Paid. Inbound routing unlimited on Workers Free and Paid; email-handler Worker execution is separately billed under Workers pricing. Workers Paid includes 3,000 outbound emails/account/month, then $0.35/1,000. Sending to verified destinations in the account is free on both plans and does not use that quota. No mailbox storage or arbitrary-recipient sending entitlement inferred from routing. Workers base pricing is separate.",
-      "plan": "Published plans named in this cell; account entitlement and all-in cost unverified.",
-      "saved_refs": [
-        {
-          "field": "pricing",
-          "path": "value",
-          "quote": "Routing free; arbitrary-recipient sending requires Workers Paid"
-        },
-        {
-          "field": "pricing",
-          "path": "scope.routing",
-          "quote": "Inbound routing unlimited on Workers Free and Paid; email-handler Worker execution is separately billed under Workers pricing."
-        },
-        {
-          "field": "pricing",
-          "path": "scope.sending",
-          "quote": "Workers Paid includes 3,000 outbound emails/account/month, then $0.35/1,000. Sending to verified destinations in the account is free on both plans and does not use that quota."
-        },
-        {
-          "field": "pricing",
-          "path": "scope.scope",
-          "quote": "No mailbox storage or arbitrary-recipient sending entitlement inferred from routing. Workers base pricing is separate."
-        }
-      ]
-    },
-    {
-      "provider": "cloudflare-email-routing-workers",
-      "field": "free",
-      "display": "Unlimited inbound routing on Workers Free and Paid. Sends to verified destination addresses in the account are free on either plan. Processing Workers follow Workers billing/limits. Arbitrary recipients require Workers Paid and have a separate email quota. Routing is not a persistent inbox. Domain/MX setup and destination verification are required where applicable; no DNS or account configuration performed.",
-      "plan": "Published free access only; actual remaining account allowance unmeasured.",
-      "saved_refs": [
-        {
-          "field": "free_access",
-          "path": "scope.included",
-          "quote": "Unlimited inbound routing on Workers Free and Paid. Sends to verified destination addresses in the account are free on either plan."
+          "quote": "1 inbound route. The Send plan lists 100 emails/day and 3,000/month. Inbound volume Unknown."
         },
         {
           "field": "free_access",
           "path": "scope.limits",
-          "quote": "Processing Workers follow Workers billing/limits. Arbitrary recipients require Workers Paid and have a separate email quota. Routing is not a persistent inbox."
+          "quote": "Free includes one inbound route, one custom sending domain and one day of logs. Separate inbound volume and card requirements are Unknown."
+        }
+      ]
+    },
+    {
+      "provider": "cloudflare-email-routing-workers",
+      "field": "pricing",
+      "display": "Workers Paid starts at $5/month per account with 10 million requests and 30 million CPU ms/month. Worker requests and CPU milliseconds. Routing alone is free. $0.30 per million extra requests and $0.02 per million extra CPU ms. Workers Paid includes 3,000 outbound emails/month to other recipients, then $0.35 per 1,000. Verified destinations are free on both plans and do not use this quota.",
+      "plan": "Published plan prices. Actual account charges are unverified.",
+      "saved_refs": [
+        {
+          "field": "pricing",
+          "path": "scope.entry_plan",
+          "quote": "Workers Paid starts at $5/month per account with 10 million requests and 30 million CPU ms/month."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.billing_unit",
+          "quote": "Worker requests and CPU milliseconds. Routing alone is free."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.usage_rate",
+          "quote": "$0.30 per million extra requests and $0.02 per million extra CPU ms."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.outbound",
+          "quote": "Workers Paid includes 3,000 outbound emails/month to other recipients, then $0.35 per 1,000. Verified destinations are free on both plans and do not use this quota."
+        }
+      ]
+    },
+    {
+      "provider": "cloudflare-email-routing-workers",
+      "field": "free",
+      "display": "Unlimited inbound routing. Workers Free allows 100,000 requests/day and 10 ms of CPU per invocation. Sends to verified destinations are free. Other recipients require Workers Paid. Routing alone provides no mailbox storage allowance.",
+      "plan": "Published free access. Remaining account allowance is unmeasured.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "Unlimited inbound routing. Workers Free allows 100,000 requests/day and 10 ms of CPU per invocation."
         },
         {
           "field": "free_access",
-          "path": "scope.setup",
-          "quote": "Domain/MX setup and destination verification are required where applicable; no DNS or account configuration performed."
+          "path": "scope.limits",
+          "quote": "Sends to verified destinations are free. Other recipients require Workers Paid. Routing alone provides no mailbox storage allowance."
         }
       ]
     },
     {
       "provider": "nylas",
       "field": "pricing",
-      "display": "Free: 3 Agent Accounts; Essentials $15/mo; Pro $49/mo. USD. Pro Annual starts $43/month billed annually; monthly Pro $49. Enterprise custom. Free: 3 accounts, 3K emails/month, 3 GB storage and bandwidth. Essentials: 10 accounts, 10K emails/month, 10 GB storage/bandwidth and 1 custom sending domain. Connected existing email/calendar accounts have separate quotas. Paid overages depend on plan and storage/bandwidth/email usage; no all-in operating cost estimated.",
-      "plan": "Published plans named in this cell; account entitlement and all-in cost unverified.",
+      "display": "Essentials costs $15/month for 10 Agent Accounts, 10,000 agent emails/month and 10 email and calendar connections. Agent Accounts, agent emails and connected accounts. Essentials adds email and calendar connections at $2.25 each/month. Agent overages Unknown on Essentials. Monthly Pro charges $0.40 per extra Agent Account and $0.80 per 1,000 extra agent emails. Monthly Pro starts at $49 for 50 Agent Accounts and 50,000 agent emails/month. Essentials includes one custom sending domain.",
+      "plan": "Published plan prices. Actual account charges are unverified.",
       "saved_refs": [
         {
           "field": "pricing",
-          "path": "value",
-          "quote": "Free: 3 Agent Accounts; Essentials $15/mo; Pro $49/mo"
+          "path": "scope.entry_plan",
+          "quote": "Essentials costs $15/month for 10 Agent Accounts, 10,000 agent emails/month and 10 email and calendar connections."
         },
         {
           "field": "pricing",
-          "path": "scope.currency",
-          "quote": "USD. Pro Annual starts $43/month billed annually; monthly Pro $49. Enterprise custom."
+          "path": "scope.billing_unit",
+          "quote": "Agent Accounts, agent emails and connected accounts."
         },
         {
           "field": "pricing",
-          "path": "scope.agent_accounts",
-          "quote": "Free: 3 accounts, 3K emails/month, 3 GB storage and bandwidth. Essentials: 10 accounts, 10K emails/month, 10 GB storage/bandwidth and 1 custom sending domain."
+          "path": "scope.usage_rate",
+          "quote": "Essentials adds email and calendar connections at $2.25 each/month. Agent overages Unknown on Essentials. Monthly Pro charges $0.40 per extra Agent Account and $0.80 per 1,000 extra agent emails."
         },
         {
           "field": "pricing",
-          "path": "scope.separate",
-          "quote": "Connected existing email/calendar accounts have separate quotas. Paid overages depend on plan and storage/bandwidth/email usage; no all-in operating cost estimated."
+          "path": "scope.pro",
+          "quote": "Monthly Pro starts at $49 for 50 Agent Accounts and 50,000 agent emails/month."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.domains",
+          "quote": "Essentials includes one custom sending domain."
         }
       ]
     },
     {
       "provider": "nylas",
       "field": "free",
-      "display": "Free forever, no credit card required: 3 Agent Accounts, 3,000 emails/month, 3 GB storage and 3 GB/month bandwidth. Also includes 5 connected email/calendar accounts and 5 Notetaker bot hours; these do not increase Agent Account limits. Agent Accounts can use a vendor-managed *.nylas.email subdomain; custom domains require owned DNS. Public terms only; actual account allowance was not observed.",
-      "plan": "Published free access only; actual remaining account allowance unmeasured.",
+      "display": "3 Agent Accounts, 3,000 agent emails/month and 5 separate email and calendar connections. Free requires no card and includes 3 GB of agent storage and 3 GB/month of bandwidth. Connected accounts have separate limits.",
+      "plan": "Published free access. Remaining account allowance is unmeasured.",
       "saved_refs": [
         {
           "field": "free_access",
           "path": "scope.included",
-          "quote": "Free forever, no credit card required: 3 Agent Accounts, 3,000 emails/month, 3 GB storage and 3 GB/month bandwidth."
+          "quote": "3 Agent Accounts, 3,000 agent emails/month and 5 separate email and calendar connections."
         },
         {
           "field": "free_access",
-          "path": "scope.separate",
-          "quote": "Also includes 5 connected email/calendar accounts and 5 Notetaker bot hours; these do not increase Agent Account limits."
-        },
-        {
-          "field": "free_access",
-          "path": "scope.setup",
-          "quote": "Agent Accounts can use a vendor-managed *.nylas.email subdomain; custom domains require owned DNS. Public terms only; actual account allowance was not observed."
+          "path": "scope.limits",
+          "quote": "Free requires no card and includes 3 GB of agent storage and 3 GB/month of bandwidth. Connected accounts have separate limits."
         }
       ]
     },
@@ -304,9 +299,14 @@
           "quote": "Reviewed December 7, 2026. The welcome guide describes giving agents their own inboxes for sending and receiving email. The quickstart documents inbound events and threaded replies."
         },
         {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "3 inboxes and 3 GB. Up to 100 emails/day and 3,000/month."
+        },
+        {
           "field": "pricing",
-          "path": "scope.plans",
-          "quote": "Monthly base prices: Free $0 for three inboxes; Developer $20."
+          "path": "scope.entry_plan",
+          "quote": "Developer costs $20/month for 10 inboxes and 10,000 emails/month, capped at 1,000/day."
         }
       ]
     },
@@ -322,22 +322,32 @@
           "quote": "Reviewed December 7, 2026. The welcome guide describes giving agents their own inboxes for sending and receiving email. The quickstart documents inbound events and threaded replies."
         },
         {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "3 inboxes and 3 GB. Up to 100 emails/day and 3,000/month."
+        },
+        {
           "field": "pricing",
-          "path": "scope.plans",
-          "quote": "Monthly base prices: Free $0 for three inboxes; Developer $20."
+          "path": "scope.entry_plan",
+          "quote": "Developer costs $20/month for 10 inboxes and 10,000 emails/month, capped at 1,000/day."
         }
       ]
     },
     {
       "provider": "agentmail",
       "field": "limits",
-      "display": "Free: 100 emails/day and 3,000/month. Direction-specific counting and paid sending rates are unknown in this review.",
-      "plan": "Free; do not multiply the daily cap into a larger monthly entitlement.",
+      "display": "Free allows 100 emails/day and 3,000/month. Developer allows 1,000/day and 10,000/month.",
+      "plan": "The daily and monthly limits both apply.",
       "saved_refs": [
         {
           "field": "free_access",
           "path": "scope.included",
-          "quote": "Three inboxes, up to 3,000 emails per month and up to 100 per day on Free."
+          "quote": "3 inboxes and 3 GB. Up to 100 emails/day and 3,000/month."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.entry_plan",
+          "quote": "Developer costs $20/month for 10 inboxes and 10,000 emails/month, capped at 1,000/day."
         }
       ]
     },
@@ -355,7 +365,7 @@
         {
           "field": "free_access",
           "path": "scope.included",
-          "quote": "3,000 transactional emails/month shared by sent and received mail; 100 emails/day. Includes 3 domains, 3 inboxes and 30-day data retention."
+          "quote": "3 inboxes. Sent and received mail share 3,000 emails/month and a 100/day limit."
         }
       ]
     },
@@ -363,12 +373,12 @@
       "provider": "resend-inbound",
       "field": "send",
       "display": "Sent and received emails use the same transactional quota.",
-      "plan": "Free, Pro and Scale quotas apply; arbitrary sending from a managed receiving subdomain is not established.",
+      "plan": "The transactional allowance covers both directions. Sending from a managed receiving subdomain remains unverified.",
       "saved_refs": [
         {
           "field": "pricing",
-          "path": "scope.meter",
-          "quote": "Sent and received emails share the transactional quota. Every plan includes 3 inboxes; paid PAYG additional inboxes cost $1/inbox/month without a separate email allowance."
+          "path": "scope.inboxes",
+          "quote": "Each plan includes 3 inboxes without a separate email allowance. Sent and received emails share the transactional quota."
         }
       ]
     },
@@ -385,8 +395,8 @@
         },
         {
           "field": "free_access",
-          "path": "scope.included",
-          "quote": "3,000 transactional emails/month shared by sent and received mail; 100 emails/day. Includes 3 domains, 3 inboxes and 30-day data retention."
+          "path": "scope.limits",
+          "quote": "Free includes three domains and 30 days of retention. Each inbox draws from the same transactional allowance. Card requirement Unknown."
         }
       ]
     },
@@ -425,17 +435,12 @@
         {
           "field": "free_access",
           "path": "scope.included",
-          "quote": "3,000 transactional emails/month shared by sent and received mail; 100 emails/day. Includes 3 domains, 3 inboxes and 30-day data retention."
-        },
-        {
-          "field": "free_access",
-          "path": "scope.limits",
-          "quote": "Inbox mail has no separate email allowance. PAYG overages and additional paid inboxes require a paid subscription; no card or account balance verified."
+          "quote": "3 inboxes. Sent and received mail share 3,000 emails/month and a 100/day limit."
         },
         {
           "field": "pricing",
-          "path": "scope.meter",
-          "quote": "Sent and received emails share the transactional quota. Every plan includes 3 inboxes; paid PAYG additional inboxes cost $1/inbox/month without a separate email allowance."
+          "path": "scope.inboxes",
+          "quote": "Each plan includes 3 inboxes without a separate email allowance. Sent and received emails share the transactional quota."
         }
       ]
     },
@@ -443,7 +448,7 @@
       "provider": "postmark-inbound",
       "field": "receive",
       "display": "Parsed inbound message JSON is delivered to a webhook; this does not establish a persistent mailbox.",
-      "plan": "Inbound included on Free, Pro and Platform; excluded on Basic.",
+      "plan": "Inbound email is included on Free, Pro and Platform and excluded on Basic.",
       "saved_refs": [
         {
           "field": "agent_instructions",
@@ -453,7 +458,7 @@
         {
           "field": "pricing",
           "path": "scope.inbound",
-          "quote": "The HTML feature matrix includes Inbound Email on Free, Pro and Platform, but excludes Basic. Do not recommend Basic for inbound."
+          "quote": "Inbound email is included on Free, Pro and Platform and excluded on Basic."
         }
       ]
     },
@@ -464,14 +469,19 @@
       "plan": "Free has no overages; paid rates and inbound eligibility differ by plan.",
       "saved_refs": [
         {
-          "field": "free_access",
-          "path": "scope.inbound",
-          "quote": "Inbound Email is included on Free; paid Basic excludes inbound, while Pro and Platform include it. Sent and received messages share the monthly volume."
+          "field": "pricing",
+          "path": "scope.usage_rate",
+          "quote": "$1.30 per 1,000 extra emails on the 10,000-email Pro tier. Rates vary by volume."
         },
         {
           "field": "pricing",
-          "path": "scope.overage",
-          "quote": "At the 10K tier, Pro extra emails $1.30/1,000 and Platform $1.20/1,000; rates vary with volume. Free has no overages; unused emails do not roll over."
+          "path": "scope.billing_unit",
+          "quote": "Sent and received emails combined."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "100 sent and received emails/month including inbound processing. No overages."
         }
       ]
     },
@@ -491,23 +501,18 @@
     {
       "provider": "postmark-inbound",
       "field": "limits",
-      "display": "Free: 100 sent/received emails per month, no overages or rollover. Paid sending rate and burst limits unknown here.",
-      "plan": "Developer Free; 10K paid volume and overage terms appear separately in pricing.",
+      "display": "Free includes 100 sent and received emails per month. No overages. Burst limits Unknown.",
+      "plan": "Pro has separate overage rates at each volume tier.",
       "saved_refs": [
+        {
+          "field": "pricing",
+          "path": "scope.usage_rate",
+          "quote": "$1.30 per 1,000 extra emails on the 10,000-email Pro tier. Rates vary by volume."
+        },
         {
           "field": "free_access",
           "path": "scope.included",
-          "quote": "Developer Free includes 100 emails/month, never expires, requires no credit card and allows no overages."
-        },
-        {
-          "field": "free_access",
-          "path": "scope.inbound",
-          "quote": "Inbound Email is included on Free; paid Basic excludes inbound, while Pro and Platform include it. Sent and received messages share the monthly volume."
-        },
-        {
-          "field": "free_access",
-          "path": "scope.limits",
-          "quote": "Unused emails do not roll over; account approval and actual allowance were not tested."
+          "quote": "100 sent and received emails/month including inbound processing. No overages."
         }
       ]
     },
@@ -523,9 +528,19 @@
           "quote": "Reviewed 2026-11-18 by plain public HTTP: Routes match filters and run forward/store/stop actions. Lower priority numbers run first, and matching multiple routes can produce multiple actions unless stop is used. Verify request signatures, regional endpoints, attachment handling and retention before enabling any route. One free inbound route is not unlimited storage. Documentation review only; no setup or live integration executed."
         },
         {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "1 inbound route. The Send plan lists 100 emails/day and 3,000/month. Inbound volume Unknown."
+        },
+        {
           "field": "pricing",
-          "path": "scope.inbound",
-          "quote": "Free has 1 inbound route; Basic 5; Foundation/Scale full inbound routing. Sending allowances are not promises of unlimited received messages or retained storage."
+          "path": "scope.entry_plan",
+          "quote": "Basic starts at $15/month with 5 inbound routes and 10,000 emails/month."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.routes",
+          "quote": "Foundation and Scale offer full inbound routing."
         }
       ]
     },
@@ -537,8 +552,8 @@
       "saved_refs": [
         {
           "field": "free_access",
-          "path": "scope.meter",
-          "quote": "100 emails/day is the stated sending cap; no separate unlimited incoming-volume or storage allowance inferred."
+          "path": "scope.included",
+          "quote": "1 inbound route. The Send plan lists 100 emails/day and 3,000/month. Inbound volume Unknown."
         }
       ]
     },
@@ -550,26 +565,21 @@
       "saved_refs": [
         {
           "field": "free_access",
-          "path": "scope.included",
-          "quote": "Standing Free $0/month includes 1 inbound route, 1 custom sending domain, 1 API key and 1-day logs."
+          "path": "scope.limits",
+          "quote": "Free includes one inbound route, one custom sending domain and one day of logs. Separate inbound volume and card requirements are Unknown."
         }
       ]
     },
     {
       "provider": "mailgun-routes",
       "field": "limits",
-      "display": "Free sending cap: 100 emails/day. A route count is not a received-message or storage quota.",
-      "plan": "Free; paid burst/rate limits and received-volume caps unknown.",
+      "display": "Free allows 100 emails/day and 3,000/month. A route count is not a received-message or storage quota.",
+      "plan": "Free includes one inbound route. Incoming volume Unknown.",
       "saved_refs": [
         {
           "field": "free_access",
-          "path": "scope.meter",
-          "quote": "100 emails/day is the stated sending cap; no separate unlimited incoming-volume or storage allowance inferred."
-        },
-        {
-          "field": "pricing",
-          "path": "scope.inbound",
-          "quote": "Free has 1 inbound route; Basic 5; Foundation/Scale full inbound routing. Sending allowances are not promises of unlimited received messages or retained storage."
+          "path": "scope.included",
+          "quote": "1 inbound route. The Send plan lists 100 emails/day and 3,000/month. Inbound volume Unknown."
         }
       ]
     },
@@ -585,14 +595,19 @@
           "quote": "Route incoming domain email to another address or process it in a Cloudflare Worker."
         },
         {
-          "field": "pricing",
-          "path": "scope.routing",
-          "quote": "Inbound routing unlimited on Workers Free and Paid; email-handler Worker execution is separately billed under Workers pricing."
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "Unlimited inbound routing. Workers Free allows 100,000 requests/day and 10 ms of CPU per invocation."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.limits",
+          "quote": "Sends to verified destinations are free. Other recipients require Workers Paid. Routing alone provides no mailbox storage allowance."
         },
         {
           "field": "pricing",
-          "path": "scope.scope",
-          "quote": "No mailbox storage or arbitrary-recipient sending entitlement inferred from routing. Workers base pricing is separate."
+          "path": "scope.entry_plan",
+          "quote": "Workers Paid starts at $5/month per account with 10 million requests and 30 million CPU ms/month."
         }
       ]
     },
@@ -603,14 +618,14 @@
       "plan": "Arbitrary recipients require Workers Paid: 3,000 outbound/account/month, then $0.35/1,000; Workers base price separate.",
       "saved_refs": [
         {
-          "field": "pricing",
-          "path": "scope.sending",
-          "quote": "Workers Paid includes 3,000 outbound emails/account/month, then $0.35/1,000. Sending to verified destinations in the account is free on both plans and does not use that quota."
+          "field": "free_access",
+          "path": "scope.limits",
+          "quote": "Sends to verified destinations are free. Other recipients require Workers Paid. Routing alone provides no mailbox storage allowance."
         },
         {
           "field": "pricing",
-          "path": "scope.scope",
-          "quote": "No mailbox storage or arbitrary-recipient sending entitlement inferred from routing. Workers base pricing is separate."
+          "path": "scope.outbound",
+          "quote": "Workers Paid includes 3,000 outbound emails/month to other recipients, then $0.35 per 1,000. Verified destinations are free on both plans and do not use this quota."
         }
       ]
     },
@@ -628,7 +643,7 @@
         {
           "field": "free_access",
           "path": "scope.included",
-          "quote": "Unlimited inbound routing on Workers Free and Paid. Sends to verified destination addresses in the account are free on either plan."
+          "quote": "Unlimited inbound routing. Workers Free allows 100,000 requests/day and 10 ms of CPU per invocation."
         }
       ]
     },
@@ -645,8 +660,13 @@
         },
         {
           "field": "free_access",
-          "path": "scope.limits",
-          "quote": "Processing Workers follow Workers billing/limits. Arbitrary recipients require Workers Paid and have a separate email quota. Routing is not a persistent inbox."
+          "path": "scope.included",
+          "quote": "Unlimited inbound routing. Workers Free allows 100,000 requests/day and 10 ms of CPU per invocation."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.entry_plan",
+          "quote": "Workers Paid starts at $5/month per account with 10 million requests and 30 million CPU ms/month."
         }
       ]
     },
@@ -657,9 +677,14 @@
       "plan": "Workers Paid for arbitrary recipients; verified-destination exception on Free and Paid.",
       "saved_refs": [
         {
+          "field": "free_access",
+          "path": "scope.limits",
+          "quote": "Sends to verified destinations are free. Other recipients require Workers Paid. Routing alone provides no mailbox storage allowance."
+        },
+        {
           "field": "pricing",
-          "path": "scope.sending",
-          "quote": "Workers Paid includes 3,000 outbound emails/account/month, then $0.35/1,000. Sending to verified destinations in the account is free on both plans and does not use that quota."
+          "path": "scope.outbound",
+          "quote": "Workers Paid includes 3,000 outbound emails/month to other recipients, then $0.35 per 1,000. Verified destinations are free on both plans and do not use this quota."
         }
       ]
     },
@@ -677,12 +702,7 @@
         {
           "field": "free_access",
           "path": "scope.included",
-          "quote": "Free forever, no credit card required: 3 Agent Accounts, 3,000 emails/month, 3 GB storage and 3 GB/month bandwidth."
-        },
-        {
-          "field": "free_access",
-          "path": "scope.separate",
-          "quote": "Also includes 5 connected email/calendar accounts and 5 Notetaker bot hours; these do not increase Agent Account limits."
+          "quote": "3 Agent Accounts, 3,000 agent emails/month and 5 separate email and calendar connections."
         }
       ]
     },
@@ -699,8 +719,8 @@
         },
         {
           "field": "pricing",
-          "path": "scope.separate",
-          "quote": "Connected existing email/calendar accounts have separate quotas. Paid overages depend on plan and storage/bandwidth/email usage; no all-in operating cost estimated."
+          "path": "scope.billing_unit",
+          "quote": "Agent Accounts, agent emails and connected accounts."
         }
       ]
     },
@@ -708,7 +728,7 @@
       "provider": "nylas",
       "field": "domains",
       "display": "Managed *.nylas.email subdomain or an owned verified domain; match application region.",
-      "plan": "Essentials includes 1 custom sending domain; custom-domain entitlement on Free unknown here.",
+      "plan": "Essentials includes one custom sending domain. Entitlement on Free unknown.",
       "saved_refs": [
         {
           "field": "agent_instructions",
@@ -717,8 +737,8 @@
         },
         {
           "field": "pricing",
-          "path": "scope.agent_accounts",
-          "quote": "Free: 3 accounts, 3K emails/month, 3 GB storage and bandwidth. Essentials: 10 accounts, 10K emails/month, 10 GB storage/bandwidth and 1 custom sending domain."
+          "path": "scope.domains",
+          "quote": "Essentials includes one custom sending domain."
         }
       ]
     },
@@ -756,13 +776,13 @@
       "saved_refs": [
         {
           "field": "pricing",
-          "path": "scope.agent_accounts",
-          "quote": "Free: 3 accounts, 3K emails/month, 3 GB storage and bandwidth. Essentials: 10 accounts, 10K emails/month, 10 GB storage/bandwidth and 1 custom sending domain."
+          "path": "scope.entry_plan",
+          "quote": "Essentials costs $15/month for 10 Agent Accounts, 10,000 agent emails/month and 10 email and calendar connections."
         },
         {
-          "field": "pricing",
-          "path": "scope.separate",
-          "quote": "Connected existing email/calendar accounts have separate quotas. Paid overages depend on plan and storage/bandwidth/email usage; no all-in operating cost estimated."
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "3 Agent Accounts, 3,000 agent emails/month and 5 separate email and calendar connections."
         }
       ]
     },
@@ -967,6 +987,52 @@
       "source_url": "https://developer.nylas.com/docs/v3/agent-accounts/dns-provider-setup/",
       "sources": [],
       "review_method": "Official public documentation reviewed December 3, 2026; no account access, installation or live provider execution."
+    },
+    {
+      "provider": "nitrosend",
+      "field": "pricing",
+      "display": "Starter costs $20/month or $192/year with 3 agent inboxes and 20,000 sends/month. Agent inboxes and sent emails. $1/month per extra inbox, up to 3 total on Free. Starter charges $1.50 per 1,000 extra sends. Inbound rate Unknown. Each inbox includes 1 GiB. Upgrading to 10 GiB total costs $5 per inbox/month.",
+      "plan": "Published plan prices. Actual account charges are unverified.",
+      "saved_refs": [
+        {
+          "field": "pricing",
+          "path": "scope.entry_plan",
+          "quote": "Starter costs $20/month or $192/year with 3 agent inboxes and 20,000 sends/month."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.billing_unit",
+          "quote": "Agent inboxes and sent emails."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.usage_rate",
+          "quote": "$1/month per extra inbox, up to 3 total on Free. Starter charges $1.50 per 1,000 extra sends. Inbound rate Unknown."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.storage",
+          "quote": "Each inbox includes 1 GiB. Upgrading to 10 GiB total costs $5 per inbox/month."
+        }
+      ]
+    },
+    {
+      "provider": "nitrosend",
+      "field": "free",
+      "display": "1 agent inbox. New accounts get 5,000 non-expiring sends, then 500/month after those run out. Free requires no card. The starter grant applies once. Recurring emails refresh monthly only after the grant is used.",
+      "plan": "Published free access. Remaining account allowance is unmeasured.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "1 agent inbox. New accounts get 5,000 non-expiring sends, then 500/month after those run out."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.limits",
+          "quote": "Free requires no card. The starter grant applies once. Recurring emails refresh monthly only after the grant is used."
+        }
+      ]
     }
   ]
 }
