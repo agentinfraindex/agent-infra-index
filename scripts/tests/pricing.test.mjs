@@ -201,3 +201,15 @@ test('voice prices separate signup credit, simultaneous calls and metered minute
   assert.match(claims.pipecat.pricing.scope.usage_rate, /0\.01 per active minute.*0\.0005 per reserved minute/);
   assert.match(claims.vapi.pricing.scope.usage_rate, /0\.05\/min for hosting plus model costs/);
 });
+
+test('inbox prices distinguish inbound processing, shared email quotas and account fees', () => {
+  const rows = pricingGroups(providers, { inbox: {} })[0].providers;
+  const claims = Object.fromEntries(rows.map(p => [p.id, p.claims]));
+  assert.match(claims.agentmail.free_access.scope.included, /100 emails\/day and 3,000\/month/);
+  assert.match(claims['cloudflare-email-routing-workers'].pricing.scope.usage_rate, /0\.30.*requests.*0\.02.*CPU ms/);
+  assert.match(claims['mailgun-routes'].free_access.scope.included, /1 inbound route.*Inbound volume Unknown/);
+  assert.match(claims.nitrosend.pricing.scope.usage_rate, /extra sends.*Inbound rate Unknown/);
+  assert.match(claims.nylas.pricing.scope.usage_rate, /2\.25.*Unknown on Essentials.*Pro.*0\.40.*Agent Account/);
+  assert.match(claims['postmark-inbound'].pricing.scope.entry_plan, /Pro.*16\.50.*Basic plan excludes inbound/);
+  assert.match(claims['resend-inbound'].free_access.scope.included, /Sent and received mail share/);
+});
