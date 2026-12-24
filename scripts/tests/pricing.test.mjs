@@ -213,3 +213,19 @@ test('inbox prices distinguish inbound processing, shared email quotas and accou
   assert.match(claims['postmark-inbound'].pricing.scope.entry_plan, /Pro.*16\.50.*Basic plan excludes inbound/);
   assert.match(claims['resend-inbound'].free_access.scope.included, /Sent and received mail share/);
 });
+
+test('inbox guide retains exact pricing evidence for the reviewed plans and feature limits', async () => {
+  const { agentEmailInboxesDataset, agentEmailInboxesRecords } = await import('../../site/src/lib/agent-email-inboxes.mjs');
+  const rows = agentEmailInboxesDataset(providers).rows;
+  for (const { id, facts } of rows) {
+    const claims = providers.find(p => p.id === id).claims;
+    for (const [name, field] of [['pricing', 'pricing'], ['free', 'free_access']]) {
+      assert.equal(facts[name].evidence[0]?.verified_at, claims[field].verified_at, id + '.' + name);
+    }
+    for (const record of agentEmailInboxesRecords.filter(r => r.provider === id)) {
+      if (record.saved_refs?.some(ref => ['pricing', 'free_access'].includes(ref.field))) {
+        assert.equal(facts[record.field].state, 'partial', id + '.' + record.field);
+      }
+    }
+  }
+});

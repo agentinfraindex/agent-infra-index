@@ -1802,7 +1802,8 @@
           "entry_plan": "Pro costs $20/month for 50,000 emails and 3 inboxes with no daily cap.",
           "billing_unit": "Transactional emails and additional inboxes.",
           "usage_rate": "With pay as you go enabled, Pro charges $0.90 per 1,000 extra emails, billed in blocks, and $1/month per extra inbox.",
-          "scale": "Scale starts at $90/month for 100,000 emails."
+          "scale": "Scale starts at $90/month for 100,000 emails.",
+          "inboxes": "Each plan includes 3 inboxes without a separate email allowance. Sent and received emails share the transactional quota."
         },
         "evidence": {
           "url": "https://resend.com/pricing",
@@ -1884,7 +1885,8 @@
         "scope": {
           "entry_plan": "Pro costs $16.50/month for 10,000 emails. The $15 Basic plan excludes inbound email.",
           "billing_unit": "Sent and received emails combined.",
-          "usage_rate": "$1.30 per 1,000 extra emails on the 10,000-email Pro tier. Rates vary by volume."
+          "usage_rate": "$1.30 per 1,000 extra emails on the 10,000-email Pro tier. Rates vary by volume.",
+          "inbound": "Inbound email is included on Free, Pro and Platform and excluded on Basic."
         },
         "evidence": {
           "url": "https://postmarkapp.com/pricing",
@@ -1967,7 +1969,8 @@
         "scope": {
           "entry_plan": "Basic starts at $15/month with 5 inbound routes and 10,000 emails/month.",
           "billing_unit": "Inbound routes and plan email volume.",
-          "usage_rate": "Basic extra emails start at $1.80 per 1,000. Separate inbound volume and extra route rates Unknown."
+          "usage_rate": "Basic extra emails start at $1.80 per 1,000. Separate inbound volume and extra route rates Unknown.",
+          "routes": "Foundation and Scale offer full inbound routing."
         },
         "evidence": {
           "url": "https://www.mailgun.com/pricing/",
@@ -1983,11 +1986,11 @@
         "review_after": "2026-12-31",
         "scope": {
           "included": "1 inbound route. The Send plan lists 100 emails/day and 3,000/month. Inbound volume Unknown.",
-          "limits": "The Free plan includes one inbound route and one day of logs. The page gives no separate inbound email quota or card requirement."
+          "limits": "Free includes one inbound route, one custom sending domain and one day of logs. Separate inbound volume and card requirements are Unknown."
         },
         "evidence": {
           "url": "https://www.mailgun.com/pricing/",
-          "note": "Reviewed December 24, 2026. The Free plan includes one inbound route and one day of logs. The page gives no separate inbound email quota or card requirement."
+          "note": "Reviewed December 24, 2026. Free includes one inbound route, one custom sending domain and one day of logs. Separate inbound volume and card requirements are Unknown."
         },
         "origin": "primary_source_review",
         "reviewed_at": "2026-12-24",
@@ -2051,7 +2054,7 @@
           "entry_plan": "Workers Paid starts at $5/month per account with 10 million requests and 30 million CPU ms/month.",
           "billing_unit": "Worker requests and CPU milliseconds. Routing alone is free.",
           "usage_rate": "$0.30 per million extra requests and $0.02 per million extra CPU ms.",
-          "outbound": "Workers Paid includes 3,000 outbound emails/month to other recipients, then $0.35 per 1,000."
+          "outbound": "Workers Paid includes 3,000 outbound emails/month to other recipients, then $0.35 per 1,000. Verified destinations are free on both plans and do not use this quota."
         },
         "evidence": {
           "url": "https://developers.cloudflare.com/email-service/platform/pricing/",
@@ -2146,7 +2149,8 @@
           "entry_plan": "Essentials costs $15/month for 10 Agent Accounts, 10,000 agent emails/month and 10 email and calendar connections.",
           "billing_unit": "Agent Accounts, agent emails and connected accounts.",
           "usage_rate": "Essentials adds email and calendar connections at $2.25 each/month. Agent overages Unknown on Essentials. Monthly Pro charges $0.40 per extra Agent Account and $0.80 per 1,000 extra agent emails.",
-          "pro": "Monthly Pro starts at $49 for 50 Agent Accounts and 50,000 agent emails/month."
+          "pro": "Monthly Pro starts at $49 for 50 Agent Accounts and 50,000 agent emails/month.",
+          "domains": "Essentials includes one custom sending domain."
         },
         "evidence": {
           "url": "https://www.nylas.com/pricing/",
