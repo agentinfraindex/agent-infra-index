@@ -1,0 +1,18 @@
+---
+import PlanTable from './PlanTable.astro';
+import { listed } from '../lib/data';
+import { pricingGroups } from '../lib/pricing.mjs';
+const category = 'inbox';
+const rows = pricingGroups(listed, { [category]: {} })[0]?.providers ?? [];
+const current = rows.filter(row => row.freshness.free.current && row.freshness.pricing.current);
+---
+<section class="hour-table" id={category} aria-labelledby="inbox-cost-title">
+  <h2 id="inbox-cost-title">What agent email and inbox platforms cost</h2>
+  <p>
+    {current.length === 7 && <>All seven services offer free access. Monthly paid plans start at $15–$20 for email services and $5 for Cloudflare Workers. </>}
+    A forwarding route sends mail to a destination. For an agent that keeps its own mail, count hosted inboxes.
+    When sending and receiving share a quota, 500 incoming emails and 500 replies use 1,000 emails.
+  </p>
+  <p class="limits">US dollars, billed monthly unless stated. Entry prices exclude outbound-only plans, dedicated IPs, custom domains and DNS hosting, enterprise add-ons and tax. Unknown means the pricing page leaves that rate or limit unclear.</p>
+  <PlanTable rows={rows} category={category} />
+</section>

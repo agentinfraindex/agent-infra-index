@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-24-inbox-pricing",
+    "date": "2026-12-24",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What agent email and inbox platforms cost",
+    "url": "/pricing/#inbox",
+    "change": "Compare free allowances, monthly plans and extra usage across seven email providers. See which plans receive mail, when replies use the same quota and how forwarding routes differ from hosted inboxes."
+  },
+  {
     "id": "2026-12-23-voice-agents-pricing",
     "date": "2026-12-23",
     "provider": "(all)",
