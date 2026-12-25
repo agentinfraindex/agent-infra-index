@@ -13358,5 +13358,138 @@
         "reviewed_at": "2026-12-21"
       }
     }
+  },
+  {
+    "id": "uno",
+    "category": "sandboxes",
+    "name": "Uno",
+    "homepage": "https://uno.place/",
+    "pricing_url": "https://uno.place/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Free $0 with 50 cloud hours a month. Paid plans from $5 a month ($10 in the Americas): Small $5 (750 cloud hours), Plus $20 (3,000), Pro $70 (12,000), Max $200 (36,000). Over-pool usage on paid plans is $0.012 per cloud hour. A cloud hour is 1 GB RAM and 1 vCPU for 1 hour.",
+        "status": "confirmed",
+        "verified_at": "2026-12-25",
+        "review_after": "2027-01-01",
+        "scope": {
+          "plans": "Free $0 with 50 cloud hours a month. Outside the Americas, Small $5 (750 cloud hours), Plus $20 (3,000), Pro $70 (12,000) and Max $200 (36,000) a month, + VAT. In the Americas, Small $10, Plus $30, Pro $90 and Max $200 a month, plus local tax. Yearly launch-2x doubles cloud hours until 31 December 2026.",
+          "cloud_hour": "1 cloud hour = 1 GB RAM / 1 vCPU for 1 hour. Smaller VMs count fractionally: 256 MB = 0.25x, 512 MB = 0.5x. One pool covers Persistent VMs and Instant VMs (sandboxes).",
+          "overage": "Paid plans can enable pay-as-you-go at $0.012 per cloud hour ($1.20 per 100 hours). On Free, usage beyond the pool means upgrading.",
+          "concurrency": "Free supports up to 10 Instant VMs at once and Small up to 50. Plus, Pro and Max have no plan concurrency cap.",
+          "hourly_rates": "Over-pool usage on paid plans is $0.012 per cloud hour. A 512 MB VM uses 0.5 cloud hour per hour.",
+          "default_size": "No default sandbox size stated. Instant VMs start from 512 MB, and VMs range from 256 MB to 48+ GB.",
+          "compute_hour": "Unknown. Plans sell a monthly pool of cloud hours, and the cost of one billed hour depends on the plan and the VM size.",
+          "operator": "The terms of service, privacy policy and about page name Uno4 Labs LLC, a Wyoming (USA) limited liability company."
+        },
+        "evidence": {
+          "url": "https://uno.place/pricing",
+          "note": "Reviewed December 25, 2026. The pricing page and the plans page list the Free plan, paid plans, Americas prices, cloud-hour definition and over-pool rate. No account was created and nothing was bought.",
+          "sources": [
+            {
+              "label": "Plans and quotas",
+              "url": "https://uno.place/how-it-works/plans/"
+            },
+            {
+              "label": "About Uno",
+              "url": "https://uno.place/about/"
+            },
+            {
+              "label": "Terms of service",
+              "url": "https://uno.place/terms"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-25"
+      },
+      "free_access": {
+        "value": "free_plan",
+        "status": "confirmed",
+        "verified_at": "2026-12-25",
+        "review_after": "2027-01-01",
+        "scope": {
+          "included": "Two separate free offers. Guest sandbox: one HTTP request with no account, email or card starts a 30-minute sandbox with 1 vCPU and 512 MB, no outbound internet and no public IP. Monthly Free plan: $0 with 50 cloud hours a month, up to 10 Instant VMs at once, no Always-On, 10 GB Drive and 3 Sparks.",
+          "guest_sandbox": "Separate from the monthly Free plan. One HTTP request with no account, email or card (POST https://console.uno.place/api/v1/sandboxes without Authorization) creates a guest sandbox that lasts 30 minutes, with 1 vCPU and 512 MB RAM, no outbound internet and no public IP. Checked on December 25, 2026: the request returned HTTP 201 with guest true, 1 vCPU, 512 MB, egress policy deny, and an expiry 30 minutes after creation, and an outbound request from inside failed.",
+          "free_plan": "The monthly Free plan is $0 and includes 50 cloud hours a month, up to 10 Instant VMs at once, no Always-On VMs, 10 GB Drive and 3 Sparks (1M calls). The pricing FAQ says no card is needed for Free.",
+          "trial": "Small and Plus have a 3-day trial that requires a card: $0 today, then the plan starts.",
+          "boundary": "No account, email claim, card or payment was used. One guest sandbox was created and left to expire."
+        },
+        "evidence": {
+          "url": "https://uno.place/pricing",
+          "note": "Reviewed December 25, 2026. The pricing page lists Free at $0 with 50 cloud hours a month and says no card is needed for Free. The agent instructions and OpenAPI spec describe the guest sandbox, which was checked with one unauthenticated request.",
+          "sources": [
+            {
+              "label": "Agent instructions (llms.txt)",
+              "url": "https://uno.place/llms.txt"
+            },
+            {
+              "label": "OpenAPI spec",
+              "url": "https://console.uno.place/api/v1/openapi.yaml"
+            },
+            {
+              "label": "Plans and quotas",
+              "url": "https://uno.place/how-it-works/plans/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-25",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with Uno public documentation\n- Provider website: https://uno.place/\n- Agent instructions: https://uno.place/llms.txt\n- Console agent reference: https://console.uno.place/llms.txt\n- API docs: https://console.uno.place/docs\n- OpenAPI spec: https://console.uno.place/api/v1/openapi.yaml\n- Pricing: https://uno.place/pricing\n- Plans and quotas: https://uno.place/how-it-works/plans/\n- Terms of service: https://uno.place/terms\n\nUno runs Firecracker Linux microVMs with root and Docker, driven through a REST API at https://console.uno.place, a CLI and a hosted MCP server at https://console.uno4.dev/api/v1/mcp. Persistent VMs are Always-On or sleep when idle and keep memory. Instant VMs are sandboxes that start in about 2 seconds, with a per-VM network choice of any, an account exit, or no internet.\n\nWithout Authorization, POST /api/v1/sandboxes creates a guest sandbox for 30 minutes with 1 vCPU and 512 MB, no outbound internet and no public IP, and returns a guest API key. Account calls use Authorization: Bearer with an account key or a scoped token.\n\nThe hosted MCP server requires sign-in: an unauthenticated initialize request returned HTTP 401 with a sign-in required message on December 25, 2026.\n\nUsage is counted in cloud hours from a monthly pool. The Free plan is $0 with 50 cloud hours a month.\n\nThe terms, privacy policy and about page name Uno4 Labs LLC.\n\nFor ordinary review, use the public pages only. Do not create an account, claim a guest account, add a card or start a paid plan. This review includes no benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-25",
+        "review_after": "2027-01-08",
+        "scope": {
+          "coverage": "Public documentation for the guest sandbox, REST API, MCP server, VM modes, cloud-hour billing and the operator."
+        },
+        "evidence": {
+          "url": "https://uno.place/llms.txt",
+          "note": "Reviewed December 25, 2026. The agent instructions, console reference, OpenAPI spec and about page describe the interfaces, guest sandbox and billing.",
+          "sources": [
+            {
+              "label": "Agent instructions (llms.txt)",
+              "url": "https://uno.place/llms.txt"
+            },
+            {
+              "label": "OpenAPI spec",
+              "url": "https://console.uno.place/api/v1/openapi.yaml"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-25"
+      },
+      "description": {
+        "value": "Uno runs Firecracker microVMs for agents, including Instant VM sandboxes, billed from a monthly pool of cloud hours, with a no-account guest sandbox.",
+        "status": "confirmed",
+        "verified_at": "2026-12-25",
+        "review_after": "2027-01-22",
+        "scope": {
+          "limits": "Uno also sells persistent VMs, static hosting, serverless functions, exit IPs and an AI gateway. Isolation and performance were not benchmarked, and vendor-published benchmark comparisons were not adopted as directory measurements."
+        },
+        "evidence": {
+          "url": "https://uno.place/",
+          "note": "Reviewed December 25, 2026. The homepage, about page, sandboxes page and pricing page describe the microVM product and cloud-hour plans.",
+          "sources": [
+            {
+              "label": "About Uno",
+              "url": "https://uno.place/about/"
+            },
+            {
+              "label": "Sandboxes page",
+              "url": "https://uno.place/sandboxes/"
+            },
+            {
+              "label": "Pricing page",
+              "url": "https://uno.place/pricing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-25"
+      }
+    }
   }
 ]
