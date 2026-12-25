@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-25-durable-workflows-pricing",
+    "date": "2026-12-25",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What durable workflow engines cost",
+    "url": "/pricing/#durable-workflows",
+    "change": "Compare free allowances, entry plans and usage rates for five workflow engines. See how steps, events, storage and compute time affect the bill and where self-hosting is available."
+  },
+  {
     "id": "2026-12-25-staticbox-listing-correction",
     "date": "2026-12-25",
     "provider": "StaticBox",
