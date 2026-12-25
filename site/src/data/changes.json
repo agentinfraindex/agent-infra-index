@@ -1,5 +1,28 @@
 [
   {
+    "id": "2026-12-25-staticbox-listing-correction",
+    "date": "2026-12-25",
+    "provider": "StaticBox",
+    "kind": "provider_change",
+    "title": "StaticBox IP and idle-browser wording corrected",
+    "url": "/p/staticbox/",
+    "change": "The StaticBox listing now describes a real US home ISP address shared with other boxes, instead of a fixed US residential (ISP) IP. The browser plan now says the browser sleeps when idle and wakes on the next call, keeping its logins and saved profile, instead of an always-on box. The listed price is unchanged: 7 days free with no card, then $5/month per box.",
+    "review": {
+      "status": "accepted",
+      "reviewed_at": "2026-12-25",
+      "sources": [
+        {
+          "label": "StaticBox homepage",
+          "url": "https://staticbox.co/"
+        },
+        {
+          "label": "StaticBox docs",
+          "url": "https://staticbox.co/docs"
+        }
+      ]
+    }
+  },
+  {
     "id": "2026-12-24-inbox-pricing",
     "date": "2026-12-24",
     "provider": "(all)",

@@ -9518,20 +9518,30 @@
       "pricing": {
         "value": "7-day free trial, then $5/month per box.",
         "status": "confirmed",
-        "verified_at": "2026-12-16",
-        "review_after": "2026-12-23",
+        "verified_at": "2026-12-25",
+        "review_after": "2027-01-01",
         "scope": {
           "trial": "The trial includes 1 GB of browsing. The pricing page lists no card or email requirement.",
           "browser_hour": "Unknown",
-          "browser_plan": "Always-on box · $5/month",
+          "browser_plan": "Sleeps when idle, wakes on the next call with its logins and saved profile · $5/month",
           "browser_meter": "The monthly price covers a box. No hourly rate or assumed hours of use are published."
         },
         "evidence": {
           "url": "https://staticbox.co/",
-          "note": "Reviewed December 16, 2026. The pricing section gives a seven-day trial with 1 GB and a monthly price per browser. No trial was started."
+          "note": "Reviewed December 25, 2026. The pricing section still lists 7 days free with no card, then $5/month per box. The docs say the browser sleeps when idle and the next call wakes it with its saved profile and cookies.",
+          "sources": [
+            {
+              "label": "StaticBox homepage",
+              "url": "https://staticbox.co/"
+            },
+            {
+              "label": "StaticBox docs",
+              "url": "https://staticbox.co/docs"
+            }
+          ]
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-16"
+        "reviewed_at": "2026-12-25"
       },
       "free_access": {
         "value": "trial",
@@ -9576,25 +9586,29 @@
         "reviewed_at": "2026-12-09"
       },
       "description": {
-        "value": "StaticBox is a hosted Chrome browser for AI agents on a fixed US residential (ISP) IP, controlled over REST, a remote MCP server or CDP.",
+        "value": "StaticBox is a hosted Chrome browser for AI agents on a real US home ISP address shared with other boxes, controlled over REST, a remote MCP server or CDP.",
         "status": "confirmed",
-        "verified_at": "2026-12-09",
+        "verified_at": "2026-12-25",
         "review_after": "2027-01-06",
         "scope": {
-          "positioning": "The vendor describes the IP as a fixed US home IP. The IP type was not measured."
+          "positioning": "The vendor describes the IP as a real US home ISP address, shared with other boxes. The IP type was not measured."
         },
         "evidence": {
-          "url": "https://staticbox.co/agents.md",
-          "note": "Reviewed 2026-12-09. The agent guide describes the hosted Chrome, the fixed US home IP and the REST, MCP and CDP access paths. The repository README describes a US residential (ISP) IP.",
+          "url": "https://staticbox.co/",
+          "note": "Reviewed 2026-12-25. The homepage describes a real US home ISP address, shared with other boxes. The docs describe a US home connection.",
           "sources": [
             {
-              "label": "StaticBox GitHub repository",
-              "url": "https://github.com/staticbox-co/staticbox"
+              "label": "StaticBox homepage",
+              "url": "https://staticbox.co/"
+            },
+            {
+              "label": "StaticBox docs",
+              "url": "https://staticbox.co/docs"
             }
           ]
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-09"
+        "reviewed_at": "2026-12-25"
       }
     }
   },
