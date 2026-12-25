@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-25",
+    "provider": "Uno",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-25-uno"
+  },
+  {
     "id": "2026-12-25-durable-workflows-pricing",
     "date": "2026-12-25",
     "provider": "(all)",

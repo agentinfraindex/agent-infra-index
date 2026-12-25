@@ -1138,6 +1138,14 @@
       ],
       "state": "active",
       "source_refresh_days": 7
+    },
+    {
+      "provider_id": "uno",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
     }
   ]
 }
