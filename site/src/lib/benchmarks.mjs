@@ -1,5 +1,7 @@
 // @ts-check
 /** @import { BenchmarkResult, BenchmarkSample, BenchmarkStopReason, BenchmarkMetric } from './types/benchmark.ts' */
+/** @import { BenchmarkCoverage } from './types/coverage.ts' */
+/** @typedef {{ week: string, checked_at: string, providers: {id: string, disposition: string, reason: string | null}[] }} CoverageRecord */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +15,7 @@ export const dataRoot = fileURLToPath(new URL('../../../data/runs/', import.meta
 const providers = JSON.parse(fs.readFileSync(new URL('../../../harness/providers.json', import.meta.url), 'utf8'));
 /** @type {BenchmarkMetric[]} */
 const metrics = ['create_ms', 'total_ms', 'exec_ms', 'pip_ms', 'cpu_ms', 'io_ms', 'fixture_ms', 'real_ms', 'extract_shot_ms'];
+/** @type {ReadonlySet<string | undefined>} */
 const kinds = new Set(['harness', 'auth', 'quota', 'vendor_5xx', 'timeout', 'validation', 'reference', 'other']);
 
 /** @satisfies {Record<BenchmarkStopReason, string>} */
@@ -28,6 +31,10 @@ export const stopLabels = Object.freeze({
   cloudbrowser_run_cap: 'the Cloudbrowser sample limit was reached',
 });
 
+/**
+ * @param {BenchmarkResult} result
+ * @param {string} providerName
+ */
 export function referenceFailureNote(result, providerName) {
   const failed = result.samples.filter(sample => !sample.ok && sample.error_kind === 'reference').length;
   if (!failed) return null;
@@ -37,6 +44,7 @@ export function referenceFailureNote(result, providerName) {
 
 export function savedCoverageNote() { return null; }
 
+/** @param {Pick<BenchmarkCoverage, 'unmeasured'> & {week: string, results: {name: string}[]}} coverage */
 export function singleProviderNote(coverage) {
   if (coverage.results.length !== 1 || !coverage.unmeasured.length) return null;
   const name = coverage.results[0].name;
@@ -45,17 +53,21 @@ export function singleProviderNote(coverage) {
 }
 
 // Publish only result fields, never arbitrary API responses or environment metadata.
-/** @returns {BenchmarkResult} */
+/**
+ * @param {BenchmarkResult} raw
+ * @returns {BenchmarkResult}
+ */
 export function publicResult(raw) {
   if (isDiagnosticResult(raw)) throw new Error('Diagnostic results are private and cannot be exported as weekly evidence');
   /** @type {BenchmarkSample[]} */
   const samples = raw.samples.map(sample => {
+    /** @type {BenchmarkSample} */
     const result = { ok: sample.ok === true };
-    for (const key of [...metrics, 'fixture_titles', 'real_titles', 'http_status']) {
+    for (const key of /** @type {const} */ ([...metrics, 'fixture_titles', 'real_titles', 'http_status'])) {
       if (typeof sample[key] === 'number' && Number.isFinite(sample[key]) && sample[key] >= 0) result[key] = sample[key];
     }
-    for (const key of ['error', 'cleanup_error']) if (typeof sample[key] === 'string') result[key] = redact(sample[key]).slice(0, 600);
-    for (const key of ['error_kind', 'cleanup_error_kind']) if (kinds.has(sample[key])) result[key] = sample[key];
+    for (const key of /** @type {const} */ (['error', 'cleanup_error'])) if (typeof sample[key] === 'string') result[key] = redact(sample[key]).slice(0, 600);
+    for (const key of /** @type {const} */ (['error_kind', 'cleanup_error_kind'])) if (kinds.has(sample[key])) result[key] = sample[key];
     if (typeof sample.stage === 'string' && ['create', 'connect', 'workload', 'release'].includes(sample.stage)) result.stage = sample.stage;
     return result;
   });
@@ -73,6 +85,10 @@ export function readWeeks(root = dataRoot) {
   return fs.readdirSync(root).filter(name => /^\d{4}-W\d{2}$/.test(name) && fs.statSync(path.join(root, name)).isDirectory()).sort().reverse();
 }
 
+/**
+ * @param {string} root
+ * @param {string} week
+ */
 export function readWeekResults(root, week) {
     const results = [];
     for (const file of fs.readdirSync(path.join(root, week)).filter(name => weeklyResultFile.test(name))) {
@@ -91,6 +107,7 @@ export function readWeekResults(root, week) {
     return results.sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/** @param {string} slug */
 export function loadProviderBenchmark(slug, root = dataRoot) {
   for (const week of readWeeks(root)) {
     const measured = readWeekResults(root, week).find(result => result.slug === slug);
@@ -100,6 +117,10 @@ export function loadProviderBenchmark(slug, root = dataRoot) {
 }
 
 // A saved week must never inherit a later week's testing pauses or coverage date.
+/**
+ * @param {string} week
+ * @param {CoverageRecord[]} [coverage]
+ */
 export function loadWeekBenchmarks(week, root = dataRoot, coverage = root === dataRoot ? readCoverage() : [], now = new Date()) {
   if (!readWeeks(root).includes(week)) return null;
   const results = readWeekResults(root, week);
@@ -110,6 +131,7 @@ export function loadWeekBenchmarks(week, root = dataRoot, coverage = root === da
   return { ...saved, expected, complete: results.length === expected && results.every(r => r.complete), ...state };
 }
 
+/** @param {CoverageRecord[]} [coverage] */
 export function loadBenchmarks(root = dataRoot, coverage = root === dataRoot ? readCoverage() : [], now = new Date()) {
   for (const week of readWeeks(root)) {
     const saved = loadWeekBenchmarks(week, root, coverage, now);
@@ -118,6 +140,7 @@ export function loadBenchmarks(root = dataRoot, coverage = root === dataRoot ? r
   return null;
 }
 
+/** @param {number | null | undefined} value */
 export function seconds(value) {
-  return Number.isFinite(value) ? `${(value / 1000).toFixed(2)} s` : '—';
+  return Number.isFinite(value) ? `${(/** @type {number} */ (value) / 1000).toFixed(2)} s` : '—';
 }

@@ -13,7 +13,7 @@ export type BenchmarkStopReason =
 // Even a failed release can retain timings from the completed workload.
 type SampleMetrics = Partial<Record<BenchmarkMetric | 'fixture_titles' | 'real_titles' | 'http_status', number>>;
 export type BenchmarkSample = SampleMetrics & (
-  | { ok: true; error_kind?: never }
+  | { ok: true; stage?: never; error?: never; error_kind?: never; cleanup_error?: never; cleanup_error_kind?: never }
   | {
       ok: false;
       stage?: 'create' | 'connect' | 'workload' | 'release';

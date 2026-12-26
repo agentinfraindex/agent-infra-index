@@ -8,23 +8,24 @@ import { categoryResultsBoards } from '../../../lib/category-results.mjs';
 export function getStaticPaths() {
   const snapshots = loadSnapshots();
   const weekly = [...new Set(snapshots.map(s => s.week))].map(week => {
-    const reuse = benchmarkReuse(week, snapshots);
-    return { params: { chart: reuse.chartUrl.split('/').at(-1).slice(0, -4) }, props: { svg: reuse.card.svg } };
+    // Each week and provider below comes from the same snapshots used to build its card.
+    const reuse = benchmarkReuse(week, snapshots)!;
+    return { params: { chart: reuse.chartUrl.split('/').at(-1)!.slice(0, -4) }, props: { svg: reuse.card!.svg } };
   });
   const timings = snapshots.flatMap(snapshot => {
     const chart = batchTiming(snapshot);
     return chart.svg ? [{ params: { chart: chart.filename }, props: { svg: chart.downloadSvg, timing: true } }] : [];
   });
   const providers = providerResultsPages(snapshots).map(page => ({
-    params: { chart: page.chartUrl.split('/').at(-1).slice(0, -4) }, props: { svg: page.card.svg },
+    params: { chart: page.chartUrl.split('/').at(-1)!.slice(0, -4) }, props: { svg: page.card!.svg },
   }));
   const boards = categoryResultsBoards(snapshots).flatMap(board => [board.chartUrl, board.embedChartUrl].map(url => ({
-    params: { chart: url.split('/').at(-1).slice(0, -4) }, props: { svg: board.svg },
+    params: { chart: url.split('/').at(-1)!.slice(0, -4) }, props: { svg: board.svg },
   })));
   return [...weekly, ...timings, ...providers, ...boards];
 }
 
-export async function GET({ props }) {
+export async function GET({ props }: { props: { svg: string; timing?: boolean } }) {
   // Preserve the existing card artwork and limits; pad instead of cropping.
   const source = sharp(Buffer.from(props.svg), { density: props.timing ? 216 : 72 });
   if (!props.timing) source.resize(chartWidth, chartHeight, { fit: 'contain', background: '#faf9f6' });

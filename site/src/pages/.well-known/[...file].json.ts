@@ -45,7 +45,7 @@ export function getStaticPaths() {
   ];
 }
 
-export function GET({ props: { data, type } }) {
+export function GET({ props: { data, type } }: ReturnType<typeof getStaticPaths>[number]) {
   return new Response(JSON.stringify(data, null, 2) + '\n', {
     headers: { 'Content-Type': `${type}; charset=utf-8` },
   });

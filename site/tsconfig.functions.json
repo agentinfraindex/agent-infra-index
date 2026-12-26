@@ -1,0 +1,14 @@
+{
+  "extends": "astro/tsconfigs/base",
+  "compilerOptions": {
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": false,
+    "moduleSuffixes": [".pages", ""],
+    "allowJs": true,
+    "checkJs": true,
+    "lib": ["ESNext"],
+    "types": ["@cloudflare/workers-types"]
+  },
+  "include": ["functions/api/*.ts", "functions/mcp.js", "functions/_middleware.js", "functions/types.d.ts"]
+}

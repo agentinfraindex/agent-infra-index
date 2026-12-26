@@ -41,7 +41,7 @@ export function GET() {
   paths.push('/pricing/', ...listed.map(p => `/p/${p.id}/pricing/`));
   // Dates come from published evidence or an explicit editorial update.
   // Collection attempts and ordinary rebuilds do not advance them.
-  const updates = new Map(snapshots.map(record => [
+  const updates = new Map<string, string | undefined>(snapshots.map(record => [
     `/benchmarks/results/${snapshotSlug(record)}/`, record.result.date,
   ]));
   updates.set('/benchmarks/sandbox-escape/', '2026-12-04');

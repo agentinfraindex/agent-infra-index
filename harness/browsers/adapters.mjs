@@ -46,11 +46,13 @@ function session(data, endpoint, release, primary = 'id') {
 
 // Contracts checked against the providers' official Node SDKs (see README).
 export function adapters(env = process.env, fetcher = fetch) {
+  /** @type {typeof request} */
   const api = (url, opts) => request(url, opts, fetcher);
-  const bbHeaders = { 'X-BB-API-Key': env.BROWSERBASE_API_KEY };
+  // The runner checks the selected adapter's required keys before creation.
+  const bbHeaders = { 'X-BB-API-Key': /** @type {string} */ (env.BROWSERBASE_API_KEY) };
   const kernelHeaders = { Authorization: `Bearer ${env.KERNEL_API_KEY}` };
-  const hyperHeaders = { 'x-api-key': env.HYPERBROWSER_API_KEY };
-  const steelHeaders = { 'steel-api-key': env.STEEL_API_KEY };
+  const hyperHeaders = { 'x-api-key': /** @type {string} */ (env.HYPERBROWSER_API_KEY) };
+  const steelHeaders = { 'steel-api-key': /** @type {string} */ (env.STEEL_API_KEY) };
   return {
     solari: solariAdapter({ apiKey: env.SOLARI_API_KEY }, fetcher),
     'browser-use-cloud': browserUseAdapter({ apiKey: env.BROWSER_USE_API_KEY }, fetcher),
@@ -62,7 +64,7 @@ export function adapters(env = process.env, fetcher = fetch) {
         { method: 'POST', headers: bbHeaders, body: { projectId: env.BROWSERBASE_PROJECT_ID, status: 'REQUEST_RELEASE' } }));
     } },
     browserless: { env: ['BROWSERLESS_TOKEN'], create: async () => ({
-      cdp: `${browserlessContract.endpoint}?token=${encodeURIComponent(env.BROWSERLESS_TOKEN)}&timeout=${browserlessContract.timeout_ms}`,
+      cdp: `${browserlessContract.endpoint}?token=${encodeURIComponent(/** @type {string} */ (env.BROWSERLESS_TOKEN))}&timeout=${browserlessContract.timeout_ms}`,
       // Connection sessions end on disconnect; no persistent session is created.
       release: async () => {},
     }) },
@@ -70,7 +72,7 @@ export function adapters(env = process.env, fetcher = fetch) {
       const data = await api('https://api.steel.dev/v1/sessions', { method: 'POST', headers: steelHeaders, body: { timeout: 300000 } });
       return session(data, id => {
         const ws = new URL('wss://connect.steel.dev');
-        ws.searchParams.set('apiKey', env.STEEL_API_KEY);
+        ws.searchParams.set('apiKey', /** @type {string} */ (env.STEEL_API_KEY));
         ws.searchParams.set('sessionId', id);
         return ws.toString();
       }, id => api(`https://api.steel.dev/v1/sessions/${encodeURIComponent(id)}/release`,
