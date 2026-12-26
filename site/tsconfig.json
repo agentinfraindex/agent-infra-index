@@ -1,0 +1,10 @@
+{
+  "extends": "astro/tsconfigs/base",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowJs": true,
+    "checkJs": false
+  },
+  "include": ["src/lib/**/*.ts", "src/pages/data/**/*.ts"],
+  "exclude": ["dist", "functions"]
+}
