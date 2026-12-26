@@ -1033,6 +1033,62 @@
           "quote": "Free requires no card. The starter grant applies once. Recurring emails refresh monthly only after the grant is used."
         }
       ]
+    },
+    {
+      "provider": "humanless",
+      "field": "pricing",
+      "display": "Prepaid credits start at $10. Team costs $59/month or $49/month billed annually, with 50 active identities and 50,000 emails/month. Identities and emails received. $0.06 per identity past the 25 free each month. Emails received cost $0.75 per 1,000. Email and authenticator identities. Dedicated US SMS numbers are priced separately.",
+      "plan": "Published plan prices. Actual account charges are unverified.",
+      "saved_refs": [
+        {
+          "field": "pricing",
+          "path": "scope.entry_plan",
+          "quote": "Prepaid credits start at $10. Team costs $59/month or $49/month billed annually, with 50 active identities and 50,000 emails/month."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.billing_unit",
+          "quote": "Identities and emails received."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.usage_rate",
+          "quote": "$0.06 per identity past the 25 free each month. Emails received cost $0.75 per 1,000."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.plans",
+          "quote": "Email and authenticator identities."
+        },
+        {
+          "field": "pricing",
+          "path": "scope.limits",
+          "quote": "Dedicated US SMS numbers are priced separately."
+        }
+      ]
+    },
+    {
+      "provider": "humanless",
+      "field": "free",
+      "display": "25 email or TOTP identities per month, at most two active at once. Verified email. No card required. The no-account sandbox is separate and only receives demo messages.",
+      "plan": "Published free access. Remaining account allowance is unmeasured.",
+      "saved_refs": [
+        {
+          "field": "free_access",
+          "path": "scope.included",
+          "quote": "25 email or TOTP identities per month, at most two active at once."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.eligibility",
+          "quote": "Verified email. No card required."
+        },
+        {
+          "field": "free_access",
+          "path": "scope.account",
+          "quote": "The no-account sandbox is separate and only receives demo messages."
+        }
+      ]
     }
   ]
 }
