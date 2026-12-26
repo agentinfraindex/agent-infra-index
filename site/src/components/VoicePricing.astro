@@ -1,0 +1,18 @@
+---
+import PlanTable from './PlanTable.astro';
+import { listed } from '../lib/data';
+import { pricingGroups } from '../lib/pricing.mjs';
+const category = 'voice-agents';
+const rows = pricingGroups(listed, { [category]: {} })[0]?.providers ?? [];
+const vapi = rows.find(row => row.id === 'vapi');
+---
+<section class="hour-table" id={category} aria-labelledby="voice-cost-title">
+  <h2 id="voice-cost-title">What voice agent platforms cost</h2>
+  <p>
+    {vapi?.freshness.pricing.current && <>{vapi.claims.pricing.value} </>}
+    To estimate your bill, add plan fees to the cost of minutes beyond your allowance.
+    Count simultaneous calls separately. A ten-minute call uses one slot and ten minutes.
+  </p>
+  <p class="limits">Prices in USD. Unless listed, rates exclude LLM, speech recognition (STT) and synthesis (TTS) fees, telephony and SIP carrier charges, phone number rentals, self-hosting, enterprise SSO and compliance add-ons, and tax. Unknown means the pricing page leaves the terms unclear.</p>
+  <PlanTable rows={rows} category={category} />
+</section>

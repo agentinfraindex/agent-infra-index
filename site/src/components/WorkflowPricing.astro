@@ -1,0 +1,17 @@
+---
+import PlanTable from './PlanTable.astro';
+import { listed } from '../lib/data';
+import { pricingGroups } from '../lib/pricing.mjs';
+const category = 'durable-workflows';
+const rows = pricingGroups(listed, { [category]: {} })[0]?.providers ?? [];
+const current = rows.length === 5 && rows.every(row => row.freshness.free.current && row.freshness.pricing.current);
+---
+<section class="hour-table" id={category} aria-labelledby="workflow-cost-title">
+  <h2 id="workflow-cost-title">What durable workflow engines cost</h2>
+  {current && <p>All five offer recurring free usage. Hatchet and Temporal charge for usage with no base fee.
+    Monthly cloud plans start at $10 for Trigger.dev, $75 for Restate and $99 for Inngest.
+    All five also offer open-source self-hosting with your own infrastructure.</p>}
+  <p>For 10,000 runs with four steps each, Inngest counts 50,000 executions. Restate counts 60,000 actions if each step uses one action and each call adds two.</p>
+  <p class="limits">Managed prices in US dollars exclude separate worker or app hosting, LLM and API calls inside workflows, extended retention, audit log and enterprise add-ons, and tax. Unknown means the provider gives no fixed public rate.</p>
+  <PlanTable rows={rows} category={category} showDetails />
+</section>

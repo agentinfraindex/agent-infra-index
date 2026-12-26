@@ -1,7 +1,7 @@
 ---
 import './hour-table.css';
 import { formatDay } from '../lib/claims.mjs';
-const { rows, category } = Astro.props;
+const { rows, category, showDetails = false } = Astro.props;
 ---
 <table>
   <thead><tr>
@@ -20,10 +20,14 @@ const { rows, category } = Astro.props;
         {!freshness.pricing.current && <small>Pricing · {freshness.pricing.label}</small>}
         {!freshness.free.current && <small>Free access · {freshness.free.label}</small>}
       </th>
-      <td data-label="Free">{free_access.scope.included ?? 'Unknown'}</td>
+      <td data-label="Free">{free_access.scope.included ?? 'Unknown'}
+        {showDetails && free_access.scope.limits && <small>{free_access.scope.limits}</small>}
+      </td>
       <td class="cost" data-label="Entry plan">{pricing.scope.entry_plan ?? 'Unknown'}</td>
       <td data-label="Unit">{pricing.scope.billing_unit ?? 'Unknown'}</td>
-      <td data-label="Usage">{pricing.scope.usage_rate ?? 'Unknown'}</td>
+      <td data-label="Usage">{pricing.scope.usage_rate ?? 'Unknown'}
+        {showDetails && pricing.scope.other_usage && <small>{pricing.scope.other_usage}</small>}
+      </td>
     </tr>
   ))}</tbody>
 </table>

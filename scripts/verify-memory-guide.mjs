@@ -23,7 +23,7 @@ for (const row of data.rows) {
   for (const fact of Object.values(row.claims.free_access.scope)) assert.ok(md.includes(fact));
 }
 assert.match(main,/href="\/free-tier\/"/);
-for (const file of ['jobs/index.html','c/memory/index.html','docs/index.html','llms.txt','sitemap.xml']) assert.ok(read(file).includes(data.url),file);
+for (const file of ['jobs/index.html','c/memory/index.html','docs/index.html','llms-full.txt','sitemap.xml']) assert.ok(read(file).includes(data.url),file);
 const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
 assert.ok(scripts.some(s => s['@graph']?.some(a => a['@type']==='Article' && a.dateModified===data.updated)));
 const bundle = JSON.parse(fs.readFileSync(new URL('../site/src/data/mcp.generated.json',import.meta.url),'utf8'));

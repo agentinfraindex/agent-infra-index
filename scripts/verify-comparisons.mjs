@@ -16,7 +16,7 @@ export function verifyComparisons(dist) {
   const providers = readCatalog(JSON.parse(fs.readFileSync(new URL('../providers.json', import.meta.url)))).providers;
   const pairs = comparisonPairs(providers, loadSnapshots());
   const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
-  const llms = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
+  const llms = fs.readFileSync(path.join(dist, 'llms-full.txt'), 'utf8');
   const hub = fs.readFileSync(path.join(dist, 'compare/index.html'), 'utf8');
   const hubMarkdown = fs.readFileSync(path.join(dist, 'compare/index.md'), 'utf8');
   const hubRows = [...hub.matchAll(/<li\b[^>]*data-comparison="([^"]+)"[^>]*>(.*?)<\/li>/gs)];

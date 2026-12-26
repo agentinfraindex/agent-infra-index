@@ -21,7 +21,7 @@ for (const board of boards) {
   assert.ok(html.includes(`<link rel="canonical" href="${board.url}"`));
   assert.ok(html.includes(`property="og:image" content="${board.preview.url}"`));
   assert.ok(read('/sitemap.xml').includes(`<loc>${board.url}</loc><lastmod>${board.updated}</lastmod>`));
-  for (const file of ['/llms.txt', '/agents.md']) assert.ok(read(file).includes(board.url + 'index.md'));
+  for (const file of ['/llms-full.txt', '/agents.md']) assert.ok(read(file).includes(board.url + 'index.md'));
   for (const route of ['/benchmarks/', '/compare/', `/c/${board.category}/`, ...board.rows.map(row => new URL(row.results_url).pathname)]) {
     for (const format of ['html', 'md']) assert.ok(read(route + 'index.' + format).includes(board.path), `${route}: missing board link`);
   }

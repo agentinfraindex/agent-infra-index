@@ -44,7 +44,7 @@ const pausedCount = latestBenchmarks?.unmeasured?.length ?? 0;
           <strong>{latestBatch.row.name} completed {latestBatch.row.completed} of {latestBatch.row.recorded} recorded {latestBatch.kind === "browser" ? "browser" : "sandbox"} runs. <span aria-hidden="true">→</span></strong>
         </a>}
       </div>
-
+      <McpEntry />
     </section>
     <div id="newsletter" class="home-signup"><Newsletter freeTier variant="home" heading="Get the Tuesday brief" /></div>
     <section class="home-shortcuts" aria-labelledby="shortcuts-heading">
@@ -67,7 +67,6 @@ const pausedCount = latestBenchmarks?.unmeasured?.length ?? 0;
       <div class="evidence-copy"><h2 id="discovery-heading">What’s new</h2><p>Follow official releases and see what’s gaining attention. <a href="/discover/weeks/">Browse saved weeks</a>.</p></div>
       <a href="/discover/" class="evidence-link"><span>Explore Discovery</span><Icon name="arrow" size={20} /></a>
     </section>
-    <McpEntry />
     <section class="categories-section" aria-labelledby="category-heading">
       <div class="section-heading">
         <div>

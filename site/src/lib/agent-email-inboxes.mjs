@@ -3,7 +3,7 @@ import { claimPresentation, day, sourceContext, utcDay } from './claims.mjs';
 
 export const agentEmailInboxes = {
   id: 'agent-email-inboxes', title: 'Email inboxes for agents: plans, access and setup',
-  url: '/guides/agent-email-inboxes/', updated: '2026-12-03',
+  url: '/guides/agent-email-inboxes/', updated: '2026-12-24',
   source_url: 'https://agentinfraindex.com/data/agent-email-inboxes.json',
   description: 'Compare all listed inbox providers: pricing, free access, receiving, sending, domains, MCP, events, threads, attachments, limits and email authentication, with dated sources and unknowns.',
   limits: 'Saved, independently dated public claims only. We have not tested any provider for this guide or measured deliverability, inbox placement, sending reliability, webhook delivery or thread and attachment correctness. Unknown means not established by this bounded review, not unsupported. A guide update does not renew older claims or establish account entitlement. No provider ranking.',

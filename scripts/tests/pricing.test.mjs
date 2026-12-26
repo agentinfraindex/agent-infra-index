@@ -188,3 +188,44 @@ test('tool and MCP prices distinguish calls, connected users, MAUs and condition
   assert.equal(claims.ontoloop.free_access.value, 'unknown');
   assert.equal(claims.ontoloop.pricing.verified_at, null);
 });
+
+test('voice prices separate signup credit, simultaneous calls and metered minutes', () => {
+  const rows = pricingGroups(providers, { 'voice-agents': {} })[0].providers;
+  const claims = Object.fromEntries(rows.map(p => [p.id, p.claims]));
+  assert.equal(claims['retell-ai'].free_access.value, 'intro_credit');
+  assert.match(claims['retell-ai'].free_access.scope.included, /\$10 signup credit/);
+  assert.match(claims.dial.free_access.scope.included, /12 consecutive months of account inactivity/);
+  assert.match(claims['elevenlabs-agents'].pricing.scope.usage_rate, /0\.08.*0\.16/);
+  assert.match(claims.livekit.pricing.scope.entry_plan, /5,000 minutes and 20 concurrent sessions/);
+  assert.equal(claims.pipecat.free_access.value, 'free_software');
+  assert.match(claims.pipecat.pricing.scope.usage_rate, /0\.01 per active minute.*0\.0005 per reserved minute/);
+  assert.match(claims.vapi.pricing.scope.usage_rate, /0\.05\/min for hosting plus model costs/);
+});
+
+test('inbox prices distinguish inbound processing, shared email quotas and account fees', () => {
+  const rows = pricingGroups(providers, { inbox: {} })[0].providers;
+  const claims = Object.fromEntries(rows.map(p => [p.id, p.claims]));
+  assert.match(claims.agentmail.free_access.scope.included, /100 emails\/day and 3,000\/month/);
+  assert.match(claims['cloudflare-email-routing-workers'].pricing.scope.usage_rate, /0\.30.*requests.*0\.02.*CPU ms/);
+  assert.match(claims['mailgun-routes'].free_access.scope.included, /1 inbound route.*Inbound volume Unknown/);
+  assert.match(claims.nitrosend.pricing.scope.usage_rate, /extra sends.*Inbound rate Unknown/);
+  assert.match(claims.nylas.pricing.scope.usage_rate, /2\.25.*Unknown on Essentials.*Pro.*0\.40.*Agent Account/);
+  assert.match(claims['postmark-inbound'].pricing.scope.entry_plan, /Pro.*16\.50.*Basic plan excludes inbound/);
+  assert.match(claims['resend-inbound'].free_access.scope.included, /Sent and received mail share/);
+});
+
+test('inbox guide retains exact pricing evidence for the reviewed plans and feature limits', async () => {
+  const { agentEmailInboxesDataset, agentEmailInboxesRecords } = await import('../../site/src/lib/agent-email-inboxes.mjs');
+  const rows = agentEmailInboxesDataset(providers).rows;
+  for (const { id, facts } of rows) {
+    const claims = providers.find(p => p.id === id).claims;
+    for (const [name, field] of [['pricing', 'pricing'], ['free', 'free_access']]) {
+      assert.equal(facts[name].evidence[0]?.verified_at, claims[field].verified_at, id + '.' + name);
+    }
+    for (const record of agentEmailInboxesRecords.filter(r => r.provider === id)) {
+      if (record.saved_refs?.some(ref => ['pricing', 'free_access'].includes(ref.field))) {
+        assert.equal(facts[record.field].state, 'partial', id + '.' + record.field);
+      }
+    }
+  }
+});

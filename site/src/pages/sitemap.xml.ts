@@ -31,7 +31,7 @@ export function GET() {
   paths.push(...listed.filter(p => hasAlternatives(p, listed)).map(p => `/p/${p.id}/alternatives/`));
   paths.push('/discover/', '/jobs/', ...jobs.map(job => `/jobs/${job.id}/`));
   paths.push('/benchmarks/sandbox-escape/');
-  paths.push(mcpServers.url, claudeAgentGuardrails.url, workloadAuthorizationGrants.url);
+  paths.push('/guides/', mcpServers.url, claudeAgentGuardrails.url, workloadAuthorizationGrants.url);
   paths.push(memoryGuide.url);
   paths.push(sandboxPicker.url);
   paths.push(sandboxRouter.url);
@@ -90,6 +90,7 @@ export function GET() {
   for (const path of [mcpServers.url, '/docs/', '/mcp/', '/changes/', ...Object.keys(CATS).map(cat => `/c/${cat}/`)]) updates.set(path, mcpServers.updated);
   for (const path of [claudeAgentGuardrails.url, '/docs/', '/mcp/', '/changes/']) updates.set(path, claudeAgentGuardrails.updated);
   for (const path of [workloadAuthorizationGrants.url, mcpServers.url, '/docs/', '/changes/']) updates.set(path, workloadAuthorizationGrants.updated);
+  for (const path of ['/', '/mcp/', '/guides/', '/changes/']) updates.set(path, '2026-12-26');
   // Price checks do not change the editorial dates of linked task guides.
   for (const provider of listed) {
     const checked = [provider.claims.pricing.reviewed_at, provider.claims.free_access.reviewed_at].filter(Boolean).sort().at(-1);

@@ -19,7 +19,7 @@ const queue = { items: [] };
 const pages = pricingPages(catalog.providers, loadSnapshots());
 const read = route => fs.readFileSync(path.join(dist, route, 'index.html'), 'utf8');
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
-const llms = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
+const llms = fs.readFileSync(path.join(dist, 'llms-full.txt'), 'utf8');
 const generated = fs.readdirSync(path.join(dist, 'p')).filter(id => fs.existsSync(path.join(dist, 'p', id, 'pricing/index.html')));
 assert.deepEqual(generated.sort(), pages.map(p => p.provider.id).sort());
 const titles = new Set(), descriptions = new Set();
@@ -69,7 +69,7 @@ for (const page of [{ url: '/pricing/', title: PRICING_HUB_TITLE, description: P
 }
 const hub = read('/pricing/');
 for (const group of pricingGroups(catalog.providers, catalog.categories)) {
-  const section = hub.match(new RegExp(`<section\\b[^>]*id="${['memory', 'web-data', 'observability-evals', 'tools-mcp'].includes(group.id) ? group.id + '-list' : group.id}"[^>]*>(.*?)</section>`, 's'))[1];
+  const section = hub.match(new RegExp(`<section\\b[^>]*id="${['memory', 'web-data', 'observability-evals', 'tools-mcp', 'voice-agents', 'inbox', 'durable-workflows'].includes(group.id) ? group.id + '-list' : group.id}"[^>]*>(.*?)</section>`, 's'))[1];
   assert.deepEqual([...section.matchAll(/data-pricing-provider="([^"]+)"/g)].map(m => m[1]), group.providers.map(p => p.id));
   const rows = [...section.matchAll(/<li\b[^>]*data-pricing-provider="([^"]+)"[^>]*>(.*?)<\/li>/gs)];
   for (const [, id, html] of rows) {
@@ -129,7 +129,7 @@ for (const route of ['/free-tier/sandboxes/', '/free-tier/browser/']) {
 }
 console.log('Monthly examples match HTML, Markdown and provider JSON.');
 
-for (const category of ['memory', 'web-data', 'observability-evals', 'tools-mcp']) {
+for (const category of ['memory', 'web-data', 'observability-evals', 'tools-mcp', 'voice-agents', 'inbox', 'durable-workflows']) {
   const expected = pricingGroups(catalog.providers, { [category]: {} })[0].providers;
   assert.ok(hub.includes(`href="#${category}"`));
   assert.ok(read(`/free-tier/${category}/`).includes(`href="/pricing/#${category}"`));
@@ -146,7 +146,12 @@ for (const category of ['memory', 'web-data', 'observability-evals', 'tools-mcp'
         assert.ok(row.includes('datetime="' + pricing.verified_at + '"'), id);
       }
       const { entry_plan, billing_unit, usage_rate } = pricing.scope;
-      for (const term of [free_access.scope.included, entry_plan, billing_unit, usage_rate]) {
+      const terms = [free_access.scope.included, entry_plan, billing_unit, usage_rate];
+      if (category === 'durable-workflows') {
+        terms.push(free_access.scope.limits);
+        if (pricing.scope.other_usage) terms.push(pricing.scope.other_usage);
+      }
+      for (const term of terms) {
         assert.ok(term && text(row).includes(term) && md.includes(term), id + ' ' + term);
       }
     }

@@ -107,7 +107,7 @@ for (const content of [visible, markdown, JSON.stringify(data)]) {
   }
 }
 
-for (const file of ['docs/index.html', 'guides/mcp-servers/index.html', 'changes/index.html', 'llms.txt', 'sitemap.xml']) {
+for (const file of ['docs/index.html', 'guides/mcp-servers/index.html', 'changes/index.html', 'llms-full.txt', 'sitemap.xml']) {
   assert.ok(read(file).includes(data.url), file);
 }
 const bundle = JSON.parse(fs.readFileSync(new URL('../site/src/data/mcp.generated.json', import.meta.url)));

@@ -1,5 +1,82 @@
 [
   {
+    "id": "2026-12-26-workflow-billing",
+    "date": "2026-12-26",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "How retries, waits and storage affect workflow bills",
+    "url": "/pricing/#durable-workflows",
+    "change": "Rechecked all five workflow pricing pages. Compare how Hatchet counts retries, when Trigger.dev pauses compute billing and which free allowances require a card."
+  },
+  {
+    "date": "2026-12-26",
+    "provider": "DataXAPI",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-26-dataxapi"
+  },
+  {
+    "date": "2026-12-26",
+    "provider": "Phron",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-26-phron"
+  },
+  {
+    "date": "2026-12-25",
+    "provider": "Uno",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-25-uno"
+  },
+  {
+    "id": "2026-12-25-durable-workflows-pricing",
+    "date": "2026-12-25",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What durable workflow engines cost",
+    "url": "/pricing/#durable-workflows",
+    "change": "Compare free allowances, entry plans and usage rates for five workflow engines. See how steps, events, storage and compute time affect the bill and where self-hosting is available."
+  },
+  {
+    "id": "2026-12-25-staticbox-listing-correction",
+    "date": "2026-12-25",
+    "provider": "StaticBox",
+    "kind": "provider_change",
+    "title": "StaticBox IP and idle-browser wording corrected",
+    "url": "/p/staticbox/#pricing-availability",
+    "change": "The StaticBox listing now describes a real US home ISP address shared with other boxes, instead of a fixed US residential (ISP) IP. The browser plan now says the browser sleeps when idle and wakes on the next call, keeping its logins and saved profile, instead of an always-on box. The listed price is unchanged: 7 days free with no card, then $5/month per box.",
+    "review": {
+      "status": "accepted",
+      "reviewed_at": "2026-12-25",
+      "sources": [
+        {
+          "label": "StaticBox homepage",
+          "url": "https://staticbox.co/"
+        },
+        {
+          "label": "StaticBox docs",
+          "url": "https://staticbox.co/docs"
+        }
+      ]
+    }
+  },
+  {
+    "id": "2026-12-24-inbox-pricing",
+    "date": "2026-12-24",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What agent email and inbox platforms cost",
+    "url": "/pricing/#inbox",
+    "change": "Compare free allowances, monthly plans and extra usage across seven email providers. See which plans receive mail, when replies use the same quota and how forwarding routes differ from hosted inboxes."
+  },
+  {
+    "id": "2026-12-23-voice-agents-pricing",
+    "date": "2026-12-23",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What voice agent platforms cost",
+    "url": "/pricing/#voice-agents",
+    "change": "Compare six voice platforms by monthly allowance, signup credit, entry plan and per-minute charges. The pricing and free-tier tables distinguish call capacity from included minutes and show which costs depend on your models or carrier."
+  },
+  {
     "date": "2026-12-22",
     "provider": "Bitpont",
     "kind": "provider_change",
@@ -1281,5 +1358,14 @@
       ]
     },
     "id": "2026-11-14-daytona-compute-lifecycle"
+  },
+  {
+    "id": "2026-12-26-agent-discovery",
+    "date": "2026-12-26",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Connect your agent to the index",
+    "url": "/mcp/",
+    "change": "Copy a setup prompt or follow instructions for ten MCP clients. A reusable rule, agent skill, discovery files and a shorter research index help agents find the full catalog. MCP results and Markdown listings now show evidence dates first."
   }
 ]
