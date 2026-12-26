@@ -1,5 +1,5 @@
 ---
-import { sinceLastWeek, signedSeconds } from '../lib/benchmark-movement.mjs';
+import { sinceLastWeek, signedSeconds } from '../lib/benchmark-movement';
 import { seconds } from '../lib/benchmarks.mjs';
 const { snapshot, snapshots } = Astro.props;
 const movement = sinceLastWeek(snapshot, snapshots);

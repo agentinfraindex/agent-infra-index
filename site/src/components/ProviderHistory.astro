@@ -1,7 +1,7 @@
 ---
 import BenchmarkMovement from './BenchmarkMovement.astro';
 import { loadSnapshots, latestProviderSnapshot } from '../lib/benchmark-snapshots.mjs';
-import { providerHistory } from '../lib/provider-history.mjs';
+import { providerHistory } from '../lib/provider-history';
 import { seconds } from '../lib/benchmarks.mjs';
 import { formatDay } from '../lib/claims.mjs';
 const { slug, name } = Astro.props;
