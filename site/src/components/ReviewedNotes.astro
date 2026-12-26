@@ -1,6 +1,6 @@
 ---
 import changes from "../data/changes.json";
-import { reviewedChanges, changeLabel, formatDate } from "../lib/reviewed-changes.mjs";
+import { reviewedChanges, changeLabel, formatDate } from "../lib/reviewed-changes";
 const { current, week } = reviewedChanges(changes);
 ---
 <section class="reviewed-notes" aria-labelledby="reviewed-notes-heading">

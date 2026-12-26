@@ -2,34 +2,69 @@ import { providerCount } from './counts.mjs';
 import { seconds, loadWeekBenchmarks, savedCoverageNote } from './benchmarks.mjs';
 import { coverageLabels } from '../../../harness/coverage.mjs';
 import { SITE } from './seo.mjs';
+import type { BenchmarkCoverage, BenchmarkSnapshot, DateInput, Provider } from './types';
+import type { DirectoryChange, DiscoveryRelease, DiscoveryWeekSummary } from './types/feed';
+
+type FeedProvider = Pick<Provider, 'id' | 'name'>;
+type FeedSnapshot = Pick<BenchmarkSnapshot, 'week' | 'method' | 'result'> & { provider: FeedProvider };
+
+// The public helper currently ignores the week and returns null.
+type CoverageNote = (week: string) => string | null;
+
+interface WeekCoverage {
+  results: readonly unknown[];
+  expected: number;
+  unmeasured: readonly Pick<BenchmarkCoverage['unmeasured'][number], 'name' | 'reason'>[];
+}
+
+interface FeedOptions {
+  now?: Date;
+  limit?: number;
+  coverageForWeek?: (week: string) => WeekCoverage | null;
+  releases?: readonly DiscoveryRelease[];
+  discoveryWeeks?: readonly DiscoveryWeekSummary[];
+}
+
+interface FeedEntry {
+  id: string;
+  url: string;
+  title: string;
+  updated: string;
+  summary: string;
+}
 
 export const FEED_LIMIT = 100;
 export const FEED_URL = `${SITE}/feed.xml`;
 // Historical disclosure from the saved week page; never project a later hold
 // backwards onto an older week or treat a held provider as a failed sample.
-const savedWeekNotes = {
+const savedWeekNotes: Partial<Record<string, string>> = {
   '2026-W46': 'Cloudbrowser was held out of W46 pending browser deletion verification. It is excluded from the configured providers and has no benchmark result this week.',
 };
 
-const instant = value => {
+const instant = (value: DateInput) => {
   const date = new Date(value);
   if (!Number.isFinite(+date)) throw new Error('Invalid feed date');
   return date.toISOString();
 };
-const localUrl = value => {
+const localUrl = (value: unknown) => {
   if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//')) throw new Error('Feed links must be local paths');
   const url = new URL(value, SITE);
   if (url.origin !== SITE) throw new Error('Feed links must be local paths');
   return url.href;
 };
-const xml = value => String(value)
+const xml = (value: unknown) => String(value)
   .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uD800-\uDFFF\uFFFE\uFFFF]/gu, '')
   .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
   .replaceAll('"', '&quot;').replaceAll("'", '&apos;');
 
-export function feedEntries(snapshots, changes, providers, { now = new Date(), limit = FEED_LIMIT, coverageForWeek = loadWeekBenchmarks, releases = [], discoveryWeeks = [] } = {}) {
+export function feedEntries(
+  snapshots: readonly FeedSnapshot[],
+  changes: readonly DirectoryChange[],
+  providers: readonly FeedProvider[],
+  { now = new Date(), limit = FEED_LIMIT, coverageForWeek = loadWeekBenchmarks, releases = [], discoveryWeeks = [] }: FeedOptions = {},
+) {
   if (!Number.isInteger(limit) || limit < 1) throw new Error('Invalid feed limit');
-  const entries = [];
+  const entries: FeedEntry[] = [];
   for (const week of [...new Set(snapshots.map(s => s.week))].sort()) {
     const saved = snapshots.filter(s => s.week === week).sort((a, b) =>
       a.provider.name.localeCompare(b.provider.name) || a.result.date.localeCompare(b.result.date));
@@ -49,8 +84,8 @@ export function feedEntries(snapshots, changes, providers, { now = new Date(), l
       ? `${week.slice(5)} results: ${only.provider.name} ${only.result.samples.filter(s => s.ok).length}/${only.result.samples.length}, p50 ${seconds(only.result.summary.total_ms_p50)}`
       : `${week.slice(5)} results: ${providerCount(new Set(saved.map(s => s.provider.id)).size)}, ${saved.length} saved batches`;
     const url = `${SITE}/benchmarks/weeks/${week}/`;
-    entries.push({ id: url, url, title, updated: instant(saved.map(s => s.result.date).sort().at(-1)),
-      summary: [...summaries, coverageNote, savedWeekNotes[week], savedCoverageNote(week), 'Compare within a workflow only; no ranking or uptime guarantee.'].filter(Boolean).join(' ') });
+    entries.push({ id: url, url, title, updated: instant(saved.map(s => s.result.date).sort().at(-1)!),
+      summary: [...summaries, coverageNote, savedWeekNotes[week], (savedCoverageNote as CoverageNote)(week), 'Compare within a workflow only; no ranking or uptime guarantee.'].filter(Boolean).join(' ') });
   }
   for (const change of changes) {
     // Persisted editorial identity survives copy corrections, reordering and
@@ -80,7 +115,7 @@ export function feedEntries(snapshots, changes, providers, { now = new Date(), l
     .sort((a, b) => b.updated.localeCompare(a.updated) || a.id.localeCompare(b.id)).slice(0, limit);
 }
 
-export function atomFeed(entries) {
+export function atomFeed(entries: readonly FeedEntry[]) {
   // An empty feed still has a deterministic date; rebuilds never create news.
   const updated = entries.map(e => e.updated).sort().at(-1) ?? '2026-10-18T00:00:00.000Z';
   return `<?xml version="1.0" encoding="utf-8"?>
