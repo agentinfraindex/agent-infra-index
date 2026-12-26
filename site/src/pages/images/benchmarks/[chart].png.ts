@@ -1,4 +1,4 @@
-import sharp from 'sharp';
+import sharp from '../../../lib/image-input-guard.mjs';
 import { loadSnapshots } from '../../../lib/benchmark-snapshots.mjs';
 import { benchmarkReuse, chartWidth, chartHeight } from '../../../lib/benchmark-reuse.mjs';
 import { batchTiming } from '../../../lib/batch-timing.mjs';

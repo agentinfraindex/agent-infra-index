@@ -1,4 +1,4 @@
-import sharp from 'sharp';
+import sharp from './image-input-guard.mjs';
 import { mascotBytes } from './social-cards.mjs';
 
 export async function renderSocialCard(card) {
