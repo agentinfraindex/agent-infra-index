@@ -6388,36 +6388,36 @@
     "id": "inngest",
     "claims": {
       "pricing": {
-        "value": "Pro starts at $99/month for 1 million executions, 100 concurrent steps and 20 workers. Extra executions start at $50 per million and fall to $15 per million at volume. Add 25 concurrent steps for $25.",
+        "value": "Pro starts at $99/month for 1 million executions, 100 concurrent steps and 20 connected workers. Extra executions start at $50 per million and fall to $15 per million at volume. Add 25 concurrent steps for $25.",
         "status": "confirmed",
-        "verified_at": "2026-12-25",
-        "review_after": "2027-01-01",
-        "reviewed_at": "2026-12-25",
+        "verified_at": "2026-12-26",
+        "review_after": "2027-01-02",
+        "reviewed_at": "2026-12-26",
         "scope": {
-          "entry_plan": "Pro starts at $99/month for 1 million executions, 100 concurrent steps and 20 workers.",
-          "billing_unit": "One execution per function run plus one per step.",
+          "entry_plan": "Pro starts at $99/month for 1 million executions, 100 concurrent steps and 20 connected workers.",
+          "billing_unit": "Each function run counts once, plus one execution per step.",
           "usage_rate": "Extra executions start at $50 per million and fall to $15 per million at volume. Add 25 concurrent steps for $25.",
           "self_hosting": "Open-source software. Bring your own infrastructure and operations."
         },
         "evidence": {
           "url": "https://www.inngest.com/pricing",
-          "note": "Reviewed December 25, 2026. The Pro comparison gives the first execution rate. The FAQ gives the volume range and explains step counting."
+          "note": "Reviewed December 26, 2026. The Pro comparison gives the first execution rate. The FAQ gives the volume range and explains step counting."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_plan",
         "status": "confirmed",
-        "verified_at": "2026-12-25",
-        "review_after": "2027-01-01",
-        "reviewed_at": "2026-12-25",
+        "verified_at": "2026-12-26",
+        "review_after": "2027-01-02",
+        "reviewed_at": "2026-12-26",
         "scope": {
-          "included": "50,000 executions/month, 5 concurrent steps and 3 workers.",
+          "included": "50,000 executions/month, 5 concurrent steps and 3 connected workers. Serverless workers are unlimited.",
           "limits": "Free includes five seats and pauses execution at the quota. No card required."
         },
         "evidence": {
           "url": "https://www.inngest.com/pricing",
-          "note": "Reviewed December 25, 2026. Free includes five seats and pauses execution at the quota. No card required."
+          "note": "Reviewed December 26, 2026. Free includes five seats and pauses execution at the quota. No card required."
         },
         "origin": "primary_source_review",
         "card_required": "no"
@@ -6470,34 +6470,34 @@
       "pricing": {
         "value": "Hobby costs $10/month with $10 in credits and 50 concurrent runs. $0.000025 per run plus compute from $0.0000169/second on Micro. Default Small 1x costs $0.0000338/second.",
         "status": "confirmed",
-        "verified_at": "2026-12-25",
-        "review_after": "2027-01-01",
-        "reviewed_at": "2026-12-25",
+        "verified_at": "2026-12-26",
+        "review_after": "2027-01-02",
+        "reviewed_at": "2026-12-26",
         "scope": {
           "entry_plan": "Hobby costs $10/month with $10 in credits and 50 concurrent runs.",
-          "billing_unit": "Run invocations plus active compute seconds by machine size.",
+          "billing_unit": "Run invocations plus compute seconds by machine size. Built-in waits pause compute billing.",
           "usage_rate": "$0.000025 per run plus compute from $0.0000169/second on Micro. Default Small 1x costs $0.0000338/second.",
           "self_hosting": "Open-source software. Bring your own infrastructure and operations."
         },
         "evidence": {
           "url": "https://trigger.dev/pricing",
-          "note": "Reviewed December 25, 2026. The compute table prices managed workers by execution time. The invocation charge applies separately."
+          "note": "Reviewed December 26, 2026. The compute table prices managed workers by execution time. The invocation charge applies separately."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "recurring_allowance",
         "status": "confirmed",
-        "verified_at": "2026-12-25",
-        "review_after": "2027-01-01",
-        "reviewed_at": "2026-12-25",
+        "verified_at": "2026-12-26",
+        "review_after": "2027-01-02",
+        "reviewed_at": "2026-12-26",
         "scope": {
           "included": "$5 in credits/month and 20 concurrent runs.",
           "limits": "No card required. Free tasks stop when credits run out. Paid plans bill further usage."
         },
         "evidence": {
           "url": "https://trigger.dev/pricing",
-          "note": "Reviewed December 25, 2026. No card required. Free tasks stop when credits run out. Paid plans bill further usage."
+          "note": "Reviewed December 26, 2026. No card required. Free tasks stop when credits run out. Paid plans bill further usage."
         },
         "origin": "primary_source_review",
         "card_required": "no"
@@ -6550,9 +6550,9 @@
       "pricing": {
         "value": "Cloud pay as you go has no base fee. Developer support costs 10% of usage. $50 per million for the first 5 million actions/month, then volume tiers. Per GB-hour, $0.042 active and $0.00105 retained.",
         "status": "confirmed",
-        "verified_at": "2026-12-25",
-        "review_after": "2027-01-01",
-        "reviewed_at": "2026-12-25",
+        "verified_at": "2026-12-26",
+        "review_after": "2027-01-02",
+        "reviewed_at": "2026-12-26",
         "scope": {
           "entry_plan": "Cloud pay as you go has no base fee. Developer support costs 10% of usage.",
           "billing_unit": "Actions plus GB-hours of active and retained workflow history.",
@@ -6561,7 +6561,7 @@
         },
         "evidence": {
           "url": "https://temporal.io/pricing",
-          "note": "Reviewed December 25, 2026. The Cloud pricing schedule separates actions, storage and support. Open workflows use active storage and closed workflows use retained storage.",
+          "note": "Reviewed December 26, 2026. The Cloud pricing schedule separates actions, storage and support. Open workflows use active storage and closed workflows use retained storage.",
           "sources": [
             {
               "url": "https://temporal.io/pricing.md",
@@ -6574,16 +6574,16 @@
       "free_access": {
         "value": "recurring_allowance",
         "status": "confirmed",
-        "verified_at": "2026-12-25",
-        "review_after": "2027-01-01",
-        "reviewed_at": "2026-12-25",
+        "verified_at": "2026-12-26",
+        "review_after": "2027-01-02",
+        "reviewed_at": "2026-12-26",
         "scope": {
-          "included": "$150 for 90 days. After 90 days, $5 for usage and $5 for support each month on pay as you go.",
-          "limits": "Cloud requires a card. The two monthly credits expire at month end. Usage can incur charges once credits run out."
+          "included": "Cloud requires a card. $150 for 90 days, then separate monthly credits of $5 for usage and $5 for support on pay as you go.",
+          "limits": "Both monthly credits expire at month end. Usage can incur charges once credits run out."
         },
         "evidence": {
           "url": "https://temporal.io/pricing",
-          "note": "Reviewed December 25, 2026. Cloud requires a card. The two monthly credits expire at month end. Usage can incur charges once credits run out.",
+          "note": "Reviewed December 26, 2026. Cloud requires a card. The two monthly credits expire at month end. Usage can incur charges once credits run out.",
           "sources": [
             {
               "url": "https://temporal.io/pricing.md",
@@ -6640,36 +6640,36 @@
     "id": "restate",
     "claims": {
       "pricing": {
-        "value": "Cloud Starter costs $75/month for 5 million actions and 5 GB. Managed pricing in your own cloud (BYOC) is Unknown. $25 per million extra Starter actions and $0.50 per extra GB/month of Virtual Object storage.",
+        "value": "Cloud Starter costs $75/month for 5 million actions and 5 GB of Virtual Object storage. Managed BYOC pricing is Unknown. $25 per million extra Starter actions and $0.50 per extra GB/month of Virtual Object storage.",
         "status": "confirmed",
-        "verified_at": "2026-12-25",
-        "review_after": "2027-01-01",
-        "reviewed_at": "2026-12-25",
+        "verified_at": "2026-12-26",
+        "review_after": "2027-01-02",
+        "reviewed_at": "2026-12-26",
         "scope": {
-          "entry_plan": "Cloud Starter costs $75/month for 5 million actions and 5 GB. Managed pricing in your own cloud (BYOC) is Unknown.",
-          "billing_unit": "Count two actions per call plus intermediate actions. Data counts in 64 KiB increments, rounded up.",
+          "entry_plan": "Cloud Starter costs $75/month for 5 million actions and 5 GB of Virtual Object storage. Managed BYOC pricing is Unknown.",
+          "billing_unit": "Two actions per call plus intermediate actions. Each started 64 KiB of payload counts as an action.",
           "usage_rate": "$25 per million extra Starter actions and $0.50 per extra GB/month of Virtual Object storage.",
           "self_hosting": "Open-source software. Bring your own infrastructure and operations."
         },
         "evidence": {
           "url": "https://restate.dev/pricing/",
-          "note": "Reviewed December 25, 2026. The Cloud comparison lists Starter overages. Managed BYOC shows estimates only. You can also operate Restate yourself."
+          "note": "Reviewed December 26, 2026. The Cloud comparison lists Starter overages. Managed BYOC shows estimates only. You can also operate Restate yourself."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_plan",
         "status": "confirmed",
-        "verified_at": "2026-12-25",
-        "review_after": "2027-01-01",
-        "reviewed_at": "2026-12-25",
+        "verified_at": "2026-12-26",
+        "review_after": "2027-01-02",
+        "reviewed_at": "2026-12-26",
         "scope": {
           "included": "100,000 durable actions/month and 1 GB of Virtual Object storage.",
           "limits": "Free allows 10 actions/second with bursts to 100. No card required."
         },
         "evidence": {
           "url": "https://restate.dev/pricing/",
-          "note": "Reviewed December 25, 2026. Free allows 10 actions/second with bursts to 100. No card required."
+          "note": "Reviewed December 26, 2026. Free allows 10 actions/second with bursts to 100. No card required."
         },
         "origin": "primary_source_review",
         "card_required": "no"
@@ -6720,37 +6720,37 @@
     "id": "hatchet",
     "claims": {
       "pricing": {
-        "value": "Pay as you go starts at $0 with a card. Volume plans start at $425/month. $30 per million extra runs and $5 per million extra events.",
+        "value": "Pay as you go starts at $0 with a card. Volume plans start at $425/month with a 12-month commitment. $30 per million extra runs and $5 per million extra events.",
         "status": "confirmed",
-        "verified_at": "2026-12-25",
-        "review_after": "2027-01-01",
-        "reviewed_at": "2026-12-25",
+        "verified_at": "2026-12-26",
+        "review_after": "2027-01-02",
+        "reviewed_at": "2026-12-26",
         "scope": {
-          "entry_plan": "Pay as you go starts at $0 with a card. Volume plans start at $425/month.",
-          "billing_unit": "Task runs and events count separately. A child task adds another run.",
+          "entry_plan": "Pay as you go starts at $0 with a card. Volume plans start at $425/month with a 12-month commitment.",
+          "billing_unit": "Each task attempt counts as a run, including retries. One event can trigger multiple runs.",
           "usage_rate": "$30 per million extra runs and $5 per million extra events.",
           "self_hosting": "Open-source software. Bring your own infrastructure and operations.",
-          "other_usage": "Active storage includes 10 GB, then costs $0.03/GB-hour. Durable streams cost $0.10/GB published and delivered."
+          "other_usage": "With a card, active storage includes 10 GB, then costs $0.03/GB-hour. Durable streams cost $0.10/GB published and delivered."
         },
         "evidence": {
           "url": "https://hatchet.run/pricing",
-          "note": "Reviewed December 25, 2026. The two monthly quotas apply independently. Volume commitments have separate rates."
+          "note": "Reviewed December 26, 2026. The full comparison separates card and no-card limits. The FAQ counts retries separately and specifies a 12-month volume commitment."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "recurring_allowance",
         "status": "confirmed",
-        "verified_at": "2026-12-25",
-        "review_after": "2027-01-01",
-        "reviewed_at": "2026-12-25",
+        "verified_at": "2026-12-26",
+        "review_after": "2027-01-02",
+        "reviewed_at": "2026-12-26",
         "scope": {
           "included": "Without a card, 2,000 task runs and 2,000 events per day. With a card, 1 million of each per month.",
-          "limits": "The plan comparison separates daily no-card caps from monthly allowances with a card on file."
+          "limits": "Without a card, active storage includes 500 MB. Tasks can be dropped when you exceed the free limits."
         },
         "evidence": {
           "url": "https://hatchet.run/pricing",
-          "note": "Reviewed December 25, 2026. The plan comparison separates daily no-card caps from monthly allowances with a card on file."
+          "note": "Reviewed December 26, 2026. The expanded comparison lists daily limits without a card and monthly limits with a card. The FAQ explains what happens beyond the free limits."
         },
         "origin": "primary_source_review",
         "card_required": "no"

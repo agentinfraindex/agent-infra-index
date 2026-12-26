@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-26-workflow-billing",
+    "date": "2026-12-26",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "How retries, waits and storage affect workflow bills",
+    "url": "/pricing/#durable-workflows",
+    "change": "Rechecked all five workflow pricing pages. Compare how Hatchet counts retries, when Trigger.dev pauses compute billing and which free allowances require a card."
+  },
+  {
     "date": "2026-12-26",
     "provider": "DataXAPI",
     "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
