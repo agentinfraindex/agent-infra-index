@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { listed } from '../../lib/data';
-import { memoryGuideDataset } from '../../lib/memory-guide.mjs';
+import { memoryGuideDataset } from '../../lib/memory-guide';
 import { jobArticleSchema } from '../../lib/seo.mjs';
 const guide = memoryGuideDataset(listed);
 const labels = { pricing: 'Pricing', free_access: 'Free access', agent_instructions: 'Setup' };

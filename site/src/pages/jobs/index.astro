@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { jobs } from '../../lib/decision-data.mjs';
 import { jobListSchema } from '../../lib/seo.mjs';
-import { memoryGuide } from '../../lib/memory-guide.mjs';
+import { memoryGuide } from '../../lib/memory-guide';
 const guides = [...jobs, memoryGuide];
 ---
 <Base title="Choose infrastructure by task | Agent Infra Index"

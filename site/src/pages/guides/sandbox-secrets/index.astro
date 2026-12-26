@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import { listed } from '../../../lib/data';
-import { sandboxSecretsDataset } from '../../../lib/sandbox-secrets.mjs';
+import { sandboxSecretsDataset } from '../../../lib/sandbox-secrets';
 import { jobArticleSchema } from '../../../lib/seo.mjs';
 const guide = sandboxSecretsDataset(listed);
 const examples = [['e2b', 'outside'], ['modal', 'audit'], ['sandscale', 'injection']].map(([id, field]) => {

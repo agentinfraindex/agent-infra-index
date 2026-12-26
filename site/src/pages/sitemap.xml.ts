@@ -2,15 +2,15 @@ import { workloadAuthorizationGrants } from '../lib/workload-authorization-grant
 import { claudeAgentGuardrails } from '../lib/claude-agent-guardrails.mjs';
 import { mcpServers } from '../lib/mcp-servers.mjs';
 import { agentEmailInboxes } from '../lib/agent-email-inboxes.mjs';
-import { sandboxSecrets } from '../lib/sandbox-secrets.mjs';
-import { sharedAgentMemory } from '../lib/shared-agent-memory.mjs';
+import { sandboxSecrets } from '../lib/sandbox-secrets';
+import { sharedAgentMemory } from '../lib/shared-agent-memory';
 import { browserAgentBlocks } from '../lib/browser-agent-blocks.mjs';
 import { hasAlternatives } from '../lib/alternatives.mjs';
 import { loadSnapshots, snapshotSlug } from '../lib/benchmark-snapshots.mjs';
 import { all, listed, CATS } from '../lib/data';
 import { jobs, jobsIndexUpdated, jobUpdated } from '../lib/decision-data.mjs';
 import { SITE } from '../lib/seo.mjs';
-import { memoryGuide } from '../lib/memory-guide.mjs';
+import { memoryGuide } from '../lib/memory-guide';
 import { sandboxPicker } from '../lib/sandbox-picker.mjs';
 import { sandboxRouter } from '../lib/sandbox-router.mjs';
 import { comparisonPairs } from '../lib/comparisons.mjs';
