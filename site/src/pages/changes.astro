@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Newsletter from "../components/Newsletter.astro";
 import changes from "../data/changes.json";
 import providers from "../data/providers.json";
-import { reviewedChanges, directoryAdditions, changeLabel, formatDate } from "../lib/reviewed-changes.mjs";
+import { reviewedChanges, directoryAdditions, changeLabel, formatDate } from "../lib/reviewed-changes";
 const { weeks, index } = reviewedChanges(changes);
 const indexChanges = [...directoryAdditions(changes, providers), ...index].sort((a, b) => b.date.localeCompare(a.date));
 ---

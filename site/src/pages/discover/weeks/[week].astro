@@ -1,6 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { readDiscoveryWeeks } from '../../../lib/discovery-archive.mjs';
+import { readDiscoveryWeeks } from '../../../lib/discovery-archive';
 export function getStaticPaths() {
   return readDiscoveryWeeks().map(page => ({ params: { week: page.week }, props: { page } }));
 }

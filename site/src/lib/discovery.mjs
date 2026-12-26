@@ -1,4 +1,4 @@
-import { reviewedChanges } from './reviewed-changes.mjs';
+import { reviewedChanges } from './reviewed-changes.ts';
 
 export function readDiscovery() { return { releases: [], attention: [], discussions: [], unavailable: [], collected_at: null }; }
 

@@ -14,7 +14,7 @@ import { memoryGuide } from '../lib/memory-guide';
 import { sandboxPicker } from '../lib/sandbox-picker.mjs';
 import { sandboxRouter } from '../lib/sandbox-router.mjs';
 import { comparisonPairs } from '../lib/comparisons.mjs';
-import { readDiscoveryWeeks } from '../lib/discovery-archive.mjs';
+import { readDiscoveryWeeks } from '../lib/discovery-archive';
 import { reuseUpdated } from '../lib/benchmark-reuse.mjs';
 import { providerResultsPages, providerResultsUpdated } from '../lib/provider-results.mjs';
 import { categoryResultsBoards, categoryResultsUpdated, boardEmbedsUpdated } from '../lib/category-results.mjs';

@@ -4,7 +4,7 @@ import { listed as all, ACTIVE_CATS as CATS } from '../lib/data';
 import { SITE } from '../lib/seo.mjs';
 import { loadSnapshots } from '../lib/benchmark-snapshots.mjs';
 import { comparisonPairs } from '../lib/comparisons.mjs';
-import { readDiscoveryWeeks } from '../lib/discovery-archive.mjs';
+import { readDiscoveryWeeks } from '../lib/discovery-archive';
 import { providerResultsPages } from '../lib/provider-results.mjs';
 import { categoryResultsBoards } from '../lib/category-results.mjs';
 export function GET() {

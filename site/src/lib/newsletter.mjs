@@ -1,4 +1,4 @@
-import { feedEntries } from './feed.mjs';
+import { feedEntries } from './feed.ts';
 
 // Share the feed's saved counts, timings and coverage disclosures. Directory
 // activity must not displace the most recently published benchmark week.
