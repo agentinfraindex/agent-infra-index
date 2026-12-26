@@ -13,7 +13,3 @@ site/src/data/mcp-servers-claims.json:(?:(?<![A-Za-z0-9])|(?<=\\n))J5[ -]A2A(?![
 scripts/tests/mcp-servers.test.mjs:(?:(?<![A-Za-z0-9])|(?<=\\n))J5[ -]A2A(?![A-Za-z0-9])
 # These are count properties named "local" (hosted/local/self-hosted deployment modes), not hostnames.
 site/src/pages/guides/mcp-servers/index.astro:\b(?:counts|cat)\.local\b
-# Public MCP client labels and command in the install examples.
-site/src/lib/mcp-discovery.mjs:^    name: '(?:Claude Code|Codex)',$
-site/src/lib/mcp-discovery.mjs:(?<=snippet: `)codex(?= mcp add \$\{clientName\} --url \$\{endpoint\}`,\s*$)
-scripts/tests/agent-discovery.test.mjs:(?<=')Claude Code(?=')|(?<=')Codex(?=')
