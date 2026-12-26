@@ -5,6 +5,6 @@ export function getStaticPaths() {
   return pricingDatasets.map(dataset => ({ params: { dataset } }));
 }
 
-export function GET({ params }) {
+export function GET({ params }: ReturnType<typeof getStaticPaths>[number]) {
   return Response.json(pricingComparison(params.dataset, listed));
 }

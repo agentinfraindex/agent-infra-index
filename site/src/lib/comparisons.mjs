@@ -16,6 +16,10 @@ export function comparisonBatch(provider, snapshots) {
     resultUrl: `/benchmarks/results/${snapshotSlug(snapshot)}/`, weekUrl: `/benchmarks/weeks/${snapshot.week}/` };
 }
 
+/**
+ * @param {readonly import('./types/provider.ts').ProviderRecord[]} providers
+ * @param {readonly import('./types/benchmark.ts').BenchmarkSnapshot[]} snapshots
+ */
 export function comparisonPairs(providers, snapshots) {
   const measured = providers.filter(p => !p.coverage?.archived).map(p => comparisonBatch(p, snapshots)).filter(Boolean)
     .sort((a, b) => a.provider.id.localeCompare(b.provider.id));

@@ -36,6 +36,11 @@ export function providerResults(slug, snapshots) {
     updated: [providerResultsUpdated, result.date].sort().at(-1) };
 }
 
+// Every slug comes from the same snapshots searched by providerResults.
+/**
+ * @param {readonly import('./types/benchmark.ts').BenchmarkSnapshot[]} snapshots
+ * @returns {NonNullable<ReturnType<typeof providerResults>>[]}
+ */
 export function providerResultsPages(snapshots) {
   return [...new Set(snapshots.map(s => s.provider.slug))].map(slug => providerResults(slug, snapshots))
     .sort((a, b) => a.snapshot.provider.name.localeCompare(b.snapshot.provider.name));

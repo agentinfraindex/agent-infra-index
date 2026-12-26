@@ -2,14 +2,14 @@
   "extends": "astro/tsconfigs/base",
   "compilerOptions": {
     "noEmit": true,
+    "strict": true,
     "allowJs": true,
     "checkJs": false
   },
   "include": [
-    "src/lib/**/*.ts",
+    "src/**/*.ts",
+    "src/pages/.well-known/**/*.ts",
     "src/lib/claims.mjs",
-    "src/pages/data/**/*.ts",
-    "src/pages/images/benchmarks/*.ts",
     "../harness/browsers/adapters.mjs"
   ],
   "exclude": ["dist", "functions"]

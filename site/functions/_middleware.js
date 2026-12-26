@@ -1,3 +1,4 @@
+/** @import { Env } from './types' */
 import { findSolutions, parseSolutionQuery } from '../src/lib/solutions.mjs';
 import { readSolutions } from '../src/lib/solution-request.mjs';
 import { solutionHtml, solutionMarkdown } from '../src/lib/solution-presentation.mjs';
@@ -6,15 +7,24 @@ import { decide, decisionHtml, decisionMarkdown, decisionSummaryHtml, readConstr
 import { readDecisionData } from '../src/lib/recommendation-request.mjs';
 import markdown from '../src/data/markdown.generated.json';
 
-
 const negotiate = createMiddleware(markdown);
 
+/** @typedef {Parameters<PagesFunction<Env>>[0]} PagesContext */
+
+/**
+ * @param {PagesContext} context
+ * @returns {Promise<Response>}
+ */
 export async function onRequest(context) {
   const redirected = canonicalHostRedirect(context.request);
   if (redirected) return redirected;
   return route(context);
 }
 
+/**
+ * @param {PagesContext} context
+ * @returns {Promise<Response>}
+ */
 async function route(context) {
   const { request, env } = context;
   const url = new URL(request.url);
@@ -80,7 +90,8 @@ async function route(context) {
         element(element) { element.setInnerContent(decisionSummaryHtml(decision), { html: true }); },
       }).on('select[data-job-filter] option', {
         element(element) {
-          const key = element.getAttribute('data-filter');
+          // Job filter options are generated with the matching constraint key.
+          const key = /** @type {keyof typeof decision.constraints} */ (element.getAttribute('data-filter'));
           if (element.getAttribute('value') === decision.constraints[key]) element.setAttribute('selected', '');
           else element.removeAttribute('selected');
         },
