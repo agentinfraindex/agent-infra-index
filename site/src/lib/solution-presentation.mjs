@@ -58,9 +58,6 @@ function resultHtml(result) {
 }
 
 export function solutionHtml(answer) {
-  if (!answer.query && answer.requirements.category === "any") {
-    return '<p class="find-intro">Describe one task, or choose a building block to explore.</p>';
-  }
   const taskLabels = {
     "short-python-sandbox": "Reviewed Python workflow",
     "managed-playwright": "Reviewed Playwright workflow",
@@ -75,11 +72,14 @@ export function solutionHtml(answer) {
     gpu: "Stated GPU capability",
     task: taskLabels[answer.requirements.task],
   };
-  const requirements = Object.entries(answer.requirements)
+  const active = Object.entries(answer.requirements)
     .filter(([key, value]) => key !== "capabilities" && value && value !== "any")
     .map(([key]) => labels[key])
-    .concat((answer.requirements.capabilities ?? []).map(item => `${capabilityLabels[item.kind]}: ${capabilityValue(item.value)}`))
-    .join(" · ");
+    .concat((answer.requirements.capabilities ?? []).map(item => `${capabilityLabels[item.kind]}: ${capabilityValue(item.value)}`));
+  if (!answer.query && !active.length) {
+    return '<p class="find-intro">Describe one task, or choose a building block to explore.</p>';
+  }
+  const requirements = active.join(" · ");
   let summary = "More evidence needed";
   if (answer.status === "needs_clarification")
     summary = "Your request needs a closer look";

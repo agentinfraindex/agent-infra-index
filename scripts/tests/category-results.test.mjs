@@ -60,6 +60,20 @@ test('category boards include one latest saved row per workflow/provider with ex
   assert.deepEqual(snapshots, before);
 });
 
+test('chart metadata is returned on each board and stays out of the public JSON', () => {
+  for (const board of categoryResultsBoards(snapshots)) {
+    assert.match(board.svg, /^<svg/);
+    assert.match(board.chartUrl, /-([0-9a-f]{16})\.png$/);
+    assert.equal(board.embedChartUrl, `/images/benchmarks/board-${board.slug}.png`);
+    assert.equal(board.preview.url, new URL(board.chartUrl, board.url).href);
+    assert.equal(board.preview.alt, board.alt);
+    assert.deepEqual(Object.keys(board.data).sort(), [
+      'schema_version', 'workflow', 'title', 'url', 'temporalCoverage', 'date_note',
+      'limits', 'citation', 'reuse_permission', 'license', 'rows',
+    ].sort());
+  }
+});
+
 test('boards retain newer failed batches, empty samples, method versions and workflow boundaries', () => {
   const older = browserUseW48(browserUseSamples);
   const failed = browserUseW48([{ ok:false, error_kind:'reference', total_ms:99999 }], '2026-11-24T06:00:00Z');

@@ -1,4 +1,21 @@
-import { boundedJson } from './adapters.mjs';
+// Limit decoded bytes even when the server omits Content-Length or compresses the body.
+const maxResponseBytes = 1024 * 1024;
+
+/** @param {Response} response */
+async function boundedJson(response) {
+  if (!response.ok || !response.body) {
+    await response.body?.cancel();
+    throw new Error('Web-data request failed');
+  }
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of response.body) {
+    size += chunk.byteLength;
+    if (size > maxResponseBytes) throw new Error('Web-data response too large');
+    chunks.push(chunk);
+  }
+  return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+}
 
 const queries = ['IANA example domains documentation', 'RFC 2606 reserved top level DNS names'];
 const urls = ['https://www.iana.org/help/example-domains', 'https://www.rfc-editor.org/rfc/rfc2606.txt'];

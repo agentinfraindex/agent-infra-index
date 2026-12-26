@@ -5,6 +5,12 @@
     "allowJs": true,
     "checkJs": false
   },
-  "include": ["src/lib/**/*.ts", "src/lib/claims.mjs", "src/pages/data/**/*.ts"],
+  "include": [
+    "src/lib/**/*.ts",
+    "src/lib/claims.mjs",
+    "src/pages/data/**/*.ts",
+    "src/pages/images/benchmarks/*.ts",
+    "../harness/browsers/adapters.mjs"
+  ],
   "exclude": ["dist", "functions"]
 }

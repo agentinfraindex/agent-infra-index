@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { findSolutions } from '../../site/src/lib/solutions.mjs';
+import { solutionHtml } from '../../site/src/lib/solution-presentation.mjs';
 import { mcpResponse } from '../../site/src/lib/mcp.mjs';
 import { createMiddleware } from '../../site/src/lib/negotiation.mjs';
 
@@ -19,14 +21,18 @@ const rule = 'When choosing, comparing, pricing, or setting up infrastructure fo
 const prompt = 'Read https://agentinfraindex.com/get-started.md and set up Agent Infra Index';
 const skillPath = '/skills/agent-infra-index/SKILL.md';
 
-async function rpc(method, params, bundle = data) {
+async function rpcMessage(method, params, bundle = data) {
   const request = new Request(endpoint, {
     method: 'POST', headers: { Accept: 'application/json, text/event-stream', 'Content-Type': 'application/json' },
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
   });
   const response = await mcpResponse(request, bundle);
   assert.equal(response.status, 200);
-  const { result, error } = await response.json();
+  return response.json();
+}
+
+async function rpc(method, params, bundle = data) {
+  const { result, error } = await rpcMessage(method, params, bundle);
   assert.equal(error, undefined);
   return result;
 }
@@ -40,6 +46,27 @@ async function firstLine(name, args, bundle = data, isError = false) {
   assert.deepEqual(JSON.parse(json), result.structuredContent);
   return line;
 }
+
+test('MCP rejects explicit null arguments and defaults omitted arguments', async () => {
+  const name = 'list_categories';
+  const { error } = await rpcMessage('tools/call', { name, arguments: null });
+  assert.equal(error.code, -32602);
+  assert.deepEqual(await rpc('tools/call', { name }), await rpc('tools/call', { name, arguments: {} }));
+});
+
+test('filter-only searches render result cards while an empty search shows the introduction', () => {
+  const search = filters => findSolutions(data.solutions, '', filters);
+  assert.match(solutionHtml(search({})), /find-intro/);
+  for (const filters of [{ measured: 'yes' }, { card: 'no' }, { access: 'ongoing' }, { gpu: 'yes' }]) {
+    const answer = search(filters);
+    const html = solutionHtml(answer);
+    assert.equal(answer.requirements.category, 'any');
+    assert.doesNotMatch(html, /find-intro/);
+    assert.ok(answer.results.length > 0);
+    assert.equal((html.match(/class="solution-card"/g) ?? []).length, answer.results.length);
+    if (filters.measured) assert.match(html, /Saved measurement required/);
+  }
+});
 
 test('initialize and all seven tool descriptions request neutral, dated lookups', async () => {
   const { serverInfo, instructions } = await rpc('initialize', {

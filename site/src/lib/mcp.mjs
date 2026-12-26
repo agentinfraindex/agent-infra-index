@@ -181,7 +181,7 @@ export async function mcpResponse(request, data, observeTool = null) {
     } else if (message.method === 'tools/call') {
       if (Object.keys(params).some(key => !['name', 'arguments', '_meta'].includes(key)) || typeof params.name !== 'string') invalid();
       toolName = params.name;
-      const args = params.arguments ?? {};
+      const { arguments: args = {} } = params;
       const answer = callTool(toolName, args, data);
       const freshness = toolFreshness(toolName, args, data, answer);
       result = { content: [{ type: 'text', text: `${freshness}\n${JSON.stringify(answer)}` }], structuredContent: answer, isError: Boolean(answer.error) };
