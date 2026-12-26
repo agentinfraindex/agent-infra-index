@@ -69,6 +69,7 @@ def private_terms(line):
 keys = {
     'secret-key': r's[k]-[A-Za-z0-9]{20,}|g[h]p_|g[h]o_|github_[p]at_|xo[x][abpr]-|A[K]IA[0-9A-Z]{16}|-----BEGIN [^-\n]*PRIVATE KEY-----',
 }
+lockfile_integrity = re.compile(r'sha(?:256-[A-Za-z0-9+/]{43}=|384-[A-Za-z0-9+/]{64}|512-[A-Za-z0-9+/]{86}==)(?="\],?$)')
 email = re.compile(r'(?<![A-Z0-9.!#$%&*+/=?^_`{|}~-])[A-Z0-9.!#$%&*+/=?^_`{|}~-]{1,64}@[A-Z0-9-]{1,63}(?:\.[A-Z0-9-]{1,63})*\.[A-Z]{2,63}\b', re.I)
 ignored_dirs = {'.git', 'node_modules', 'dist', '.astro', '.wrangler', '.venv', '__pycache__'}
 allow = []
@@ -145,7 +146,10 @@ for relative in files:
                 if not permitted(path, line, match):
                     failures.add((path, number, name))
         if path not in {'scripts/check-public.sh', 'scripts/check-public.allow'}:
+            integrity_spans = [m.span() for m in lockfile_integrity.finditer(line)] if relative.name == 'bun.lock' else []
             for start, end in private_terms(line):
+                if any(a <= start and b >= end for a, b in integrity_spans):
+                    continue
                 if not permitted_span(path, line, start, end):
                     failures.add((path, number, 'private-term'))
         for match in email.finditer(line):
