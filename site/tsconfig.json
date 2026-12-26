@@ -5,6 +5,6 @@
     "allowJs": true,
     "checkJs": false
   },
-  "include": ["src/lib/**/*.ts", "src/pages/data/**/*.ts"],
+  "include": ["src/lib/**/*.ts", "src/lib/claims.mjs", "src/pages/data/**/*.ts"],
   "exclude": ["dist", "functions"]
 }

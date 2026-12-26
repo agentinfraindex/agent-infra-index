@@ -3,8 +3,57 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { validateProviders, claimState, claimPresentation, providerClaims, reconcileClaimReviews } from '../../site/src/lib/claims.mjs';
 const claim = (value = '$10 per month') => ({ value, status: 'confirmed', verified_at: '2026-10-18', review_after: '2026-11-01', scope: {}, evidence: { url: 'https://example.com/pricing', note: 'Plan X was $10 per month on October 18.' } });
-const provider = () => ({ id: 'example', name: 'Example', claims: { description: claim('Run isolated code workloads through a hosted development environment API.'), pricing: claim(), free_access: claim('free_plan'), agent_instructions: { ...claim('Read the official documentation before setup.'), evidence: { ...claim().evidence, sources: [{ label: 'Documentation', url: 'https://example.com/pricing' }] } } } });
+const provider = () => ({ id: 'example', name: 'Example', homepage: 'https://example.com/', claims: { description: claim('Run isolated code workloads through a hosted development environment API.'), pricing: claim(), free_access: claim('free_plan'), agent_instructions: { ...claim('Read the official documentation before setup.'), evidence: { ...claim().evidence, sources: [{ label: 'Documentation', url: 'https://example.com/pricing' }] } } } });
 const now = '2026-10-20T00:00:00Z';
+
+test('provider identity and homepage must be valid strings without coercion', () => {
+  for (const id of [undefined, null, 123]) {
+    assert.throws(() => validateProviders([{ ...provider(), id }], now), /provider id/);
+  }
+  for (const name of [undefined, null, 123, '', '   ']) {
+    assert.throws(() => validateProviders([{ ...provider(), name }], now), /provider name/);
+  }
+  for (const homepage of [undefined, null, ['https://example.com'], 'invalid', 'http://example.com', 'javascript:alert(1)']) {
+    assert.throws(() => validateProviders([{ ...provider(), homepage }], now), /provider homepage/);
+  }
+});
+
+test('free access requires an own access key and rejects coercible arrays', () => {
+  for (const value of ['constructor', 'toString', '__proto__', ['trial']]) {
+    const p = provider();
+    p.claims.free_access.value = value;
+    assert.throws(() => validateProviders([p], now), /Unknown access type/);
+  }
+});
+
+test('optional review dates must be real calendar days', () => {
+  for (const reviewed_at of ['2026-02-30', '2026-1-01', '', 20261018, ['2026-10-18']]) {
+    const p = provider();
+    p.claims.pricing.reviewed_at = reviewed_at;
+    assert.throws(() => validateProviders([p], now), /reviewed_at/);
+  }
+  for (const reviewed_at of [undefined, null, '2026-10-18']) {
+    const p = provider();
+    p.claims.free_access.reviewed_at = reviewed_at;
+    assert.doesNotThrow(() => validateProviders([p], now));
+  }
+});
+
+test('card requirements accept booleans and preserve the published free-access vocabulary', () => {
+  for (const card_required of [undefined, null, false, true, 'yes', 'no', 'unknown']) {
+    const p = provider();
+    p.claims.free_access.card_required = card_required;
+    assert.equal(validateProviders([p], now)[0].claims.free_access.card_required, card_required);
+  }
+  for (const card_required of ['true', 'false', '', 0, 1, ['yes'], {}]) {
+    const p = provider();
+    p.claims.free_access.card_required = card_required;
+    assert.throws(() => validateProviders([p], now), /card_required/);
+  }
+  const p = provider();
+  p.claims.pricing.card_required = 'yes';
+  assert.throws(() => validateProviders([p], now), /card_required/);
+});
 
 test('pricing expires on its UTC deadline even when yesterday was confirmed', () => {
   assert.equal(claimState(claim(), { now: '2026-10-31T23:59:59Z' }), 'confirmed');
