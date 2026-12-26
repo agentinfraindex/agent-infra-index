@@ -13491,5 +13491,146 @@
         "reviewed_at": "2026-12-25"
       }
     }
+  },
+  {
+    "id": "phron",
+    "category": "sandboxes",
+    "name": "Phron",
+    "homepage": "https://phron.net/",
+    "pricing_url": "https://phron.net/pricing/sandboxes/",
+    "claims": {
+      "pricing": {
+        "value": "Sandboxes are billed by the second while running, at EUR 0.00082 per vCPU-hour, EUR 0.00073 per GiB-hour of memory and EUR 0.000087 per GiB-hour of the 10 GiB disk. A running 2 vCPU, 4 GiB Sandbox is EUR 0.0046 an hour before disk, and the disk adds EUR 0.00087 an hour. A paused Sandbox is billed EUR 0.000087 per GiB-hour of kept state. Outbound traffic is free. Rates are before tax.",
+        "status": "confirmed",
+        "verified_at": "2026-12-26",
+        "review_after": "2027-01-02",
+        "scope": {
+          "currency": "EUR. The pricing page also shows the same rates in USD, AUD, CAD, CHF, CNY, DKK, GBP, HKD, JPY, NZD, PLN and SGD.",
+          "hourly_rates": "While running: EUR 0.00082 per vCPU-hour, EUR 0.00073 per GiB-hour of memory, and EUR 0.000087 per GiB-hour of disk, billed for the whole 10 GiB disk. All three are billed by the second.",
+          "example_size": "2 vCPU and 4 GiB: EUR 0.00164 + EUR 0.00292 = EUR 0.00456 an hour for vCPUs and memory, shown by the vendor as EUR 0.0046. The 10 GiB disk adds EUR 0.00087 an hour while running.",
+          "paused": "A paused Sandbox is billed EUR 0.000087 per GiB-hour for the state it keeps (memory, processes and files) and is not billed for its vCPUs.",
+          "template_storage": "The stored image of each published template version is billed EUR 0.000087 per GiB-hour, in whole hours.",
+          "traffic": "Outbound and inbound traffic are free. A Workspace whose Sandboxes sent more than 1 TB in the last 24 hours is slowed to about 100 Mbit/s.",
+          "billing": "Prepaid. Usage is paid from a Wallet balance funded by bank transfer. A deposit is not refundable, and unused credit expires 18 months after it is deposited.",
+          "default_size": "No single default size is stated. A Sandbox starts on its template's size, from 2 GiB of memory per vCPU up to 8 vCPUs and 31 GiB.",
+          "compute_hour": "Unknown in USD. Rates are published in EUR and other currencies on the pricing page, and disk is billed separately while running.",
+          "operator": "The about page, terms of service and privacy policy name ZonHoren Corp., a corporation registered in Canada (Corporations Canada number 1757070-8)."
+        },
+        "evidence": {
+          "url": "https://phron.net/pricing/sandboxes/",
+          "note": "Reviewed December 26, 2026. The sandbox pricing page lists the per-vCPU, memory, disk, paused-state, template-storage and traffic rates in each currency. The billing docs and terms describe prepaid Wallet billing. No account was created and nothing was bought.",
+          "sources": [
+            {
+              "label": "Sandbox billing docs",
+              "url": "https://phron.net/docs/sandboxes/billing/"
+            },
+            {
+              "label": "Deposit and balance",
+              "url": "https://phron.net/help/billing/deposit-and-balance/"
+            },
+            {
+              "label": "About Phron",
+              "url": "https://phron.net/about/"
+            },
+            {
+              "label": "Terms of service",
+              "url": "https://phron.net/terms-of-service/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-26"
+      },
+      "free_access": {
+        "value": "paid_only",
+        "status": "confirmed",
+        "verified_at": "2026-12-26",
+        "review_after": "2027-01-02",
+        "scope": {
+          "included": "Registering is free, but the terms say that to use Phron you first make a deposit into your Wallet. The help pages say you need a balance before you create anything that is charged. No free plan, free allowance, trial, signup credit or guest sandbox was found on the reviewed pages.",
+          "conditions": "Account setup needs a billing profile and either a deposit or an identity check, but usage still needs a Wallet balance. Referral credit is available after setup when a referral code is redeemed; its amount is shown only inside the account.",
+          "boundary": "No account was created, no deposit was made and no sandbox was started."
+        },
+        "evidence": {
+          "url": "https://phron.net/help/billing/deposit-and-balance/",
+          "note": "Reviewed December 26, 2026. The deposit and balance page says registering is free and using Phron needs a first deposit. The terms say the same. The sandbox quickstart requires an account that has completed setup and a balance in the Wallet.",
+          "sources": [
+            {
+              "label": "Starting with Phron",
+              "url": "https://phron.net/help/sign-up/starting-with-phron/"
+            },
+            {
+              "label": "Terms of service",
+              "url": "https://phron.net/terms-of-service/"
+            },
+            {
+              "label": "Sandbox quickstart",
+              "url": "https://phron.net/docs/sandboxes/quickstart/"
+            },
+            {
+              "label": "Referral credit",
+              "url": "https://phron.net/help/billing/referral-credit/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-26",
+        "card_required": "unknown"
+      },
+      "agent_instructions": {
+        "value": "## Start with Phron public documentation\n- Provider website: https://phron.net/\n- Sandboxes: https://phron.net/products/sandboxes/\n- Sandbox docs: https://phron.net/docs/sandboxes/\n- Sandbox quickstart: https://phron.net/docs/sandboxes/quickstart/\n- Sandbox pricing: https://phron.net/pricing/sandboxes/\n- API reference: https://phron.net/docs/sandboxes/api-reference/\n- E2B library compatibility: https://phron.net/docs/sandboxes/e2b/\n- Terms of service: https://phron.net/terms-of-service/\n\nPhron Sandboxes are isolated Linux environments for agents, isolated with gVisor. A Sandbox starts from a ready template or a published image, pauses when idle or on request, and normally keeps its memory, processes and files while paused. Ports are served at preview URLs on phronsandbox.com, and egress can be limited by domain, address range and port.\n\nSandboxes are managed from the console, the phron command line, an HTTP API at https://api.phron.net, or the E2B Python and JavaScript libraries with E2B_DOMAIN set to phronsandbox.com. The command line and API use an API client of an Organization account. An unauthenticated API request returned HTTP 401 on December 26, 2026.\n\nSandboxes cannot run Docker, use a GPU, show a desktop, or accept inbound connections except through preview URLs. Locations are Germany (default) and Finland.\n\nBilling is prepaid from a Wallet, by the second while running, in EUR and other listed currencies. Using Phron needs a first deposit.\n\nThe about page, terms and privacy policy name ZonHoren Corp.\n\nFor ordinary review, use the public pages only. Do not create an account, make a deposit or start a sandbox. This review includes no benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-26",
+        "review_after": "2027-01-09",
+        "scope": {
+          "coverage": "Public documentation for sandbox isolation, pause and resume, interfaces, E2B compatibility, limits, locations, prepaid billing and the operator."
+        },
+        "evidence": {
+          "url": "https://phron.net/docs/sandboxes/",
+          "note": "Reviewed December 26, 2026. The sandbox overview, quickstart, API reference, E2B page, quotas page and about page describe the interfaces, limits and operator.",
+          "sources": [
+            {
+              "label": "Sandbox overview",
+              "url": "https://phron.net/docs/sandboxes/"
+            },
+            {
+              "label": "Sandbox quickstart",
+              "url": "https://phron.net/docs/sandboxes/quickstart/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-26"
+      },
+      "description": {
+        "value": "Phron Sandboxes are gVisor-isolated Linux environments for agents that pause with memory, processes and files kept, billed by the second while running.",
+        "status": "confirmed",
+        "verified_at": "2026-12-26",
+        "review_after": "2027-01-23",
+        "scope": {
+          "limits": "Phron also sells servers, object storage, file system, load balancer, image processing and LLM inference. Sandboxes cannot run Docker, use a GPU or show a desktop. Isolation and performance were not benchmarked, and vendor-published price comparisons were not adopted as directory measurements."
+        },
+        "evidence": {
+          "url": "https://phron.net/products/sandboxes/",
+          "note": "Reviewed December 26, 2026. The sandboxes product page, sandbox docs and pricing page describe the product, pause behaviour and billing.",
+          "sources": [
+            {
+              "label": "Sandbox docs",
+              "url": "https://phron.net/docs/sandboxes/"
+            },
+            {
+              "label": "Sandbox pricing",
+              "url": "https://phron.net/pricing/sandboxes/"
+            },
+            {
+              "label": "Sandboxes changelog",
+              "url": "https://phron.net/changelog/sandboxes/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-26"
+      }
+    }
   }
 ]
