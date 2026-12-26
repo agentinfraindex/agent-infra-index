@@ -1,4 +1,6 @@
 import { claimPresentation, sourceContext } from './claims.mjs';
+import type { ReviewQueue } from './types';
+import type { GuideProvider } from './types/guide';
 
 export const memoryGuide = {
   id: 'give-your-agent-memory', title: 'Give your agent memory',
@@ -10,7 +12,7 @@ export const memoryGuide = {
 
 // Editorial synthesis of the saved provider claims and setup reviews. Unknown
 // dependencies stay unknown; this map must never renew a provider claim date.
-const setups = {
+const setups: Record<string, [deployment: string, requirements: string | null]> = {
   mem0: ['Memory service · hosted or open source', 'Hosted writes need your own model key after the initial 30 days. Model charges are separate. For open source, confirm the embedding and storage configuration; the saved review does not specify a complete deployment bill.'],
   zep: ['Memory service · hosted', 'An authorized Zep key, user and thread. Ingestion consumes credits; the saved pricing says retrieval and storage are unmetered. External model/embedding requirements are not specified in this saved setup review.'],
   letta: ['Stateful agent runtime · hosted or self-hosted', 'Free includes no model usage: bring a model key or coding plan, or purchase credits. Choose the execution mode explicitly. The saved review does not establish a self-hosted embedding/storage bill.'],
@@ -31,10 +33,10 @@ const setups = {
   txtai: ['Retrieval library · self-hosted', 'Run the Python package on your own infrastructure and configure an embeddings index. Budget for the runtime and any models or services you use. Specific model and resource requirements are unknown.'],
 };
 
-export function memoryGuideDataset(providers, queue = { items: [] }, now = new Date()) {
+export function memoryGuideDataset(providers: readonly GuideProvider[], queue: ReviewQueue = { items: [] }, now = new Date()) {
   const rows = providers.filter(p => setups[p.id] && !(p.coverage?.archived)).map(p => {
     const context = p.freshness?.contexts ?? sourceContext(p, queue);
-    const claims = Object.fromEntries(['pricing', 'free_access', 'agent_instructions'].map(field => {
+    const claims = Object.fromEntries((['pricing', 'free_access', 'agent_instructions'] as const).map(field => {
       const c = p.claims[field], view = claimPresentation(c, { ...context[field], now });
       return [field, { value: field === 'agent_instructions' ? null : c.value,
         scope: c.scope, state: view.state, label: view.label,
