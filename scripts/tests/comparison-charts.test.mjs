@@ -26,7 +26,7 @@ const latency = (week, batches = snapshots) => browserLatency(week, batches, pro
 const [w43] = latency('2026-W43');
 
 test('all four pricing datasets include every listing, dated evidence and explicit exclusions', () => {
-  const counts = { 'web-data': [10, 6], 'memory-entry': [18, 9], 'browser-monthly': [18, 9], 'sandbox-monthly': [34, 12] };
+  const counts = { 'web-data': [11, 6], 'memory-entry': [18, 9], 'browser-monthly': [18, 9], 'sandbox-monthly': [34, 12] };
   assert.deepEqual([...pricingDatasets].sort(), Object.keys(counts).sort());
   for (const id of pricingDatasets) {
     const dataset = pricing(id);
