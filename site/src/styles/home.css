@@ -1,5 +1,5 @@
 /* Homepage: explain, offer the brief, then help readers compare. */
-.home-hero { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: clamp(32px, 5vw, 72px); padding: 46px 0 38px; }
+.home-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 5vw, 72px); padding: 46px 0 38px; }
 .home-intro { min-width: 0; }
 .home-intro h1 { color: var(--navy); font-size: clamp(50px, 5.4vw, 72px); line-height: 1.04; letter-spacing: -.035em; font-weight: 650; margin: 0 0 20px; }
 .home-intro h1 span { color: var(--accent); }
@@ -55,7 +55,7 @@
   .home-page .category-card h3 { font-size: 15px; }
 }
 @media (max-width: 760px) {
-  .home-hero { display: block; padding: 25px 0 17px; }
+  .home-hero { grid-template-columns:minmax(0,1fr); gap:20px; padding:25px 0 17px; }
   .hero-art { display: none; }
   .home-intro h1 { font-size: clamp(40px, 10.5vw, 59px); letter-spacing: -.03em; line-height: 1.05; margin-bottom: 15px; }
   .home-description { font-size: 16px; line-height: 1.55; max-width: 470px; }
@@ -110,9 +110,6 @@
 .shortcut-grid strong { display:flex; justify-content:space-between; font-size:18px; }
 .shortcut-grid a > span { font-size:15px; line-height:1.5; color:var(--muted); }
 .shortcut-grid a:hover strong, .home-sample:hover strong { text-decoration:underline; }
-@media(min-width:761px) {
-  .home-hero:not(:has(.hero-art)) { grid-template-columns:minmax(0,700px); }
-}
 @media(max-width:650px) {
   .shortcut-grid { grid-template-columns:minmax(0,1fr); gap:0; }
   .home-hero:not(:has(.hero-art)) h1 { padding-right:0; }

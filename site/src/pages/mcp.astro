@@ -1,6 +1,55 @@
 ---
-import Base from "../layouts/Base.astro";
+import Base from '../layouts/Base.astro';
+import McpEntry from '../components/McpEntry.astro';
+import McpConfig from '../components/McpConfig.astro';
+import { agentRule, clients, endpoint } from '../lib/mcp-discovery.mjs';
 ---
-<Base title="Use published data with MCP"><section class="page-head"><h1>Use published data with MCP</h1><p>The published site offers a read-only MCP endpoint at <code>https://agentinfraindex.com/mcp</code>. Configure an MCP client using its documentation. The repository includes an optional read-only Pages Function transport. Local static preview exposes the exported data files.</p>
-<p><a href="/guides/mcp-servers/">Which listed providers document an official MCP server?</a></p>
-</section></Base>
+<Base title="Agent Infra Index MCP server" description="Connect an agent to seven read-only tools for infrastructure research, pricing and benchmarks. No account or API key required.">
+  <div class="mcp-page">
+    <header class="page-heading">
+      <h1>Agent Infra Index MCP server</h1>
+      <p class="lead">Check infrastructure options before choosing or pricing a service. The seven read-only tools return dated evidence and limits without ranking providers.</p>
+    </header>
+    <McpEntry onMcpPage />
+    <section class="install">
+      <h2>Set up a client manually</h2>
+      <p>Use Streamable HTTP at <code>{endpoint}</code> with no authentication. Merge the entry into your existing settings and keep other servers in place.</p>
+      <div class="install-links">
+        {clients.filter(client => client.install).map(client =>
+          <div><a class="button button-dark" href={client.install}>Install in {client.name}</a></div>)}
+      </div>
+      {clients.map(({ name, steps, snippet }, i) =>
+        <details>
+          <summary>{name}</summary>
+          <p>{steps}</p>
+          <McpConfig id={`client-${i}`} title={`${name} setup`} value={snippet} label={`Copy ${name} setup`} />
+        </details>)}
+    </section>
+    <section>
+      <h2>Check the connection</h2>
+      <p>Reload your client if needed. Ask your agent to call <code>list_categories</code> on <code>agent-infra-index</code>. Look for a list of category IDs, then try <code>find_solutions</code> with a task such as “run Python without a credit card”.</p>
+    </section>
+    <section class="content-card">
+      <h2>Make lookups automatic</h2>
+      <p>Add this rule to Cursor Rules, CLAUDE.md or AGENTS.md.</p>
+      <McpConfig id="agent-rule" title="Agent rule" value={agentRule} label="Copy rule" copied="Copied rule">
+        <a href="/skills/agent-infra-index/SKILL.md">Read the agent skill →</a>
+      </McpConfig>
+    </section>
+    <p><a href="/guides/mcp-servers/">Which listed providers document an official MCP server?</a></p>
+  </div>
+</Base>
+<style>
+  .mcp-page { max-width:800px; margin:0 auto 40px; overflow-wrap:anywhere; }
+  h2 { font-size:clamp(23px,3vw,29px); letter-spacing:-.025em; }
+  p { margin:12px 0; line-height:1.65; }
+  code { white-space:normal; }
+  section { margin:32px 0; }
+  .content-card p { font-size:16px; }
+  .install-links { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0; }
+  details { padding:6px 0; border-top:1px solid var(--line); }
+  details:last-child { border-bottom:1px solid var(--line); }
+  details[open] { padding-bottom:20px; }
+  summary { cursor:pointer; min-height:44px; line-height:44px; font-size:17px; font-weight:600; }
+  summary:hover, a:not(.button) { text-decoration:underline; text-underline-offset:3px; }
+</style>

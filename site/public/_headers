@@ -38,3 +38,35 @@
 /images/benchmarks/board-sandboxes.png
   Cache-Control: public, no-cache
   X-Content-Type-Options: nosniff
+
+/get-started.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/skill.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/skills/agent-infra-index/SKILL.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/.well-known/ai-catalog.json
+  Content-Type: application/ai-catalog+json; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/.well-known/mcp/server-card.json
+  Content-Type: application/mcp-server-card+json; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/.well-known/integrations.json
+  Content-Type: application/json; charset=utf-8
+  X-Content-Type-Options: nosniff

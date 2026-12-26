@@ -88,8 +88,15 @@ def strip_outbound_utm(href):
 def export_markdown(source, url):
     tree=Tree();tree.feed(source);main=tree.root.find('main')
     if main is None:raise ValueError('Page lacks main content: '+url)
-    text=render(main,url)
+    title=main.find('h1')
+    freshness=title.attrs.get('data-freshness') if title else None
+    text=render(main,url).strip()
     text=re.sub(r'\n[ \t]+','\n',text)
+    if freshness:
+        text=f'{freshness}\n\n> Source: {url}\n\n'+text
+    else:
+        snapshot=datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+        text=f'> Source: {url} | Content snapshot: {snapshot}. Check individual evidence and review deadlines before relying on current claims.\n\n'+text
     return re.sub(r'\n{3,}','\n\n',text).strip()+'\n'
 
 def main():
@@ -99,7 +106,6 @@ def main():
         route=route.rstrip('/')+'/'
         if route.endswith('/thanks/'):continue
         text=export_markdown(file.read_text(),SITE+route)
-        text='> Source: '+SITE+route+' | Content snapshot: '+datetime.datetime.now(datetime.timezone.utc).date().isoformat()+'. Check individual evidence and review deadlines before relying on current claims.\n\n'+text
         pages[route]=text
         (file.parent/'index.md').write_text(text)
         count+=1
@@ -114,6 +120,8 @@ def main():
     (dist/'_redirects').write_text(redirects)
     # Skip worker invocations for genuine static assets; keep unknown paths eligible for Markdown 404s.
     exclusions=['/_astro/*','/images/*','/badges/*','/data/*','/favicon.svg','/icon-512.png','/fixture','/fixture.html','/robots.txt','/sitemap.xml','/llms.txt','/agents.md','/server.json','/.well-known/mcp-registry-auth','/.well-known/mcptry-verify.txt']
+    exclusions.extend(['/llms-full.txt', '/get-started.md', '/skill.md', '/skills/agent-infra-index/SKILL.md',
+                       '/.well-known/ai-catalog.json', '/.well-known/mcp/server-card.json', '/.well-known/integrations.json'])
     (dist/'_routes.json').write_text(json.dumps({'version':1,'include':['/*'],'exclude':exclusions},indent=2)+'\n')
     static_headers = (ROOT/'site/public/_headers').read_text()
     (dist/'_headers').write_text(static_headers + '\n' + '/*/index.md\n  Content-Type: text/markdown; charset=utf-8\n  X-Content-Type-Options: nosniff\n\n/index.md\n  Content-Type: text/markdown; charset=utf-8\n  X-Content-Type-Options: nosniff\n\n/agents.md\n  Content-Type: text/markdown; charset=utf-8\n  X-Content-Type-Options: nosniff\n')

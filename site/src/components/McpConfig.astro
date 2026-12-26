@@ -1,37 +1,67 @@
 ---
-const { id, title, value, compact = false } = Astro.props;
+const { id, title, value, label = 'Copy', copied = 'Copied', primary = false } = Astro.props;
 ---
-<div class="mcp-config">
-  {compact ? <details><summary>View MCP client config</summary><pre id={id} tabindex="0" aria-label={`${title} MCP configuration`}><code>{value}</code></pre><p>Use your client’s documented server configuration format.</p></details> : <pre id={id} tabindex="0" aria-label={`${title} MCP configuration`}><code>{value}</code></pre>}
-  <div class="copy-action"><button type="button" data-copy-mcp={id} hidden>Copy {title} config</button><span role="status" aria-live="polite"></span></div>
+<div class:list={['mcp-config', { primary }]}>
+  <pre id={id} tabindex="0" aria-label={title}><code>{value}</code></pre>
+  <div class="actions">
+    <button type="button" data-copy-mcp={id} data-copied={copied} aria-live="polite" hidden>{label}</button>
+    <slot />
+  </div>
 </div>
 <style>
   .mcp-config { min-width:0; }
-  details { margin:14px 0; }
-  summary { client:pointer; text-decoration:underline; text-underline-offset:3px; }
-  pre { white-space:pre-wrap; overflow-wrap:anywhere; user-select:all; font:13px/1.7 monospace; padding:18px; margin:16px 0; border:1px solid var(--line); border-radius:10px; background:#faf9f6; }
-  p { font-size:14px; line-height:1.6; margin:12px 0; }
-  code { overflow-wrap:anywhere; }
-  .copy-action { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
-  button { font:inherit; padding:10px 14px; border:1px solid var(--line); border-radius:8px; background:white; color:var(--ink); client:pointer; }
-  [role=status] { font-size:14px; }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; user-select:all; font:14px/1.6 ui-monospace, monospace; padding:16px; margin:14px 0; border:1px solid var(--line); border-radius:10px; background:#faf9f6; }
+  code { white-space:inherit; overflow-wrap:anywhere; font:inherit; padding:0; background:none; color:var(--ink); }
+  .actions { display:flex; align-items:center; gap:8px 16px; flex-wrap:wrap; }
+  button { font-size:14px; font-weight:600; min-height:44px; padding:10px 16px; border:1px solid var(--line); border-radius:8px; background:white; color:var(--ink); }
+  button:hover { border-color:var(--navy); }
+  .primary pre { font-family:inherit; font-size:15px; }
+  .primary button { background:var(--navy); color:white; border-color:transparent; min-width:144px; }
+  .primary button:hover { background:#30485c; }
+  button[data-success] { background:var(--green); color:white; }
 </style>
 <script>
+  async function copyText(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.readOnly = true;
+      field.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.append(field);
+      try {
+        field.select();
+        return document.execCommand('copy');
+      } catch {
+        return false;
+      } finally {
+        field.remove();
+      }
+    }
+  }
+
   document.querySelectorAll<HTMLButtonElement>('[data-copy-mcp]').forEach(button => {
+    const field = document.getElementById(button.dataset.copyMcp!);
+    if (!field) return;
+    const label = button.textContent;
+    let timer: number;
     button.hidden = false;
     button.addEventListener('click', async () => {
-      const field = document.getElementById(button.dataset.copyMcp!);
-      if (!field) return;
-      const status = button.parentElement?.querySelector('[role="status"]');
-      try { await navigator.clipboard.writeText(field.textContent ?? ''); if (status) status.textContent = 'Configuration copied.'; }
-      catch {
-        const details = field.closest('details');
-        if (details) details.open = true;
+      const success = await copyText(field.textContent ?? '');
+      window.clearTimeout(timer);
+      button.toggleAttribute('data-success', success);
+      button.textContent = success ? button.dataset.copied! : 'Select and copy above';
+      if (success) button.focus({ preventScroll: true });
+      else {
         field.focus();
-        const range = document.createRange(); range.selectNodeContents(field);
-        const selection = window.getSelection(); selection?.removeAllRanges(); selection?.addRange(range);
-        if (status) status.textContent = 'Select and copy the configuration above.';
+        window.getSelection()?.selectAllChildren(field);
       }
+      timer = window.setTimeout(() => {
+        button.textContent = label;
+        button.removeAttribute('data-success');
+      }, 2000);
     });
   });
 </script>

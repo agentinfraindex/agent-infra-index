@@ -28,7 +28,7 @@ for (const row of data.rows) {
     }
   }
 }
-for (const file of ['docs/index.html', 'c/memory/index.html', 'jobs/give-your-agent-memory/index.html', 'llms.txt', 'sitemap.xml', 'changes/index.html']) assert.ok(read(file).includes(data.url), file);
+for (const file of ['docs/index.html', 'c/memory/index.html', 'jobs/give-your-agent-memory/index.html', 'llms-full.txt', 'sitemap.xml', 'changes/index.html']) assert.ok(read(file).includes(data.url), file);
 const bundle = JSON.parse(fs.readFileSync(new URL('../site/src/data/mcp.generated.json', import.meta.url)));
 const query = 'share memory between multiple agents';
 const guide = bundle.referenceGuides.find(guide => guide.id === data.id);

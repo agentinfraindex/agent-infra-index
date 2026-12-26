@@ -12,7 +12,7 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const pages = providerResultsPages(loadSnapshots());
 const boards = categoryResultsBoards(loadSnapshots());
 const sitemap = read('/sitemap.xml');
-const llms = read('/llms.txt'), agents = read('/agents.md');
+const llms = read('/llms-full.txt'), agents = read('/agents.md');
 for (const page of pages) {
   const html = read(page.path + 'index.html'), md = read(page.path + 'index.md');
   for (const text of [page.citation, independence, page.snapshot.method.limits, page.snapshot.result.date, page.schedule.next_due]) {
