@@ -78,6 +78,12 @@ const isolationSpecs = {
   tensorlake: ['known', 'Isolated microVM.', 'description', 'value', 'Run agent code in isolated microVM sandboxes with a managed runtime.'],
 };
 
+/** @param {Pick<import('./types/claims.ts').Claim, 'verified_at' | 'reviewed_at'>} claim */
+function claimDates(claim) {
+  return { verified_at: claim.verified_at ?? null, reviewed_at: claim.reviewed_at ?? null,
+    checked_at: claim.verified_at ?? claim.reviewed_at ?? null };
+}
+
 function fact(provider, spec) {
   if (!spec) return unknown();
   const [state, value, field, path, quote, second] = spec;
@@ -89,7 +95,7 @@ function fact(provider, spec) {
   }
   return { state, value, display: Array.isArray(value) ? value.join(', ') : value,
     evidence: { field, path, quote, ...(second ? { additional_quotes: [{ path: second[0], quote: second[1] }] } : {}),
-      verified_at: claim.verified_at ?? claim.reviewed_at ?? null, review_after: claim.review_after ?? null,
+      ...claimDates(claim), review_after: claim.review_after ?? null,
       source_url: claim.evidence.url, sources: claim.evidence.sources ?? [] } };
 }
 
@@ -98,15 +104,15 @@ function claimFact(provider, field, contexts, now) {
   const view = claimPresentation(claim, { ...contexts[field], now });
   if (field === 'pricing' && (claim.status !== 'confirmed' || typeof claim.value !== 'string')) {
     return { ...unknown(), display: `Unknown — ${Object.values(claim.scope ?? {}).join(' ') || 'no confirmed saved price'}`,
-      review: { state: view.state, label: view.label, verified_at: claim.verified_at ?? claim.reviewed_at ?? null, review_after: claim.review_after ?? null, source_url: claim.evidence.url } };
+      review: { state: view.state, label: view.label, ...claimDates(claim), review_after: claim.review_after ?? null, source_url: claim.evidence.url } };
   }
   if (field === 'free_access' && (claim.status !== 'confirmed' || claim.value === 'unknown')) {
     return { ...unknown(), type: 'unknown', display: `Unknown — ${Object.values(claim.scope ?? {}).join(' ')}`,
-      review: { state: view.state, label: view.label, verified_at: claim.verified_at ?? claim.reviewed_at ?? null, review_after: claim.review_after ?? null, source_url: claim.evidence.url } };
+      review: { state: view.state, label: view.label, ...claimDates(claim), review_after: claim.review_after ?? null, source_url: claim.evidence.url } };
   }
   return { state: 'known', value: claim.value, type: field === 'free_access' ? claim.value : undefined,
     display: field === 'free_access' ? Object.values(claim.scope ?? {}).join(' ') : claim.value,
-    evidence: { field, path: 'value', quote: claim.value, verified_at: claim.verified_at ?? claim.reviewed_at ?? null,
+    evidence: { field, path: 'value', quote: claim.value, ...claimDates(claim),
       review_after: claim.review_after ?? null, source_url: claim.evidence.url, sources: claim.evidence.sources ?? [] },
     review: { state: view.state, label: view.label } };
 }

@@ -72,17 +72,17 @@ export function categoryResults(slug, snapshots) {
   const summaryCsv = csv(columns, rows.map(row => columns.map(key => typeof row[key] === 'object' && row[key] !== null ? JSON.stringify(row[key]) : row[key])));
   const board = { ...definition, path, url, rows, dateNote, data, citation, license, jsonUrl, csvUrl, dataset, summaryCsv,
     updated: [categoryResultsUpdated, boardEmbedsUpdated, lastDate].sort().at(-1) };
-  board.svg = boardChart(board);
-  const hash = createHash('sha256').update(board.svg).digest('hex').slice(0, 16);
-  board.chartUrl = `/images/benchmarks/board-${slug}-${hash}.png`;
-  board.embedChartUrl = `/images/benchmarks/board-${slug}.png`;
-  board.alt = `${definition.title}. ${dateNote} Alphabetical providers; dots show total p50 and ticks total p90 in seconds. Displayed timings are rounded to two decimal seconds; raw saved milliseconds, dates, sample counts and source links are in the table and downloads. ${boardLimits}`;
-  board.preview = { url: SITE + board.chartUrl, width: 1200, height: 675, alt: board.alt };
-  return board;
+  const svg = boardChart(board);
+  const hash = createHash('sha256').update(svg).digest('hex').slice(0, 16);
+  const chartUrl = `/images/benchmarks/board-${slug}-${hash}.png`;
+  const embedChartUrl = `/images/benchmarks/board-${slug}.png`;
+  const alt = `${definition.title}. ${dateNote} Alphabetical providers; dots show total p50 and ticks total p90 in seconds. Displayed timings are rounded to two decimal seconds; raw saved milliseconds, dates, sample counts and source links are in the table and downloads. ${boardLimits}`;
+  const preview = { url: SITE + chartUrl, width: 1200, height: 675, alt };
+  return { ...board, svg, chartUrl, embedChartUrl, alt, preview };
 }
 
 export function categoryResultsBoards(snapshots) {
-  return boardDefinitions.map(board => categoryResults(board.slug, snapshots)).filter(Boolean);
+  return boardDefinitions.map(board => categoryResults(board.slug, snapshots)).filter(board => board !== null);
 }
 
 export function boardEmbedSnippets(board) {

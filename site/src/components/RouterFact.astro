@@ -2,14 +2,14 @@
 const { fact, label } = Astro.props;
 const evidence = fact.evidence ?? fact.review ?? null;
 const sourceUrl = fact.source_url ?? evidence?.source_url ?? null;
-const checked = fact.measured_at?.slice(0, 10) ?? evidence?.verified_at ?? null;
+const checked = fact.measured_at?.slice(0, 10) ?? evidence?.checked_at ?? null;
 const reviewAfter = evidence?.review_after ?? null;
 ---
 <div class:list={['router-fact', fact.state]}>
   {label && <strong>{label}</strong>}
   <p>{fact.display}</p>
   {fact.state !== 'unknown' && <span class="fact-state">{fact.state === 'known' ? 'Stated' : 'Partial'}</span>}
-  {sourceUrl && <small><a href={sourceUrl}>Source</a>{checked && <> · {fact.measured_at ? 'measured' : 'checked'} <time datetime={fact.measured_at ?? checked}>{checked}</time></>}{fact.week && <> · {fact.week} · {fact.completed}/{fact.recorded} samples</>}{reviewAfter && <> · review by <time datetime={reviewAfter}>{reviewAfter}</time></>}</small>}
+  {sourceUrl && <small><a href={sourceUrl}>Source</a>{checked && <> · {fact.measured_at ? 'measured ' : 'checked '}<time datetime={fact.measured_at ?? checked}>{checked}</time></>}{fact.week && <> · {fact.week} · {fact.completed}/{fact.recorded} samples</>}{reviewAfter && <> · review by <time datetime={reviewAfter}>{reviewAfter}</time></>}</small>}
 </div>
 <style>
   .router-fact { display: grid; gap: 5px; min-width: 150px; }

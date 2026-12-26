@@ -1,3 +1,5 @@
+// @ts-check
+/** @import { BenchmarkResult, BenchmarkSample, BenchmarkStopReason, BenchmarkMetric } from './types/benchmark.ts' */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,8 +11,22 @@ const readCoverage = () => [];
 
 export const dataRoot = fileURLToPath(new URL('../../../data/runs/', import.meta.url));
 const providers = JSON.parse(fs.readFileSync(new URL('../../../harness/providers.json', import.meta.url), 'utf8'));
+/** @type {BenchmarkMetric[]} */
 const metrics = ['create_ms', 'total_ms', 'exec_ms', 'pip_ms', 'cpu_ms', 'io_ms', 'fixture_ms', 'real_ms', 'extract_shot_ms'];
 const kinds = new Set(['harness', 'auth', 'quota', 'vendor_5xx', 'timeout', 'validation', 'reference', 'other']);
+
+/** @satisfies {Record<BenchmarkStopReason, string>} */
+export const stopLabels = Object.freeze({
+  cleanup_failed: 'resource cleanup failed',
+  quota_reached: 'the account returned a quota or rate limit',
+  credentials_rejected: 'the account rejected authentication',
+  three_consecutive_failures: 'three consecutive samples failed',
+  batch_runtime_limit: 'the next sample exceeded the batch admission window',
+  cloudbrowser_usage_cap: 'the next sample would exceed the Cloudbrowser usage allowance',
+  cloudbrowser_concurrency_limit: 'the Cloudbrowser concurrent browser limit was reached',
+  cloudbrowser_usage_unverified: 'Cloudbrowser usage could not be verified',
+  cloudbrowser_run_cap: 'the Cloudbrowser sample limit was reached',
+});
 
 export function referenceFailureNote(result, providerName) {
   const failed = result.samples.filter(sample => !sample.ok && sample.error_kind === 'reference').length;
@@ -29,8 +45,10 @@ export function singleProviderNote(coverage) {
 }
 
 // Publish only result fields, never arbitrary API responses or environment metadata.
+/** @returns {BenchmarkResult} */
 export function publicResult(raw) {
   if (isDiagnosticResult(raw)) throw new Error('Diagnostic results are private and cannot be exported as weekly evidence');
+  /** @type {BenchmarkSample[]} */
   const samples = raw.samples.map(sample => {
     const result = { ok: sample.ok === true };
     for (const key of [...metrics, 'fixture_titles', 'real_titles', 'http_status']) {
@@ -45,7 +63,7 @@ export function publicResult(raw) {
     kind: raw.kind, provider: raw.provider, date: raw.date,
     requested_runs: Number.isInteger(raw.requested_runs) ? raw.requested_runs : null,
     ...(raw.run_policy_version === 'allowances-v1' ? { run_policy_version: raw.run_policy_version } : {}),
-    ...(['cleanup_failed', 'quota_reached', 'credentials_rejected', 'three_consecutive_failures', 'batch_runtime_limit', 'cloudbrowser_usage_cap', 'cloudbrowser_concurrency_limit', 'cloudbrowser_usage_unverified', 'cloudbrowser_run_cap'].includes(raw.stop_reason) ? { stop_reason: raw.stop_reason } : {}),
+    ...(typeof raw.stop_reason === 'string' && Object.hasOwn(stopLabels, raw.stop_reason) ? { stop_reason: raw.stop_reason } : {}),
     ...(Number.isFinite(raw.min_create_interval_ms) ? { min_create_interval_ms: raw.min_create_interval_ms } : {}),
     summary: summarize(samples, metrics), samples };
 }

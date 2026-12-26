@@ -17,14 +17,13 @@ import { loadSnapshots, resultPermalink, makeSnapshot } from "../lib/benchmark-s
 import ShareResult from "../components/ShareResult.astro";
 import BenchmarkPipeline from "../components/BenchmarkPipeline.astro";
 import WorkloadPath from "../components/WorkloadPath.astro";
-import { loadBenchmarks, seconds, singleProviderNote, savedCoverageNote } from "../lib/benchmarks.mjs";
+import { loadBenchmarks, seconds, singleProviderNote, savedCoverageNote, stopLabels } from "../lib/benchmarks.mjs";
 import "../styles/benchmarks.css";
 import "../styles/diagrams.css";
 const latest = loadBenchmarks();
 const snapshots = loadSnapshots();
 const reuse = latest && benchmarkReuse(latest.week, snapshots);
 const savedWeeks = [...new Set(snapshots.map(snapshot => snapshot.week))].sort().reverse();
-const stopLabels = { cleanup_failed: "resource cleanup failed", quota_reached: "the account returned a quota or rate limit", credentials_rejected: "the account rejected authentication", three_consecutive_failures: "three consecutive samples failed", batch_runtime_limit: "the next sample exceeded the batch admission window" };
 ---
 
 <Base newsletterInPage title="Benchmark results & methodology | Agent Infra Index" description="Dated sandbox and cloud-browser measurements, raw samples and test limits. Separate workflows, alphabetical results, and saved dated evidence." structuredData={[reuse?.dataset, benchmarkFaqSchema].filter(Boolean)}>

@@ -1,5 +1,9 @@
 // Frozen deterministic text interpretation. No answer-key import or model calls.
-import { FIELDS, ORIGIN } from './adapters.mjs';
+import { SITE } from '../../site/src/lib/seo.mjs';
+import { PREFIX } from './fixture.mjs';
+
+const ORIGIN = SITE + PREFIX;
+const FIELDS = ['item_id', 'title', 'price_amount', 'currency', 'cadence', 'region', 'contact'];
 const flat = text => text.normalize('NFC').replace(/[*_`#|:]/g, ' ').replace(/\s+/g, ' ').trim();
 export function textFacts(text) {
   const value = flat(text);

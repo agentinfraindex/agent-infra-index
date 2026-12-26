@@ -8,11 +8,19 @@ const validId = value => typeof value === 'string' && /^[a-z0-9_-]{1,80}$/.test(
 const fail = code => { throw new Error(code); };
 export function evaluateInbox(input) {
   // Catch data/contract errors using fixed codes; never echo content, IDs or addresses.
-  let outcome;
-  try { outcome=evaluate(input); }
-  catch { outcome=result(validId(input?.id) ? input.id : 'invalid', 'harness_invalid_evidence', {}, {}); }
+  let outcome, cleanup;
+  try {
+    const { events, counts } = validatedEvents(input);
+    cleanup = verifiedCleanup(events);
+    outcome = evaluate(input, events, counts, cleanup);
+  }
+  catch {
+    outcome=result(validId(input?.id) ? input.id : 'invalid', 'harness_invalid_evidence', {}, {});
+    // Invalid event streams may still contain independent cleanup evidence.
+    if (Array.isArray(input?.events)) cleanup ??= verifiedCleanup(input.events);
+  }
   // Cleanup remains visible even when the primary fault was reference/harness-side.
-  outcome.cleanup_verified=Array.isArray(input?.events)&&input.events.filter(e=>e?.type==='cleanup').length===1&&input.events.find(e=>e?.type==='cleanup').verified===true;
+  outcome.cleanup_verified = Boolean(cleanup);
   return outcome;
 }
 function result(id, outcome, counts, timing) {
@@ -22,7 +30,11 @@ function result(id, outcome, counts, timing) {
     counts: { duplicate_deliveries: counts.duplicate_deliveries ?? 0, duplicate_notifications: counts.duplicate_notifications ?? 0, duplicate_messages: counts.duplicate_messages ?? 0 },
     latency_ms: successful ? { arrival: timing.received, notification: timing.notified, end_to_end: timing.reply_received } : { arrival: null, notification: null, end_to_end: null } };
 }
-function evaluate(input) {
+function verifiedCleanup(events) {
+  const cleanups = events.filter(e => e?.type === 'cleanup');
+  return cleanups.length === 1 && cleanups[0].verified === true ? cleanups[0] : null;
+}
+function validatedEvents(input) {
   if(!input || Buffer.byteLength(JSON.stringify(input))>LIMITS.input_bytes || input.method!==METHOD || input.mode!=='synthetic_offline' || !validId(input.id) || !Number.isInteger(input.observed_until_ms) || input.observed_until_ms<0 || input.observed_until_ms>LIMITS.run_ms || !Array.isArray(input.events) || input.events.length>LIMITS.events)fail('contract');
   const expected=input.expected;
   if(!expected || ![expected.message_id,expected.thread_id,expected.reply_thread_id].every(validId) || !/^[a-f0-9]{64}$/.test(expected.attachment_sha256) || !Number.isInteger(expected.attachment_bytes) || expected.attachment_bytes<1 || expected.attachment_bytes>LIMITS.attachment_bytes)fail('reference');
@@ -36,6 +48,10 @@ function evaluate(input) {
     if(seen.has(e.event_id)){if(seen.get(e.event_id)!==signature)fail('event_identity_collision');counts.duplicate_deliveries++;continue;}
     seen.set(e.event_id,signature);events.push(e);
   }
+  return { events, counts };
+}
+function evaluate(input, events, counts, cleanup) {
+  const expected = input.expected;
   const done=(outcome,timing={})=>result(input.id,outcome,counts,timing);
   const find=type=>events.filter(e=>e.type===type);
   const start=find('sender_accepted');
@@ -44,12 +60,11 @@ function evaluate(input) {
   const unsupported=find('unsupported');
   if(unsupported.length) {
     if(unsupported.length!==1 || !['notification','attachment','threaded_reply'].includes(unsupported[0].capability) || events.some(e=>!['unsupported','cleanup'].includes(e.type)))fail('unsupported');
-    if(find('cleanup').length!==1 || find('cleanup')[0].verified!==true)return done('harness_cleanup_unverified');
+    if(!cleanup)return done('harness_cleanup_unverified');
     return done('unsupported_'+unsupported[0].capability);
   }
   if(start.length!==1 || start[0].at_ms!==0)fail('sender_reference');
-  if(find('cleanup').length!==1 || find('cleanup')[0].verified!==true)return done('harness_cleanup_unverified');
-  const cleanup=find('cleanup')[0];
+  if(!cleanup)return done('harness_cleanup_unverified');
   if(events.some(e=>e.type!=='cleanup' && e.at_ms>cleanup.at_ms))fail('cleanup_order');
   const received=find('received');
   if(received.some(e=>e.message_id!==expected.message_id))return done('unexpected_message');
