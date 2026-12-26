@@ -9,7 +9,7 @@ const catalog = readCatalog(JSON.parse(fs.readFileSync(new URL('../providers.jso
 const { categories } = JSON.parse(read('data/free-tier.json'));
 const hub = read('free-tier/index.md');
 const sitemap = read('sitemap.xml');
-const discovery = read('llms.txt');
+const discovery = read('llms-full.txt');
 assert.deepEqual(categories.map(group => group.id).sort(), Object.keys(catalog.activeCategories).sort());
 
 for (const group of categories) {

@@ -29,7 +29,7 @@ for (const row of data.rows) {
     if (date) assert.ok(markdown.includes(date), `${row.id}: ${date}`);
   }
 }
-for (const file of ['docs/index.html', 'c/sandboxes/index.html', 'jobs/short-python-sandbox/index.html', 'llms.txt', 'sitemap.xml', 'changes/index.html']) {
+for (const file of ['docs/index.html', 'c/sandboxes/index.html', 'jobs/short-python-sandbox/index.html', 'llms-full.txt', 'sitemap.xml', 'changes/index.html']) {
   assert.ok(read(file).includes(data.url), `${file}: router link`);
 }
 const bundle = JSON.parse(fs.readFileSync(new URL('../site/src/data/mcp.generated.json', import.meta.url), 'utf8'));

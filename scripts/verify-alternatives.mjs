@@ -17,7 +17,7 @@ const catalog = readCatalog(JSON.parse(fs.readFileSync(new URL('../providers.jso
 const pages = alternativesPages(catalog.providers, loadSnapshots(), catalog.categories).filter(page => page.alternatives.length);
 const read = route => fs.readFileSync(path.join(dist, route, 'index.html'), 'utf8');
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
-const llms = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
+const llms = fs.readFileSync(path.join(dist, 'llms-full.txt'), 'utf8');
 const generated = fs.readdirSync(path.join(dist, 'p')).filter(id => fs.existsSync(path.join(dist, 'p', id, 'alternatives/index.html')));
 assert.deepEqual(generated.sort(), pages.map(p => p.provider.id).sort(), 'one page per listed provider');
 const titles = new Set(), descriptions = new Set();
