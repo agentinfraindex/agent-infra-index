@@ -1,0 +1,15 @@
+---
+import PlanTable from './PlanTable.astro';
+import { listed } from '../lib/data';
+import { pricingGroups } from '../lib/pricing.mjs';
+const category = 'agent-file-storage';
+const rows = pricingGroups(listed, { [category]: {} })[0]?.providers ?? [];
+---
+<section class="hour-table" id={category} aria-labelledby="file-storage-cost-title">
+  <h2 id="file-storage-cost-title">What agent file storage costs</h2>
+  <p>Compare the storage included in a plan with the maximum size of a single file.
+    For metered workspaces, downloads and file counts can also affect the bill.</p>
+  <p class="limits">Prices are in US dollars. Storage units follow each provider’s terms.
+    A free beta leaves future prices open. Self-hosted software requires separate infrastructure.</p>
+  <PlanTable rows={rows} category={category} showDetails />
+</section>

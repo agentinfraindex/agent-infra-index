@@ -214,6 +214,24 @@ test('inbox prices distinguish inbound processing, shared email quotas and accou
   assert.match(claims['resend-inbound'].free_access.scope.included, /Sent and received mail share/);
 });
 
+test('agent file storage distinguishes conflicting allowances, paid usage, beta and self-hosting', () => {
+  const rows = pricingGroups(providers, { 'agent-file-storage': {} })[0].providers;
+  const claims = Object.fromEntries(rows.map(p => [p.id, p.claims]));
+  assert.deepEqual(providers.find(p => p.id === 'archil').coverage.categories, ['sandboxes']);
+  assert.match(claims.flashdrive.free_access.scope.included, /pricing page and homepage.*5 GB.*billing and storage docs.*10 GB/);
+  assert.equal(claims.mountable.free_access.value, 'paid_only');
+  assert.equal(claims.mountable.free_access.card_required, 'yes');
+  assert.equal(claims.agentdrive.free_access.value, 'free_plan');
+  assert.equal(new URL(claims.agentdrive.pricing.evidence.url).hostname, 'useagentdrive.com');
+  const beta = rows.find(p => p.id === 'ctxfs');
+  const view = providerClaims(beta, { items: [] }, '2026-12-26');
+  assert.equal(view.access.known, true);
+  assert.equal(view.access.ongoing, false);
+  assert.equal(claims.ctxfs.free_access.card_required, 'no');
+  assert.match(claims.ctxfs.free_access.scope.included, /beta.*quota is Unknown.*pricing is Unknown/);
+  assert.equal(claims.tigerfs.free_access.value, 'free_software');
+});
+
 test('inbox guide retains exact pricing evidence for the reviewed plans and feature limits', async () => {
   const { agentEmailInboxesDataset, agentEmailInboxesRecords } = await import('../../site/src/lib/agent-email-inboxes.mjs');
   const rows = agentEmailInboxesDataset(providers).rows;

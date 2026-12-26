@@ -6,6 +6,7 @@ import type { BenchmarkSchedule, Category, FreeAccessValue, ProviderRecord } fro
 const labels: Record<FreeAccessValue, string> = {
   free_plan: 'Ongoing free plan', recurring_allowance: 'Recurring allowance',
   intro_credit: 'One-time credit', trial: 'Trial', paid_only: 'Paid access',
+  free_beta: 'Free during beta',
   free_software: 'Self-hosted software', free_listing: 'Free listing', unknown: 'Unknown',
 };
 

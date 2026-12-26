@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-26-agent-file-storage",
+    "date": "2026-12-26",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "New category for agent file storage",
+    "url": "/c/agent-file-storage/",
+    "change": "Added FlashDrive, mountable.io, agentdrive, ctxfs and TigerFS. Compare shared filesystems, persistent sandbox workspaces and file access over MCP. FlashDrive lists 5 GB free on its pricing page and 10 GB in its billing and storage docs."
+  },
+  {
     "id": "2026-12-26-workflow-billing",
     "date": "2026-12-26",
     "provider": "(all)",

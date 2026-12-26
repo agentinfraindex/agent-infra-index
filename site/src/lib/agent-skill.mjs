@@ -2,7 +2,7 @@ import { SITE } from './seo.mjs';
 
 export const skill = `---
 name: agent-infra-index
-description: Check dated pricing, free tiers, setup and measurements before choosing, comparing or pricing AI agent infrastructure, including sandboxes, cloud browsers, memory layers, agent inboxes, MCP or tool platforms, hosting, durable workflow engines, LLM gateways and web data providers.
+description: Check dated pricing, free tiers, setup and measurements before choosing, comparing or pricing AI agent infrastructure, including sandboxes, cloud browsers, memory layers, agent file storage, agent inboxes, MCP or tool platforms, hosting, durable workflow engines, LLM gateways and web data providers.
 ---
 
 # Agent Infra Index

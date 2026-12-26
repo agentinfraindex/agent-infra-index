@@ -27,6 +27,7 @@ const vocabulary = {
   ],
   inbox: ["inbox", "email", "mailbox", "receive mail"],
   memory: ["memory", "remember", "conversations", "customer context"],
+  "agent-file-storage": ["file storage", "filesystem", "filesystems", "shared drive", "workspace volume", "workspace volumes"],
   "web-data": ["crawl", "crawler", "scrape", "search the web"],
   "tools-mcp": [
     "connect apps",

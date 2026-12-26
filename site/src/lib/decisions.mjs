@@ -84,6 +84,7 @@ const costText = cost => `${cost.provider}: about $${cost.estimated_compute_usd.
 const currentCosts = decision => [decision.costExample, ...(decision.additionalCostExamples ?? [])].filter(Boolean);
 const accessLabels = {
   free_plan: 'Standing free plan', recurring_allowance: 'Recurring allowance', intro_credit: 'Introductory credit',
+  free_beta: 'Free during beta',
   trial: 'Trial', paid_only: 'Paid access', free_software: 'Free software', free_listing: 'Free listing',
 };
 const accessLabel = option => option.freeAccess.state === 'confirmed'

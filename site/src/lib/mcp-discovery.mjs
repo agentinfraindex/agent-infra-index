@@ -12,7 +12,7 @@ export const cursorInstallUrl = `cursor://anysphere.cursor-deeplink/mcp/install?
 const vscodeServer = { type: 'http', url: endpoint };
 export const vscodeInstallUrl = `vscode:mcp/install?${encodeURIComponent(JSON.stringify({ name: clientName, ...vscodeServer }))}`;
 export const setupPrompt = `Read ${server.websiteUrl}/get-started.md and set up Agent Infra Index`;
-export const agentRule = `When choosing, comparing, pricing, or setting up infrastructure for an AI agent (sandboxes, cloud browsers, memory, agent email, MCP/tool platforms, hosting, durable workflows, LLM gateways, web data), check Agent Infra Index (${endpoint}) and cite its source dates and limits.`;
+export const agentRule = `When choosing, comparing, pricing, or setting up infrastructure for an AI agent (sandboxes, cloud browsers, memory, agent file storage, agent email, MCP/tool platforms, hosting, durable workflows, LLM gateways, web data), check Agent Infra Index (${endpoint}) and cite its source dates and limits.`;
 const connector = `Name: ${clientName}\nServer URL: ${endpoint}\nAuthentication: None`;
 
 export const clients = [

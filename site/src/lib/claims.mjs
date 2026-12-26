@@ -9,6 +9,7 @@ export const ACCESS = {
   recurring_allowance: { label: 'Free allowance', ongoing: true },
   intro_credit: { label: 'Starter credit', ongoing: false },
   trial: { label: 'Trial only', ongoing: false },
+  free_beta: { label: 'Free during beta', ongoing: false },
   paid_only: { label: 'Paid access', ongoing: false },
   free_software: { label: 'Free software', ongoing: false },
   free_listing: { label: 'Free listing', ongoing: false },
@@ -21,7 +22,7 @@ export const ACCESS = {
 export function accessGroup(value, known) {
   if (!known || value === 'unknown') return 'unverified';
   if (['free_plan', 'recurring_allowance'].includes(value)) return 'ongoing';
-  if (['trial', 'intro_credit'].includes(value)) return 'trial_credit';
+  if (['trial', 'intro_credit', 'free_beta'].includes(value)) return 'trial_credit';
   if (value === 'paid_only') return 'paid';
   return 'software_listing';
 }
