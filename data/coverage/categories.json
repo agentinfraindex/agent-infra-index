@@ -133,6 +133,16 @@
       "workload_scopes": [
         "realtime_messaging"
       ]
+    },
+    {
+      "id": "agent-file-storage",
+      "title": "Agent file storage",
+      "short": "File storage",
+      "blurb": "Keep files across runs and share workspaces between agents and sandboxes.",
+      "state": "active",
+      "workload_scopes": [
+        "agent_file_storage"
+      ]
     }
   ],
   "aliases": []

@@ -1170,6 +1170,46 @@
       ],
       "state": "active",
       "source_refresh_days": 7
+    },
+    {
+      "provider_id": "flashdrive",
+      "categories": [
+        "agent-file-storage"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "mountable",
+      "categories": [
+        "agent-file-storage"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "agentdrive",
+      "categories": [
+        "agent-file-storage"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "ctxfs",
+      "categories": [
+        "agent-file-storage"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "tigerfs",
+      "categories": [
+        "agent-file-storage"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
     }
   ]
 }

@@ -26059,6 +26059,187 @@
       ],
       "review_method": "Official documentation reviewed December 21, 2026. No account, key, sandbox, MCP connection or payment.",
       "review_outcome": "unknown"
+    },
+    {
+      "provider": "flashdrive",
+      "field": "official",
+      "display": "Yes. The connection guide documents a remote MCP server.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-26",
+      "review_after": "2027-01-23",
+      "source_url": "https://docs.flashdrive.space/mcp/connect",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 26, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "flashdrive",
+      "field": "deployment",
+      "display": "Hosted. Copy the server URL from the Console. The public endpoint is Unknown.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-26",
+      "review_after": "2027-01-23",
+      "source_url": "https://docs.flashdrive.space/mcp/connect",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 26, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "flashdrive",
+      "field": "transport",
+      "display": "Streamable HTTP.",
+      "status": "confirmed",
+      "verified_at": "2026-12-26",
+      "review_after": "2027-01-23",
+      "source_url": "https://docs.flashdrive.space/mcp/connect",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 26, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "flashdrive",
+      "field": "auth",
+      "display": "OAuth.",
+      "status": "confirmed",
+      "verified_at": "2026-12-26",
+      "review_after": "2027-01-23",
+      "source_url": "https://docs.flashdrive.space/mcp/connect",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 26, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "mountable",
+      "field": "official",
+      "display": "Yes. The CLI includes an MCP management server.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-26",
+      "review_after": "2027-01-23",
+      "source_url": "https://mountable.io/docs/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 26, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "mountable",
+      "field": "deployment",
+      "display": "Local. Run mountable mcp.",
+      "value": [
+        "local"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-26",
+      "review_after": "2027-01-23",
+      "source_url": "https://mountable.io/docs/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 26, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "mountable",
+      "field": "transport",
+      "display": "stdio.",
+      "status": "confirmed",
+      "verified_at": "2026-12-26",
+      "review_after": "2027-01-23",
+      "source_url": "https://mountable.io/docs/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 26, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "mountable",
+      "field": "auth",
+      "display": "MOUNTABLE_API_KEY or CLI login.",
+      "status": "confirmed",
+      "verified_at": "2026-12-26",
+      "review_after": "2027-01-23",
+      "source_url": "https://mountable.io/docs/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 26, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "mountable",
+      "field": "tools",
+      "display": "Manages filesystems. Mounting requires a separate local command.",
+      "status": "confirmed",
+      "verified_at": "2026-12-26",
+      "review_after": "2027-01-23",
+      "source_url": "https://mountable.io/docs/mcp",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 26, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "agentdrive",
+      "field": "official",
+      "display": "Yes. The agent setup page documents remote MCP access.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-26",
+      "review_after": "2027-01-23",
+      "source_url": "https://useagentdrive.com/agent",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 26, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "agentdrive",
+      "field": "deployment",
+      "display": "Hosted at https://useagentdrive.com/mcp",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-26",
+      "review_after": "2027-01-23",
+      "source_url": "https://useagentdrive.com/agent",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 26, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "agentdrive",
+      "field": "tools",
+      "display": "Agents can save files in folders. Anyone with a file link can open the file.",
+      "status": "confirmed",
+      "verified_at": "2026-12-26",
+      "review_after": "2027-01-23",
+      "source_url": "https://useagentdrive.com/agent",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 26, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "ctxfs",
+      "field": "official",
+      "display": "Yes. The public beta setup page lists an MCP server.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-26",
+      "review_after": "2027-01-23",
+      "source_url": "https://ctxfs.dev/",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 26, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "ctxfs",
+      "field": "deployment",
+      "display": "Hosted at https://mcp.ctxfs.dev/mcp",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-26",
+      "review_after": "2027-01-23",
+      "source_url": "https://ctxfs.dev/",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 26, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "ctxfs",
+      "field": "plan",
+      "display": "Free during beta with no card required. Storage quota and post-beta pricing are Unknown.",
+      "status": "confirmed",
+      "verified_at": "2026-12-26",
+      "review_after": "2027-01-23",
+      "source_url": "https://ctxfs.dev/",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 26, 2026. No live MCP connection tested."
     }
   ]
 }

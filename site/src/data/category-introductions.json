@@ -41,6 +41,15 @@
         { "title": "Pay for a supported API response", "task": "Design a client that handles an HTTP payment request before retrieving a paid API response, with an explicit spending limit.", "provider_id": "coinbase-x402" }
       ]
     },
+    "agent-file-storage": {
+      "reviewed_at": "2026-12-26",
+      "purpose": "Give agents a filesystem they can mount or share, a workspace volume that persists across sandbox runs, or access to files through an API or MCP server.",
+      "scope": "This category covers storage built for agents to work in, including volumes shared across agents and sandboxes. It excludes plain object storage such as S3-style buckets. Memory layers and vector databases are listed under Memory.",
+      "examples": [
+        { "title": "Resume work in a fresh sandbox", "task": "Save a draft in a mounted workspace, close the sandbox, then mount the same workspace in a new sandbox to continue editing.", "provider_id": "mountable" },
+        { "title": "Share a folder with an agent", "task": "Mount a drive on a laptop and give a sandbox read-only access to one folder. Have the agent read a sample CSV from that folder.", "provider_id": "flashdrive" }
+      ]
+    },
     "agent-ops": {
       "reviewed_at": "2026-11-04",
       "purpose": "Coordinate tasks, approvals and handoffs across a team of agents and the people responsible for their work.",

@@ -68,8 +68,9 @@ for (const page of [{ url: '/pricing/', title: PRICING_HUB_TITLE, description: P
   }
 }
 const hub = read('/pricing/');
+const planTableCategories = ['memory', 'web-data', 'observability-evals', 'tools-mcp', 'voice-agents', 'inbox', 'durable-workflows', 'agent-file-storage'];
 for (const group of pricingGroups(catalog.providers, catalog.categories)) {
-  const section = hub.match(new RegExp(`<section\\b[^>]*id="${['memory', 'web-data', 'observability-evals', 'tools-mcp', 'voice-agents', 'inbox', 'durable-workflows'].includes(group.id) ? group.id + '-list' : group.id}"[^>]*>(.*?)</section>`, 's'))[1];
+  const section = hub.match(new RegExp(`<section\\b[^>]*id="${planTableCategories.includes(group.id) ? group.id + '-list' : group.id}"[^>]*>(.*?)</section>`, 's'))[1];
   assert.deepEqual([...section.matchAll(/data-pricing-provider="([^"]+)"/g)].map(m => m[1]), group.providers.map(p => p.id));
   const rows = [...section.matchAll(/<li\b[^>]*data-pricing-provider="([^"]+)"[^>]*>(.*?)<\/li>/gs)];
   for (const [, id, html] of rows) {
@@ -129,7 +130,7 @@ for (const route of ['/free-tier/sandboxes/', '/free-tier/browser/']) {
 }
 console.log('Monthly examples match HTML, Markdown and provider JSON.');
 
-for (const category of ['memory', 'web-data', 'observability-evals', 'tools-mcp', 'voice-agents', 'inbox', 'durable-workflows']) {
+for (const category of planTableCategories) {
   const expected = pricingGroups(catalog.providers, { [category]: {} })[0].providers;
   assert.ok(hub.includes(`href="#${category}"`));
   assert.ok(read(`/free-tier/${category}/`).includes(`href="/pricing/#${category}"`));
@@ -147,7 +148,7 @@ for (const category of ['memory', 'web-data', 'observability-evals', 'tools-mcp'
       }
       const { entry_plan, billing_unit, usage_rate } = pricing.scope;
       const terms = [free_access.scope.included, entry_plan, billing_unit, usage_rate];
-      if (category === 'durable-workflows') {
+      if (category === 'durable-workflows' || category === 'agent-file-storage') {
         terms.push(free_access.scope.limits);
         if (pricing.scope.other_usage) terms.push(pricing.scope.other_usage);
       }

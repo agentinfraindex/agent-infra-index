@@ -1,7 +1,7 @@
 export type ClaimStatus = 'confirmed' | 'unverified' | 'needs_review';
 export type ClaimReviewState = ClaimStatus | 'overdue' | 'source_unavailable';
 export type FreeAccessValue =
-  | 'free_plan' | 'recurring_allowance' | 'intro_credit' | 'trial'
+  | 'free_plan' | 'recurring_allowance' | 'intro_credit' | 'trial' | 'free_beta'
   | 'paid_only' | 'free_software' | 'free_listing' | 'unknown';
 
 // Existing free-tier sheets use these three strings for the card requirement.

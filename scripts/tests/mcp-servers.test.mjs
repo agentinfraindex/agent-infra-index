@@ -6,7 +6,7 @@ import {mcpServers, mcpServersDataset, mcpServersRecords, mcpServersFields} from
 import {findSolutions} from '../../site/src/lib/solutions.mjs';
 import {callTool} from '../../site/src/lib/mcp.mjs';
 const providers=readCatalog(JSON.parse(fs.readFileSync(new URL('../../providers.json',import.meta.url)))).providers;
-const now=new Date('2026-12-22T15:00:00Z');
+const now=new Date('2026-12-26T15:00:00Z');
 const data=mcpServersDataset(providers,{items:[]},now);
 const rows=Object.fromEntries(data.rows.map(r=>[r.id,r]));
 
@@ -39,6 +39,17 @@ test('category totals use multi-category membership and mode overlap without inv
  const p={...providers[0],coverage:{categories:['one','two']}};
  const mixed=mcpServersDataset([p]);assert.equal(mixed.rows.length,1);assert.equal(mixed.categories.length,2);
  assert.ok(data.categories.every(c=>c.no===0));
+});
+
+test('file storage MCP evidence separates remote drives from local management and filesystem mounts', () => {
+ const ids = ['flashdrive', 'mountable', 'agentdrive', 'ctxfs', 'tigerfs'];
+ const cohort = mcpServersDataset(providers.filter(p => ids.includes(p.id)), {items: []}, now);
+ assert.deepEqual(cohort.categories, [{id: 'agent-file-storage', total: 5, yes: 4, no: 0, unknown: 1, hosted: 3, local: 1, self_hosted: 0}]);
+ assert.match(rows.flashdrive.facts.deployment.display, /Console.*Unknown/);
+ assert.match(rows.mountable.facts.transport.display, /stdio/);
+ assert.match(rows.agentdrive.facts.deployment.display, /useagentdrive\.com\/mcp/);
+ assert.match(rows.ctxfs.facts.deployment.display, /mcp\.ctxfs\.dev\/mcp/);
+ assert.equal(rows.tigerfs.facts.official.value, 'unknown');
 });
 
 test('changed saved evidence withdraws its availability, mode or capability and counts',()=>{
