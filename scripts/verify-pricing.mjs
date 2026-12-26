@@ -146,7 +146,12 @@ for (const category of ['memory', 'web-data', 'observability-evals', 'tools-mcp'
         assert.ok(row.includes('datetime="' + pricing.verified_at + '"'), id);
       }
       const { entry_plan, billing_unit, usage_rate } = pricing.scope;
-      for (const term of [free_access.scope.included, entry_plan, billing_unit, usage_rate]) {
+      const terms = [free_access.scope.included, entry_plan, billing_unit, usage_rate];
+      if (category === 'durable-workflows') {
+        terms.push(free_access.scope.limits);
+        if (pricing.scope.other_usage) terms.push(pricing.scope.other_usage);
+      }
+      for (const term of terms) {
         assert.ok(term && text(row).includes(term) && md.includes(term), id + ' ' + term);
       }
     }
