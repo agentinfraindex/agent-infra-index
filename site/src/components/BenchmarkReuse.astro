@@ -9,9 +9,8 @@ const { reuse } = Astro.props;
     <figure>
       <a href={reuse.chartUrl} download aria-label={`Download ${reuse.week} chart PNG`}>
         <img src={reuse.chartUrl} width={chartWidth} height={chartHeight} alt={reuse.card.alt} loading="lazy" />
-      </a>
-      <figcaption>
-        {reuse.card.groups.map(group => <p><strong>{group.kind === 'sandbox' ? 'Sandbox' : 'Browser'} workflow.</strong> {group.batches ? `${group.completed} of ${group.recorded} samples completed across ${group.batches} saved ${group.batches === 1 ? 'batch' : 'batches'}.` : 'No saved batch for this week.'}</p>)}
+      </a><figcaption>
+        {reuse.card.groups.map(group => <p><strong>{group.kind === 'sandbox' ? 'Sandbox' : 'Browser'} workflow. </strong>{group.batches ? `${group.completed} of ${group.recorded} samples completed across ${group.batches} saved ${group.batches === 1 ? 'batch' : 'batches'}.` : 'No saved batch for this week.'}</p>)}
         {reuse.limits.map(limit => <p>{limit}</p>)}</figcaption>
     </figure>
     <div class="reuse-copy">

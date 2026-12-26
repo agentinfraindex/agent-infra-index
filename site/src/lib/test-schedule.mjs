@@ -1,10 +1,11 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { repositoryRoot } from './repository-root.mjs';
 import { scheduleFor, measurementDates } from '../../../harness/cadence.mjs';
 
-const read = file => JSON.parse(fs.readFileSync(new URL('../../../' + file, import.meta.url)));
+const read = file => JSON.parse(fs.readFileSync(new URL(file, repositoryRoot)));
 const adapters = read('harness/providers.json');
-const dates = measurementDates(fileURLToPath(new URL('../../../data/runs/', import.meta.url)));
+const dates = measurementDates(fileURLToPath(new URL('data/runs/', repositoryRoot)));
 export const testSchedule = scheduleFor(read('providers.json').map(p => p.id), adapters, dates);
 for (const [id, row] of Object.entries(testSchedule)) {
   row.enrollment = adapters[id]?.benchmark_enrollment ?? (adapters[id] ? 'enrolled' : 'unconfigured');

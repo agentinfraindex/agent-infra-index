@@ -1,8 +1,7 @@
 // Validate public taxonomy and provider category memberships.
 import fs from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { repositoryRoot } from './repository-root.mjs';
 import { validateCategories,validateRegistry,categoryRedirects } from '../../../scripts/lib/coverage.mjs';
-const root=fileURLToPath(new URL('../../../',import.meta.url));
 export function publicCatalog(providers,taxonomy,registry) {
   validateCategories(taxonomy);validateRegistry(registry,providers,taxonomy);
   const categories=Object.fromEntries(taxonomy.categories.map(c=>[c.id,{title:c.title,short:c.short,blurb:c.blurb,archived:c.state==='archived'}]));
@@ -11,7 +10,7 @@ export function publicCatalog(providers,taxonomy,registry) {
   return {categories,activeCategories,providers:entries,redirects:categoryRedirects(taxonomy)};
 }
 export function readCatalog(providers) {
-  const read=file=>JSON.parse(fs.readFileSync(root+file,'utf8'));
+  const read=file=>JSON.parse(fs.readFileSync(new URL(file, repositoryRoot),'utf8'));
   return publicCatalog(providers,read('data/coverage/categories.json'),read('data/coverage/registry.json'));
 }
 export function hasAlternatives(provider, listed) {
