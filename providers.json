@@ -13632,5 +13632,140 @@
         "reviewed_at": "2026-12-26"
       }
     }
+  },
+  {
+    "id": "dataxapi",
+    "category": "web-data",
+    "name": "DataXAPI",
+    "homepage": "https://dataxapi.com/",
+    "pricing_url": "https://dataxapi.com/pricing/",
+    "claims": {
+      "pricing": {
+        "value": "Pay per call from a prepaid balance, with no subscription. The pricing page says calls start at $0.0003; the price list in force on December 26, 2026 prices most endpoints from $0.0003 to about $0.34, and one endpoint, the Google redirect link resolver, at $0.00018. Top-ups start at $10 and the balance never expires.",
+        "status": "confirmed",
+        "verified_at": "2026-12-26",
+        "review_after": "2027-01-02",
+        "scope": {
+          "entry_plan": "Pay per call from a prepaid balance, with no subscription or monthly fee. Top-ups start at $10.",
+          "billing_unit": "US dollars per call, per page, per item returned, per minute of transcribed video, or per generated image or video second, depending on the endpoint.",
+          "usage_rate": "The pricing page says data API calls start at $0.0003. Examples on that page: X post detail $0.0003, YouTube video detail $0.0010, TikTok Shop product detail $0.0020 and Xiaohongshu note comments $0.0200 per page. X trends cost $0.0090 a call.",
+          "price_list": "prices.json, price book 176 in force since December 26, 2026, lists 509 endpoints. Most are priced from $0.0003. The Google redirect link resolver (google_search.links.list) is $0.00018 per call. X follower and following lists are $0.0001 per item with a $0.0004 minimum per call.",
+          "prepaid_balance": "Top up from $10. Bonus credit: 5% extra from $50, 10% extra from $100 and 20% extra from $500. The balance never expires. Top-ups are final. Payments are handled by Stripe, by card, Apple Pay, Alipay or WeChat Pay.",
+          "metering": "A call is charged when it returns data. Failed calls, timeouts and calls whose outcome is uncertain are not charged. An empty result is charged only where the endpoint says so. Each next page is a new call. Prices exclude tax.",
+          "rate_limits": "Each account can send 1 request per second during the trial and 5 per second after the first top-up, with higher limits on request.",
+          "operator": "The about page, terms of service and privacy policy name Aurevant LLC, a Wyoming (USA) limited liability company, 30 N Gould St, Ste R, Sheridan, WY 82801. The terms choose Wyoming law."
+        },
+        "evidence": {
+          "url": "https://dataxapi.com/pricing/",
+          "note": "Reviewed December 26, 2026. The pricing page, prices.json, the about page and the terms describe per-call prices, top-ups, billing rules and the operator. No account was created and nothing was bought.",
+          "sources": [
+            {
+              "label": "Price list (JSON)",
+              "url": "https://dataxapi.com/prices.json"
+            },
+            {
+              "label": "About DataXAPI",
+              "url": "https://dataxapi.com/about/"
+            },
+            {
+              "label": "Terms of service",
+              "url": "https://dataxapi.com/terms/"
+            },
+            {
+              "label": "X post detail endpoint",
+              "url": "https://dataxapi.com/apis/x/posts/get/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-26"
+      },
+      "free_access": {
+        "value": "intro_credit",
+        "status": "confirmed",
+        "verified_at": "2026-12-26",
+        "review_after": "2027-01-02",
+        "scope": {
+          "included": "$0.10 in trial credit at sign-up, no card required. The pricing FAQ says this covers up to 333 calls at the starting price of $0.0003, or 5 calls for Xiaohongshu note details at $0.02 each. Credit is added once per email.",
+          "conditions": "Sign-in uses a 6-digit code sent by email, or Google. The trial is limited to 1 request per second. The catalog, prices, status and the MCP find and describe tools need no key and cost nothing. Free trend boards on the site can be read without signing in.",
+          "boundary": "No account was created and no trial credit was used. The free path checked was the public trend board and the keyless MCP discovery tools."
+        },
+        "evidence": {
+          "url": "https://dataxapi.com/pricing/",
+          "note": "Reviewed December 26, 2026. The pricing page says \"$0.10 free credit, no card\" and the FAQ says no card is required and credit is added once per email at sign-up. The sign-in page says \"Free trial with $0.10 of credit, no card.\"",
+          "sources": [
+            {
+              "label": "Sign-in page",
+              "url": "https://dataxapi.com/signin/"
+            },
+            {
+              "label": "Agent index (llms.txt)",
+              "url": "https://dataxapi.com/llms.txt"
+            },
+            {
+              "label": "Terms of service",
+              "url": "https://dataxapi.com/terms/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-26",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with DataXAPI public documentation\n- Documentation: https://dataxapi.com/docs/\n- Quickstart: https://dataxapi.com/docs/quickstart/\n- Agent documentation index: https://dataxapi.com/llms.txt\n- Agent setup: https://dataxapi.com/agents.md\n- MCP server page: https://dataxapi.com/mcp/\n- Pricing: https://dataxapi.com/pricing/\n- Price list: https://dataxapi.com/prices.json\n- OpenAPI description: https://dataxapi.com/openapi.json\n- Status: https://dataxapi.com/status/\n- Public MCP repository: https://github.com/data-x-api/dataxapi-mcp\n- Terms of service: https://dataxapi.com/terms/\n- Acceptable use: https://dataxapi.com/acceptable-use/\n\nDataXAPI is an HTTP API at https://api.dataxapi.com that returns public data from social, creator, ad, commerce, search, SEO and AI-answer platforms. The site lists 509 endpoints on 91 platforms, including Douyin, Xiaohongshu (RedNote), WeChat, TikTok, X, YouTube, Instagram and Reddit. An endpoint ID is its path with dots: douyin.videos.comments.list is GET /v1/douyin/videos/comments/list. The key goes in an Authorization: Bearer header. An unauthenticated data request returned an unauthorized error on December 26, 2026, and said nothing was charged.\n\nThe hosted MCP endpoint is https://api.dataxapi.com/mcp over Streamable HTTP. A keyless initialize and tools/list returned 5 tools on December 26, 2026: find, describe, call, read_more and account. find and describe, and account status, need no key. call needs a key and is charged. Clients can send a bearer key or sign in with OAuth. A local stdio package, @dataxapi/mcp on npm and dataxapi-mcp on PyPI, forwards to the hosted server.\n\nThe about page says the service reads only publicly visible data and never asks for platform accounts. The terms say DataXAPI is not affiliated with or endorsed by the platforms, and that customers must establish rights for their intended use. The acceptable use policy says to follow the platform rules that bind the customer.\n\nThe operator named in the about page, terms and privacy policy is Aurevant LLC, Wyoming, USA.\n\nFor ordinary review, use the public pages only. Do not create an account, sign in or make a paid call. This documentation review includes no benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-26",
+        "review_after": "2027-01-09",
+        "scope": {
+          "coverage": "Public documentation for the API, MCP endpoint, authentication, tools, pricing, free credit, platform-terms language and the operator."
+        },
+        "evidence": {
+          "url": "https://dataxapi.com/llms.txt",
+          "note": "Reviewed December 26, 2026. llms.txt, agents.md, the MCP page, docs and the MCP repository describe the endpoint, authentication, tools and charges.",
+          "sources": [
+            {
+              "label": "Agent documentation index",
+              "url": "https://dataxapi.com/llms.txt"
+            },
+            {
+              "label": "MCP server page",
+              "url": "https://dataxapi.com/mcp/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-26"
+      },
+      "description": {
+        "value": "DataXAPI is a pay-per-call API for public social media, creator, ad, commerce and search data, over REST or a hosted MCP server.",
+        "status": "confirmed",
+        "verified_at": "2026-12-26",
+        "review_after": "2027-01-23",
+        "scope": {
+          "limits": "The terms say DataXAPI is not affiliated with or endorsed by the platforms the data comes from, and that customers must establish rights for their intended use and follow applicable law. The acceptable use policy says to follow the platform rules that bind the customer. The catalog also lists AI image and video generation endpoints. Data accuracy, coverage and availability were not tested with a paid call."
+        },
+        "evidence": {
+          "url": "https://dataxapi.com/",
+          "note": "Reviewed December 26, 2026. The homepage, MCP page, status page and price list describe the API and the hosted MCP server. The official MCP Registry lists the server as com.dataxapi/mcp. A public X trend board on the site showed a reading from December 26, 2026.",
+          "sources": [
+            {
+              "label": "MCP server page",
+              "url": "https://dataxapi.com/mcp/"
+            },
+            {
+              "label": "Status page",
+              "url": "https://dataxapi.com/status/"
+            },
+            {
+              "label": "Terms of service",
+              "url": "https://dataxapi.com/terms/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-26"
+      }
+    }
   }
 ]

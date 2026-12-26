@@ -59,6 +59,7 @@ const searchExclusions = {
   'jina-reader': excluded('incompatible_unit', 'The price depends on output tokens.'),
   crawl4ai: excluded('operation_mismatch', 'Rates cover page extraction.'),
   'social-fetch': excluded('conversion_unavailable', 'Credit use depends on the endpoint.'),
+  dataxapi: excluded('conversion_unavailable', 'The price depends on the endpoint.'),
 };
 
 function searchRow(id, scope, issue) {
