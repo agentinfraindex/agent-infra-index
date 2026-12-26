@@ -1366,6 +1366,6 @@
     "kind": "index_update",
     "title": "Connect your agent to the index",
     "url": "/mcp/",
-    "change": "Copy a setup prompt or follow instructions for eight MCP clients. A reusable rule, agent skill, discovery files and a shorter research index help agents find the full catalog. MCP results and Markdown listings now show evidence dates first."
+    "change": "Copy a setup prompt or follow instructions for ten MCP clients. A reusable rule, agent skill, discovery files and a shorter research index help agents find the full catalog. MCP results and Markdown listings now show evidence dates first."
   }
 ]

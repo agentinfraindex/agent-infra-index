@@ -186,12 +186,12 @@ test('both skill aliases publish one neutral, source-aware research workflow', (
   assert.doesNotMatch(skill, /\b(best|fastest)\b/i);
 });
 
-test('setup Markdown and HTML carry the same eight client configurations, rule and verification', () => {
+test('setup Markdown and HTML carry the same ten client configurations, rule and verification', () => {
   const setup = built('get-started.md'), html = built('mcp/index.html');
   assert.match(setup, /^---\nname: .+\ndescription: .+\ntitle: .+\nurl: https:\/\/agentinfraindex\.com\/get-started\.md\n---/);
   assert.match(setup, /Preserve existing MCP entries/i);
   assert.match(setup, /No sign-in, API key/i);
-  const names = ['Cursor', 'VS Code', 'Windsurf', 'Cline', 'Gemini CLI', 'OpenCode', 'Claude Desktop', 'ChatGPT'];
+  const names = ['Cursor', 'Claude Code', 'Codex', 'VS Code', 'Windsurf', 'Cline', 'Gemini CLI', 'OpenCode', 'Claude Desktop', 'ChatGPT'];
   const examples = [...setup.matchAll(/^### (.+)\n\n.+\n\n```(\w+)\n([\s\S]*?)\n```/gm)];
   assert.deepEqual(examples.map(([, name]) => name), names);
   for (const [, name, language, snippet] of examples) {

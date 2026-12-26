@@ -22,6 +22,16 @@ export const clients = [
     language: 'json', snippet: cursorConfig,
   },
   {
+    name: 'Claude Code',
+    steps: 'Run this command for your user account, then check the server with /mcp.',
+    language: 'sh', snippet: `claude mcp add --transport http --scope user ${clientName} ${endpoint}`,
+  },
+  {
+    name: 'Codex',
+    steps: 'Run this command in the CLI. Start a new session and check /mcp.',
+    language: 'sh', snippet: `codex mcp add ${clientName} --url ${endpoint}`,
+  },
+  {
     name: 'VS Code', install: vscodeInstallUrl,
     steps: 'Run “MCP: Open User Configuration” in the Command Palette. Merge into the servers object in mcp.json and start the server.',
     language: 'json', snippet: config(vscodeServer, 'servers'),
