@@ -5,14 +5,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { repositoryRoot } from './repository-root.mjs';
 import { redact, summarize, isoWeek } from '../../../harness/common.mjs';
 import { validInstant } from '../../../harness/policy.mjs';
 import { weeklyResultFile, isDiagnosticResult } from '../../../harness/cadence.mjs';
 import { coverageState } from '../../../harness/coverage.mjs';
 const readCoverage = () => [];
 
-export const dataRoot = fileURLToPath(new URL('../../../data/runs/', import.meta.url));
-const providers = JSON.parse(fs.readFileSync(new URL('../../../harness/providers.json', import.meta.url), 'utf8'));
+export const dataRoot = fileURLToPath(new URL('data/runs/', repositoryRoot));
+const providers = JSON.parse(fs.readFileSync(new URL('harness/providers.json', repositoryRoot), 'utf8'));
 /** @type {BenchmarkMetric[]} */
 const metrics = ['create_ms', 'total_ms', 'exec_ms', 'pip_ms', 'cpu_ms', 'io_ms', 'fixture_ms', 'real_ms', 'extract_shot_ms'];
 /** @type {ReadonlySet<string | undefined>} */

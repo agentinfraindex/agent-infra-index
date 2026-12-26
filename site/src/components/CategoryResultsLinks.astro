@@ -5,8 +5,7 @@ const { category, kind } = Astro.props;
 const boards = categoryResultsBoards(loadSnapshots()).filter(board => (!category || board.category === category) && (!kind || board.kind === kind));
 ---
 {boards.length > 0 && <nav class="board-links" aria-label="Category benchmark results">
-  <span>Latest saved batches together:</span>
-  {boards.map(board => <a href={board.path}>{board.title} →</a>)}
+  <span>Latest saved batches together:</span>{boards.map(board => <a href={board.path}>{board.title} →</a>)}
 </nav>}
 <style>
   .board-links { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 24px; margin:20px 0 28px; line-height:1.6; }

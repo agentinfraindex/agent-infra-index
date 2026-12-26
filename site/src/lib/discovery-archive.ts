@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { repositoryRoot } from './repository-root.mjs';
 import type { DateInput } from './types';
 import type { DiscoveryRelease, DiscoveryWeekSummary } from './types/feed';
 
@@ -163,7 +164,7 @@ export function discoveryWeeks(records: readonly unknown[], now = new Date()) {
 }
 
 export function readDiscoveryWeeks(now = new Date()) {
-  const dir = new URL('../../../data/discovery/published/', import.meta.url);
+  const dir = new URL('data/discovery/published/', repositoryRoot);
   const records: unknown[] = fs.existsSync(dir) ? fs.readdirSync(dir).filter(name => name.endsWith('.json'))
     .map(name => JSON.parse(fs.readFileSync(new URL(name, dir), 'utf8'))) : [];
   return discoveryWeeks(records, now);

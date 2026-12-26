@@ -44,7 +44,7 @@ const definitions = accessDefinitions(listed);
   <details class="content-card definitions">
     <summary>What the saved free-access types mean</summary>
     <p>Free plans and free allowances describe ongoing access with provider-specific limits. Starter credits and trials are starting offers; free software and free listings describe a different scope. Check eligibility means the saved claim is unresolved. Read each dated scope before relying on an offer.</p>
-    <dl>{definitions.map(def => <div><dt>{def.label} <code>({def.value})</code></dt><dd>{def.example ? <>Saved example — <a href={def.example.url}>{def.example.name}</a>: {def.example.text} {def.example.renewal}</> : def.label}</dd></div>)}</dl>
+    <dl>{definitions.map(def => <div><dt>{def.label} <code>({def.value})</code></dt><dd>{def.example ? <>Saved example — <a href={def.example.url}>{def.example.name}</a>: {def.example.text}{def.example.renewal}</> : def.label}</dd></div>)}</dl>
   </details>
   {groups.map(group => <section id={listId(group.id)} class="pricing-category" aria-labelledby={`${group.id}-heading`}>
     <h2 id={`${group.id}-heading`}><a href={`/c/${group.id}/`}>{group.title}</a></h2>
