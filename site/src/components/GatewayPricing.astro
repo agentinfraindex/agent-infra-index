@@ -1,0 +1,15 @@
+---
+import PlanTable from './PlanTable.astro';
+import { listed } from '../lib/data';
+import { pricingGroups } from '../lib/pricing.mjs';
+
+const category = 'llm-gateways';
+const rows = pricingGroups(listed, { [category]: {} })[0]?.providers ?? [];
+const current = rows.length === 5 && rows.every(row => row.freshness.pricing.current);
+---
+<section class="hour-table" id={category} aria-labelledby="gateway-cost-title">
+  <h2 id="gateway-cost-title">What LLM gateways and model routers cost</h2>
+  {current && <p>OpenRouter, OfoxAI and RouteMux bill usage from prepaid balances. Portkey's managed Pro plan costs $49/month plus request overages. LiteLLM and Portkey Gateway offer open-source software you can run on your own infrastructure.</p>}
+  <p class="limits">Prices are in US dollars. Budget separately for underlying model provider token charges when you use your own keys, self-hosting infrastructure, enterprise SSO, guardrails or VPC add-ons, payment processor minimums and tax. Published top-up terms and examples appear in the table. Unknown means the public sources leave the amount or eligibility open.</p>
+  <PlanTable rows={rows} category={category} showDetails />
+</section>

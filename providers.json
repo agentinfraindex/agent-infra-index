@@ -6886,32 +6886,41 @@
     "id": "openrouter",
     "claims": {
       "pricing": {
-        "value": "Free plan available",
+        "value": "Standard pay as you go passes through model list prices and charges 5.5% on card top-ups ($0.80 minimum fee) or 5% on crypto top-ups.",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-27",
+        "review_after": "2027-01-03",
+        "reviewed_at": "2026-12-27",
         "scope": {
-          "offer": "Free models allow 50 requests per day on the Free plan."
+          "entry_plan": "Standard pay as you go uses prepaid credits with no monthly subscription.",
+          "billing_unit": "Model input and output tokens at provider list prices, plus a fee when buying credits. With bring-your-own-key (BYOK), the model provider bills inference directly.",
+          "usage_rate": "Standard top-ups cost 5.5% by card ($0.80 minimum fee) or 5% by crypto. Standard BYOK is fee-free up to $25,000/month of inference at list price, then 5% of list-price usage."
         },
         "evidence": {
           "url": "https://openrouter.ai/pricing",
-          "note": "Reviewed December 15, 2026. Free lists 50 requests per day. Purchased credits can change that limit."
+          "note": "The plan table gives the Standard and BYOK rates. The pricing FAQ distinguishes card and crypto fees.",
+          "sources": [
+            {
+              "label": "Credit and payment fees",
+              "url": "https://openrouter.ai/docs/faq"
+            }
+          ]
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_plan",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-27",
+        "review_after": "2027-01-03",
+        "reviewed_at": "2026-12-27",
         "scope": {
-          "included": "Free models allow 50 requests per day on the Free plan."
+          "included": "Free models allow 50 requests/day and 20/minute, with no card required.",
+          "limits": "Buying at least $10 in credits raises the free-model limit to 1,000 requests/day. Failed attempts count toward the daily cap."
         },
         "evidence": {
           "url": "https://openrouter.ai/pricing",
-          "note": "Reviewed December 15, 2026. Free lists 50 requests per day. Purchased credits can change that limit."
+          "note": "The pricing table lists the Free plan. Its rate-limit FAQ explains the higher free-model limit after a credit purchase."
         },
         "origin": "primary_source_review",
         "card_required": "no"
@@ -6958,36 +6967,51 @@
     "category": "llm-gateways",
     "name": "LiteLLM",
     "homepage": "https://www.litellm.ai",
-    "pricing_url": "https://github.com/BerriAI/litellm",
+    "pricing_url": "https://www.litellm.ai/pricing",
     "id": "litellm",
     "claims": {
       "pricing": {
-        "value": "Free self-hosted software",
+        "value": "$0 to self-host LiteLLM OSS. Annual Enterprise license price is Unknown.",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-27",
+        "review_after": "2027-01-03",
+        "reviewed_at": "2026-12-27",
         "scope": {
-          "offer": "Self-host the gateway or use the SDK. Upstream model usage has its own costs."
+          "entry_plan": "Self-hosted OSS has no license fee. Paid Enterprise is self-hosted and quoted annually. Price: Unknown.",
+          "billing_unit": "Bring your own hosting and model provider keys. Enterprise quotes depend on annual gateway request capacity, deployment and support.",
+          "usage_rate": "OSS has no gateway usage fee. Enterprise overage and volume rates: Unknown."
         },
         "evidence": {
-          "url": "https://github.com/BerriAI/litellm",
-          "note": "Reviewed December 15, 2026. The project documents self-hosting and a separate commercial license for enterprise features."
+          "url": "https://www.litellm.ai/pricing",
+          "note": "LiteLLM publishes a $0 self-hosted edition and an annual, sales-quoted Enterprise license. The repository license identifies the MIT scope and its exceptions.",
+          "sources": [
+            {
+              "label": "LiteLLM license",
+              "url": "https://github.com/BerriAI/litellm/blob/main/LICENSE"
+            }
+          ]
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_software",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-27",
+        "review_after": "2027-01-03",
+        "reviewed_at": "2026-12-27",
         "scope": {
-          "included": "Self-host the gateway or use the SDK. Upstream model usage has its own costs."
+          "included": "$0 license for the self-hosted open-source gateway. Run it on your own infrastructure with your own model provider credentials.",
+          "limits": "The MIT license covers the open-source code. Enterprise software has separate terms."
         },
         "evidence": {
-          "url": "https://github.com/BerriAI/litellm",
-          "note": "Reviewed December 15, 2026. The project documents self-hosting and a separate commercial license for enterprise features."
+          "url": "https://www.litellm.ai/pricing",
+          "note": "The pricing page applies the $0 price to self-hosted OSS. Model usage and hosting have separate costs.",
+          "sources": [
+            {
+              "label": "LiteLLM license",
+              "url": "https://github.com/BerriAI/litellm/blob/main/LICENSE"
+            }
+          ]
         },
         "origin": "primary_source_review",
         "card_required": "no"
@@ -7034,39 +7058,62 @@
     "category": "llm-gateways",
     "name": "Portkey Gateway",
     "homepage": "https://github.com/Portkey-AI/gateway",
-    "pricing_url": "https://github.com/Portkey-AI/gateway/blob/main/LICENSE",
+    "pricing_url": "https://portkey.ai/docs/product/product-feature-comparison",
     "id": "portkey",
     "claims": {
       "pricing": {
-        "value": "Free self-hosted software",
+        "value": "The MIT-licensed gateway is free to self-host. Managed Pro costs $49/month for 100,000 requests.",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-27",
+        "review_after": "2027-01-03",
+        "reviewed_at": "2026-12-27",
         "scope": {
-          "offer": "MIT-licensed gateway software. Hosting and upstream model charges are separate."
+          "entry_plan": "Managed Pro costs $49/month and includes 100,000 requests. The MIT gateway is also available to self-host for $0 in license fees.",
+          "billing_unit": "Managed monthly request volume. Managed log quotas are documented separately. Self-hosting uses your infrastructure and provider keys.",
+          "usage_rate": "Pro charges $9/month per additional 100,000 requests up to 3 million requests. Enterprise pricing is custom."
         },
         "evidence": {
-          "url": "https://github.com/Portkey-AI/gateway/blob/main/LICENSE",
-          "note": "Reviewed December 15, 2026. The MIT license covers the gateway software. It includes no model credits."
+          "url": "https://portkey.ai/docs/product/product-feature-comparison",
+          "note": "The feature comparison lists the Pro price, request volume and overage. The logs documentation calls its paid tier Production and lists the same included log volume and incremental rate.",
+          "sources": [
+            {
+              "label": "Gateway MIT license",
+              "url": "https://github.com/Portkey-AI/gateway/blob/main/LICENSE"
+            },
+            {
+              "label": "Managed log quotas",
+              "url": "https://portkey.ai/docs/product/observability/logs"
+            }
+          ]
         },
         "origin": "primary_source_review"
       },
       "free_access": {
-        "value": "free_software",
+        "value": "free_plan",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-27",
+        "review_after": "2027-01-03",
+        "reviewed_at": "2026-12-27",
         "scope": {
-          "included": "MIT-licensed gateway software. Hosting and upstream model charges are separate."
+          "included": "Managed Dev includes 10,000 requests per month. The MIT gateway also has a $0 license for self-hosting.",
+          "limits": "Dev has no overage option. Its logs have three-day retention. Managed card requirement: Unknown."
         },
         "evidence": {
-          "url": "https://github.com/Portkey-AI/gateway/blob/main/LICENSE",
-          "note": "Reviewed December 15, 2026. The MIT license covers the gateway software. It includes no model credits."
+          "url": "https://portkey.ai/docs/product/product-feature-comparison",
+          "note": "Portkey lists separate open-source and managed Dev options in its feature comparison. Log retention is stated in the logs documentation.",
+          "sources": [
+            {
+              "label": "Gateway MIT license",
+              "url": "https://github.com/Portkey-AI/gateway/blob/main/LICENSE"
+            },
+            {
+              "label": "Managed log quotas",
+              "url": "https://portkey.ai/docs/product/observability/logs"
+            }
+          ]
         },
         "origin": "primary_source_review",
-        "card_required": "no"
+        "card_required": "unknown"
       },
       "agent_instructions": {
         "value": "## Start with the vendor sources\n- Portkey Gateway documentation: https://github.com/Portkey-AI/gateway\n- Offer and limits: https://github.com/Portkey-AI/gateway/blob/main/LICENSE\n\n## Plan a first check\nCheck the routing configuration and how model usage is billed. Use the documentation to identify the required permissions and the unit of usage before starting.\n\n## Included access\nMIT-licensed gateway software. Hosting and upstream model charges are separate.",
@@ -9395,62 +9442,50 @@
     "pricing_url": "https://routemux.com/pricing",
     "claims": {
       "pricing": {
-        "value": "RouteMux bills successful requests from a prepaid wallet. Token prices vary by model, service tier and input length. The minimum payable top-up is $3.",
+        "value": "Prepaid pay as you go with a $10 minimum top-up, $0 platform top-up fee and no subscription.",
         "status": "confirmed",
-        "verified_at": "2026-12-07",
-        "review_after": "2026-12-14",
+        "verified_at": "2026-12-27",
+        "review_after": "2027-01-03",
+        "reviewed_at": "2026-12-27",
         "scope": {
-          "examples": "Standard-tier rates on 2026-12-07, in USD per 1 million tokens (input / output): openai/gpt-6.2-sol $0.20 / $1.00, anthropic/claude-sonnet-5-5 $0.56 / $2.80 and google/gemini-4-neon $1.50 / $7.50.",
-          "tiers": "The public feed lists standard-tier rates. The pricing table also shows priority and input-length tiers where they apply.",
-          "billing": "Wallet top-ups use Stripe checkout. Unspent purchased credit does not expire and is refundable. The refund fee is 5% of the refundable amount plus $0.30. Promotional credit may expire, cannot be cashed out and is clawed back on refund."
+          "entry_plan": "Prepaid wallet with a $10 minimum top-up and no subscription or seat minimum.",
+          "billing_unit": "RouteMux bills successful usage at its posted model and tier rates. Text uses input, cached input and output tokens. Media rates vary by model.",
+          "usage_rate": "Example: standard Claude Sonnet 5.6 is $0.56 input, $0.028 cached input and $2.80 output per million tokens.",
+          "other_usage": "RouteMux lists a $0 platform top-up fee. Payment or network costs may vary by channel."
         },
         "evidence": {
           "url": "https://routemux.com/pricing",
-          "note": "Reviewed 2026-12-07. The pricing table lists model and tier rates. The public feed contained 58 rows at its 05:45:58 UTC update. The billing guide and refund policy document wallet terms.",
+          "note": "The price table gives the model and tier rates. The pricing page and wallet guide agree on the $10 minimum and zero platform fee.",
           "sources": [
             {
-              "label": "Public pricing feed",
-              "url": "https://api.routemux.com/public/pricing"
-            },
-            {
-              "label": "Pricing feed documentation",
-              "url": "https://routemux.com/docs/pricing-feed"
-            },
-            {
-              "label": "Billing",
+              "label": "Wallet and free-model terms",
               "url": "https://routemux.com/docs/billing"
-            },
-            {
-              "label": "Refund policy",
-              "url": "https://routemux.com/refund"
             }
           ]
         },
-        "origin": "primary_source_review",
-        "reviewed_at": "2026-12-07"
+        "origin": "primary_source_review"
       },
       "free_access": {
-        "value": "intro_credit",
-        "status": "confirmed",
-        "verified_at": "2026-12-07",
-        "review_after": "2026-12-14",
+        "value": "unknown",
+        "status": "unverified",
+        "verified_at": null,
+        "review_after": null,
+        "reviewed_at": "2026-12-27",
         "scope": {
-          "included": "New accounts receive $0.10 in trial credit without a card. The trial covers 24 models.",
-          "eligibility": "The homepage says the other 54 models unlock with the first top-up of any amount. The billing guide lists a $3 minimum payable top-up.",
-          "expiry": "Signup bonuses may expire. The expiry of the $0.10 trial credit is unknown."
+          "included": "Signup credit amount and eligible model count: Unknown. RouteMux advertises signup without a card.",
+          "limits": "Billing docs describe daily free tokens on eligible models. The current allowance and eligibility are Unknown. A first-top-up bonus requires payment."
         },
         "evidence": {
-          "url": "https://routemux.com",
-          "note": "Reviewed 2026-12-07. The homepage gives the trial amount, card requirement and model limits. The billing guide describes signup bonuses and top-up rules.",
+          "url": "https://routemux.com/docs/billing",
+          "note": "Current public offer copy omits the earlier $0.10 signup amount and model count. The billing guide describes eligible free usage and possible signup bonuses without listing a current amount.",
           "sources": [
             {
-              "label": "Wallet and credit types",
-              "url": "https://routemux.com/docs/billing"
+              "label": "Signup offer",
+              "url": "https://routemux.com"
             }
           ]
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-07",
         "card_required": "no"
       },
       "agent_instructions": {
@@ -9506,71 +9541,51 @@
     "category": "llm-gateways",
     "name": "OfoxAI",
     "homepage": "https://ofox.ai",
-    "pricing_url": "https://ofox.ai/models",
+    "pricing_url": "https://ofox.ai/docs/develop/observability/pricing",
     "claims": {
       "pricing": {
-        "value": "Prepaid pay as you go, billed per token for text models, with no monthly fee and no minimum spend. Rates differ by provider route. Some routes are priced below the model maker's list price, and the direct OpenAI route adds a 5% service fee.",
+        "value": "Prepaid pay as you go with no monthly fee or minimum spend. Model and route rates vary.",
         "status": "confirmed",
-        "verified_at": "2026-12-22",
-        "review_after": "2026-12-29",
+        "verified_at": "2026-12-27",
+        "review_after": "2027-01-03",
+        "reviewed_at": "2026-12-27",
         "scope": {
-          "examples": "Model-page rates on 2026-12-22, in USD per 1 million tokens (input / output): anthropic/claude-sonnet-5 $2.00 / $10.00 on the Anthropic route; openai/gpt-6-astra $8.50 / $42.50 on the Azure route (list $10.00 / $50.00) and $10.50 / $52.50 on the OpenAI route; google/gemini-3.8-flash $0.75 / $3.75 on the Vertex route (catalog $1.50 / $7.50); ofox/deepseek-v4-pro $0.528 / $1.584 on the Ofox Hosted route.",
-          "routes": "Each model page lists rates per provider route. A request can pin a route with provider.type; otherwise Ofox distributes requests by weight across the channels serving that model.",
-          "discounts": "The holiday sale page says 29 GPT models and Gemini 4 Hydrogen and Argon are 15% off eligible rates through 23:59 on December 31, 2026 (UTC+8). Ofox Hosted model IDs (ofox/ prefix) are separate routes priced below the model maker's direct rate. The discounted-models page says promotions follow vendor changes and may end at any time.",
-          "billing": "The pricing docs say billing is pay as you go with no subscriptions, plans, monthly fees or minimum spend, and that balance never expires. The holiday sale FAQ says requests that return an error are not charged. The terms say fees are non-refundable unless the service failure is attributable to OfoxAI.",
-          "operator": "The terms, privacy policy and site footer name NICE TALK PTE. LTD. (UEN 202116203K), Singapore."
+          "entry_plan": "Prepaid pay as you go with no monthly fee or minimum spend. Minimum payment processor top-up: Unknown.",
+          "billing_unit": "Text input, cached input and output tokens at model and provider-route rates. Media rates use model-specific units.",
+          "usage_rate": "Example on the Anthropic route: Claude Sonnet 5 costs $2 input, $0.20 cached input and $10 output per million tokens.",
+          "other_usage": "Check the route and context tier on the model page. Time-based rates, where offered, follow the request start time."
         },
         "evidence": {
-          "url": "https://ofox.ai/models",
-          "note": "Reviewed December 22, 2026. Model pages list per-route rates, the pricing docs describe pay-as-you-go billing, and the holiday sale page states the 15% offer and its end date. Public model list GET https://api.ofox.ai/v1/models returned 151 models. No account was created and nothing was bought.",
+          "url": "https://ofox.ai/docs/develop/observability/pricing",
+          "note": "The pricing guide describes usage-based billing, route-specific rates and time-based rules. The linked model page provides the example.",
           "sources": [
             {
-              "label": "Pricing docs",
-              "url": "https://ofox.ai/docs/develop/observability/pricing"
+              "label": "Model and route prices",
+              "url": "https://ofox.ai/models"
             },
             {
-              "label": "Holiday sale",
-              "url": "https://ofox.ai/promo/gpt-api-december-2026"
-            },
-            {
-              "label": "GPT-6 Astra model page",
-              "url": "https://ofox.ai/models/openai/gpt-6-astra"
-            },
-            {
-              "label": "Provider routing",
-              "url": "https://ofox.ai/docs/develop/advanced/provider-routing"
+              "label": "Claude Sonnet 5 rates",
+              "url": "https://ofox.ai/models/anthropic/claude-sonnet-5"
             }
           ]
         },
-        "origin": "primary_source_review",
-        "reviewed_at": "2026-12-22"
+        "origin": "primary_source_review"
       },
       "free_access": {
         "value": "paid_only",
         "status": "confirmed",
-        "verified_at": "2026-12-22",
-        "review_after": "2026-12-29",
+        "verified_at": "2026-12-27",
+        "review_after": "2027-01-03",
+        "reviewed_at": "2026-12-27",
         "scope": {
-          "included": "The pricing docs describe pay-as-you-go billing from a topped-up balance. No free plan, free models or signup credit was found on the reviewed pages.",
-          "conditions": "The partner program page offers a $3 bonus credited after the first top-up. The terms say OfoxAI may require a card to activate service; whether a card is needed to sign up is not stated.",
-          "boundary": "No account was created and no card was added."
+          "included": "No free plan or public allowance listed in the pricing guide. Calls draw from a prepaid balance.",
+          "limits": "Card requirement and minimum payable top-up: Unknown."
         },
         "evidence": {
           "url": "https://ofox.ai/docs/develop/observability/pricing",
-          "note": "Reviewed December 22, 2026. The pricing docs describe top-up billing. The partner page states the $3 first top-up bonus.",
-          "sources": [
-            {
-              "label": "Partner program",
-              "url": "https://ofox.ai/partner"
-            },
-            {
-              "label": "Terms of service",
-              "url": "https://ofox.ai/terms-of-service"
-            }
-          ]
+          "note": "The public pricing guide describes prepaid usage with no subscription or minimum spend and states that balance does not expire."
         },
         "origin": "primary_source_review",
-        "reviewed_at": "2026-12-22",
         "card_required": "unknown"
       },
       "agent_instructions": {
