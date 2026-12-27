@@ -2,6 +2,7 @@
 import ToolsPricing from "../../components/ToolsPricing.astro";
 import VoicePricing from "../../components/VoicePricing.astro";
 import InboxPricing from "../../components/InboxPricing.astro";
+import GatewayPricing from "../../components/GatewayPricing.astro";
 import WorkflowPricing from "../../components/WorkflowPricing.astro";
 import FileStoragePricing from "../../components/FileStoragePricing.astro";
 import WebDataPricing from "../../components/WebDataPricing.astro";
@@ -58,6 +59,10 @@ const { sheet } = Astro.props;
   {sheet.id === 'agent-file-storage' && <>
     <p><a href="/pricing/#agent-file-storage">Compare agent file storage costs in the pricing hub</a></p>
     <FileStoragePricing />
+  </>}
+  {sheet.id === 'llm-gateways' && <>
+    <p><a href="/pricing/#llm-gateways">Compare LLM gateway costs in the pricing hub</a></p>
+    <GatewayPricing />
   </>}
   <FreeTierTable sheet={sheet} /><Newsletter freeTier />
 </Base>

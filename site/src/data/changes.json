@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-27-llm-gateway-pricing",
+    "date": "2026-12-27",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What LLM gateways and model routers cost",
+    "url": "/pricing/#llm-gateways",
+    "change": "Compare five gateways by free allowance, entry price and billing unit. See where prepaid top-up fees, bring-your-own-key charges, request overages and self-hosting change the bill."
+  },
+  {
     "id": "2026-12-26-agent-file-storage",
     "date": "2026-12-26",
     "provider": "(all)",
