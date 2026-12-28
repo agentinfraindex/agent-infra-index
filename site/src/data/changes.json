@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-28",
+    "provider": "Sidehop",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-28-sidehop"
+  },
+  {
     "id": "2026-12-28-real-time-messaging-pricing",
     "date": "2026-12-28",
     "provider": "(all)",
