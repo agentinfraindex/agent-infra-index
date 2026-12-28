@@ -1,0 +1,15 @@
+---
+import PlanTable from './PlanTable.astro';
+import { listed } from '../lib/data';
+import { pricingGroups } from '../lib/pricing.mjs';
+
+const category = 'real-time-messaging';
+const rows = pricingGroups(listed, { [category]: {} })[0]?.providers ?? [];
+const current = rows.length === 5 && rows.every(row => row.freshness.pricing.current && row.freshness.free.current);
+---
+<section class="hour-table" id={category} aria-labelledby="messaging-cost-title">
+  <h2 id="messaging-cost-title">What real-time messaging and presence platforms cost</h2>
+  {current && <p>All five offer free plans. Entry plans range from $25 to $49 per month. The $29 Ably and $25 Liveblocks rates require annual billing. In a group chat, Pusher counts each delivery while Liveblocks counts the minutes each participant spends with others.</p>}
+  <p class="limits">Prices are in US dollars. MAU means monthly active user. Unknown means the pricing page gives no rate. Budget separately for app and database hosting beyond bundled Realtime allowances, self-hosting infrastructure, dedicated clusters, HIPAA and other enterprise add-ons, extra bandwidth or egress, and tax.</p>
+  <PlanTable rows={rows} category={category} showDetails />
+</section>

@@ -68,7 +68,7 @@ for (const page of [{ url: '/pricing/', title: PRICING_HUB_TITLE, description: P
   }
 }
 const hub = read('/pricing/');
-const planTableCategories = ['memory', 'web-data', 'observability-evals', 'tools-mcp', 'voice-agents', 'inbox', 'durable-workflows', 'agent-file-storage', 'llm-gateways'];
+const planTableCategories = ['memory', 'web-data', 'observability-evals', 'tools-mcp', 'voice-agents', 'inbox', 'durable-workflows', 'agent-file-storage', 'llm-gateways', 'real-time-messaging'];
 for (const group of pricingGroups(catalog.providers, catalog.categories)) {
   const section = hub.match(new RegExp(`<section\\b[^>]*id="${planTableCategories.includes(group.id) ? group.id + '-list' : group.id}"[^>]*>(.*?)</section>`, 's'))[1];
   assert.deepEqual([...section.matchAll(/data-pricing-provider="([^"]+)"/g)].map(m => m[1]), group.providers.map(p => p.id));
@@ -148,7 +148,7 @@ for (const category of planTableCategories) {
       }
       const { entry_plan, billing_unit, usage_rate } = pricing.scope;
       const terms = [free_access.scope.included, entry_plan, billing_unit, usage_rate];
-      if (category === 'durable-workflows' || category === 'agent-file-storage' || category === 'llm-gateways') {
+      if (category === 'durable-workflows' || category === 'agent-file-storage' || category === 'llm-gateways' || category === 'real-time-messaging') {
         terms.push(free_access.scope.limits);
         if (pricing.scope.other_usage) terms.push(pricing.scope.other_usage);
       }

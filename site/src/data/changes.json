@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-28-real-time-messaging-pricing",
+    "date": "2026-12-28",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What real-time messaging and presence platforms cost",
+    "url": "/pricing/#real-time-messaging",
+    "change": "Compare five free plans and paid entry prices. See how message deliveries, peak connections, active users and time spent together in a room affect the bill."
+  },
+  {
     "id": "2026-12-28-steel-session-length",
     "date": "2026-12-28",
     "provider": "Steel",

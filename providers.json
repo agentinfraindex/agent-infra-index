@@ -7782,32 +7782,35 @@
     "id": "ably",
     "claims": {
       "pricing": {
-        "value": "Free plan available",
+        "value": "Pro starts at $29/month billed annually for 1,000 MAUs.",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-28",
+        "review_after": "2027-01-04",
+        "reviewed_at": "2026-12-28",
         "scope": {
-          "offer": "$0 per month for up to 500 monthly active users."
+          "entry_plan": "Pro starts at $29/month billed annually for 1,000 MAUs.",
+          "billing_unit": "Unique people by client ID each calendar month. Servers and agents do not count.",
+          "usage_rate": "$0.05 per additional MAU on paid plans."
         },
         "evidence": {
           "url": "https://ably.com/pricing",
-          "note": "$0 per month for up to 500 monthly active users."
+          "note": "The plan selector shows the annual price at 1,000 MAUs. The pricing FAQ explains how Ably counts people and bills excess usage."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_plan",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-28",
+        "review_after": "2027-01-04",
+        "reviewed_at": "2026-12-28",
         "scope": {
-          "included": "$0 per month for up to 500 monthly active users."
+          "included": "Free covers 500 monthly active users (MAUs).",
+          "limits": "Ably restricts Free above 500 MAUs. Fair usage limits apply."
         },
         "evidence": {
           "url": "https://ably.com/pricing",
-          "note": "$0 per month for up to 500 monthly active users."
+          "note": "The Free plan lists 500 MAUs. The pricing page’s structured offer specifies no card requirement."
         },
         "origin": "primary_source_review",
         "card_required": "no"
@@ -7858,32 +7861,35 @@
     "id": "pusher",
     "claims": {
       "pricing": {
-        "value": "Free plan available",
+        "value": "Startup costs $49/month for 1 million messages per day and 500 concurrent connections.",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-28",
+        "review_after": "2027-01-04",
+        "reviewed_at": "2026-12-28",
         "scope": {
-          "offer": "Sandbox includes 200,000 messages per day and 100 concurrent connections."
+          "entry_plan": "Startup costs $49/month for 1 million messages per day and 500 concurrent connections.",
+          "billing_unit": "Daily messages and simultaneous connections. One publish to ten subscribers counts as 11 messages.",
+          "usage_rate": "Unknown. Pusher describes alerts near plan limits without listing a per-unit rate."
         },
         "evidence": {
           "url": "https://pusher.com/channels/pricing/",
-          "note": "Sandbox includes 200,000 messages per day and 100 concurrent connections."
+          "note": "The Channels plans pair daily message quotas with concurrency limits. The FAQ counts both the incoming publish and each delivery."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_plan",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-28",
+        "review_after": "2027-01-04",
+        "reviewed_at": "2026-12-28",
         "scope": {
-          "included": "Sandbox includes 200,000 messages per day and 100 concurrent connections."
+          "included": "Sandbox includes 200,000 messages per day.",
+          "limits": "Up to 100 concurrent connections."
         },
         "evidence": {
           "url": "https://pusher.com/channels/pricing/",
-          "note": "Sandbox includes 200,000 messages per day and 100 concurrent connections."
+          "note": "The Sandbox column lists the daily message allowance and simultaneous connection limit."
         },
         "origin": "primary_source_review",
         "card_required": "unknown"
@@ -7934,32 +7940,41 @@
     "id": "pubnub",
     "claims": {
       "pricing": {
-        "value": "Free $0. Intro $25/month.",
+        "value": "Intro costs $25/month for 500 MAUs and 1.5 million transactions.",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-28",
+        "review_after": "2027-01-04",
+        "reviewed_at": "2026-12-28",
         "scope": {
-          "offer": "Up to 200 monthly active users or one million monthly transactions, whichever limit comes first."
+          "entry_plan": "Intro costs $25/month for 500 MAUs and 1.5 million transactions.",
+          "billing_unit": "Distinct user IDs per month, with 3,000 transactions per MAU pooled across the account.",
+          "usage_rate": "$0.15 per additional MAU on Intro. Separate transaction overage rate Unknown."
         },
         "evidence": {
           "url": "https://www.pubnub.com/pricing/",
-          "note": "Reviewed December 15, 2026. Free lists both a monthly user ceiling and a transaction ceiling."
+          "note": "The pricing page gives Intro allowances. The pricing overview specifies the additional MAU rate and the pooled transaction allowance.",
+          "sources": [
+            {
+              "label": "Intro overages",
+              "url": "https://www.pubnub.com/docs/pricing/overview"
+            }
+          ]
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_plan",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-28",
+        "review_after": "2027-01-04",
+        "reviewed_at": "2026-12-28",
         "scope": {
-          "included": "Up to 200 monthly active users or one million monthly transactions, whichever limit comes first."
+          "included": "200 MAUs or 1 million transactions per month, whichever comes first.",
+          "limits": "Includes 1 GB of message storage with seven days of history."
         },
         "evidence": {
           "url": "https://www.pubnub.com/pricing/",
-          "note": "Reviewed December 15, 2026. Free lists both a monthly user ceiling and a transaction ceiling."
+          "note": "The pricing FAQ confirms the first limit reached applies and Free requires no credit card."
         },
         "origin": "primary_source_review",
         "card_required": "no"
@@ -8010,32 +8025,36 @@
     "id": "liveblocks",
     "claims": {
       "pricing": {
-        "value": "Free plan available",
+        "value": "Pro costs $25/month billed annually or $30 month to month. Includes $30 in monthly credits and 1,000 active rooms.",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-28",
+        "review_after": "2027-01-04",
+        "reviewed_at": "2026-12-28",
         "scope": {
-          "offer": "Free development plan with monthly credits and up to 10 simultaneous connections per room."
+          "entry_plan": "Pro costs $25/month billed annually or $30 month to month. Includes $30 in monthly credits and 1,000 active rooms.",
+          "billing_unit": "Each connected person or agent counts once per minute when at least two share a room. Solo time is free.",
+          "usage_rate": "After credits, $0.002 per collaboration minute and $1 per million storage updates.",
+          "other_usage": "Self-hosting is a paid Enterprise add-on. Price Unknown."
         },
         "evidence": {
           "url": "https://liveblocks.io/pricing",
-          "note": "Free development plan with monthly credits and up to 10 simultaneous connections per room."
+          "note": "The plan comparison and pricing FAQ give the room limits, shared credits and per-user minute rate."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_plan",
         "status": "confirmed",
-        "verified_at": "2026-11-21",
-        "review_after": "2026-11-28",
-        "reviewed_at": "2026-11-21",
+        "verified_at": "2026-12-28",
+        "review_after": "2027-01-04",
+        "reviewed_at": "2026-12-28",
         "scope": {
-          "included": "Free development plan with monthly credits and up to 10 simultaneous connections per room."
+          "included": "3,000 collaboration minutes and 500 active rooms per month for development and testing.",
+          "limits": "10 simultaneous connections per room. Free pauses features at their limits."
         },
         "evidence": {
           "url": "https://liveblocks.io/pricing",
-          "note": "Free development plan with monthly credits and up to 10 simultaneous connections per room."
+          "note": "The Free column lists monthly usage limits by feature. The plan card confirms no credit card is required."
         },
         "origin": "primary_source_review",
         "card_required": "no"
@@ -8082,36 +8101,40 @@
     "category": "real-time-messaging",
     "name": "Supabase Realtime",
     "homepage": "https://supabase.com/realtime",
-    "pricing_url": "https://supabase.com/docs/guides/realtime/limits",
+    "pricing_url": "https://supabase.com/pricing",
     "id": "supabase-realtime",
     "claims": {
       "pricing": {
-        "value": "Free plan available",
+        "value": "Pro starts at $25/month for the platform, including 5 million Realtime messages and 500 peak connections.",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-28",
+        "review_after": "2027-01-04",
+        "reviewed_at": "2026-12-28",
         "scope": {
-          "offer": "Free projects support 200 concurrent connections and 100 messages per second."
+          "entry_plan": "Pro starts at $25/month for the platform, including 5 million Realtime messages and 500 peak connections.",
+          "billing_unit": "Platform subscription plus monthly messages and peak concurrent connections.",
+          "usage_rate": "With overages enabled, $2.50 per million extra messages and $10 per 1,000 extra peak connections.",
+          "other_usage": "Self-host Supabase for free on your own infrastructure. Cloud allowances apply only to hosted projects."
         },
         "evidence": {
-          "url": "https://supabase.com/docs/guides/realtime/limits",
-          "note": "Reviewed December 15, 2026. The Free rate limits distinguish concurrent connections from messages per second."
+          "url": "https://supabase.com/pricing",
+          "note": "The platform comparison lists both Realtime meters. Pro has a spend cap by default. The pricing FAQ also describes free self-hosting."
         },
         "origin": "primary_source_review"
       },
       "free_access": {
         "value": "free_plan",
         "status": "confirmed",
-        "verified_at": "2026-12-15",
-        "review_after": "2026-12-22",
-        "reviewed_at": "2026-12-15",
+        "verified_at": "2026-12-28",
+        "review_after": "2027-01-04",
+        "reviewed_at": "2026-12-28",
         "scope": {
-          "included": "Free projects support 200 concurrent connections and 100 messages per second."
+          "included": "2 million Realtime messages per month.",
+          "limits": "200 peak concurrent connections."
         },
         "evidence": {
-          "url": "https://supabase.com/docs/guides/realtime/limits",
-          "note": "Reviewed December 15, 2026. The Free rate limits distinguish concurrent connections from messages per second."
+          "url": "https://supabase.com/pricing",
+          "note": "The Free column lists monthly messages and peak connections separately from authentication users."
         },
         "origin": "primary_source_review",
         "card_required": "unknown"
