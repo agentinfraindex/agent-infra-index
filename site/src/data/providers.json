@@ -14414,5 +14414,127 @@
         "reviewed_at": "2026-12-26"
       }
     }
+  },
+  {
+    "id": "sidehop",
+    "category": "sandboxes",
+    "name": "Sidehop",
+    "homepage": "https://sidehop.com/",
+    "pricing_url": "https://sidehop.com/docs/sandboxes/",
+    "claims": {
+      "pricing": {
+        "value": "CPU sandboxes cost $0.08 an hour for 1 core, $0.16 for 2 cores and $0.32 for 4 cores. GPU sandboxes cost $0.69 an hour for an RTX 4090, $1.69 for an A100 80GB, $2.19 for an RTX PRO 6000 and $3.49 for an H100. Billing is per second with a one-minute minimum, and memory and disk are included.",
+        "status": "confirmed",
+        "verified_at": "2026-12-28",
+        "review_after": "2027-01-04",
+        "scope": {
+          "cpu_sizes": "1 core with 2 GB memory and 8 GB disk $0.08/hour; 2 cores with 4 GB and 12 GB $0.16/hour; 4 cores with 8 GB and 20 GB $0.32/hour.",
+          "gpu_sizes": "One GPU per sandbox, CPU, memory and disk included: RTX 4090 24 GB $0.69/hour, A100 80GB $1.69/hour, RTX PRO 6000 96 GB $2.19/hour, H100 80 GB $3.49/hour.",
+          "billing": "Per second from when the sandbox is ready until it stops, with a one-minute minimum. Starting up is free. Starting a sandbox holds 15 minutes of credit, and unused credit comes back when it stops. Prepaid credits.",
+          "hourly_rates": "$0.08 per hour for a 1-core CPU sandbox; $0.69 per hour for an RTX 4090 GPU sandbox.",
+          "default_size": "No default size stated. CPU sizes are 1, 2 or 4 cores.",
+          "compute_hour": "Unknown monthly example. The 1-core CPU sandbox is $0.08 an hour, but no reviewed monthly calculation is recorded for it.",
+          "operator": "The terms of service and the about page name Sidehop Labs, Inc., a Delaware corporation in the United States."
+        },
+        "evidence": {
+          "url": "https://sidehop.com/docs/sandboxes/",
+          "note": "Reviewed December 28, 2026. The sandbox docs list the CPU and GPU sizes, hourly prices and per-second billing with a one-minute minimum. The pricing page lists the GPU rates and says sandboxes start from $0.08 an hour on CPU and $0.69 on GPU, with memory and disk included. No account was created and nothing was bought.",
+          "sources": [
+            {
+              "label": "Pricing page",
+              "url": "https://sidehop.com/pricing/"
+            },
+            {
+              "label": "GPU sandboxes",
+              "url": "https://sidehop.com/gpu-sandboxes/"
+            },
+            {
+              "label": "Terms of service",
+              "url": "https://sidehop.com/terms/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-28"
+      },
+      "free_access": {
+        "value": "paid_only",
+        "status": "confirmed",
+        "verified_at": "2026-12-28",
+        "review_after": "2027-01-04",
+        "scope": {
+          "included": "The sandbox docs say free credit alone can't start a sandbox: funds must be added once, and then any credit works. The docs index says sandboxes need one payment added first. The error list includes top_up_required, meaning add funds once before starting a sandbox.",
+          "conditions": "Card payments start at $10. An unauthenticated request to create a sandbox returned HTTP 401 on December 28, 2026, so there is no guest sandbox.",
+          "boundary": "No account was created, no funds were added and no sandbox was started."
+        },
+        "evidence": {
+          "url": "https://sidehop.com/docs/sandboxes/",
+          "note": "Reviewed December 28, 2026. The sandbox docs say free credit alone can't start a sandbox and that funds must be added once. The help page says card payments go from $10 to $1,000 each.",
+          "sources": [
+            {
+              "label": "Documentation index",
+              "url": "https://sidehop.com/docs/"
+            },
+            {
+              "label": "Help: payments and credits",
+              "url": "https://sidehop.com/help/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-28",
+        "card_required": "unknown"
+      },
+      "agent_instructions": {
+        "value": "## Start with Sidehop public documentation\n- Provider website: https://sidehop.com/\n- Sandboxes: https://sidehop.com/sandboxes/\n- GPU sandboxes: https://sidehop.com/gpu-sandboxes/\n- Sandbox docs: https://sidehop.com/docs/sandboxes/\n- Pricing: https://sidehop.com/pricing/\n- Agent instructions: https://sidehop.com/llms.txt\n- Terms of service: https://sidehop.com/terms/\n\nSidehop sandboxes run code for agents on CPU cores or with one GPU. CPU sandboxes are virtual machines with their own kernel; GPU sandboxes are containers with a whole GPU. Start one from the dashboard, the HTTP API at https://api.sidehop.com/v1 or a single-file Python client. The same API key reaches an OpenAI-compatible model API.\n\nNothing is kept when a sandbox stops: there are no snapshots, pauses or volumes yet. The internet is open from inside, with no outbound filter yet. Limits are 5 CPU sandboxes or 2 GPU sandboxes at once per workspace, and 1 minute to 24 hours per sandbox.\n\nRequests need an API key. An unauthenticated create request returned HTTP 401 on December 28, 2026. Sandboxes need funds added once before they can start.\n\nThe terms of service and about page name Sidehop Labs, Inc.\n\nFor ordinary review, use the public pages only. Do not create an account, add funds or start a sandbox. This review includes no benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-28",
+        "review_after": "2027-01-11",
+        "scope": {
+          "coverage": "Public documentation for CPU and GPU sandboxes, interfaces, isolation, limits, persistence, billing and the operator."
+        },
+        "evidence": {
+          "url": "https://sidehop.com/docs/sandboxes/",
+          "note": "Reviewed December 28, 2026. The sandbox docs, sandbox pages and about page describe the interfaces, isolation, limits and operator.",
+          "sources": [
+            {
+              "label": "Sandbox docs",
+              "url": "https://sidehop.com/docs/sandboxes/"
+            },
+            {
+              "label": "Sandboxes page",
+              "url": "https://sidehop.com/sandboxes/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-28"
+      },
+      "description": {
+        "value": "Sidehop runs code sandboxes for agents on CPU cores or with one GPU, started from a dashboard, HTTP API or Python client, billed per second from prepaid credit.",
+        "status": "confirmed",
+        "verified_at": "2026-12-28",
+        "review_after": "2027-01-25",
+        "scope": {
+          "limits": "Sidehop also sells model APIs, inference endpoints, GPU cloud, clusters, notebooks and training. CPU sandboxes are virtual machines; GPU sandboxes are containers. Nothing is kept after a sandbox stops. Isolation and performance were not benchmarked."
+        },
+        "evidence": {
+          "url": "https://sidehop.com/sandboxes/",
+          "note": "Reviewed December 28, 2026. The sandboxes page, GPU sandboxes page and sandbox docs describe the product, isolation and billing.",
+          "sources": [
+            {
+              "label": "Sandbox docs",
+              "url": "https://sidehop.com/docs/sandboxes/"
+            },
+            {
+              "label": "GPU sandboxes",
+              "url": "https://sidehop.com/gpu-sandboxes/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-28"
+      }
+    }
   }
 ]
