@@ -1,5 +1,24 @@
 [
   {
+    "id": "2026-12-28-steel-session-length",
+    "date": "2026-12-28",
+    "provider": "Steel",
+    "kind": "pricing_clarification",
+    "title": "Steel raises browser session limits",
+    "url": "/p/steel/#pricing-availability",
+    "change": "Steel now documents sessions up to one hour on Launch and six hours on Scale. Launch still lists $30 in one-time credit and browser time at $0.10 per hour.",
+    "review": {
+      "status": "accepted",
+      "reviewed_at": "2026-12-28",
+      "sources": [
+        {
+          "label": "Session and concurrency limits",
+          "url": "https://steel.dev/docs/platform/limits.md"
+        }
+      ]
+    }
+  },
+  {
     "id": "2026-12-27-llm-gateway-pricing",
     "date": "2026-12-27",
     "provider": "(all)",

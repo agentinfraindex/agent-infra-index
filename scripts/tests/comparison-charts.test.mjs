@@ -17,9 +17,16 @@ const { providers: catalogProviders } = readCatalog(data);
 const providers = catalogProviders.map(p => ({ ...p, freshness: providerClaims(p, queue) }));
 const snapshots = loadSnapshots();
 const day = '2026-12-21';
-// Fixed-date examples use claim windows as of that day. Keep current queue
-// alerts in the built-page checks below and test flagged evidence separately.
-const pricing = id => pricingComparison(id, catalogProviders, day);
+// These rate examples were verified on the snapshot day. A later source
+// review can advance confirmation without changing the rates being exercised.
+// Built-page assertions below still use the actual claim dates and review queue.
+const snapshotPlans = new Set(['browserbase', 'browserless', 'e2b', 'hyperbrowser', 'kernel', 'modal', 'steel']);
+const pricingFixtures = catalogProviders.map(provider => {
+  const pricing = provider.claims.pricing;
+  if (!snapshotPlans.has(provider.id) || pricing.verified_at <= day) return provider;
+  return { ...provider, claims: { ...provider.claims, pricing: { ...pricing, verified_at: day } } };
+});
+const pricing = id => pricingComparison(id, pricingFixtures, day);
 const row = (dataset, id) => dataset.rows.find(r => r.provider_id === id);
 const plotted = dataset => dataset.rows.filter(r => !r.exclusion_reason);
 const latency = (week, batches = snapshots) => browserLatency(week, batches, providers);
@@ -33,7 +40,7 @@ test('all four pricing datasets include every listing, dated evidence and explic
     assert.equal(dataset.schema_version, 1);
     assert.equal(dataset.json_url, '/data/pricing/' + id + '.json');
     assert.deepEqual([dataset.rows.length, plotted(dataset).length], counts[id]);
-    const listed = providers.filter(p => !p.coverage.archived && p.coverage.categories.includes(dataset.category));
+    const listed = pricingFixtures.filter(p => !p.coverage.archived && p.coverage.categories.includes(dataset.category));
     assert.deepEqual(dataset.rows.map(r => r.provider_id).sort(), listed.map(p => p.id).sort());
     for (const p of listed) {
       const r = row(dataset, p.id);
@@ -137,7 +144,7 @@ test('overdue, unverified, flagged and changed evidence removes marks without dr
     ['memory-entry', 'cognee', 'entry_plan'], ['browser-monthly', 'browserbase', 'browser_plan'],
     ['sandbox-monthly', 'e2b', 'default_size'],
   ]) {
-    const p = structuredClone(providers.find(p => p.id === provider));
+    const p = structuredClone(pricingFixtures.find(p => p.id === provider));
     const claim = p.claims.pricing;
     const check = (reason, date = day) => {
       const dataset = pricingComparison(id, [p], date);

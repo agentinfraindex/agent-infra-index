@@ -108,8 +108,8 @@ const plans = {
   },
   steel: {
     base: 0, rate: 0.10,
-    terms: 'Launch · $0 base and $0.10/hour across sessions of up to 15 minutes.',
-    evidence: ['Launch · $0/month', '$0.10 on Launch', 'limits sessions to 15 minutes'],
+    terms: 'Launch · $0 base and $0.10/hour across sessions of up to one hour.',
+    evidence: ['Launch · $0/month', '$0.10 on Launch', 'limits sessions to one hour'],
   },
 };
 
