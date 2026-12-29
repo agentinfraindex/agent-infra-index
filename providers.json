@@ -10184,8 +10184,8 @@
         "verified_at": "2026-12-29",
         "review_after": "2027-01-05",
         "scope": {
-          "included": "One premade Telegram agent with $10 of usage once.",
-          "limits": "Self-host the Apache-2.0 control plane on your own infrastructure for no license fee. The hosted card requirement is Unknown."
+          "included": "Self-host the Apache-2.0 control plane for free without a card.",
+          "limits": "Hosted Free includes one premade Telegram agent with $10 of usage once. Its card requirement is Unknown."
         },
         "evidence": {
           "url": "https://agentbarn.dev/pricing",
