@@ -14536,5 +14536,121 @@
         "reviewed_at": "2026-12-28"
       }
     }
+  },
+  {
+    "id": "simular-box",
+    "category": "sandboxes",
+    "name": "Box by Simular",
+    "homepage": "https://box.simular.ai/",
+    "pricing_url": "https://box.simular.ai/docs/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Free $0 with 5,000 one-time credits. 1,000 credits = $1. A 4 vCPU / 8 GB box uses 200 credits an hour ($0.20), billed per second while awake. Plan S is $19/month and plan M is $39/month.",
+        "status": "confirmed",
+        "verified_at": "2026-12-29",
+        "review_after": "2027-01-05",
+        "scope": {
+          "credits": "1,000 credits = $1.",
+          "plans": "Free $0. Pay as you go: purchases from $5 to $1,000, with a 10% bonus at $20 and 20% at $50; purchased credits are valid 12 months. S $19/month or $190/year: one 4 vCPU / 8 GB box that sleeps when idle, with fair use applying, plus 5,000 credits a month for add-ons. M $39/month or $390/year: one 4 vCPU / 8 GB box that never sleeps, plus 10,000 credits a month for add-ons. L is listed as coming soon.",
+          "hourly_rates": "200 credits an hour ($0.20) for a 4 vCPU / 8 GB box, billed per second while awake.",
+          "plan_billing": "The box included with S or M is not charged by the hour. Extra boxes are charged at the hourly rate while awake. Plan credits expire at the end of the billing month.",
+          "add_ons": "Residential IP on paid plans and Pay as you go costs 10,000 credits per GB. A fixed IP on paid plans and Pay as you go is $5 a month, for 7 days at least.",
+          "default_size": "4 vCPU / 8 GB cloud Ubuntu desktop.",
+          "compute_hour": "Unknown monthly example. A 4 vCPU / 8 GB box uses 200 credits an hour ($0.20) while awake, but no reviewed monthly calculation is recorded for it.",
+          "operator": "The terms of use and privacy policy name Simular, Inc."
+        },
+        "evidence": {
+          "url": "https://box.simular.ai/docs/pricing",
+          "note": "Reviewed December 29, 2026. The pricing docs list the plans, credit conversion, usage rates, add-ons and expiry rules. No payment was made.",
+          "sources": [
+            {
+              "label": "Box overview",
+              "url": "https://box.simular.ai/"
+            },
+            {
+              "label": "Terms of use",
+              "url": "https://box.simular.ai/terms"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-29"
+      },
+      "free_access": {
+        "value": "intro_credit",
+        "status": "confirmed",
+        "verified_at": "2026-12-29",
+        "review_after": "2027-01-05",
+        "scope": {
+          "included": "Free $0: 5,000 credits once, in two grants. A new account gets 3,000 credits to start and 2,000 more after its AI's first call. Each grant is valid 30 days. Credits granted before December 26, 2026 08:00 UTC are valid 90 days. Used on a 4 vCPU / 8 GB box.",
+          "trial": "An agent can create a trial account with one unauthenticated request, with no key, email or sign-in, and hand its person a claim link. An unclaimed trial stops after 72 hours and is deleted 2 days later. Agent signups are capped per day and per network. On December 29, 2026, one request returned HTTP 429 with signup_closed, so no trial box was started.",
+          "conditions": "Free credits alone do not include residential IP. A sleeping box wakes on connect only while there are credits to run it. A box asleep 14 days in a row is deleted with its files; 30 days if the account has ever paid for Box or Sai.",
+          "boundary": "No account was created and no payment was made."
+        },
+        "evidence": {
+          "url": "https://box.simular.ai/docs/pricing",
+          "note": "Reviewed December 29, 2026. The pricing docs list the Free plan credits and their expiry. The agent signup docs describe the trial and its limits.",
+          "sources": [
+            {
+              "label": "Sign up as an agent",
+              "url": "https://box.simular.ai/docs/agent-signup"
+            },
+            {
+              "label": "Agent instructions (llms.txt)",
+              "url": "https://box.simular.ai/llms.txt"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-29",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Start with Box by Simular public documentation\n- Provider website: https://box.simular.ai/\n- Introduction: https://box.simular.ai/docs/\n- MCP server docs: https://box.simular.ai/docs/mcp\n- Pricing, credits and limits: https://box.simular.ai/docs/pricing\n- Sign up as an agent: https://box.simular.ai/docs/agent-signup\n- SSH: https://box.simular.ai/docs/ssh\n- Terms of use: https://box.simular.ai/terms\n\nBox is a cloud Ubuntu desktop with Chrome and a shell. Agents connect to one remote MCP server at https://mcp.box.simular.ai/mcp (Streamable HTTP), using OAuth or a personal key, and can browse, click, type, read the screen and run commands. An unauthenticated initialize request returned HTTP 401 on December 29, 2026.\n\nThe box sleeps when idle, except on plan M, and wakes when an agent connects. Files and browser sign-ins persist while it sleeps.\n\nThe terms of use and privacy policy name Simular, Inc.\n\nFor ordinary review, use the public pages only. This review includes no benchmark.",
+        "status": "confirmed",
+        "verified_at": "2026-12-29",
+        "review_after": "2027-01-12",
+        "scope": {
+          "coverage": "Public documentation for the desktop, MCP interface, persistence and operator."
+        },
+        "evidence": {
+          "url": "https://box.simular.ai/docs/mcp",
+          "note": "Reviewed December 29, 2026. The MCP server docs and introduction describe the desktop and how agents connect.",
+          "sources": [
+            {
+              "label": "MCP server docs",
+              "url": "https://box.simular.ai/docs/mcp"
+            },
+            {
+              "label": "Introduction",
+              "url": "https://box.simular.ai/docs/index.md"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-29"
+      },
+      "description": {
+        "value": "Box by Simular is a cloud Linux desktop with Chrome and a shell that agents control through a remote MCP server, billed in credits while it is awake.",
+        "status": "confirmed",
+        "verified_at": "2026-12-29",
+        "review_after": "2027-01-26",
+        "scope": {
+          "limits": "Browser access is part of the full desktop; Box is listed with other Linux desktop products in sandboxes. Isolation and performance were not benchmarked, and vendor-published benchmark results were not adopted as directory measurements."
+        },
+        "evidence": {
+          "url": "https://box.simular.ai/docs/index.md",
+          "note": "Reviewed December 29, 2026. The introduction and MCP docs describe the Ubuntu desktop, Chrome and shell.",
+          "sources": [
+            {
+              "label": "MCP server docs",
+              "url": "https://box.simular.ai/docs/mcp"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-29"
+      }
+    }
   }
 ]
