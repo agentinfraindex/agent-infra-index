@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-28-newsletter-2026-w53-archive",
+    "date": "2026-12-28",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Agent Infra Weekly 2026-W53 web archive",
+    "url": "/newsletter/2026-W53/",
+    "change": "Published the 2026-W53 issue of Agent Infra Weekly as a web archive page: verified pricing across seven more categories, 11 new tools and reviewed provider updates."
+  },
+  {
     "date": "2026-12-28",
     "provider": "Sidehop",
     "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
