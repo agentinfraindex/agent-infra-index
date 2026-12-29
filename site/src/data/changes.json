@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-29-agent-ops-pricing",
+    "date": "2026-12-29",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What agent operations and guardrails cost",
+    "url": "/pricing/#agent-ops",
+    "change": "Reviewed six platforms. Compare free limits, paid plans and usage rates, including HOL Guard’s new cloud plans and the difference between free software and hosted credits."
+  },
+  {
     "date": "2026-12-29",
     "provider": "Box by Simular",
     "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",

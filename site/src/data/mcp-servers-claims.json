@@ -11248,7 +11248,7 @@
     {
       "provider": "hol-guard",
       "field": "plan",
-      "display": "The local server needs no Guard Cloud account. Local Guard is free; Guard Cloud is optional and paid.",
+      "display": "The local server needs no Guard Cloud account. Local Guard is free. Guard Cloud is optional.",
       "value": "documented",
       "status": "confirmed",
       "verified_at": "2026-12-10",

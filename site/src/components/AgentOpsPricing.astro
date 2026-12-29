@@ -1,0 +1,15 @@
+---
+import PlanTable from './PlanTable.astro';
+import { listed } from '../lib/data';
+import { pricingGroups } from '../lib/pricing.mjs';
+
+const category = 'agent-ops';
+const rows = pricingGroups(listed, { [category]: {} })[0]?.providers ?? [];
+const current = rows.length === 6 && rows.every(row => row.freshness.pricing.current && row.freshness.free.current);
+---
+<section class="hour-table" id={category} aria-labelledby="agent-ops-cost-title">
+  <h2 id="agent-ops-cost-title">What agent operations and guardrails cost</h2>
+  {current && <p>Three providers list monthly starting prices. Agent Barn charges $20 for one hosted agent, Hamster OSS charges $9 for a Micro instance and HOL Guard charges $8 for two cloud devices. Beads runs on your infrastructure. Lakera quotes Enterprise plans, and Pragor’s paid tiers have yet to launch.</p>}
+  <p class="limits">Prices are in US dollars. Unknown means the source gives no current rate. Budget separately for underlying model charges, infrastructure and hosting beyond the allowances shown, enterprise SSO, compliance and VPC add-ons, custom SLAs and tax.</p>
+  <PlanTable rows={rows} category={category} showDetails />
+</section>
