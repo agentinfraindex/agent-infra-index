@@ -1,0 +1,27 @@
+---
+import PlanTable from './PlanTable.astro';
+import { listed } from '../lib/data';
+import { pricingGroups } from '../lib/pricing.mjs';
+
+const category = 'a2a_hosting_payments';
+const rows = pricingGroups(listed, { [category]: {} })[0]?.providers ?? [];
+const groups = [
+  { title: 'Agent runtimes and site hosting', service: 'Hosting' },
+  { title: 'A2A registries and coordination', service: 'A2A' },
+  { title: 'Payments and transaction fees', service: 'Payments' },
+];
+const current = (id: string) => rows.find(row => row.id === id)?.freshness.pricing.current;
+---
+<section class="hour-table" id="a2a-hosting-payments" aria-labelledby="a2a-cost-title">
+  <h2 id="a2a-cost-title">What agent hosting, A2A and agent payments cost</h2>
+  {['aws-bedrock-agentcore', 'google-vertex-ai-agent-engine', 'a2a-registry', 'agentpeering', 'coinbase-x402', 'stripe-agent-toolkit'].every(current) &&
+    <p>Google charges $0.085 per vCPU-hour and AWS AgentCore v2 Arm charges $0.1276 on demand. Both bill memory separately. A2A Registry and AgentPeering offer free listings. The x402 protocol and Stripe toolkit are free, but processing payments can cost money.</p>}
+  <p class="limits">Prices are in US dollars. Unknown means the reviewed source gives no rate or allowance. Budget separately for model tokens, cloud networking and storage, blockchain gas, any unlisted card-network fees, enterprise add-ons and tax. Services appear alphabetically within each group.</p>
+  {groups.map(group => <>
+    <h3>{group.title}</h3>
+    <PlanTable rows={rows.filter(row => row.claims.pricing.scope.service === group.service)} category={category} showDetails />
+  </>)}
+</section>
+<style>
+  h3 { margin: 1.6rem 0 .7rem; }
+</style>

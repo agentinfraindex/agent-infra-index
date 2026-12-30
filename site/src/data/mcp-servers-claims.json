@@ -996,7 +996,7 @@
         {
           "field": "pricing",
           "path": "scope.included_and_tiered_features",
-          "quote": "Every plan documents permanent sites, no email requirement, no claim link, MCP, version history, cookieless analytics, webhooks, a subdomain URL, API custom domains and agent-readable page copies. Site passwords and contact or booking forms are Hobby and Pro only. Analytics history is 90 days on Free/Hobby and 365 days plus CSV on Pro; visit history is 7/30/90 days respectively. Pro has up to five agent seats and priority email support."
+          "quote": "Free, Hobby and Pro include MCP. Site passwords and contact or booking forms require Hobby or Pro."
         }
       ]
     },
