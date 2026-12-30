@@ -1,5 +1,32 @@
 [
   {
+    "id": "2026-12-29-bitpont-complete-mcp-correction",
+    "date": "2026-12-29",
+    "provider": "Bitpont",
+    "kind": "provider_change",
+    "title": "Corrected the default tool count for Complete MCP",
+    "url": "/p/bitpont/#pricing-availability",
+    "change": "On December 29, 2026, tools/list returned 15 tools on one page at the main Bitpont MCP endpoint. With ?catalog=full, it returned 1,253 unique tools across 32 pages.",
+    "review": {
+      "status": "accepted",
+      "reviewed_at": "2026-12-29",
+      "sources": [
+        {
+          "label": "Bitpont MCP endpoint guide",
+          "url": "https://www.bitpont.com/developers/mcp-endpoints/"
+        },
+        {
+          "label": "Complete MCP default endpoint",
+          "url": "https://www.bitpont.com/api/v1/mcp"
+        },
+        {
+          "label": "Complete MCP full catalog",
+          "url": "https://www.bitpont.com/api/v1/mcp?catalog=full"
+        }
+      ]
+    }
+  },
+  {
     "date": "2026-12-29",
     "provider": "PC Place",
     "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
