@@ -33,7 +33,7 @@ const latency = (week, batches = snapshots) => browserLatency(week, batches, pro
 const [w43] = latency('2026-W43');
 
 test('all four pricing datasets include every listing, dated evidence and explicit exclusions', () => {
-  const counts = { 'web-data': [11, 6], 'memory-entry': [18, 9], 'browser-monthly': [18, 9], 'sandbox-monthly': [38, 12] };
+  const counts = { 'web-data': [11, 6], 'memory-entry': [18, 9], 'browser-monthly': [19, 9], 'sandbox-monthly': [38, 12] };
   assert.deepEqual([...pricingDatasets].sort(), Object.keys(counts).sort());
   for (const id of pricingDatasets) {
     const dataset = pricing(id);
@@ -138,6 +138,16 @@ test('monthly curves sample the existing models, including allowances, plan mini
   });
 });
 
+test('the Kitesurf beta has no Browser Run hourly rate or monthly curve', () => {
+  const kite = catalogProviders.find(p => p.id === 'kitesurf');
+  const dataset = pricingComparison('browser-monthly', [kite], kite.claims.pricing.verified_at);
+  const beta = row(dataset, kite.id);
+  assert.equal(kite.claims.free_access.value, 'free_beta');
+  assert.equal(beta.exclusion_reason, 'incompatible_unit');
+  assert.equal(beta.rate_usd_per_billed_hour, null);
+  assert.deepEqual(beta.points, []);
+});
+
 test('a reviewed PC Place example without a verified default size has no sandbox curve', () => {
   const pc = catalogProviders.find(p => p.id === 'pc-place');
   const dataset = pricingComparison('sandbox-monthly', [pc], pc.claims.pricing.verified_at);
@@ -175,7 +185,8 @@ test('overdue, unverified, flagged and changed evidence removes marks without dr
 });
 
 test('W43 uses exact saved browser totals, immutable sources and successful counts', () => {
-  assert.equal(w43.rows.length, 18);
+  assert.equal(w43.rows.length, 19);
+  assert.equal(row(w43, 'kitesurf').exclusion_reason, 'unmeasured');
   assert.equal(w43.methodology_version, 2);
   assert.deepEqual(plotted(w43).map(r => [r.provider_id, (r.total_ms_p50 / 1000).toFixed(6), (r.total_ms_p90 / 1000).toFixed(6)]), [
     ['browserbase', '3.289277', '4.143558'], ['browserless', '2.996642', '3.879129'],

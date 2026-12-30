@@ -1250,6 +1250,14 @@
       ],
       "state": "active",
       "source_refresh_days": 7
+    },
+    {
+      "provider_id": "kitesurf",
+      "categories": [
+        "browser"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
     }
   ]
 }

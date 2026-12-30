@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-29",
+    "provider": "Cloudflare Kitesurf",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-29-kitesurf"
+  },
+  {
     "id": "2026-12-29-pc-place-monthly-example",
     "date": "2026-12-29",
     "provider": "PC Place",
