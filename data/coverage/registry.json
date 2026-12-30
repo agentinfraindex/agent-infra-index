@@ -1258,6 +1258,14 @@
       ],
       "state": "active",
       "source_refresh_days": 7
+    },
+    {
+      "provider_id": "sinapsi",
+      "categories": [
+        "memory"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
     }
   ]
 }

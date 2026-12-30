@@ -15012,5 +15012,122 @@
         "reviewed_at": "2026-12-29"
       }
     }
+  },
+  {
+    "id": "sinapsi",
+    "category": "memory",
+    "name": "Sinapsi",
+    "homepage": "https://sinapsi.wiki/",
+    "pricing_url": "https://sinapsi.wiki/pricing/",
+    "claims": {
+      "pricing": {
+        "value": "Free includes 500 MB. Pro costs €10 a month or €100 a year. Team costs €49 a month or €490 a year for up to 10 people, then €5 a month per additional person. Prices include VAT.",
+        "status": "confirmed",
+        "verified_at": "2026-12-30",
+        "review_after": "2027-01-06",
+        "scope": {
+          "entry_plan": "Pro costs €10 a month or €100 a year for 2 GB (about 28,000 pages), unlimited spaces and 10 collaborators per space.",
+          "billing_unit": "Monthly or yearly subscription, plus additional storage and extra Team members.",
+          "usage_rate": "Additional storage costs about €15 per GB per year on any plan. Each Team member beyond 10 costs €5 a month.",
+          "pro": "Page history and the activity log are visible for one year. Agents can make 720 requests per minute.",
+          "team": "Team includes 10 GB (about 140,000 pages), unlimited spaces, the last 50 versions of each page, a complete activity log and 2,400 requests per minute. It includes assisted onboarding and priority support.",
+          "billing": "Paid subscriptions renew automatically through Stripe. Prices include VAT. Customers can request additional storage by emailing support.",
+          "included": "All plans include search, sharing and MCP access."
+        },
+        "evidence": {
+          "url": "https://sinapsi.wiki/pricing/",
+          "note": "Reviewed December 30, 2026. The pricing page updated December 27 lists plan limits and add-ons. Section 5.1 of the terms states that prices include VAT.",
+          "sources": [
+            {
+              "label": "Terms of service",
+              "url": "https://sinapsi.wiki/terms/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-30"
+      },
+      "free_access": {
+        "value": "free_plan",
+        "status": "confirmed",
+        "verified_at": "2026-12-30",
+        "review_after": "2027-01-06",
+        "scope": {
+          "included": "Free costs €0 forever and includes 500 MB (about 7,000 pages), 2 private spaces and 2 collaborators per space. Anyone can read and query public wikis for free on the site or over MCP without an account.",
+          "limits": "Page history and the activity log are visible for 30 days. Agents can make 240 requests per minute.",
+          "card": "The card requirement for the Free plan is Unknown."
+        },
+        "evidence": {
+          "url": "https://sinapsi.wiki/pricing/",
+          "note": "Reviewed December 30, 2026. The pricing page lists the Free plan allowances. Sinapsi describes account-free access to public wikis. Stripe collects card details for paid plans.",
+          "sources": [
+            {
+              "label": "Sinapsi overview",
+              "url": "https://sinapsi.wiki/"
+            },
+            {
+              "label": "Terms of service",
+              "url": "https://sinapsi.wiki/terms/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-30",
+        "card_required": "unknown"
+      },
+      "agent_instructions": {
+        "value": "## Connect to Sinapsi over MCP\nSinapsi lists Claude, ChatGPT, Cursor, VS Code, Windsurf, Cline, Codex CLI and Gemini CLI as MCP clients.\n\n- Public hub — https://sinapsi.wiki/mcp/hub/ lets agents read and query public wikis without an account.\n- Single wiki — https://sinapsi.wiki/mcp/w/<wiki-id>/ uses the wiki ID in the URL.\n- Private spaces — https://sinapsi.wiki/mcp/ requires authentication. In OAuth clients such as Claude Code, Claude Desktop and claude.ai, connect without a token and sign in. For other clients, generate a token in the space.\n\n## Request limits\nLimits apply per key or session. Free allows 240 requests per minute, Pro 720 and Team 2,400. When an agent exceeds its limit, Sinapsi returns HTTP 429 with a retry time.",
+        "status": "confirmed",
+        "verified_at": "2026-12-30",
+        "review_after": "2027-01-13",
+        "scope": {
+          "coverage": "Public hub, single-wiki and private MCP connections, authentication and rate limits.",
+          "connection_check": "On December 30, 2026, a keyless MCP initialize returned HTTP 200 on the public hub. tools/list returned search, get_page, neighbors, confirm_use, list_wikis and stats. A keyless initialize on the private endpoint returned HTTP 401 (authentication required)."
+        },
+        "evidence": {
+          "url": "https://sinapsi.wiki/",
+          "note": "Reviewed December 30, 2026. Sinapsi describes how MCP clients connect to public wikis and private spaces. The pricing page lists request limits by plan.",
+          "sources": [
+            {
+              "label": "Sinapsi overview",
+              "url": "https://sinapsi.wiki/"
+            },
+            {
+              "label": "Plan limits",
+              "url": "https://sinapsi.wiki/pricing/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-30"
+      },
+      "description": {
+        "value": "Sinapsi provides shared memory for AI agents over MCP. It offers free public wikis and private team spaces hosted in Milan, Italy.",
+        "status": "confirmed",
+        "verified_at": "2026-12-30",
+        "review_after": "2027-01-27",
+        "scope": {
+          "operator": "Sinapsi is a service of Salesmart S.r.l., Viale Città d'Europa 681, 00144 Rome, Italy, VAT IT15777811009.",
+          "hosting": "Sinapsi hosts data on OVHcloud in Milan, Italy.",
+          "private_spaces": "Teams share their knowledge with agents and collaborators in private spaces. Pages keep a version history and an activity log of reads and writes."
+        },
+        "evidence": {
+          "url": "https://sinapsi.wiki/",
+          "note": "Reviewed December 30, 2026. The site describes public wikis and private spaces. The About page identifies the operator and hosting location. The terms identify Salesmart S.r.l. as the service provider.",
+          "sources": [
+            {
+              "label": "About Sinapsi",
+              "url": "https://sinapsi.wiki/about/"
+            },
+            {
+              "label": "Terms of service",
+              "url": "https://sinapsi.wiki/terms/"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-30"
+      }
+    }
   }
 ]
