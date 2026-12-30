@@ -6,7 +6,7 @@ import {mcpServers, mcpServersDataset, mcpServersRecords, mcpServersFields} from
 import {findSolutions} from '../../site/src/lib/solutions.mjs';
 import {callTool} from '../../site/src/lib/mcp.mjs';
 const providers=readCatalog(JSON.parse(fs.readFileSync(new URL('../../providers.json',import.meta.url)))).providers;
-const now=new Date('2026-12-26T15:00:00Z');
+const now=new Date('2026-12-29T15:00:00Z');
 const data=mcpServersDataset(providers,{items:[]},now);
 const rows=Object.fromEntries(data.rows.map(r=>[r.id,r]));
 
@@ -50,6 +50,21 @@ test('file storage MCP evidence separates remote drives from local management an
  assert.match(rows.agentdrive.facts.deployment.display, /useagentdrive\.com\/mcp/);
  assert.match(rows.ctxfs.facts.deployment.display, /mcp\.ctxfs\.dev\/mcp/);
  assert.equal(rows.tigerfs.facts.official.value, 'unknown');
+});
+
+test('agentdrive credentials cover all tools on one drive with no read-only mode', () => {
+ const {facts} = rows.agentdrive;
+ assert.match(facts.transport.display, /Streamable HTTP/);
+ assert.match(facts.auth.display, /PKCE S256.*device authorization.*bearer/);
+ assert.equal(facts.scoped_token.value, 'yes');
+ assert.equal(facts.read_only.value, 'no');
+ assert.equal(facts.write_access.value, 'yes');
+ assert.equal(facts.delete_access.value, 'yes');
+ assert.match(facts.delete_access.display, /delete_file and delete_files permanently/);
+ assert.match(facts.token_lifetime.display, /until the owner revokes/);
+ assert.match(facts.plan.display, /Free and Drive/);
+ assert.match(facts.spend.display, /No overage charges/);
+ for (const field of ['skills', 'prompts', 'resources']) assert.equal(facts[field].value, 'unknown');
 });
 
 test('changed saved evidence withdraws its availability, mode or capability and counts',()=>{

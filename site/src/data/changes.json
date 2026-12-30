@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-29",
+    "provider": "PC Place",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-29-pc-place"
+  },
+  {
+    "date": "2026-12-29",
+    "provider": "GPYou Agent Computers",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-29-gpyou"
+  },
+  {
+    "date": "2026-12-29",
+    "provider": "KYZON Router",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2026-12-29-kyzon-router"
+  },
+  {
+    "date": "2026-12-29",
+    "provider": "agentdrive",
+    "kind": "index_update",
+    "title": "Corrected agentdrive MCP permissions and plan limits",
+    "url": "/guides/mcp-servers/#agent-file-storage-agentdrive",
+    "change": "Each connection or key can use all 14 tools on one drive, including permanent file deletion. There is no read-only mode. The guide now covers authentication, revocation and how both plans handle saves over quota.",
+    "id": "2026-12-29-agentdrive-mcp"
+  },
+  {
     "id": "2026-12-29-agent-ops-pricing",
     "date": "2026-12-29",
     "provider": "(all)",

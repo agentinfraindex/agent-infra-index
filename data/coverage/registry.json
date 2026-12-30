@@ -1226,6 +1226,30 @@
       ],
       "state": "active",
       "source_refresh_days": 7
+    },
+    {
+      "provider_id": "pc-place",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "gpyou",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
+    },
+    {
+      "provider_id": "kyzon-router",
+      "categories": [
+        "llm-gateways"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
     }
   ]
 }
