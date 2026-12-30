@@ -14922,5 +14922,131 @@
         "reviewed_at": "2026-12-29"
       }
     }
+  },
+  {
+    "id": "kitesurf",
+    "category": "browser",
+    "name": "Cloudflare Kitesurf",
+    "homepage": "https://kitesurf.dev/",
+    "pricing_url": "https://developers.cloudflare.com/browser-run/pricing/",
+    "claims": {
+      "pricing": {
+        "value": "Kitesurf is free during beta, subject to per-account limits. Pricing after beta is Unknown.",
+        "status": "confirmed",
+        "verified_at": "2026-12-29",
+        "review_after": "2027-01-05",
+        "scope": {
+          "browser_hour": "Unknown",
+          "browser_plan": "Kitesurf beta on Browser Run",
+          "browser_meter": "The free beta has per-account limits. Standard Browser Run browser-hour charges do not apply to Kitesurf, including /script?browser=kitesurf.",
+          "self_hosting": "Deploying Kitesurf to your own Cloudflare account requires Workers Paid because the engine uses Dynamic Workers."
+        },
+        "evidence": {
+          "url": "https://developers.cloudflare.com/browser-run/pricing/",
+          "note": "Reviewed December 29, 2026. Cloudflare lists Kitesurf separately from general Browser Run billing. The Kitesurf docs give the beta terms.",
+          "sources": [
+            {
+              "label": "Kitesurf beta terms",
+              "url": "https://developers.cloudflare.com/browser-run/kitesurf/"
+            },
+            {
+              "label": "Deployment requirements",
+              "url": "https://github.com/cloudflare/kitesurf"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-29"
+      },
+      "free_access": {
+        "value": "free_beta",
+        "status": "confirmed",
+        "verified_at": "2026-12-29",
+        "review_after": "2027-01-05",
+        "scope": {
+          "included": "The public playground requires no account. Browser Run requires a Cloudflare account and API token. Kitesurf runs are free during beta within per-account limits.",
+          "playground_check": "In a single connectivity check on December 29, 2026, the playground loaded example.com without credentials, returned the title “Example Domain” and captured a 1280 × 720 PNG. This check did not assess performance.",
+          "local": "The Docker image ghcr.io/cloudflare/kitesurf runs locally without a Cloudflare account."
+        },
+        "evidence": {
+          "url": "https://developers.cloudflare.com/browser-run/kitesurf/",
+          "note": "Reviewed December 29, 2026. Cloudflare documents the account requirements for Browser Run and provides a separate public playground.",
+          "sources": [
+            {
+              "label": "Public playground",
+              "url": "https://kitesurf.dev/"
+            },
+            {
+              "label": "Local Docker image",
+              "url": "https://github.com/cloudflare/kitesurf"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-29",
+        "card_required": "unknown"
+      },
+      "agent_instructions": {
+        "value": "## Connect to Kitesurf over the Chrome DevTools Protocol (CDP)\nPuppeteer and chrome-devtools-mcp can connect to Kitesurf.\n\n- Public playground without sign-in — wss://kitesurf.dev/devtools/browser\n- Browser Run — wss://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/browser-run/devtools/browser?browser=kitesurf\n\nFor Browser Run, replace <ACCOUNT_ID> with the Cloudflare account ID and send the Browser Run API token as a bearer token in the Authorization header. Quick Actions also accept browser=kitesurf.\n\nThe terminal client is available through Homebrew with `brew install cloudflare/cloudflare/kitesurf`.\n\n## Local execution\nCloudflare warns against opening untrusted sites locally, including in Docker. Local workerd lacks a hardened sandbox. Pages can compile WebAssembly at runtime in the default Docker image. Cloudflare blocks this on its hosted service.\n\nConnection examples — https://kitesurf.dev/\nBrowser Run documentation — https://developers.cloudflare.com/browser-run/kitesurf/\nLocal setup and security limits — https://github.com/cloudflare/kitesurf",
+        "status": "confirmed",
+        "verified_at": "2026-12-29",
+        "review_after": "2027-01-12",
+        "scope": {
+          "coverage": "CDP connections, Browser Run authentication, terminal access and local execution limits."
+        },
+        "evidence": {
+          "url": "https://developers.cloudflare.com/browser-run/kitesurf/",
+          "note": "Reviewed December 29, 2026. The Browser Run guide shows the CDP endpoint and token header. The repository documents how local execution differs from hosted Kitesurf.",
+          "sources": [
+            {
+              "label": "Browser Run with Kitesurf",
+              "url": "https://developers.cloudflare.com/browser-run/kitesurf/"
+            },
+            {
+              "label": "Kitesurf README",
+              "url": "https://github.com/cloudflare/kitesurf"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-29"
+      },
+      "description": {
+        "value": "Cloudflare Kitesurf is an experimental, stateless browser engine on Cloudflare Workers. It runs page JavaScript and produces screenshots, PDFs and rendered HTML.",
+        "status": "confirmed",
+        "verified_at": "2026-12-29",
+        "review_after": "2027-01-26",
+        "scope": {
+          "operator": "Cloudflare, Inc.",
+          "engine": "Kitesurf fetches pages, runs JavaScript, computes the layout and paints the result without a Chromium process or browser container.",
+          "limits": "Cloudflare lists limitations for video playback, WebGL, bot challenges that require real TLS fingerprints and long-running authenticated sessions that depend on persistent state. Kitesurf omits tabs, themes, extensions and pixel-perfect rendering.",
+          "license": "Cloudflare released Kitesurf under the Apache License 2.0. Bundled fonts, data and dependencies retain their own licenses."
+        },
+        "evidence": {
+          "url": "https://kitesurf.dev/",
+          "note": "Reviewed December 29, 2026. Cloudflare introduced the experimental engine on August 6, 2026 and announced its open-source release on November 13, 2026.",
+          "sources": [
+            {
+              "label": "Kitesurf announcement",
+              "url": "https://blog.cloudflare.com/kitesurf/"
+            },
+            {
+              "label": "Browser features and limitations",
+              "url": "https://developers.cloudflare.com/browser-run/kitesurf/"
+            },
+            {
+              "label": "Open-source release",
+              "url": "https://blog.cloudflare.com/kitesurf-open-source/"
+            },
+            {
+              "label": "Apache License 2.0",
+              "url": "https://github.com/cloudflare/kitesurf/blob/main/LICENSE"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-29"
+      }
+    }
   }
 ]

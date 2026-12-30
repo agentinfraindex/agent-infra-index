@@ -36,6 +36,8 @@ const related = relatedLink(p, all);
   <div class="page-heading">
     <div class="provider-title"><h1 data-freshness={providerFreshness(p, testSchedule[p.id])}>{p.name}</h1><FeaturedBadge provider={p} /></div>
     <p class="lead">{p.claims.description.value}</p>
+    {p.id === 'cloudflare-browser-rendering' && <p>Browser Run also offers <a href="/p/kitesurf/">Cloudflare Kitesurf</a>, an experimental engine with separate pricing.</p>}
+    {p.id === 'kitesurf' && <p>For headless Chrome on Browser Run, see <a href="/p/cloudflare-browser-rendering/">Cloudflare Browser Rendering</a>.</p>}
   </div>
   <nav class="provider-navigation" aria-label={`${p.name} page sections`}>
     <a href="#pricing-availability">Pricing & free access</a>
@@ -112,6 +114,8 @@ const related = relatedLink(p, all);
   <AgentInstructions provider={p} />
 </Base>
 <style>
+  .page-heading > .lead + p { margin-top: 12px; line-height: 1.6; }
+  .page-heading > .lead + p a { text-decoration: underline; text-underline-offset: 3px; }
   .provider-navigation { display: flex; flex-wrap: wrap; gap: 10px; margin: -12px 0 28px; }
   .provider-navigation a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 15px; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; font-weight: 550; }
   .provider-navigation a:hover { background: white; border-color: var(--ink); }

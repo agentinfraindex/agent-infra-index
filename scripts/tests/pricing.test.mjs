@@ -109,6 +109,16 @@ test('sandbox hours use published defaults, active CPU bounds and original billi
   }
 });
 
+const builtProviders = new URL('../../site/dist/p/', import.meta.url);
+test('the Cloudflare browser listings link to each other beside their descriptions',
+  { skip: !fs.existsSync(builtProviders) && 'Build the site first' }, () => {
+    for (const [from, to] of [['kitesurf', 'cloudflare-browser-rendering'], ['cloudflare-browser-rendering', 'kitesurf']]) {
+      const html = fs.readFileSync(new URL(from + '/index.html', builtProviders), 'utf8');
+      const heading = html.split('class="page-heading"')[1].split('<nav')[0];
+      assert.match(heading, new RegExp(`<a href="/p/${to}/"[^>]*>Cloudflare `));
+    }
+  });
+
 test('browser hours distinguish metered time, prepaid credits, overages and unknowns', () => {
   const reviewed = providers.map(p => ({ ...p, freshness: providerClaims(p, { items: [] }, '2026-12-16') }));
   const rows = browserHours(reviewed);
@@ -117,7 +127,7 @@ test('browser hours distinguish metered time, prepaid credits, overages and unkn
   assert.deepEqual(rows.map(r => r.id), expected.map(p => p.id));
   const costs = Object.fromEntries(rows.map(r => [r.id, r.claim.scope.browser_hour]));
   assert.deepEqual(Object.keys(costs).filter(id => costs[id] === 'Unknown').sort(),
-    ['anchor-browser', 'aside', 'bright-data-browser-api', 'chrome-devtools-mcp', 'easi-run', 'skyvern', 'stagehand', 'staticbox']);
+    ['anchor-browser', 'aside', 'bright-data-browser-api', 'chrome-devtools-mcp', 'easi-run', 'kitesurf', 'skyvern', 'stagehand', 'staticbox']);
   assert.equal(costs.browserless, '$' + (3600 / 30 * 0.002).toFixed(2) + ' overage');
   assert.equal(costs['scrapfly-cloud-browser'], '$' + (3600 / 30 * 6 * 30 / 200000).toFixed(3) + ' in prepaid credits');
   assert.equal(costs.hyperbrowser, '$' + (100 / 1000).toFixed(2));
