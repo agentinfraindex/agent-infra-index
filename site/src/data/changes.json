@@ -1,5 +1,24 @@
 [
   {
+    "id": "2026-12-29-pc-place-monthly-example",
+    "date": "2026-12-29",
+    "provider": "PC Place",
+    "kind": "provider_change",
+    "title": "Added monthly costs for the 4 GB PC",
+    "url": "/p/pc-place/#pricing-availability",
+    "change": "One PC with 4 GB RAM, 2 vCPU and 30 GB disk costs $1.60 for 100 running hours before paused disk charges. Running it for all 30 days costs $8. Paused disk charges count toward the same $8 cap.",
+    "review": {
+      "status": "accepted",
+      "reviewed_at": "2026-12-29",
+      "sources": [
+        {
+          "label": "PC Place pricing",
+          "url": "https://pc.place/pricing"
+        }
+      ]
+    }
+  },
+  {
     "id": "2026-12-29-bitpont-complete-mcp-correction",
     "date": "2026-12-29",
     "provider": "Bitpont",

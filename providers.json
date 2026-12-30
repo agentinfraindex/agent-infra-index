@@ -14628,12 +14628,14 @@
           "billing": "Paused disk charges count toward the cap. A full month paused costs $0.90 for the 4 GB PC or $1.50 for the 8 GB PC. Extra disk costs $0.03 per GB per month.",
           "hourly_rates": "Running rates include $0.004/hour for 1 GB RAM, $0.016/hour for 4 GB and $0.03/hour for 8 GB, billed by the second.",
           "default_size": "Unknown. The entry size has 1 GB RAM, 1 vCPU and 10 GB disk.",
-          "compute_hour": "Unknown monthly example. The published caps and paused disk charges have no reviewed monthly calculation here.",
+          "compute_hour": "$0.016 per running hour for the example PC with 4 GB RAM, 2 vCPU and 30 GB disk.",
+          "monthly_example": "For one 4 GB PC, 100 running hours × $0.016 = $1.60 before paused disk charges. At 24 hours a day for 30 days, 720 hours × $0.016 = $11.52. The monthly cap reduces that to $8.",
+          "published_examples": "With the 4 GB PC paused between sessions, PC Place quotes about $3.50 a month for eight hours each weekday and $4.43 a month for eight hours every day.",
           "operator": "The terms identify PC Place as a business based in Mountain View, California."
         },
         "evidence": {
           "url": "https://pc.place/pricing",
-          "note": "Reviewed December 29, 2026. The December 27 pricing table lists running rates, monthly caps and paused disk prices. The terms updated December 27 define the 30-day billing period and identify the operator.",
+          "note": "Reviewed December 29, 2026. The December 27 pricing page lists running rates, monthly caps and paused disk prices. Its 30-day examples for the 4 GB PC include $8 for continuous use. The terms updated December 27 identify the operator.",
           "sources": [
             {
               "label": "Terms of service",

@@ -138,6 +138,16 @@ test('monthly curves sample the existing models, including allowances, plan mini
   });
 });
 
+test('a reviewed PC Place example without a verified default size has no sandbox curve', () => {
+  const pc = catalogProviders.find(p => p.id === 'pc-place');
+  const dataset = pricingComparison('sandbox-monthly', [pc], pc.claims.pricing.verified_at);
+  const r = row(dataset, pc.id);
+  assert.equal(r.review_state, 'confirmed');
+  assert.equal(r.exclusion_reason, 'configuration_required');
+  assert.deepEqual(r.points, []);
+  assert.deepEqual(comparisonCharts(dataset), []);
+});
+
 test('overdue, unverified, flagged and changed evidence removes marks without dropping listings', () => {
   for (const [id, provider, field] of [
     ['web-data', 'exa', 'usage_rate'], ['web-data', 'firecrawl', 'billing_unit'],

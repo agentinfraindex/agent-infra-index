@@ -66,6 +66,15 @@ const plans = {
     terms: 'Starter · $9/month with 1,000 credits ($10). Linux desktop at $0.18/hour. Assumes extra credits can be purchased.',
     evidence: ['Starter is $9 a month', 'Starter 1,000 a month', '100 credits cost $1', '$0.18 for the Linux desktop'],
   },
+  'pc-place': {
+    base: 0, rate: 0.016, cap: { usd: 8, periodHours: 30 * 24 },
+    terms: '4 GB example · One PC with 2 vCPU and 30 GB disk costs $0.016 per running hour, capped at $8 per 30 days (720 hours). Paused disk charges count toward the cap but are excluded from this estimate.',
+    evidence: [
+      'No upfront plan or setup fee.', 'Each PC has its own cap per 30 days.',
+      'example PC with 4 GB RAM, 2 vCPU and 30 GB disk.', '$0.016/hour for 4 GB',
+      '$8 for 4 GB / 2 vCPUs / 30 GB', 'Paused disk charges count toward the cap.',
+    ],
+  },
   browserbase: {
     base: 20, rate: 0.12, included: 100 * 0.12,
     terms: 'Developer · $20/month includes 100 hours. Additional Regular time costs $0.12/hour.',
@@ -123,15 +132,18 @@ export function monthlyPlan(id, claim, category) {
   if (!plan || quotedRate !== (plan.quotedRate ?? plan.rate) || !plan.evidence.every(piece => saved.some(line => String(line).includes(piece)))) {
     return { terms: 'Unknown. The plan calculation needs review.' };
   }
-  const { base, rate, included = 0, prepaidOnly = false, terms } = plan;
-  return { base, rate, included, prepaidOnly, terms };
+  const { base, rate, included = 0, prepaidOnly = false, terms, cap } = plan;
+  return { base, rate, included, prepaidOnly, terms, cap };
 }
 
 export function monthlyUsd(plan, hours) {
   if (plan.rate == null || !Number.isFinite(hours) || hours < 0 || hours > 1000000) return null;
+  // A per-machine cap cannot price hours split across multiple machines.
+  if (plan.cap && hours > plan.cap.periodHours) return null;
   const additional = Math.max(0, hours * plan.rate - plan.included);
   if (plan.prepaidOnly && additional > 0) return null;
-  return Math.round((plan.base + additional) * 100 + 1e-8) / 100;
+  const total = plan.base + additional;
+  return Math.round((plan.cap ? Math.min(total, plan.cap.usd) : total) * 100 + 1e-8) / 100;
 }
 
 const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
