@@ -31,6 +31,7 @@ const setups: Record<string, [deployment: string, requirements: string | null]> 
   lancedb: ['Retrieval store · self-hosted', 'Provide compute and local disk or object storage for Lance tables. Commercial pricing is unknown, as are embedding and model requirements.'],
   vespa: ['Retrieval store · hosted or self-hosted', 'Configure tensor fields for vector search. Choose Vespa Cloud or provide your own infrastructure. Cloud Startup bills allocated resources by the hour. Embedding and model requirements are unknown.'],
   txtai: ['Retrieval library · self-hosted', 'Run the Python package on your own infrastructure and configure an embeddings index. Budget for the runtime and any models or services you use. Specific model and resource requirements are unknown.'],
+  sinapsi: ['Memory service · hosted MCP', 'An MCP client and a Sinapsi account for private spaces. Public wikis at https://sinapsi.wiki/mcp/hub/ can be queried without an account; private spaces at https://sinapsi.wiki/mcp/ need a token or OAuth sign-in. Sinapsi states that it does not train models on stored content. External model requirements are set by the client.'],
 };
 
 export function memoryGuideDataset(providers: readonly GuideProvider[], queue: ReviewQueue = { items: [] }, now = new Date()) {
