@@ -139,7 +139,8 @@ function monthlyRow(id, claim, issue, category) {
   const config = {};
   if (!browser) {
     const [configuration, vcpu, memory_quantity, memory_unit] = configurations[id] ?? [];
-    if (!configuration || !default_size.startsWith(configuration)) return { ...base, ...changed };
+    if (!configuration) return { ...base, ...excluded('configuration_required', 'No verified default configuration for the hourly rate.') };
+    if (!default_size.startsWith(configuration)) return { ...base, ...changed };
     Object.assign(config, { configuration, vcpu, memory_quantity, memory_unit,
       comparison_basis: 'vendor_default_configuration', resource_equivalent: false });
   }

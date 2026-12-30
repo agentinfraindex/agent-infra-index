@@ -50,6 +50,24 @@ test('recurring allowances offset usage only, and introductory offers never recu
   assert.equal(cost('scrapfly-cloud-browser', 278), null);
 });
 
+test('PC Place estimates running time for one 4 GB PC up to its 30-day cap', () => {
+  const id = 'pc-place';
+  const item = monthlyExample(listing(id)).monthly_example;
+  assert.equal(item.hours, 100);
+  assert.equal(item.usd, 1.60);
+  assert.match(item.terms, /Paused disk charges count toward the cap but are excluded/);
+  assert.equal(cost(id, 0), 0);
+  assert.equal(cost(id, 499), 7.98);
+  assert.equal(cost(id, 500), 8);
+  assert.equal(cost(id, 30 * 24), 8);
+  assert.equal(cost(id, 721), null);
+  for (const key of ['compute_hour', 'hourly_rates', 'monthly_caps', 'plans', 'billing']) {
+    const p = structuredClone(listing(id));
+    p.claims.pricing.scope[key] = 'Terms changed';
+    assert.equal(monthlyExample(p).monthly_example.usd, null, key);
+  }
+});
+
 test('invalid hours, changed evidence and unconfirmed claims cannot produce a bill', () => {
   for (const hours of [null, '', -1, NaN, Infinity, 1000001]) assert.equal(cost('modal', hours), null);
   const p = structuredClone(listing('browserbase'));
