@@ -14608,5 +14608,317 @@
         "reviewed_at": "2026-12-29"
       }
     }
+  },
+  {
+    "id": "pc-place",
+    "category": "sandboxes",
+    "name": "PC Place",
+    "homepage": "https://pc.place",
+    "pricing_url": "https://pc.place/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Linux PCs start at $0.004/hour with a $2 monthly cap for 1 GB RAM, 1 vCPU and 10 GB disk. Billing is per second while running. A paused PC incurs only disk charges.",
+        "status": "confirmed",
+        "verified_at": "2026-12-29",
+        "review_after": "2027-01-05",
+        "scope": {
+          "plans": "No upfront plan or setup fee. Prices are in USD before tax. Each PC has its own cap per 30 days.",
+          "monthly_caps": "Monthly caps are $2 for 1 GB RAM, 1 vCPU and 10 GB disk, $4 for 2 GB / 1 vCPU / 20 GB, $8 for 4 GB / 2 vCPUs / 30 GB and $15 for 8 GB / 2 vCPUs / 50 GB.",
+          "larger_sizes": "16 GB RAM, 4 vCPUs and 100 GB disk cost up to $29 a month. The caps are $55 for 32 GB / 8 vCPUs / 200 GB, $105 for 64 GB / 16 vCPUs / 400 GB and $200 for 128 GB / 32 vCPUs / 800 GB.",
+          "billing": "Paused disk charges count toward the cap. A full month paused costs $0.90 for the 4 GB PC or $1.50 for the 8 GB PC. Extra disk costs $0.03 per GB per month.",
+          "hourly_rates": "Running rates include $0.004/hour for 1 GB RAM, $0.016/hour for 4 GB and $0.03/hour for 8 GB, billed by the second.",
+          "default_size": "Unknown. The entry size has 1 GB RAM, 1 vCPU and 10 GB disk.",
+          "compute_hour": "Unknown monthly example. The published caps and paused disk charges have no reviewed monthly calculation here.",
+          "operator": "The terms identify PC Place as a business based in Mountain View, California."
+        },
+        "evidence": {
+          "url": "https://pc.place/pricing",
+          "note": "Reviewed December 29, 2026. The December 27 pricing table lists running rates, monthly caps and paused disk prices. The terms updated December 27 define the 30-day billing period and identify the operator.",
+          "sources": [
+            {
+              "label": "Terms of service",
+              "url": "https://pc.place/terms"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-29"
+      },
+      "free_access": {
+        "value": "intro_credit",
+        "status": "confirmed",
+        "verified_at": "2026-12-29",
+        "review_after": "2027-01-05",
+        "scope": {
+          "included": "Up to $8 in introductory credit. The first $3 needs no card. Adding a card unlocks another $5.",
+          "conditions": "Without a card, the account has a 2 GB RAM limit and a PC sleeps after an hour of inactivity or sooner if capacity is scarce. A card is required to keep it running around the clock."
+        },
+        "evidence": {
+          "url": "https://pc.place/pricing",
+          "note": "Reviewed December 29, 2026. The pricing page and homepage describe the two credit grants and sleep rules.",
+          "sources": [
+            {
+              "label": "PC Place overview",
+              "url": "https://pc.place"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-29",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## Connect to a PC Place desktop\n- Product and CLI examples: https://pc.place\n- Sizes and billing: https://pc.place/pricing\n- Terms: https://pc.place/terms\n\nThe PC Place CLI uses an account API key with `pc login`. Use `pc ssh` with the PC identifier to reach its Linux shell. Each VM has its own kernel and root access. A person can open the desktop in a browser to watch Chrome or take control of the keyboard and mouse.\n\nPausing preserves disk and memory. Programs stop running during sleep. Check the card requirement for unattended work and the disk charge while paused.",
+        "status": "confirmed",
+        "verified_at": "2026-12-29",
+        "review_after": "2027-01-12",
+        "scope": {
+          "coverage": "CLI login, SSH, desktop control and pause behavior."
+        },
+        "evidence": {
+          "url": "https://pc.place",
+          "note": "Reviewed December 29, 2026. The homepage shows CLI and desktop access. The pricing page explains what persists when paused.",
+          "sources": [
+            {
+              "label": "PC Place CLI and desktop",
+              "url": "https://pc.place"
+            },
+            {
+              "label": "PC sizes and features",
+              "url": "https://pc.place/pricing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-29"
+      },
+      "description": {
+        "value": "PC Place gives agents persistent Linux virtual machines with root access, disk storage and a Chrome desktop. A person can watch or take over the session.",
+        "status": "confirmed",
+        "verified_at": "2026-12-29",
+        "review_after": "2027-01-26",
+        "scope": {
+          "service": "Cloud PCs can stay on continuously with a card on file."
+        },
+        "evidence": {
+          "url": "https://pc.place",
+          "note": "Reviewed December 29, 2026. The product overview and pricing page describe the VM, desktop and conditions for continuous use.",
+          "sources": [
+            {
+              "label": "PC features and limits",
+              "url": "https://pc.place/pricing"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "gpyou",
+    "category": "sandboxes",
+    "name": "GPYou Agent Computers",
+    "homepage": "https://gpyou.ai",
+    "pricing_url": "https://gpyou.ai/computers",
+    "claims": {
+      "pricing": {
+        "value": "A computer with 2 vCPUs and 4 GiB costs $0.008/hour while running, billed by the second. Paused computers cost $0/hour.",
+        "status": "confirmed",
+        "verified_at": "2026-12-29",
+        "review_after": "2027-01-05",
+        "scope": {
+          "billing": "Prepaid balance. Add $10 to $1,000 at a time. No subscription or seat fees. Prices exclude VAT.",
+          "hourly_rates": "$0.008/hour for 2 vCPUs and 4 GiB. Other sizes cost $0.04 per vCPU-hour plus $0.01 per GiB-hour.",
+          "default_size": "2 vCPUs and 4 GiB by default when creating a computer with GPYou CLI 0.10.0 or later.",
+          "compute_hour": "Unknown monthly example. No reviewed monthly calculation is recorded for the $0.008 hourly rate.",
+          "paused": "Pausing stops programs and costs $0/hour. By default, files outside the Ubuntu temporary directory (/tmp) persist for seven days.",
+          "operator": "Scheduled B.V. operates GPYou in Utrecht, Netherlands."
+        },
+        "evidence": {
+          "url": "https://gpyou.ai/computers",
+          "note": "Reviewed December 29, 2026. The rate table applies from December 27, 2026. The homepage lists funding limits. The privacy notice and December 28 terms identify the operator.",
+          "sources": [
+            {
+              "label": "Prepaid balance",
+              "url": "https://gpyou.ai"
+            },
+            {
+              "label": "Privacy notice",
+              "url": "https://gpyou.ai/privacy"
+            },
+            {
+              "label": "Terms of service",
+              "url": "https://app.gpyou.ai/terms"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-29"
+      },
+      "free_access": {
+        "value": "paid_only",
+        "status": "confirmed",
+        "verified_at": "2026-12-29",
+        "review_after": "2027-01-05",
+        "scope": {
+          "included": "Each payment of at least $25 before VAT adds 100 free hours once it clears. Manual and automatic payments both qualify. The prepaid balance remains available.",
+          "conditions": "Only one computer per account can use these hours at a time, and it must have 2 vCPUs and 4 GiB. An additional computer of that size costs $0.008/hour."
+        },
+        "evidence": {
+          "url": "https://gpyou.ai/computers",
+          "note": "Reviewed December 29, 2026. The computer pricing FAQ ties the hours to a qualifying payment and limits concurrent use. The homepage confirms the threshold.",
+          "sources": [
+            {
+              "label": "Funding and eligibility",
+              "url": "https://gpyou.ai"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-29",
+        "card_required": "unknown"
+      },
+      "agent_instructions": {
+        "value": "## Connect to GPYou Agent Computers\n- Computer setup and pricing: https://gpyou.ai/computers\n- Prepaid balance: https://gpyou.ai\n\nChoose a sandbox key under Agents → Computers. Connect an MCP client to https://app.gpyou.ai/mcp over Streamable HTTP with that key as a bearer token. The desktop tool controls the browser and terminal on Ubuntu. Chromium and Playwright are installed.\n\nA person can watch the same 1280 × 720 desktop in Live view, take control and press Esc to hand it back. Pausing ends running programs. Save work outside the guest temporary directory before pausing. Stopping deletes the computer.",
+        "status": "confirmed",
+        "verified_at": "2026-12-29",
+        "review_after": "2027-01-12",
+        "scope": {
+          "coverage": "Sandbox key authentication, MCP desktop control, human takeover and file retention."
+        },
+        "evidence": {
+          "url": "https://gpyou.ai/computers",
+          "note": "Reviewed December 29, 2026. The setup steps and FAQ cover the MCP endpoint, desktop tools and the difference between pausing and stopping.",
+          "sources": [
+            {
+              "label": "Computer setup and pricing",
+              "url": "https://gpyou.ai/computers"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-29"
+      },
+      "description": {
+        "value": "GPYou hosts persistent Ubuntu desktops with Chromium and Playwright. Agents control the browser and terminal over MCP. A person can watch or take over the same session.",
+        "status": "confirmed",
+        "verified_at": "2026-12-29",
+        "review_after": "2027-01-26",
+        "scope": {
+          "service": "Hosted 1280 × 720 Ubuntu desktops with time-limited file retention while paused."
+        },
+        "evidence": {
+          "url": "https://gpyou.ai/computers",
+          "note": "Reviewed December 29, 2026. The computer specifications and Live view instructions describe the shared desktop and retention limits."
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-29"
+      }
+    }
+  },
+  {
+    "id": "kyzon-router",
+    "category": "llm-gateways",
+    "name": "KYZON Router",
+    "homepage": "https://www.kyzon.com/router",
+    "pricing_url": "https://www.kyzon.com/router/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Standard accounts prepay model charges plus a Router fee of 5%, 3% and 2% in successive monthly spend bands. Enterprise pricing above US$10,000 is by quote.",
+        "status": "confirmed",
+        "verified_at": "2026-12-29",
+        "review_after": "2027-01-05",
+        "scope": {
+          "entry_plan": "Standard access requires approval and a prepaid balance. Requests pause when credits run out.",
+          "billing_unit": "The fee applies to combined monthly model spend across providers. Each rate applies only to spend in its band.",
+          "usage_rate": "5% on the first US$500, 3% on the next US$1,500 and 2% on the next US$8,000, in addition to provider model charges.",
+          "other_usage": "Above US$10,000 in monthly model spend, KYZON quotes Enterprise pricing."
+        },
+        "evidence": {
+          "url": "https://www.kyzon.com/router/pricing",
+          "note": "Reviewed December 29, 2026. The Standard pricing table and worked examples show how the fee accumulates across models and bands."
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-29"
+      },
+      "free_access": {
+        "value": "paid_only",
+        "status": "confirmed",
+        "verified_at": "2026-12-29",
+        "review_after": "2027-01-05",
+        "scope": {
+          "included": "No free tier. Credits cover both model charges and the Router fee from the first request.",
+          "limits": "Access requires approval. The minimum credit purchase and card requirement are Unknown."
+        },
+        "evidence": {
+          "url": "https://www.kyzon.com/router/pricing",
+          "note": "Reviewed December 29, 2026. The pricing FAQ explicitly rules out a free tier and explains when requests pause."
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-29",
+        "card_required": "unknown"
+      },
+      "agent_instructions": {
+        "value": "## Send chat requests through KYZON Router\n- Router overview: https://www.kyzon.com/router\n- API documentation: https://www.kyzon.com/router/docs\n- Model catalogue: https://www.kyzon.com/router/models\n- Pricing: https://www.kyzon.com/router/pricing\n\nAfter approval, configure the OpenAI SDK with the Router base URL and KYZON key supplied for the account. Keep the key on the server. For HTTP clients, send a bearer token and POST messages and an enabled model ID to `/chat/completions` relative to that base URL.\n\nCheck model access and accepted parameters for the account. The public catalogue does not establish which models are enabled or where a request will run. KYZON says providers may process requests overseas.",
+        "status": "confirmed",
+        "verified_at": "2026-12-29",
+        "review_after": "2027-01-12",
+        "scope": {
+          "coverage": "Approval, authentication, OpenAI-compatible chat completions, model access and processing location."
+        },
+        "evidence": {
+          "url": "https://www.kyzon.com/router/docs",
+          "note": "Reviewed December 29, 2026. The quickstart covers credentials and the chat endpoint. The logging section explains overseas processing.",
+          "sources": [
+            {
+              "label": "Router API documentation",
+              "url": "https://www.kyzon.com/router/docs"
+            },
+            {
+              "label": "Model catalogue",
+              "url": "https://www.kyzon.com/router/models"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-29"
+      },
+      "description": {
+        "value": "KYZON Router sends OpenAI-compatible chat requests to enabled models from multiple providers using one KYZON key. Access requires approval.",
+        "status": "confirmed",
+        "verified_at": "2026-12-29",
+        "review_after": "2027-01-26",
+        "scope": {
+          "service": "Hosted multi-provider LLM gateway.",
+          "upstreams": "The catalogue marked December 23, 2026 lists 200 models. Developers include OpenAI, Anthropic, Google, DeepSeek and Moonshot AI. The upstream hosting route for an individual request is Unknown.",
+          "operator": "KYZON Pty Ltd (ABN 13 659 990 762) operates kyzon.com. The Australian-owned company was founded in New South Wales in 2022."
+        },
+        "evidence": {
+          "url": "https://www.kyzon.com/router",
+          "note": "Reviewed December 29, 2026. The Router overview and API docs describe approved model access. The catalogue identifies model developers. The December 13 terms and company page identify the operator.",
+          "sources": [
+            {
+              "label": "Router API",
+              "url": "https://www.kyzon.com/router/docs"
+            },
+            {
+              "label": "Model catalogue",
+              "url": "https://www.kyzon.com/router/models"
+            },
+            {
+              "label": "Terms of use",
+              "url": "https://www.kyzon.com/legal/terms"
+            },
+            {
+              "label": "About KYZON",
+              "url": "https://www.kyzon.com/about"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2026-12-29"
+      }
+    }
   }
 ]
