@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-30-a2a-hosting-payments-pricing",
+    "date": "2026-12-30",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "What agent hosting, A2A and agent payments cost",
+    "url": "/pricing/#a2a-hosting-payments",
+    "change": "Compare 11 services. See runtime compute and memory rates, free registry access and transaction fees separately. The comparison distinguishes free software and protocols from paid processing."
+  },
+  {
     "date": "2026-12-29",
     "provider": "Cloudflare Kitesurf",
     "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",

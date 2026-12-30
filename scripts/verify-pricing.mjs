@@ -130,25 +130,36 @@ for (const route of ['/free-tier/sandboxes/', '/free-tier/browser/']) {
 }
 console.log('Monthly examples match HTML, Markdown and provider JSON.');
 
-for (const category of planTableCategories) {
+for (const category of [...planTableCategories, 'a2a_hosting_payments']) {
+  const anchor = category.replaceAll('_', '-');
   const expected = pricingGroups(catalog.providers, { [category]: {} })[0].providers;
-  assert.ok(hub.includes(`href="#${category}"`));
-  assert.ok(read(`/free-tier/${category}/`).includes(`href="/pricing/#${category}"`));
+  assert.ok(hub.includes(`href="#${anchor}"`));
+  assert.ok(read(`/free-tier/${category}/`).includes(`href="/pricing/#${anchor}"`));
   for (const route of ['/pricing/', `/free-tier/${category}/`]) {
     const html = read(route);
-    assert.equal(html.match(new RegExp(` id="${category}"`, "g"))?.length, 1);
+    assert.equal(html.match(new RegExp(` id="${anchor}"`, "g"))?.length, 1);
     const rows = [...html.matchAll(new RegExp(`<tr\\b[^>]*data-${category}-price="([^"]+)"[^>]*>(.*?)</tr>`, "gs"))];
-    assert.deepEqual(rows.map(row => row[1]), expected.map(p => p.id));
+    if (category === 'a2a_hosting_payments') {
+      const section = html.split('id="a2a-hosting-payments"')[1].split('</section>')[0];
+      const groups = [...section.matchAll(/<table\b[^>]*>(.*?)<\/table>/gs)].map(([,table]) =>
+        [...table.matchAll(/data-a2a_hosting_payments-price="([^"]+)"/g)].map(m => m[1]));
+      const services = ['Hosting', 'A2A', 'Payments'];
+      assert.deepEqual(groups.map(group => group.length), [3, 3, 5]);
+      assert.deepEqual(groups, services.map(service => expected
+        .filter(p => p.claims.pricing.scope.service === service).map(p => p.id)));
+      assert.match(text(section), /model tokens.*networking and storage.*gas.*card-network fees.*enterprise add-ons.*tax/);
+    } else assert.deepEqual(rows.map(row => row[1]), expected.map(p => p.id));
     const md = fs.readFileSync(path.join(dist, route, 'index.md'), 'utf8');
-    for (const [index, [, id, row]] of rows.entries()) {
-      const { pricing, free_access } = expected[index].claims;
+    assert.equal(rows.length, expected.length);
+    for (const [, id, row] of rows) {
+      const { pricing, free_access } = expected.find(p => p.id === id).claims;
       assert.ok(row.includes('href="' + pricing.evidence.url + '"') && row.includes('datetime="' + pricing.reviewed_at + '"'), id);
       if (pricing.verified_at && pricing.verified_at !== pricing.reviewed_at) {
         assert.ok(row.includes('datetime="' + pricing.verified_at + '"'), id);
       }
       const { entry_plan, billing_unit, usage_rate } = pricing.scope;
       const terms = [free_access.scope.included, entry_plan, billing_unit, usage_rate];
-      if (category === 'durable-workflows' || category === 'agent-file-storage' || category === 'llm-gateways' || category === 'real-time-messaging' || category === 'agent-ops') {
+      if (category === 'durable-workflows' || category === 'agent-file-storage' || category === 'llm-gateways' || category === 'real-time-messaging' || category === 'agent-ops' || category === 'a2a_hosting_payments') {
         terms.push(free_access.scope.limits);
         if (pricing.scope.other_usage) terms.push(pricing.scope.other_usage);
       }
