@@ -8687,11 +8687,13 @@
           "hourly_rates": "Pro costs $25/month for 1,500 vCPU-hours. Each vCPU includes 4 GiB. Extra usage costs $0.05/vCPU-hour when enabled.",
           "default_size": "Example · 2 vCPUs and 8 GiB on Pro.",
           "compute_hour": "$0.10 in optional overage per awake hour.",
-          "promotion": "The temporary holiday multiplier through January 3 is excluded from recurring estimates."
+          "promotion": "The temporary holiday multiplier through January 3 is excluded from recurring estimates.",
+          "security": "All plans list Vault for secrets, human approvals and a hash-chained audit log. The comparison table marks DLP as coming soon. Free retains audit logs for 30 days, Pro and Max for 90 days.",
+          "regions": "The pricing FAQ lists N. Virginia and Frankfurt."
         },
         "evidence": {
           "url": "https://sandscale.dev/pricing",
-          "note": "Reviewed December 31, 2026. Pro lists 1,500 vCPU-hours a month, 4 GiB included per vCPU and optional overage at $0.05/vCPU-hour. The example uses two running vCPUs."
+          "note": "Reviewed December 31, 2026. Pro lists 1,500 vCPU-hours a month, 4 GiB included per vCPU and optional overage at $0.05/vCPU-hour. The example uses two running vCPUs. The plan table also lists Vault, approvals and audit log retention of 30 days on Free and 90 days on Pro and Max."
         },
         "origin": "primary_source_review",
         "reviewed_at": "2026-12-31"
