@@ -33,7 +33,7 @@ const latency = (week, batches = snapshots) => browserLatency(week, batches, pro
 const [w43] = latency('2026-W43');
 
 test('all four pricing datasets include every listing, dated evidence and explicit exclusions', () => {
-  const counts = { 'web-data': [11, 6], 'memory-entry': [19, 9], 'browser-monthly': [19, 9], 'sandbox-monthly': [38, 12] };
+  const counts = { 'web-data': [11, 6], 'memory-entry': [19, 9], 'browser-monthly': [20, 9], 'sandbox-monthly': [38, 12] };
   assert.deepEqual([...pricingDatasets].sort(), Object.keys(counts).sort());
   for (const id of pricingDatasets) {
     const dataset = pricing(id);
@@ -138,6 +138,20 @@ test('monthly curves sample the existing models, including allowances, plan mini
   });
 });
 
+test('BitFetcher prices billed time without applying signup credit or rounding usage up to a purchase', () => {
+  const provider = catalogProviders.find(p => p.id === 'bitfetcher');
+  const { pricing, free_access } = provider.claims;
+  const dataset = pricingComparison('browser-monthly', [provider], pricing.verified_at);
+  const rate = row(dataset, provider.id);
+  assert.equal(free_access.value, 'intro_credit');
+  assert.equal(free_access.card_required, 'no');
+  assert.equal(rate.rate_usd_per_billed_hour, 2 * 60 * 0.50 / 1000);
+  assert.equal(rate.included_usage_value_usd, 0);
+  assert.equal(rate.one_time_credits_applied, false);
+  assert.equal(rate.points.find(p => p.hours === 100).usd, 6);
+  assert.match(rate.terms, /\$5 minimum.*traffic.*reCAPTCHA/);
+});
+
 test('the Kitesurf beta has no Browser Run hourly rate or monthly curve', () => {
   const kite = catalogProviders.find(p => p.id === 'kitesurf');
   const dataset = pricingComparison('browser-monthly', [kite], kite.claims.pricing.verified_at);
@@ -185,7 +199,8 @@ test('overdue, unverified, flagged and changed evidence removes marks without dr
 });
 
 test('W43 uses exact saved browser totals, immutable sources and successful counts', () => {
-  assert.equal(w43.rows.length, 19);
+  assert.equal(w43.rows.length, 20);
+  assert.equal(row(w43, 'bitfetcher').exclusion_reason, 'unmeasured');
   assert.equal(row(w43, 'kitesurf').exclusion_reason, 'unmeasured');
   assert.equal(w43.methodology_version, 2);
   assert.deepEqual(plotted(w43).map(r => [r.provider_id, (r.total_ms_p50 / 1000).toFixed(6), (r.total_ms_p90 / 1000).toFixed(6)]), [
