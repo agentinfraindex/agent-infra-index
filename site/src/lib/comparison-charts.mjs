@@ -104,7 +104,7 @@ function costPanel(data, title, rows, browser) {
   const marks = series.map(({ row, points, color, right, top, labelY }) => {
     const d = points.map(({ hours, usd }, i) => `${i ? 'L' : 'M'}${x(hours)} ${y(usd)}`).join('');
     const bend = points.find(p => p.hours && p.hours === row.included_hours);
-    const dashed = ['steel', 'solari', 'scrapfly-cloud-browser'].includes(row.provider_id);
+    const dashed = ['browser-use-cloud', 'steel', 'solari', 'scrapfly-cloud-browser'].includes(row.provider_id);
     const name = shortNames[row.provider_id] ?? row.name;
     let endpoint;
     if (row.prepaid_only) {

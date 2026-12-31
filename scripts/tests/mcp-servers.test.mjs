@@ -41,6 +41,17 @@ test('category totals use multi-category membership and mode overlap without inv
  assert.ok(data.categories.every(c=>c.no===0));
 });
 
+test('BitFetcher distinguishes hosted MCP access from access to metered browser tools', () => {
+ const {facts} = rows.bitfetcher;
+ assert.equal(facts.official.value, 'yes');
+ assert.deepEqual(facts.deployment.value, ['hosted']);
+ assert.match(facts.auth.display, /OAuth.*bearer/);
+ assert.match(facts.plan.display, /Cloud Browser enabled/);
+ assert.equal(facts.write_access.value, 'yes');
+ assert.equal(facts.spend.value, 'yes');
+ assert.equal(facts.read_only.value, 'unknown');
+});
+
 test('file storage MCP evidence separates remote drives from local management and filesystem mounts', () => {
  const ids = ['flashdrive', 'mountable', 'agentdrive', 'ctxfs', 'tigerfs'];
  const cohort = mcpServersDataset(providers.filter(p => ids.includes(p.id)), {items: []}, now);

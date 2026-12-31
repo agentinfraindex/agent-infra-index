@@ -4,7 +4,7 @@ export const browserAgentBlocks = {
   id: 'browser-agent-blocks',
   title: 'Getting browser agents past site blocks',
   url: '/guides/browser-agent-blocks/',
-  updated: '2026-12-15',
+  updated: '2026-12-30',
   source_url: 'https://agentinfraindex.com/data/browser-agent-blocks.json',
   description: 'Compare saved browser claims for stealth, proxies, CAPTCHA handling, profile persistence and human takeover, with feature-specific plan limits and unknowns.',
   limits: 'Saved, independently dated public claims only. We have not measured block rates, fingerprint resistance, CAPTCHA success or success on a particular site. The saved browser boards measure a different fixture/navigation/screenshot workload; session-create timings do not establish site access. Unknown means unstated in the saved evidence, not unsupported by the provider. A guide update does not renew a claim or establish account entitlement.',
@@ -22,6 +22,13 @@ export const browserBlockFields = {
 const spec = (display, plan, field, path, quote) => ({ display, plan, field, path, quote });
 const unknownPlan = 'Unknown — feature-specific plan entitlement is not stated in saved claims.';
 export const browserBlockSpecs = {
+  bitfetcher: {
+    stealth: spec('BitFetcher describes a consistent Chromium identity with time zone, languages and geolocation matched to the proxy IP.', unknownPlan, 'description', 'scope.stealth', 'BitFetcher says its modified Chromium presents a consistent device identity and matches the time zone, languages and geolocation to the proxy exit IP.'),
+    proxies: spec('The API defaults to residential proxies with a new exit IP per session. Datacenter and custom proxies are options.', 'Per GB at pay-as-you-go rates, residential costs $4, datacenter $1 and a custom proxy $0.20.', 'description', 'scope.proxies', 'The browser API defaults to residential proxies. Datacenter and custom proxies are optional. Managed proxies use a new exit IP per session by default.'),
+    captcha: spec('BitFetcher says Cloudflare and reCAPTCHA solving is on by default. Success rates are Unknown.', 'Each solved image reCAPTCHA costs 5 credits.', 'description', 'scope.captcha', 'BitFetcher documents automatic Cloudflare and reCAPTCHA solving as enabled by default. Success rates are Unknown.'),
+    persistence: spec('A label reuses the device identity. Each session starts with empty cookies and storage.', unknownPlan, 'description', 'scope.persistence', 'An optional identity label reuses the device across sessions. Cookies and storage start empty each time.'),
+    takeover: spec('Optional recordings last seven days. Live view and human takeover are Unknown.', unknownPlan, 'description', 'scope.recording', 'Session recording is optional. BitFetcher retains recordings for seven days after the session ends.'),
+  },
   browserbase: {
     stealth: spec('Verified uses a separate Chromium configuration; effectiveness is unmeasured.', 'Verified is offered on Scale; Free does not establish Verified access.', 'agent_instructions', 'value', 'Verified uses a separate Chromium configuration and is offered on Scale; a Free plan does not establish Verified or proxy allowance.'),
     proxies: spec('Managed residential proxies are opt-in; rotation is unknown.', 'Bandwidth overage can apply; Free does not establish proxy allowance.', 'agent_instructions', 'value', 'Managed residential proxies are opt-in and can add bandwidth overage charges. Verified uses a separate Chromium configuration and is offered on Scale; a Free plan does not establish Verified or proxy allowance.'),
@@ -58,6 +65,9 @@ export const browserBlockSpecs = {
     takeover: spec('Session watch_url provides live view. Desktop tools are refused during human takeover and resume when control returns.', 'Documented self-hosted session behavior; not a hosted free-plan entitlement.', 'agent_instructions', 'value', "A session's watch_url and session list provide live view. While a person holds takeover control, desktop tools are refused and resume when control is returned."),
   },
 };
+browserBlockSpecs.bitfetcher.proxies.additional = [{ field: 'pricing', path: 'scope.bandwidth', quote: 'Residential traffic costs 8,000 credits ($4) per GB, datacenter traffic 2,000 ($1) and traffic through your own proxy 400 ($0.20).' }];
+browserBlockSpecs.bitfetcher.captcha.additional = [{ field: 'pricing', path: 'scope.usage_rate', quote: 'Each solved image reCAPTCHA costs 5 credits ($2.50 per 1,000).' }];
+
 // Keep both dates visible while the earlier setup review and pricing disagree.
 browserBlockSpecs.steel.stealth.additional = [{ field: 'pricing', path: 'scope.features', quote: browserBlockSpecs.steel.captcha.quote }];
 

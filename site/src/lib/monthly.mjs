@@ -75,6 +75,11 @@ const plans = {
       '$8 for 4 GB / 2 vCPUs / 30 GB', 'Paused disk charges count toward the cap.',
     ],
   },
+  bitfetcher: {
+    base: 0, rate: 0.06,
+    terms: 'Pay as you go · $0.06 per billed hour. The $5 minimum credit purchase, traffic and image reCAPTCHA charges are separate from the time estimate.',
+    evidence: ['Pay as you go · No subscription. Purchases start at $5 for 10,000 credits.', '2 credits per minute, rounded up with a one-minute minimum', '$0.50 per 1,000 credits'],
+  },
   browserbase: {
     base: 20, rate: 0.12, included: 100 * 0.12,
     terms: 'Developer · $20/month includes 100 hours. Additional Regular time costs $0.12/hour.',

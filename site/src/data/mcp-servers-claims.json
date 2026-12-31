@@ -26349,6 +26349,118 @@
       "source_url": "https://ctxfs.dev/",
       "sources": [],
       "review_method": "Official public documentation reviewed December 26, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "bitfetcher",
+      "field": "official",
+      "display": "BitFetcher documents its own MCP server.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-30",
+      "review_after": "2027-01-27",
+      "source_url": "https://docs.bitfetcher.io/mcp/",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 30, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "bitfetcher",
+      "field": "deployment",
+      "display": "Hosted at https://mcp.bitfetcher.io/mcp",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2026-12-30",
+      "review_after": "2027-01-27",
+      "source_url": "https://docs.bitfetcher.io/mcp/",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 30, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "bitfetcher",
+      "field": "transport",
+      "display": "Streamable HTTP.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-30",
+      "review_after": "2027-01-27",
+      "source_url": "https://docs.bitfetcher.io/mcp/",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 30, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "bitfetcher",
+      "field": "auth",
+      "display": "OAuth sign-in or an API key sent as a bearer token.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-30",
+      "review_after": "2027-01-27",
+      "source_url": "https://docs.bitfetcher.io/mcp/",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 30, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "bitfetcher",
+      "field": "tools",
+      "display": "scrape retrieves pages and account_usage reports credits and limits. Browser tools create and close sessions, navigate, read pages, take screenshots and interact with forms.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-30",
+      "review_after": "2027-01-27",
+      "source_url": "https://docs.bitfetcher.io/mcp/tools",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 30, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "bitfetcher",
+      "field": "write_access",
+      "display": "Browser tools can type, click, submit forms and run JavaScript.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-30",
+      "review_after": "2027-01-27",
+      "source_url": "https://docs.bitfetcher.io/mcp/tools",
+      "sources": [],
+      "review_method": "Official public documentation reviewed December 30, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "bitfetcher",
+      "field": "spend",
+      "display": "Scraping and browser sessions use API credits. The max_credits parameter caps a scrape or browser. Residential browsers require approval by default. Automatic scrape retries can use residential traffic separately.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2026-12-30",
+      "review_after": "2027-01-27",
+      "source_url": "https://docs.bitfetcher.io/mcp/limits",
+      "sources": [
+        {
+          "label": "Residential proxy policy",
+          "url": "https://docs.bitfetcher.io/mcp/"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 30, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "bitfetcher",
+      "field": "plan",
+      "display": "Setup describes browser tools for every account. The tool reference lists them for accounts with Cloud Browser enabled. Free allows one concurrent browser across MCP and the API.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2026-12-30",
+      "review_after": "2027-01-27",
+      "source_url": "https://docs.bitfetcher.io/mcp/tools",
+      "sources": [
+        {
+          "label": "MCP setup",
+          "url": "https://docs.bitfetcher.io/mcp/"
+        },
+        {
+          "label": "MCP limits",
+          "url": "https://docs.bitfetcher.io/mcp/limits"
+        }
+      ],
+      "review_method": "Official public documentation reviewed December 30, 2026. No live MCP connection tested."
     }
   ]
 }
