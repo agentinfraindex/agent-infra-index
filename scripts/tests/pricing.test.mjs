@@ -103,8 +103,11 @@ test('sandbox hours use published defaults, active CPU bounds and original billi
   assert.match(vercel.compute_hour, /^Unknown/);
   assert.ok(vercel.compute_hour.includes(usd(4 * 0.0212)));
   assert.ok(vercel.compute_hour.includes(usd(4 * 0.0212 + 2 * 0.128)));
+  assert.match(scopes['northflank-sandboxes'].compute_hour, /^\$0\.03333/);
+  assert.match(scopes['upstash-box'].compute_hour, /Fixed Small/);
+  assert.match(scopes.sandscale.compute_hour, /optional overage/);
   assert.match(vercel.default_size, /45 minutes/);
-  for (const id of ['cloudflare-sandbox', 'northflank-sandboxes', 'sandbase', 'sandscale', 'upstash-box']) {
+  for (const id of ['cloudflare-sandbox', 'sandbase', 'tensorlake', 'fly-sprites']) {
     assert.match(scopes[id].compute_hour, /^Unknown/);
   }
 });
@@ -127,7 +130,8 @@ test('browser hours distinguish metered time, prepaid credits, overages and unkn
   assert.deepEqual(rows.map(r => r.id), expected.map(p => p.id));
   const costs = Object.fromEntries(rows.map(r => [r.id, r.claim.scope.browser_hour]));
   assert.deepEqual(Object.keys(costs).filter(id => costs[id] === 'Unknown').sort(),
-    ['anchor-browser', 'aside', 'bright-data-browser-api', 'chrome-devtools-mcp', 'easi-run', 'kitesurf', 'skyvern', 'stagehand', 'staticbox']);
+    ['anchor-browser', 'aside', 'bright-data-browser-api', 'chrome-devtools-mcp', 'easi-run', 'kitesurf', 'stagehand', 'staticbox']);
+  assert.equal(costs.skyvern, '$' + (3 * 60 / 1000).toFixed(2) + ' for session uptime only');
   assert.equal(costs.browserless, '$' + (3600 / 30 * 0.002).toFixed(2) + ' overage');
   assert.equal(costs['scrapfly-cloud-browser'], '$' + (3600 / 30 * 6 * 30 / 200000).toFixed(3) + ' in prepaid credits');
   assert.equal(costs.hyperbrowser, '$' + (100 / 1000).toFixed(2));

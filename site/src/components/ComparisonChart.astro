@@ -51,7 +51,7 @@ function cells(row) {
   {resultLimits.length > 0 && <p class="limits">{resultLimits.map(row => row.name + ' · ' + row.assumptions).join(' ')}</p>}
   {conditional && <p class="limits">The hollow dot shows a conditional {conditional.name} rate. {conditional.assumptions}</p>}
   {checkpoints && panels.length > 0 && <p class="limits">Diamonds mark where included usage runs out within 400 hours.
-    {prepaid && <> {prepaid.name} stops at about {prepaid.unknown_after_hours.toFixed(2)} hours. Extra credit pricing is unknown.</>}
+    {prepaid && <> {prepaid.name} stops at about {prepaid.unknown_after_hours.toFixed(2)} hours. The plan stops at quota.</>}
     {alternative && <> {alternative.name} uses headless time. Published hourly rates are {alternative.alternative.toLowerCase()}.</>}
   </p>}
   {scatter && <p class="limits">{dataset.limits}</p>}

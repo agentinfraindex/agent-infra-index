@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-12-31-monthly-estimates",
+    "date": "2026-12-31",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "Updated monthly sandbox and browser estimates",
+    "url": "/pricing/#monthly-estimate",
+    "change": "Compare billed hours for named configurations, including preemptible Daytona compute, prepaid Macswarm hours and Skyvern browser uptime. The tables separate recurring allowances from signup credits and explain where hours alone cannot determine cost."
+  },
+  {
     "date": "2026-12-30",
     "provider": "BitFetcher",
     "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",

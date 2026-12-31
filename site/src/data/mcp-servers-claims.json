@@ -1060,12 +1060,12 @@
     {
       "provider": "easi-run",
       "field": "plan",
-      "display": "AGPL-3.0 self-hosted software with no vendor usage fee; operator server and upstream costs remain separate.",
+      "display": "Self-hosted without an hourly or session fee. You pay for your server and third-party services.",
       "saved_refs": [
         {
           "field": "pricing",
           "path": "scope.offer",
-          "quote": "No vendor paid plan is published. easi.run documents AGPL-3.0 self-hosted software with no usage fees; server, electricity, and any upstream proxy or model costs are the operator's and were not measured."
+          "quote": "There is no hourly or session fee. Hosting and third-party costs depend on your setup."
         }
       ]
     },

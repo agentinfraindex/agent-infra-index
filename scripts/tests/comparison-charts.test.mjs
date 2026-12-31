@@ -16,31 +16,23 @@ const queue = fs.existsSync(queuePath) ? JSON.parse(fs.readFileSync(queuePath, '
 const { providers: catalogProviders } = readCatalog(data);
 const providers = catalogProviders.map(p => ({ ...p, freshness: providerClaims(p, queue) }));
 const snapshots = loadSnapshots();
-const day = '2026-12-21';
-// These rate examples were verified on the snapshot day. A later source
-// review can advance confirmation without changing the rates being exercised.
-// Built-page assertions below still use the actual claim dates and review queue.
-const snapshotPlans = new Set(['browserbase', 'browserless', 'e2b', 'hyperbrowser', 'kernel', 'modal', 'steel']);
-const pricingFixtures = catalogProviders.map(provider => {
-  const pricing = provider.claims.pricing;
-  if (!snapshotPlans.has(provider.id) || pricing.verified_at <= day) return provider;
-  return { ...provider, claims: { ...provider.claims, pricing: { ...pricing, verified_at: day } } };
-});
-const pricing = id => pricingComparison(id, pricingFixtures, day);
+// Exercise each comparison on its actual review date.
+const reviewDay = id => id.endsWith('-monthly') ? '2026-12-31' : '2026-12-21';
+const pricing = id => pricingComparison(id, catalogProviders, reviewDay(id));
 const row = (dataset, id) => dataset.rows.find(r => r.provider_id === id);
 const plotted = dataset => dataset.rows.filter(r => !r.exclusion_reason);
 const latency = (week, batches = snapshots) => browserLatency(week, batches, providers);
 const [w43] = latency('2026-W43');
 
 test('all four pricing datasets include every listing, dated evidence and explicit exclusions', () => {
-  const counts = { 'web-data': [11, 6], 'memory-entry': [19, 9], 'browser-monthly': [20, 9], 'sandbox-monthly': [38, 12] };
+  const counts = { 'web-data': [11, 6], 'memory-entry': [19, 9], 'browser-monthly': [20, 11], 'sandbox-monthly': [38, 23] };
   assert.deepEqual([...pricingDatasets].sort(), Object.keys(counts).sort());
   for (const id of pricingDatasets) {
     const dataset = pricing(id);
     assert.equal(dataset.schema_version, 1);
     assert.equal(dataset.json_url, '/data/pricing/' + id + '.json');
     assert.deepEqual([dataset.rows.length, plotted(dataset).length], counts[id]);
-    const listed = pricingFixtures.filter(p => !p.coverage.archived && p.coverage.categories.includes(dataset.category));
+    const listed = catalogProviders.filter(p => !p.coverage.archived && p.coverage.categories.includes(dataset.category));
     assert.deepEqual(dataset.rows.map(r => r.provider_id).sort(), listed.map(p => p.id).sort());
     for (const p of listed) {
       const r = row(dataset, p.id);
@@ -134,7 +126,9 @@ test('monthly curves sample the existing models, including allowances, plan mini
   assert.match(row(sandbox, 'modal').configuration, /0.125 physical cores and 128 MiB/);
   assert.deepEqual(Object.fromEntries(plotted(sandbox).map(r => [r.provider_id, r.points.at(-1).usd])), {
     archil: 38, beam: 24, blinkvm: 23.04, boat: 20, e2b: 43.56, freestyle: 92.57,
-    heaven: 12.96, instabox: 20, luxor: 66.24, macswarm: 139, modal: 0, 'testmu-embody': 71,
+    heaven: 12.96, instabox: 20, luxor: 66.24, macswarm: 400, modal: 0, 'testmu-embody': 47,
+    'simular-box': 80, canter: 6.67, daytona: 74.6, gpyou: 3.2, 'northflank-sandboxes': 13.33,
+    'pc-place': 6.4, phron: 2.32, sandscale: 25, sidehop: 32, uno: 5, 'upstash-box': 4.44,
   });
 });
 
@@ -162,14 +156,19 @@ test('the Kitesurf beta has no Browser Run hourly rate or monthly curve', () => 
   assert.deepEqual(beta.points, []);
 });
 
-test('a reviewed PC Place example without a verified default size has no sandbox curve', () => {
-  const pc = catalogProviders.find(p => p.id === 'pc-place');
-  const dataset = pricingComparison('sandbox-monthly', [pc], pc.claims.pricing.verified_at);
-  const r = row(dataset, pc.id);
-  assert.equal(r.review_state, 'confirmed');
-  assert.equal(r.exclusion_reason, 'configuration_required');
-  assert.deepEqual(r.points, []);
-  assert.deepEqual(comparisonCharts(dataset), []);
+test('example configurations stay distinct from defaults and require matching evidence', () => {
+  const sandbox = pricing('sandbox-monthly');
+  assert.equal(row(sandbox, 'modal').comparison_basis, 'vendor_default_configuration');
+  for (const id of ['pc-place', 'daytona', 'phron', 'uno', 'canter', 'sandscale', 'upstash-box']) {
+    const r = row(sandbox, id);
+    assert.equal(r.comparison_basis, 'vendor_example_configuration');
+    assert.equal(r.resource_equivalent, false);
+    const provider = structuredClone(catalogProviders.find(p => p.id === id));
+    provider.claims.pricing.scope.default_size = 'Different size';
+    const changed = pricingComparison('sandbox-monthly', [provider], reviewDay('sandbox-monthly'));
+    assert.equal(changed.rows[0].exclusion_reason, 'evidence_changed');
+    assert.deepEqual(comparisonCharts(changed), []);
+  }
 });
 
 test('overdue, unverified, flagged and changed evidence removes marks without dropping listings', () => {
@@ -178,9 +177,9 @@ test('overdue, unverified, flagged and changed evidence removes marks without dr
     ['memory-entry', 'cognee', 'entry_plan'], ['browser-monthly', 'browserbase', 'browser_plan'],
     ['sandbox-monthly', 'e2b', 'default_size'],
   ]) {
-    const p = structuredClone(pricingFixtures.find(p => p.id === provider));
+    const p = structuredClone(catalogProviders.find(p => p.id === provider));
     const claim = p.claims.pricing;
-    const check = (reason, date = day) => {
+    const check = (reason, date = reviewDay(id)) => {
       const dataset = pricingComparison(id, [p], date);
       assert.equal(dataset.rows[0].exclusion_reason, reason);
       assert.deepEqual(comparisonCharts(dataset), []);

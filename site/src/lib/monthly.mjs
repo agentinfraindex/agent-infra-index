@@ -1,20 +1,75 @@
 export const examples = { sandboxes: 100, browser: 25 };
-export const limits = 'Each row assumes one plan with its full monthly allowance available. One-time credits, proxies, CAPTCHA, storage, egress, other traffic, model calls, creation fees, concurrency charges and tax are excluded. Session rounding and minimum purchases can raise the bill.';
+export const limits = 'Each row assumes one plan with its full monthly allowance available. One-time credits, proxies, CAPTCHA, storage, egress, other traffic, model calls, creation fees, concurrency charges and separate taxes are excluded. Published tax-inclusive pack prices are used as listed. Session rounding and minimum purchases can raise the bill.';
 
 // Rates are per billed hour. Convert included units to their value on this
 // plan only. The evidence fragments guard against reusing a calculation
 // after the underlying price, plan or allowance changes.
 const plans = {
+  macswarm: {
+    base: 0, rate: 1,
+    terms: 'Starter pack · $1 per billed Pod-hour at the $15 pack rate, tax included. Count ten minutes after the last session. Larger top-up bonuses excluded.',
+    evidence: ['Starter costs $15 for 15 Pod-hours with no subscription.', 'Billing includes ten minutes after the last session.'],
+  },
+  skyvern: {
+    base: 29, rate: 0.18, included: 30000 * 0.001,
+    terms: 'Hobby · $29/month includes 30,000 credits. Session uptime alone uses 180 credits/hour ($0.18). Assumes top-ups as needed. Actions and blocks draw from the same credits.',
+    evidence: ['Hobby · $29/month', 'Hobby includes 30,000 credits per month.', '3 credits per minute and $0.001 per credit'],
+  },
+  'daytona': {
+    base: 0, rate: 0.1865,
+    terms: 'Starter · Preemptible Linux, 2 AMD Zen 3 cores and 4 GiB. The calculator quotes $0.1865/hour. Reclamation can interrupt sessions.',
+    evidence: ['Example · 2 AMD Zen 3 cores and 4 GiB.', 'Starter has no base fee. Preemptible Linux uses $0.0706 per AMD Zen 3 core-hour and $0.0113/GiB-hour. The calculator includes ephemeral disk and rounds unit prices. The sandbox can be reclaimed.'],
+  },
+  'northflank-sandboxes': {
+    base: 0, rate: 0.03333,
+    terms: 'Cloud · Pay as you go for nf-compute-100-2 at $0.03333/hour. Free resources excluded.',
+    evidence: ['Example · nf-compute-100-2, 1 vCPU and 2 GB.', 'Cloud pay as you go lists nf-compute-100-2 at $0.03333/hour. The separate Free plan is excluded.'],
+  },
+  'upstash-box': {
+    base: 0, rate: 0.0111,
+    terms: 'Fixed Small · $0.0111 per box-hour, including idle time. The active CPU plan uses a different meter.',
+    evidence: ['Example · Fixed Small, 2 vCPUs and 4 GB.', 'Fixed Small bills $0.0111/hour while the box exists, including idle time. PAYG Small bills $0.10 per active CPU-hour instead.'],
+  },
+  'sandscale': {
+    base: 25, rate: 0.10, included: 1500 * 0.05,
+    terms: 'Pro · $25/month includes 750 awake hours at 2 vCPUs and 8 GiB. Assumes optional overage at $0.10/hour and no holiday bonus.',
+    evidence: ['Example · 2 vCPUs and 8 GiB on Pro.', 'Pro costs $25/month for 1,500 vCPU-hours. Each vCPU includes 4 GiB. Extra usage costs $0.05/vCPU-hour when enabled.'],
+  },
+  'canter': {
+    base: 0, rate: 4 * 3 / 720, quotedRate: 0.016667,
+    terms: 'Pay as you go · 2 vCPUs and 4 GiB use four units at $3 each per 720 awake hours. Lower tariffs excluded.',
+    evidence: ['Example · 2 vCPUs and 4 GiB, four units.', '$0 base. Four units at $3 each per 720 awake hours. Lower tariffs excluded.'],
+  },
+  'uno': {
+    base: 5, rate: 0.012, included: 750 * 0.012,
+    terms: 'Small outside the Americas · $5/month for 750 hours at 1 vCPU and 1 GB. Extra cloud hours cost $0.012 each. No AI add-on.',
+    evidence: ['Example · 1 vCPU and 1 GB, one cloud hour per hour.', 'Small outside the Americas costs $5/month for 750 cloud hours, then $0.012 per cloud hour. Monthly billing without Uno AI.'],
+  },
+  'phron': {
+    base: 0, rate: 0.0058,
+    terms: 'Standard · 2 vCPUs and 4 GiB cost $0.0058/hour before disk. Paused state costs extra.',
+    evidence: ['Example · Standard, 2 vCPUs and 4 GiB.', 'Standard usage at $0.001/vCPU-hour and $0.00095/GiB-hour. Disk costs another $0.000096/GiB-hour.'],
+  },
+  'sidehop': {
+    base: 0, rate: 0.08,
+    terms: 'Prepaid CPU · 1 core and 2 GB at $0.08/hour with a one-minute minimum. Memory and disk included.',
+    evidence: ['Example · 1 CPU core and 2 GB.', 'Prepaid usage at $0.08/hour with a one-minute minimum. Memory and disk are included.'],
+  },
+  'simular-box': {
+    base: 0, rate: 0.20,
+    terms: 'Pay as you go · 4 vCPUs and 8 GB use 200 credits per awake hour ($0.20). Excludes bonuses and the $5 minimum purchase.',
+    evidence: ['Example · 4 vCPUs and 8 GB.', 'Pay as you go uses 200 credits/hour at 1,000 credits per dollar. Credit purchases start at $5. Bonus credits excluded.'],
+  },
+  'gpyou': {
+    base: 0, rate: 0.008,
+    terms: 'Prepaid · 2 vCPUs and 4 GiB cost $0.008/running hour. Excludes bonus hours tied to payments.',
+    evidence: ['2 vCPUs and 4 GiB by default with CLI 0.10.0 or later.', 'Prepaid usage at $0.008/hour while running. Paused time costs $0. Payment bonuses excluded.'],
+  },
   freestyle: {
     // Both free resource pools cover exactly 50 default VM hours.
     base: 50, rate: 0.26448, included: 50 + 200 * 0.04032 + 400 * 0.0129,
     terms: 'Hobby · $50/month covers $50 of usage after 200 vCPU-hours and 400 GiB-hours each month. At 4 vCPU and 8 GiB, the first 50 hours are free and further hours draw $0.26448 each against the minimum.',
     evidence: ['Hobby costs $50/month with $50 of included usage.', '4 vCPU and 8 GiB.', '$0.04032/vCPU-hour plus $0.0129/GiB-hour', 'Every plan includes 200 vCPU-hours and 400 GiB-hours of RAM per month. Only excess usage counts toward the monthly minimum.'],
-  },
-  macswarm: {
-    base: 99, rate: 0.40, included: 300 * 0.40,
-    terms: 'Pro · $99/month includes 300 Pod-hours. Additional time costs $0.40 per Pod-hour. Include the ten billed minutes after the last session.',
-    evidence: ['Pro costs $99 a month with 300 Pod-hours included.', '$0.40 per extra Pod-hour on Pro.', 'ten minutes after the last session.'],
   },
   e2b: {
     base: 0, rate: 0.1089,
@@ -62,9 +117,9 @@ const plans = {
     evidence: ['Pay as you go $0 a month', '$0.0576 for the default small-x64 size'],
   },
   'testmu-embody': {
-    base: 9, rate: 0.18, included: 1000 / 100,
-    terms: 'Starter · $9/month with 1,000 credits ($10). Linux desktop at $0.18/hour. Assumes extra credits can be purchased.',
-    evidence: ['Starter is $9 a month', 'Starter 1,000 a month', '100 credits cost $1', '$0.18 for the Linux desktop'],
+    base: 9, rate: 0.12, included: 1000 / 100,
+    terms: 'Starter · $9/month with 1,000 credits ($10). Linux desktop at $0.12/hour. Additional credits cost $1 per 100.',
+    evidence: ['Starter is $9 a month', 'Starter 1,000 a month', '100 credits cost $1', '$0.12 for the Linux desktop'],
   },
   'pc-place': {
     base: 0, rate: 0.016, cap: { usd: 8, periodHours: 30 * 24 },
@@ -112,7 +167,7 @@ const plans = {
   },
   'scrapfly-cloud-browser': {
     base: 30, rate: 0.108, included: 30, prepaidOnly: true,
-    terms: 'Discovery · $30/month for 200,000 credits. Time uses 720 credits/hour. Beyond the pool the extra credit price is unknown.',
+    terms: 'Discovery · $30/month for 200,000 credits. Time uses 720 credits/hour. Discovery stops at quota.',
     evidence: ['Discovery · $30/month', '720 credits', '$30 for 200,000 credits', '$0.108 in prepaid credits'],
   },
   solari: {

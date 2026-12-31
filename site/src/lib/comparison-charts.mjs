@@ -2,7 +2,7 @@ import { scaleLinear, scaleLog } from 'd3-scale';
 
 const xml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const ink = '#1b3043', green = '#266655', muted = '#506171', gold = '#905b20', grid = '#cdd4db';
-const colors = [green, '#3f5293', gold, '#8e405d', '#166680'];
+const colors = [green, '#3f5293', gold, '#8e405d', '#166680', '#654493'];
 const label = (x, y, text, anchor = 'start', fill = ink, weight = 400) =>
   `<text x="${x}" y="${y}" text-anchor="${anchor}" font-weight="${weight}" stroke="white" stroke-width="3" paint-order="stroke" fill="${fill}">${xml(text)}</text>`;
 const line = (d, color = grid, width = 1, dash = '') =>
@@ -88,8 +88,11 @@ const shortNames = {
 function costPanel(data, title, rows, browser) {
   const w = browser ? 346 : 310, h = browser ? 264 : 174;
   const x = scaleLinear().domain([0, 400]).range([browser ? 36 : 43, browser ? 221 : 291]);
-  const y = scaleLinear().domain([0, browser ? 90 : 150]).range([h - 30, 16]);
-  const axis = axes(x, y, [0, 100, 200, 300, 400], browser ? [0, 15, 30, 45, 60, 75, 90] : [0, 50, 100, 150], '$');
+  // Prepaid hours can exceed the original $150 sandbox scale.
+  const peak = Math.max(...rows.flatMap(row => row.points.map(p => p.usd ?? 0)));
+  const ceiling = browser ? 90 : Math.max(150, Math.ceil(peak / 100) * 100);
+  const y = scaleLinear().domain([0, ceiling]).range([h - 30, 16]);
+  const axis = axes(x, y, [0, 100, 200, 300, 400], browser ? [0, 15, 30, 45, 60, 75, 90] : y.ticks(3), '$');
   const series = rows.map((row, i) => {
     const points = row.points.filter(p => p.usd !== null);
     const end = points.at(-1);
@@ -113,7 +116,7 @@ function costPanel(data, title, rows, browser) {
       endpoint = line(`M${right + 4} ${top}L235 ${labelY}`, color, 1.2)
         + label(239, labelY + 5, name, 'start', color, 600);
     } else {
-      endpoint = dot(right, top, color, 3) + label(right, top - 10, '$' + points.at(-1).usd, 'end', color, 600);
+      endpoint = dot(right, top, color, 3) + label(right, top < 28 ? top + 18 : top - 10, '$' + points.at(-1).usd, 'end', color, 600);
     }
     return mark(row, line(d, color, 2.6, dashed ? '6 4' : '') + dot(x(0), y(row.base_usd), color, 3)
       + (bend ? diamond(x(bend.hours), y(bend.usd), color) : '') + endpoint);

@@ -105,6 +105,17 @@ function memoryRow(id, scope, issue) {
 }
 
 const configurations = {
+  'daytona': ['Example · 2 AMD Zen 3 cores and 4 GiB.', null, 4, 'GiB'],
+  'northflank-sandboxes': ['Example · nf-compute-100-2, 1 vCPU and 2 GB.', 1, 2, 'GB'],
+  'upstash-box': ['Example · Fixed Small, 2 vCPUs and 4 GB.', 2, 4, 'GB'],
+  'sandscale': ['Example · 2 vCPUs and 8 GiB on Pro.', 2, 8, 'GiB'],
+  'canter': ['Example · 2 vCPUs and 4 GiB, four units.', 2, 4, 'GiB'],
+  'uno': ['Example · 1 vCPU and 1 GB, one cloud hour per hour.', 1, 1, 'GB'],
+  'phron': ['Example · Standard, 2 vCPUs and 4 GiB.', 2, 4, 'GiB'],
+  'sidehop': ['Example · 1 CPU core and 2 GB.', null, 2, 'GB'],
+  'simular-box': ['Example · 4 vCPUs and 8 GB.', 4, 8, 'GB'],
+  'gpyou': ['2 vCPUs and 4 GiB by default with CLI 0.10.0 or later.', 2, 4, 'GiB'],
+  'pc-place': ['Example · 2 vCPUs and 4 GB with 30 GB disk.', 2, 4, 'GB'],
   blinkvm: ['small-x64, 2 vCPUs and 2 GiB.', 2, 2, 'GiB'],
   heaven: ['Medium, 4 vCPUs and 8 GiB.', 4, 8, 'GiB'],
   boat: ['default, 4 vCPU and 8 GB.', 4, 8, 'GB'],
@@ -139,10 +150,10 @@ function monthlyRow(id, claim, issue, category) {
   const config = {};
   if (!browser) {
     const [configuration, vcpu, memory_quantity, memory_unit] = configurations[id] ?? [];
-    if (!configuration) return { ...base, ...excluded('configuration_required', 'No verified default configuration for the hourly rate.') };
+    if (!configuration) return { ...base, ...excluded('configuration_required', 'No verified configuration for the hourly rate.') };
     if (!default_size.startsWith(configuration)) return { ...base, ...changed };
     Object.assign(config, { configuration, vcpu, memory_quantity, memory_unit,
-      comparison_basis: 'vendor_default_configuration', resource_equivalent: false });
+      comparison_basis: configuration.startsWith('Example ·') ? 'vendor_example_configuration' : 'vendor_default_configuration', resource_equivalent: false });
   }
   const included_hours = model.included / model.rate;
   const samples = [...new Set([0, ...checkpoints, ...(included_hours <= 400 ? [included_hours] : [])])].sort((a, b) => a - b);
