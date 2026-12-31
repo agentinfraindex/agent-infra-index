@@ -37,7 +37,7 @@ test('recurring allowances offset usage only, and introductory offers never recu
   assert.equal(cost('browser-use-cloud', 0.5), 0.03);
   assert.equal(cost('modal', 100), 0);
   assert.equal(cost('modal', 2000), 11.4);
-  assert.equal(cost('testmu-embody', 100), 17);
+  assert.equal(cost('testmu-embody', 100), 11);
   assert.equal(cost('browserbase', 0), 20);
   assert.equal(cost('browserbase', 100), 20);
   assert.equal(cost('browserbase', 101), 20.12);
@@ -102,11 +102,29 @@ test('default VM pools precede the minimum and trial Pod-hours never recur', () 
   assert.equal(cost('freestyle', 50), 50);
   assert.equal(cost('freestyle', 239), 50);
   assert.equal(cost('freestyle', 240), 50.25);
-  assert.equal(cost('macswarm', 300), 99);
-  assert.equal(cost('macswarm', 301), 99.40);
+  assert.equal(cost('macswarm', 1), 1);
+  assert.equal(cost('macswarm', 15), 15);
   for (const [id, key] of [['freestyle', 'paid_allowance'], ['freestyle', 'hourly_rates'], ['macswarm', 'hourly_rates']]) {
     const p = structuredClone(listing(id));
     p.claims.pricing.scope[key] = 'Terms changed';
     assert.equal(monthlyExample(p).monthly_example.usd, null);
+  }
+});
+
+test('named plans charge only beyond their recurring pools and fail closed on rate changes', () => {
+  assert.equal(cost('skyvern', 25), 29);
+  assert.equal(cost('skyvern', 200), 35);
+  assert.equal(cost('sandscale', 750), 25);
+  assert.equal(cost('sandscale', 751), 25.10);
+  assert.equal(cost('uno', 750), 5);
+  assert.equal(cost('uno', 850), 6.20);
+  assert.equal(cost('canter', 720), 12);
+  assert.equal(cost('daytona', 100), 18.65);
+  for (const id of ['daytona', 'upstash-box', 'northflank-sandboxes', 'canter', 'phron',
+    'sandscale', 'uno', 'sidehop', 'simular-box', 'gpyou', 'skyvern']) {
+    const p = structuredClone(listing(id));
+    const scope = p.claims.pricing.scope;
+    scope[id === 'skyvern' ? 'browser_meter' : 'hourly_rates'] = 'Terms changed';
+    assert.equal(monthlyExample(p).monthly_example.usd, null, id);
   }
 });

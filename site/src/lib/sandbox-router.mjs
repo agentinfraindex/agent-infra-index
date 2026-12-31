@@ -17,7 +17,7 @@ const pathValue = (claim, path) => path.split('.').reduce((value, key) => value?
 
 const billingSpecs = {
   e2b: ['partial', 'Subscription per month plus metered usage; saved resource-unit rates are unknown.', 'pricing', 'scope.plans', 'Hobby has no base fee; Pro is $150/month plus metered usage.'],
-  daytona: ['known', 'vCPU-hour and GiB-hour; lifecycle state determines billed reserved resources.', 'pricing', 'value', 'Usage: vCPU $0.0504/h, mem $0.0162/GiB-h'],
+  daytona: ['known', 'Core-hour by CPU family and availability type, plus GiB-hour of RAM.', 'pricing', 'value', 'Starter $0 base. Preemptible AMD Zen 3 costs $0.0706/core-hour plus $0.0113/GiB-hour.'],
   modal: ['partial', 'Monthly included compute plus metered compute; saved sandbox resource-unit rates are unknown.', 'pricing', 'value', 'Starter $0 + compute; $30/mo included compute (payment method required)'],
   'vercel-sandbox': ['known', 'Active CPU-hour and provisioned GB-hour, with a one-minute minimum in the saved iad1 Pro example.', 'pricing', 'scope.sandbox_rates', 'iad1 Pro active CPU $0.128/hour; provisioned memory $0.0212/GB-hour with a one-minute minimum. Other regions vary.'],
   'cloudflare-sandbox': ['known', 'GiB-second memory, vCPU-second active CPU and GB-second disk, in addition to the Workers Paid base.', 'pricing', 'scope.additional', 'Memory $0.0000025/GiB-second; active CPU $0.000020/vCPU-second; disk $0.00000007/GB-second. Network, Workers, Durable Objects and logs can add charges. Snapshots are free during public beta only.'],
@@ -65,7 +65,7 @@ const sdkSpecs = {
   'northflank-sandboxes': ['known', ['JavaScript', 'Python'], 'agent_instructions', 'scope.interfaces', 'You create them, run commands, access files, and destroy them programmatically with the JavaScript or Python SDK.'],
   sandbox0: ['known', ['Go', 'Python', 'TypeScript'], 'agent_instructions', 'scope.sdk_languages', 'Go Python TypeScript'],
   sandbase: ['known', ['JavaScript', 'Python', 'E2B-compatible'], 'agent_instructions', 'scope.sdk_languages', 'E2B JavaScript and Python SDK 2.51.0'],
-  'upstash-box': ['known', ['TypeScript', 'Python'], 'free_access', 'scope.sdk_language_typescript', 'The code snippets in this article are written in TypeScript, and require Node.js 18 or above.', ['scope.sdk_language_python', 'If you’re writing Python code, you can instead install upstash-box with pip.']],
+  'upstash-box': ['known', ['TypeScript', 'Python'], 'agent_instructions', 'scope.sdk_language_typescript', 'The code snippets in this article are written in TypeScript, and require Node.js 18 or above.', ['scope.sdk_language_python', 'If you’re writing Python code, you can instead install upstash-box with pip.']],
   'fly-sprites': ['known', ['JavaScript', 'Go', 'Elixir', 'Python', 'REST', 'CLI'], 'pricing', 'scope.sdk_languages', 'CLI Rest API Javascript Go Elixir Python'],
 };
 

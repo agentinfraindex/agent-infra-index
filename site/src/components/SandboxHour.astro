@@ -8,7 +8,7 @@ const base = rows.find(row => row.id === 'e2b');
 const modal = rows.find(row => row.id === 'modal');
 ---
 <section class="hour-table" id="sandbox-hour" aria-labelledby="hour-title">
-  <h2 id="hour-title">What one hour of a default sandbox costs</h2>
+  <h2 id="hour-title">What one hour of a sandbox costs</h2>
   <p>
     {base && <>E2B lists three template defaults. One hour costs {base.claim.scope.compute_hour} </>}
     {modal && <>Modal quotes {modal.claim.scope.compute_hour} </>}
@@ -17,7 +17,7 @@ const modal = rows.find(row => row.id === 'modal');
     <a href="/pricing/#monthly-sandboxes">Compare monthly sandbox costs</a>.
   </p>
   <table>
-    <thead><tr><th scope="col">Pricing source</th><th scope="col">One hour in USD</th><th scope="col">Default size</th><th scope="col">Published rates</th></tr></thead>
+    <thead><tr><th scope="col">Pricing source</th><th scope="col">One hour in USD</th><th scope="col">Configuration</th><th scope="col">Published rates</th></tr></thead>
     <tbody>{rows.map(({id, name, claim, status}) => (
       <tr data-sandbox-hour={id}>
         <th scope="row">
@@ -26,10 +26,10 @@ const modal = rows.find(row => row.id === 'modal');
           {!status.current && <small>{status.label}</small>}
         </th>
         <td class="cost">{claim.scope.compute_hour}</td>
-        <td data-label="Default">{claim.scope.default_size}</td>
+        <td data-label="Configuration">{claim.scope.default_size}</td>
         <td data-label="Rates">{claim.scope.hourly_rates}</td>
       </tr>
     ))}</tbody>
   </table>
-  <p class="limits">Published compute prices for 3,600 seconds, before plan fees, credits, storage, network, egress, proxies, creation charges and taxes. GB and GiB follow each source. These are estimates from pricing pages. We did not run workloads or measure bills.</p>
+  <p class="limits">Examples use the stated size and plan. Published compute prices for 3,600 seconds, before plan fees, credits, storage, network, egress, proxies, creation charges and taxes. GB and GiB follow each source. These are estimates from pricing pages. We did not run workloads or measure bills.</p>
 </section>

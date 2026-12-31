@@ -69,7 +69,7 @@ const knownFacets = {
   'upstash-box': {
     concurrency: ['yes', 'Free plan limits: Concurrent boxes 10; CPU hours per month 5.', 'free_access', 'Free'],
     persistence: ['yes', 'A paused box releases its compute but keeps its files.', 'free_access'],
-    interfaces: ['yes', 'The code snippets in this article are written in TypeScript, and require Node.js 18 or above.', 'free_access'],
+    interfaces: ['yes', 'The code snippets in this article are written in TypeScript, and require Node.js 18 or above.', 'agent_instructions'],
   },
   freestyle: {
     concurrency: ['yes', 'Concurrent VMs on the Free plan: Up to 10.', 'free_access', 'Free'],
@@ -96,9 +96,6 @@ const rateSpecs = {
   'cloudflare-sandbox': { cpu: 0.000020 * 3600, memory: 0.0000025 * 3600, memory_unit: 'GiB-hour', mode: 'active_cpu',
     quote: 'Memory $0.0000025/GiB-second; active CPU $0.000020/vCPU-second; disk $0.00000007/GB-second. Network, Workers, Durable Objects and logs can add charges. Snapshots are free during public beta only.',
     basis: 'Memory $0.0000025/GiB-second; active CPU $0.000020/vCPU-second; disk $0.00000007/GB-second. Network, Workers, Durable Objects and logs can add charges. Snapshots are free during public beta only.' },
-  daytona: { cpu: 0.0504, memory: 0.0162, memory_unit: 'GiB-hour', mode: 'reserved',
-    quote: 'Usage: vCPU $0.0504/h, mem $0.0162/GiB-h',
-    basis: 'Reserved resources are billed according to sandbox state, not just command execution time.' },
   'digitalocean-harness-runtime': { cpu: 0.044, memory: 0.0095, memory_unit: 'GB-hour', mode: 'reserved',
     quote: '$0.044 per vCPU-hour consumed plus $0.0095 per GB-hour allocated, billed per second.',
     basis: '$0.044 per vCPU-hour consumed plus $0.0095 per GB-hour allocated, billed per second.' },
