@@ -261,3 +261,13 @@ test('inbox guide retains exact pricing evidence for the reviewed plans and feat
     }
   }
 });
+
+test('Sandscale pricing retains both plan references used by the sandbox secrets guide', () => {
+  const { records } = JSON.parse(fs.readFileSync(new URL('../../site/src/data/sandbox-secrets-claims.json', import.meta.url)));
+  const plan = providers.find(p => p.id === 'sandscale').claims.pricing;
+  for (const field of ['injection', 'audit']) {
+    const record = records.find(r => r.provider === 'sandscale' && r.field === field);
+    assert.deepEqual(record.saved_refs, [{ field: 'pricing', path: 'scope.security', quote: plan.scope.security }]);
+  }
+  assert.match(plan.scope.security, /Vault for secrets.*30 days.*90 days/);
+});
