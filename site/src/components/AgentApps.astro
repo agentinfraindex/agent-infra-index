@@ -1,0 +1,95 @@
+---
+import McpConfig from './McpConfig.astro';
+import { endpoint } from '../lib/mcp-discovery.mjs';
+
+const checked = '2027-01-01';
+const name = 'Agent Infra Index';
+const api = 'https://agentinfraindex.com/docs/agents/#api';
+const museMessage = `Please create a Custom Connector for ${name} using its public read-only JSON API. Use the API documentation at ${api} to set up lookups without authentication.`;
+const botMessage = `Please add the read-only ${name} MCP server at ${endpoint} using Streamable HTTP with no authentication.`;
+const botPrompt = `grokbot://app/v1/prompt?text=${encodeURIComponent(botMessage)}`;
+const claudeInstall = 'https://claude.ai/customize/connectors?modal=add-custom-connector' +
+  `&connectorName=${encodeURIComponent(name)}&connectorUrl=${encodeURIComponent(endpoint)}`;
+---
+<section class="content-card" id="agent-apps">
+  <h2>Connect an agent app</h2>
+  <nav aria-label="Agent apps">
+    <a href="#meta-muse">Meta Muse</a>
+    <a href="#grok-bot">Grok Bot</a>
+    <a href="#openai-dots">OpenAI Dots</a>
+    <a href="#claude-duet">Claude Duet</a>
+  </nav>
+
+  <article id="meta-muse">
+    <h3>Meta Muse</h3>
+    <p>This setup uses the <a href={api}>public read-only JSON API</a>. Meta’s Muse help page does not document adding a custom MCP server URL directly.</p>
+    <p>Send this message to Muse and follow its prompts. To manage or disconnect the connector, open <strong>Settings → Connectors</strong>.</p>
+    <McpConfig id="muse-message" title="Message for Meta Muse" value={museMessage} label="Copy Muse message" />
+    <p class="sources">Checked <time datetime={checked}>{checked}</time> ·
+      <a href="https://www.meta.com/help/superintelligence/1687253048996149/">Muse connectors</a> ·
+      <a href="https://research.meta.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse">Custom connectors and APIs</a>
+    </p>
+  </article>
+
+  <article id="grok-bot">
+    <h3>Grok Bot</h3>
+    <p>Paste this request into a chat or open a prefilled message. The link does nothing without a primary Bot. It fills only an empty message box and waits for you to send.</p>
+    <McpConfig id="grok-bot-message" title="Message for Grok Bot" value={botMessage} label="Copy Grok Bot message">
+      <a href={botPrompt}>Open message in Grok Bot</a>
+    </McpConfig>
+    <p>You can also add the connector manually in the desktop app. Connected apps apply across your account.</p>
+    <ol>
+      <li>Open <strong>Connect apps</strong> and choose <strong>Add a custom connector</strong> at the bottom.</li>
+      <li>Enter <strong>{name}</strong> for Name and choose <strong>Remote HTTPS</strong> for Type.</li>
+      <li>Enter <code>{endpoint}</code> for Server URL. Leave credentials blank and select <strong>Add plugin</strong>.</li>
+    </ol>
+    <p>A separate option is to add the public Agent Infra Index bot template to Grok Bot.</p>
+    <p><a class="button button-dark template-link" data-mcp-install href="https://x.ai/bot/dmpE52fgk0EDBINzFxODF">Add the Agent Infra Index bot to Grok Bot</a></p>
+    <p class="sources">Checked <time datetime={checked}>{checked}</time> ·
+      <a href="https://docs.grok.com/grok-bot/computer-and-apps">Connect apps</a> ·
+      <a href="https://docs.grok.com/grok-bot/mcp">MCP support</a> ·
+      <a href="https://docs.grok.com/grok-bot/deep-links">Prompt links</a>
+    </p>
+  </article>
+
+  <article id="openai-dots">
+    <h3>OpenAI Dots</h3>
+    <p>Dots can use supported ChatGPT plugins installed and enabled on your account. OpenAI does not explicitly confirm support for custom MCP plugins in dots. Check your dot’s Plugins screen for availability.</p>
+    <p>Custom MCP setup requires ChatGPT Business or Enterprise/Edu on the web.</p>
+    <McpConfig id="dots-endpoint" title="ChatGPT MCP server URL" value={endpoint} label="Copy endpoint" />
+    <ol>
+      <li>As a workspace admin or owner, open <a href="https://chatgpt.com/plugins">ChatGPT Plugins</a> and select <strong>+ → Add custom MCP server</strong>.</li>
+      <li>Enter <strong>{name}</strong>, an optional description and the HTTPS endpoint above. Choose <strong>No authentication</strong> for this Streamable HTTP server.</li>
+      <li>Acknowledge the risk warning and select <strong>Create as a plugin</strong>. Review the discovered tools, then publish the plugin to the workspace.</li>
+      <li>Install and enable the plugin from your personal or workspace plugins. On mobile, open your dot’s profile → <strong>Customize → Plugins</strong> and select it if listed.</li>
+    </ol>
+    <p class="sources">Checked <time datetime={checked}>{checked}</time> ·
+      <a href="https://help.openai.com/en/articles/20001530-getting-started-with-your-dot">Dot plugins</a> ·
+      <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">Workspace access</a> ·
+      <a href="https://developers.openai.com/api/docs/guides/custom-mcp-server">Custom MCP setup</a>
+    </p>
+  </article>
+
+  <article id="claude-duet">
+    <h3>Claude Duet</h3>
+    <p>The install button opens Claude with the connector name and URL filled in. Review and confirm to add it. Claude Duet uses web connectors from the same Claude account. Some features may be limited.</p>
+    <McpConfig id="duet-endpoint" title="Claude MCP server URL" value={endpoint} label="Copy endpoint">
+      <a class="button button-dark" data-mcp-install href={claudeInstall}>Install for Claude Duet</a>
+    </McpConfig>
+    <p>For manual setup in Claude, open <strong>Connectors → Add → Add custom connector</strong>. Paste the Streamable HTTP endpoint above and enter <strong>{name}</strong>. Select <strong>Continue</strong>, check that no authentication is required and select <strong>Add</strong>.</p>
+    <p class="sources">Checked <time datetime={checked}>{checked}</time> ·
+      <a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">Claude Duet</a> ·
+      <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Web connectors</a> ·
+      <a href="https://claude.com/docs/connectors/building/directory-vs-custom">Install links</a> ·
+      <a href="https://claude.com/docs/connectors/custom/add-unlisted">Manual setup</a>
+    </p>
+  </article>
+</section>
+<style>
+  nav { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 16px 0; }
+  article { border-top: 1px solid var(--line); padding: 22px 0; scroll-margin-top: 90px; }
+  article:last-child { padding-bottom: 0; }
+  article .button { text-align: center; }
+  .content-card article p.sources { font-size: 14px; line-height: 1.8; }
+  article .template-link { display: inline-block; white-space: normal; max-width: 100%; }
+</style>

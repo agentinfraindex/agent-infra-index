@@ -1,6 +1,7 @@
 ---
 import Docs from '../layouts/Docs.astro';
 import EvidenceTracks from '../components/EvidenceTracks.astro';
+import AgentApps from '../components/AgentApps.astro';
 import McpEntry from '../components/McpEntry.astro';
 import McpClients from '../components/McpClients.astro';
 import { endpoint } from '../lib/mcp-discovery.mjs';
@@ -15,7 +16,7 @@ const requests = [
   description="Agent Infra Index is an independent directory of infrastructure for AI agents. Compare what providers publish about their services with what we measured in dated tests."
   sections={[
     ['#search', 'Find and compare'], ['#methodology', 'Sources and dates'],
-    ['#mcp', 'Connect via MCP'], ['#api', 'Public API'], ['#submit', 'Submit or correct a listing'],
+    ['#mcp', 'Connect via MCP'], ['#agent-apps', 'Agent apps'], ['#api', 'Public API'], ['#submit', 'Submit or correct a listing'],
     ['#guides', 'Research guides'], ['/docs/agents/', 'Agent reference →'],
   ]}>
   <section class="content-card" id="search">
@@ -42,6 +43,7 @@ const requests = [
   </section>
   <McpEntry />
   <McpClients />
+  <AgentApps />
   <section class="content-card" id="api">
     <h2>Read the public API</h2>
     <p>Open a link for JSON or run the requests below. These lookups need no API key.</p>

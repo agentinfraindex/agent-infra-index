@@ -1,6 +1,7 @@
 ---
 import Docs from '../../layouts/Docs.astro';
 import EvidenceTracks from '../../components/EvidenceTracks.astro';
+import AgentApps from '../../components/AgentApps.astro';
 import McpEntry from '../../components/McpEntry.astro';
 import McpClients from '../../components/McpClients.astro';
 import { cadenceText } from '../../lib/test-schedule.mjs';
@@ -17,7 +18,7 @@ const listRequest = `curl -sS ${endpoint} \\
   description="Use seven read-only MCP tools, query the public API or download dated evidence. Keep the source URL, verification date and limits with each result."
   sections={[
     ['#tools', 'MCP tool schemas'], ['#api', 'API responses'], ['#dates', 'Dates and caching'],
-    ['#discovery', 'Markdown and discovery'], ['#mcp-entry-heading', 'Install MCP'],
+    ['#discovery', 'Markdown and discovery'], ['#mcp-entry-heading', 'Install MCP'], ['#agent-apps', 'Agent apps'],
     ['#research', 'Developer resources'], ['#permissions', 'Permissions and limits'],
     ['/docs/', 'How to use the index →'],
   ]}>
@@ -62,6 +63,7 @@ curl -sS https://agentinfraindex.com/llms.txt
 curl -sS https://agentinfraindex.com/data/benchmarks/latest.json</code></pre><p>Negotiated responses include <code>Vary: Accept</code>. Unsupported representation requests receive HTTP 406. Missing pages return HTTP 404, with a Markdown explanation when requested. Do not treat an error body as a successful research result.</p></section>
   <McpEntry />
   <McpClients />
+  <AgentApps />
   <section class="content-card" id="research"><h2>When to use Agent Infra Index</h2><p>Use this research directory to identify infrastructure for an agent task, compare source-linked pricing and eligibility, inspect dated sandbox or browser measurements, or find official setup documentation. Start with <a href="/llms.txt">llms.txt</a> and our <a href="/agents.md">agent instructions</a>.</p><p>We publish research and public data. We do not provision vendor accounts, execute your agent workloads, process payments, or verify that a listed service meets every requirement. Connect your agent to <a href="/mcp/">our read-only MCP server</a> at <code>{endpoint}</code>. It offers seven tools for task search, provider setup, free access and saved benchmarks. No account or API key is required.</p></section>
   <section class="content-card" id="search"><h2>Search the index</h2><p>Describe what your agent needs to do in <a href="/find/">task search</a>. Use <a href="/find/index.md?q=run+Python">Markdown results</a> or the <a href="/api/solutions?q=run+Python">JSON search API</a> to inspect matching providers, source dates and open questions. MCP clients can call <code>find_solutions</code>.</p></section>
   <section class="content-card"><h2>Three supported research workflows</h2><ol><li><strong>Find a provider.</strong> Choose a <a href="/#directory">category or task</a>, read the brief description, then inspect pricing, eligibility and their individual evidence on the provider page.</li><li><strong>Inspect a measurement.</strong> Read the <a href="/benchmarks/">method and dated results</a>, then use a saved result link and its raw snapshot when citing a batch. Compare within the same workload. Resources and regions differ.</li><li><strong>Start a provider integration.</strong> Open the provider page’s agent instructions and follow its official documentation. Recheck current authentication, account allowance, pricing, cleanup and permissions before making vendor calls.</li></ol></section>

@@ -13,3 +13,7 @@ site/src/data/mcp-servers-claims.json:(?:(?<![A-Za-z0-9])|(?<=\\n))J5[ -]A2A(?![
 scripts/tests/mcp-servers.test.mjs:(?:(?<![A-Za-z0-9])|(?<=\\n))J5[ -]A2A(?![A-Za-z0-9])
 # These are count properties named "local" (hosted/local/self-hosted deployment modes), not hostnames.
 site/src/pages/guides/mcp-servers/index.astro:\b(?:counts|cat)\.local\b
+# Public app name, section id and official documentation paths in the connection guide.
+site/src/components/AgentApps.astro:\bGrok[ -]Bot\b|https://docs\.grok\.com/grok-bot/(?:computer-and-apps|mcp|deep-links)(?=")
+scripts/tests/agent-discovery.test.mjs:\bGrok[ -]Bot\b|docs\.grok\.com/grok-bot/deep-links(?=')
+site/src/data/changes.json:\bGrok Bot\b
