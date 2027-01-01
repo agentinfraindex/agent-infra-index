@@ -1,3 +1,4 @@
+import { pricingReviewDays } from './pricing-review.mjs';
 import { claimState } from './claims.mjs';
 import { monthlyPlan, monthlyUsd, limits } from './monthly.mjs';
 import { pricingGroups } from './pricing.mjs';
@@ -180,13 +181,17 @@ export function pricingComparison(id, providers, now = new Date()) {
     const { id: provider_id, name, claims: { pricing: claim } } = provider;
     const { verified_at, reviewed_at, review_after, evidence, scope } = claim;
     const freshness = provider.freshness?.pricing;
+    const source_changed = provider.freshness?.contexts?.pricing.pending ?? false;
+    // Keep expired rows countable even if a source also changed. The separate
+    // source flag makes the immediate review visible in either case.
     let state = claimState(claim, { now });
     if (state === 'confirmed' && freshness?.current === false)
       state = unavailable[freshness.state] ? freshness.state : 'needs_review';
     const issue = state === 'confirmed' ? null : excluded(state, unavailable[state]);
     const values = category === 'web-data' ? searchRow(provider_id, scope, issue)
       : category === 'memory' ? memoryRow(provider_id, scope, issue) : monthlyRow(provider_id, claim, issue, category);
-    return { provider_id, name, verified_at, reviewed_at: reviewed_at ?? null, review_after, review_state: state, source_url: evidence.url,
+    return { provider_id, name, review_window_days: pricingReviewDays(claim), source_changed,
+      verified_at, reviewed_at: reviewed_at ?? null, review_after, review_state: state, source_url: evidence.url,
       exclusion_reason: null, explanation: null, ...values };
   });
   return { schema_version: 1, id, category, title, summary, json_url: `/data/pricing/${id}.json`,

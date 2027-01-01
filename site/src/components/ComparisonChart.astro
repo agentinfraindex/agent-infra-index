@@ -1,5 +1,6 @@
 ---
 import './hour-table.css';
+import { reviewLabel } from '../lib/pricing-review.mjs';
 import { comparisonCharts } from '../lib/comparison-charts.mjs';
 import { displayUsd } from '../lib/monthly.mjs';
 
@@ -66,7 +67,7 @@ function cells(row) {
             <a href={row.source_url}>{row.name}</a>
             {row.verified_at && <small> Verified {row.verified_at}</small>}
             {!row.verified_at && row.reviewed_at && <small> Reviewed {row.reviewed_at}</small>}
-            {row.review_after && <small> Review due {row.review_after}</small>}
+            <small>{reviewLabel(row.review_window_days, row.review_after, row.source_changed)}</small>
           </>}
         </th>
         {values.map((value, index) => <td data-label={columns[index]}>{value}</td>)}

@@ -1,0 +1,8 @@
+---
+import { pricingReviewDays, reviewLabel } from '../lib/pricing-review.mjs';
+const { claim, changed } = Astro.props;
+---
+<small data-review-window>{reviewLabel(pricingReviewDays(claim), claim.review_after, changed)}</small>
+<style>
+  small { display: block; color: var(--muted); font-size: .875rem; line-height: 1.5; }
+</style>

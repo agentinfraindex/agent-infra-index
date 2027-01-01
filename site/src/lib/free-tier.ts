@@ -1,3 +1,4 @@
+import { pricingReviewDays, reviewLabel } from './pricing-review.mjs';
 import { testSchedule } from './test-schedule.mjs';
 import { ACTIVE_CATS, listed } from './data';
 import { pricingGroups } from './pricing.mjs';
@@ -25,6 +26,7 @@ export const sheets = groups.map(group => ({
       included: claim.sheet_note ?? claim.scope.included ?? claim.scope.eligibility ?? 'Unknown',
       source: claim.evidence.url, checked: claim.reviewed_at ?? claim.verified_at ?? 'unknown',
       review_state: provider.freshness.free.label,
+      review_window: reviewLabel(pricingReviewDays(claim), claim.review_after, provider.freshness.contexts.free_access.pending),
     };
   }),
 }));

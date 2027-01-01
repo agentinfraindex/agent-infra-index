@@ -1,4 +1,5 @@
 ---
+import { pricingReviewDays } from '../lib/pricing-review.mjs';
 import ClaimStatus from './ClaimStatus.astro';
 import { ACCESS, formatDay } from '../lib/claims.mjs';
 const { provider, field } = Astro.props;
@@ -9,7 +10,8 @@ const claim = provider.claims[field];
   <p class="claim-value" data-saved-value>{field === 'free_access' ? ACCESS[claim.value].label : claim.value ?? 'Not yet confirmed'}</p>
   {field === 'free_access' && <p class="muted">Saved access type: <code>{claim.value}</code></p>}
   <ClaimStatus claim={claim} context={provider.freshness.contexts[field]} />
-  <p class="dates">{claim.verified_at ? <>Verified <time datetime={claim.verified_at}>{formatDay(claim.verified_at)}</time>. Recheck due <time datetime={claim.review_after}>{formatDay(claim.review_after)}</time>.</> : 'No confirmed verification date; this claim remains unresolved.'}</p>
+  <p class="dates">{claim.verified_at ? <>Verified <time datetime={claim.verified_at}>{formatDay(claim.verified_at)}</time>. Scheduled review <time datetime={claim.review_after}>{formatDay(claim.review_after)}</time>.</> : 'No confirmed verification date; this claim remains unresolved.'}</p>
+  <p>{pricingReviewDays(claim)}-day review{provider.freshness.contexts[field].pending && ' · source changed, due now'}</p>
   <p class="muted">Saved status: <code>{claim.status}</code>. Dates and recheck deadlines use UTC.</p>
   <p>{claim.evidence.note}</p>
   {claim.review_note && <p>{claim.review_note}</p>}

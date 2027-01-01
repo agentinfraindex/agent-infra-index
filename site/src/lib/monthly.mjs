@@ -182,10 +182,11 @@ const plans = {
   },
 };
 
-export function monthlyPlan(id, claim, category) {
+export function monthlyPlan(id, claim, category, status) {
   const { scope } = claim;
   const hour = category === 'browser' ? scope.browser_hour : scope.compute_hour;
   if (hour.startsWith('Unknown')) return { terms: category === 'browser' ? scope.browser_meter : hour };
+  if (status && !status.current) return { terms: 'Unknown. ' + status.label + '.' };
   const plan = claim.status === 'confirmed' && claim.verified_at && plans[id];
   const saved = [claim.value, ...Object.values(scope)];
   const quotedRate = Number(hour.match(/\$([\d.]+)/)?.[1]);
@@ -223,7 +224,7 @@ export function monthlyExample(provider) {
   const browser = claim.status === 'confirmed' && claim.verified_at && s.browser_hour && s.browser_meter && s.browser_plan;
   const category = browser ? 'browser' : hasSandboxHour(claim) ? 'sandboxes' : null;
   if (!category || !provider.coverage.categories.includes(category)) return {};
-  const plan = monthlyPlan(provider.id, claim, category);
+  const plan = monthlyPlan(provider.id, claim, category, provider.freshness?.pricing);
   const hours = examples[category];
   return { monthly_example: { category, hours, usd: monthlyUsd(plan, hours), terms: plan.terms,
     verified_at: claim.verified_at, ...(!claim.verified_at && { reviewed_at: claim.reviewed_at }), source_url: claim.evidence.url, limits } };

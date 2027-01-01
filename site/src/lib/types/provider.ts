@@ -13,7 +13,8 @@ export interface Provider {
 export type ProviderList = Provider[];
 
 // JSON imports widen literals to strings until validateProviders checks them.
-type ClaimInput = Omit<Claim, 'status' | 'card_required'> & {
+type ClaimInput = Omit<Claim, 'status' | 'card_required' | 'review_basis'> & {
+  review_basis?: string;
   status: string;
   card_required?: boolean | string | null;
 };

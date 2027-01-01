@@ -1,5 +1,14 @@
 [
   {
+    "id": "2027-01-01-pricing-review-windows",
+    "date": "2027-01-01",
+    "provider": "(all)",
+    "kind": "index_update",
+    "title": "See when pricing needs another check",
+    "url": "/pricing/",
+    "change": "Each pricing row shows its review window. Software and protocol licenses get 30 days from verification. Metered plans, promotions, trials, credits and mixed offers get seven. A change to a cited source makes the claim due immediately. Prices and verification dates are unchanged."
+  },
+  {
     "date": "2027-01-01",
     "provider": "Mnemoverse",
     "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
