@@ -63,7 +63,11 @@ def render(node, base):
         href=urljoin(base,a.get('href',''))
         # HTML pages tag outbound links with utm_source=agentinfraindex; Markdown keeps canonical URLs.
         href=strip_outbound_utm(href)
-        if urlparse(href).scheme not in {'https','http','mailto'}:return body
+        # Preserve the documented message composer without allowing arbitrary app links.
+        if urlparse(href).scheme not in {'https','http','mailto'} and not re.fullmatch(
+            r'grokbot://app/v1/prompt\?text=(?:[A-Za-z0-9._~!-]|%[0-9a-fA-F]{2})+', href
+        ):
+            return body
         return ' ['+clean(body).replace(']','\\]')+']('+href.replace(' ','%20').replace('(','%28').replace(')','%29')+') ' if clean(body) else ''
     if re.fullmatch(r'h[1-6]',tag):return '\n\n'+'#'*int(tag[1])+' '+clean(body)+'\n\n'
     if tag=='ol':

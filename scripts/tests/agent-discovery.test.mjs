@@ -325,6 +325,64 @@ test('all install buttons decode to the same named HTTP server and survive expor
   }
 });
 
+test('both docs pages preserve agent app messages, install parameters and dated sources in HTML and Markdown', () => {
+  const apps = [
+    ['Meta Muse', 'muse-message', 'www.meta.com/help/superintelligence/1687253048996149/'],
+    ['Grok Bot', 'grok-bot-message', 'docs.grok.com/grok-bot/deep-links'],
+    ['OpenAI Dots', 'dots-endpoint', 'help.openai.com/en/articles/20001530-getting-started-with-your-dot'],
+    ['Claude Duet', 'duet-endpoint', 'support.claude.com/en/articles/17631495-get-started-with-claude-duet'],
+  ];
+  for (const page of ['docs/', 'docs/agents/']) {
+    const html = built(page + 'index.html').replaceAll('&amp;', '&').replaceAll('&#38;', '&');
+    const markdown = built(page + 'index.md');
+    assert.match(html, /href="#agent-apps"/);
+    const grokArticle = html.split('>Grok Bot</h3>')[1].split('</article>')[0];
+    const template = [...grokArticle.matchAll(/<a([^>]*)>([^<]*)<[/]a>/g)].find(m => m[1].includes('href="https://x.ai/bot/dmpE52fgk0EDBINzFxODF"'));
+    assert.ok(template);
+    assert.equal(template[2], 'Add the Agent Infra Index bot to Grok Bot');
+    assert.ok(markdown.includes('[Add the Agent Infra Index bot to Grok Bot](https://x.ai/bot/dmpE52fgk0EDBINzFxODF)'));
+    for (const [name, id, source] of apps) {
+      const article = html.split('>' + name + '</h3>')[1].split('</article>')[0];
+      const section = markdown.split('### ' + name + '\n')[1].split(/^##+ /m)[0];
+      assert.match(article, /Checked <time [^>]*>2027-01-01<\/time>/);
+      assert.ok(article.includes('href="https://' + source + '?utm_source=agentinfraindex"'));
+      assert.ok(section.includes('Checked 2027-01-01') && section.includes('(https://' + source + ')'));
+      assert.ok(article.includes('data-copy-mcp="' + id + '"'));
+      const snippet = article.match(/<pre id="([^"]+)"[^>]*><code[^>]*>([^<]+)<\/code>/);
+      assert.equal(snippet[1], id);
+      const value = snippet[2];
+      assert.ok(section.includes('```\n' + value + '\n```'), page + name);
+      if (name === 'Meta Muse') {
+        assert.match(value, /create a Custom Connector.*Agent Infra Index.*public read-only JSON API/i);
+        assert.ok(value.includes(site + '/docs/agents/#api'));
+        assert.ok(!value.includes(endpoint));
+        assert.match(section, /does not document adding a custom MCP server URL directly/);
+      } else if (name === 'Grok Bot') {
+        assert.ok(value.includes(endpoint) && value.length <= 1000);
+        assert.match(value, /add .*Agent Infra Index MCP server.*Streamable HTTP.*no authentication/i);
+        const href = 'grokbot://app/v1/prompt?text=' + encodeURIComponent(value);
+        assert.ok(article.includes('href="' + href + '"'));
+        assert.ok(section.includes('[Open message in Grok Bot](' + href + ')'));
+        assert.match(section, /primary Bot.*empty message box.*send/);
+        assert.match(section, /Connect apps.*Add a custom connector.*Remote HTTPS.*Add plugin/s);
+      } else {
+        assert.equal(value, endpoint);
+        if (name === 'OpenAI Dots') {
+          assert.match(section, /does not explicitly confirm support for custom MCP plugins/);
+          assert.match(section, /Business or Enterprise\/Edu.*Add custom MCP server.*No authentication.*Create as a plugin.*Customize → Plugins/s);
+        } else {
+          const href = article.match(/href="(https:\/\/claude\.ai\/customize\/connectors\?[^"]+)"/)[1];
+          assert.deepEqual([...new URL(href).searchParams], [
+            ['modal', 'add-custom-connector'], ['connectorName', 'Agent Infra Index'], ['connectorUrl', endpoint],
+          ]);
+          assert.ok(section.includes('[Install for Claude Duet](' + href + ')'));
+          assert.match(section, /confirm.*same Claude account.*Add custom connector/s);
+        }
+      }
+    }
+  }
+});
+
 test('agent reference publishes the exact tools/list schemas and JSON response excerpts', async () => {
   const markdown = built('docs/agents/index.md');
   const sections = [...markdown.matchAll(/^`([^`]+)`(?: · 404)?\n\n```\n([\s\S]*?)\n```/gm)];
