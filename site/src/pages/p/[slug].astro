@@ -38,6 +38,8 @@ const related = relatedLink(p, all);
     <p class="lead">{p.claims.description.value}</p>
     {p.id === 'cloudflare-browser-rendering' && <p>Browser Run also offers <a href="/p/kitesurf/">Cloudflare Kitesurf</a>, an experimental engine with separate pricing.</p>}
     {p.id === 'kitesurf' && <p>For headless Chrome on Browser Run, see <a href="/p/cloudflare-browser-rendering/">Cloudflare Browser Rendering</a>.</p>}
+    {p.id === 'cloudflare-sandbox' && <p>For a Durable Object SQLite filesystem with pluggable isolate shell, codemode, and experimental container backends, see <a href="/p/cloudflare-computer/">Cloudflare Computer</a>.</p>}
+    {p.id === 'cloudflare-computer' && <p>For container-only Linux sandboxes on Cloudflare Containers, see <a href="/p/cloudflare-sandbox/">Cloudflare Sandbox</a>. Related Cloudflare agent infrastructure: <a href="/p/cloudflare-browser-rendering/">Cloudflare Browser Rendering</a> and <a href="/p/kitesurf/">Cloudflare Kitesurf</a>.</p>}
   </div>
   <nav class="provider-navigation" aria-label={`${p.name} page sections`}>
     <a href="#pricing-availability">Pricing & free access</a>
