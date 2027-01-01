@@ -336,8 +336,8 @@ test('both docs pages preserve agent app messages, install parameters and dated 
     const html = built(page + 'index.html').replaceAll('&amp;', '&').replaceAll('&#38;', '&');
     const markdown = built(page + 'index.md');
     assert.match(html, /href="#agent-apps"/);
-    const grokArticle = html.split('>Grok Bot</h3>')[1].split('</article>')[0];
-    const template = [...grokArticle.matchAll(/<a([^>]*)>([^<]*)<[/]a>/g)].find(m => m[1].includes('href="https://x.ai/bot/dmpE52fgk0EDBINzFxODF"'));
+    const templateArticle = html.split('>Grok Bot</h3>')[1].split('</article>')[0];
+    const template = [...templateArticle.matchAll(/<a([^>]*)>([^<]*)<[/]a>/g)].find(m => m[1].includes('href="https://x.ai/bot/dmpE52fgk0EDBINzFxODF"'));
     assert.ok(template);
     assert.equal(template[2], 'Add the Agent Infra Index bot to Grok Bot');
     assert.ok(markdown.includes('[Add the Agent Infra Index bot to Grok Bot](https://x.ai/bot/dmpE52fgk0EDBINzFxODF)'));
