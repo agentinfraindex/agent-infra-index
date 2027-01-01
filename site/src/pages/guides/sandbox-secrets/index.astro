@@ -1,4 +1,5 @@
 ---
+import McpInstall from '../../../components/McpInstall.astro';
 import Base from '../../../layouts/Base.astro';
 import { listed } from '../../../lib/data';
 import { sandboxSecretsDataset } from '../../../lib/sandbox-secrets';
@@ -58,7 +59,8 @@ const examples = [['e2b', 'outside'], ['modal', 'audit'], ['sandscale', 'injecti
       <li>Audit: which credential and policy actions are recorded, who can read them, how long are they retained, and which plan includes them?</li>
     </ul>
     <p>These are verification questions from the table, not a tested configuration. Resolve unknowns in current official documentation and separately authorized testing before relying on a control.</p>
-    <p><a href="/guides/sandbox-router/">Sandbox router matrix</a> · <a href="/c/sandboxes/">Sandbox directory</a> · <a href="/docs/">Developer resources</a> · <a href="/mcp/">Query the index through MCP</a></p>
+    <p><a href="/guides/sandbox-router/">Sandbox router matrix</a> · <a href="/c/sandboxes/">Sandbox directory</a> · <a href="/docs/agents/">Agent reference</a> · <a href="/mcp/">Query the index through MCP</a></p>
+    <McpInstall />
   </section>
 </Base>
 <style>

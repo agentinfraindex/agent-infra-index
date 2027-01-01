@@ -1,4 +1,5 @@
 ---
+import McpInstall from '../../../components/McpInstall.astro';
 import Base from '../../../layouts/Base.astro';
 import { listed, CATS } from '../../../lib/data';
 import { mcpServersDataset } from '../../../lib/mcp-servers.mjs';
@@ -41,7 +42,8 @@ const planExamples = ['zep', 'deed-page', 'hindsight'].map(id => guide.rows.find
     <p>Plan gates not established by MCP-specific evidence remain unknown; a provider’s general free tier does not prove MCP entitlement.</p>
     <p class="limits"><strong>Limits:</strong> {guide.limits}</p>
     <p>{guide.skills_context.display} <a href={guide.skills_context.source_url}>Official MCP specification</a> · reviewed {guide.skills_context.reviewed_at}.</p>
-    <p><a href={guide.source_url}>Download the same facts as JSON</a> · <a href="/mcp/">Query this data through our MCP server</a></p>
+    <p><a href={guide.source_url}>Download the same facts as JSON</a> · <a href="/mcp/">Query the index through MCP</a></p>
+    <McpInstall />
   </section>
   <section class="matrix" aria-labelledby="coverage">
     <h2 id="coverage">Coverage by category</h2>

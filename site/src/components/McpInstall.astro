@@ -1,0 +1,28 @@
+---
+import { installLinks } from '../lib/mcp-discovery.mjs';
+---
+<div class="mcp-install">
+  <p>Each link opens your client and asks you to confirm before adding Agent Infra Index.</p>
+  <div class="install-links">
+    {installLinks.map(({ name, href }) =>
+      <a class="button button-dark" data-mcp-install href={href}>Install in {name}</a>)}
+  </div>
+</div>
+<style>
+  .mcp-install { container-type: inline-size; margin: 14px 0 18px; }
+  p { margin: 0 0 12px; font-size: 15px; line-height: 1.55; }
+  .install-links { display: grid; gap: 8px; }
+  .install-links a { padding: 10px 8px; text-align: center; text-decoration: none; }
+  @container (min-width: 300px) and (max-width: 609px) {
+    .install-links { grid-template-columns: repeat(2, 1fr); }
+    .install-links a:nth-child(3) { grid-column: 1 / -1; }
+  }
+  @container (min-width: 610px) and (max-width: 829px) {
+    .install-links { grid-template-columns: repeat(6, 1fr); }
+    .install-links a { grid-column: span 2; }
+    .install-links a:nth-last-child(-n+2) { grid-column: span 3; }
+  }
+  @container (min-width: 830px) {
+    .install-links { grid-template-columns: 1fr 1fr 1.4fr 1.1fr 1fr; }
+  }
+</style>

@@ -227,27 +227,44 @@ test('both skill aliases publish one neutral, source-aware research workflow', (
   assert.doesNotMatch(skill, /\b(best|fastest)\b/i);
 });
 
-test('setup Markdown and HTML carry the same ten client configurations, rule and verification', () => {
+const clientPages = ['mcp/', 'docs/', 'docs/agents/'];
+test('setup Markdown and HTML carry the same client configurations, rule and verification', () => {
   const setup = built('get-started.md'), html = built('mcp/index.html');
   assert.match(setup, /^---\nname: .+\ndescription: .+\ntitle: .+\nurl: https:\/\/agentinfraindex\.com\/get-started\.md\n---/);
   assert.match(setup, /Preserve existing MCP entries/i);
   assert.match(setup, /No sign-in, API key/i);
-  const names = ['Cursor', 'Claude Code', 'Codex', 'VS Code', 'Windsurf', 'Cline', 'Gemini CLI', 'OpenCode', 'Claude Desktop', 'ChatGPT'];
+  const names = ['Cursor', 'Claude Code', 'Codex', 'VS Code', 'LM Studio', 'Goose', 'Zed', 'Windsurf', 'Cline', 'Gemini CLI', 'OpenCode', 'Claude Desktop', 'ChatGPT'];
   const examples = [...setup.matchAll(/^### (.+)\n\n.+\n\n```(\w+)\n([\s\S]*?)\n```/gm)];
   assert.deepEqual(examples.map(([, name]) => name), names);
   for (const [, name, language, snippet] of examples) {
-    assert.ok(html.includes('>' + name + '</summary>'), name);
-    assert.ok(html.replaceAll('&quot;', '"').includes(snippet), name);
+    for (const page of clientPages) {
+      const rendered = built(page + 'index.html').replaceAll('&quot;', '"');
+      assert.ok(rendered.includes('>' + name + '</summary>'), page + name);
+      assert.ok(rendered.includes('>' + snippet + '</code>'), page + name);
+      assert.ok(built(page + 'index.md').includes('```\n' + snippet + '\n```'), page + name);
+    }
     assert.ok(snippet.includes(endpoint) && snippet.includes(client), name);
     if (language === 'json') {
       const config = JSON.parse(snippet);
-      const section = name === 'VS Code' ? 'servers' : name === 'OpenCode' ? 'mcp' : 'mcpServers';
+      const section = { 'VS Code': 'servers', OpenCode: 'mcp', Zed: 'context_servers' }[name] ?? 'mcpServers';
       const entry = config[section][client];
       assert.equal(entry[{ Windsurf: 'serverUrl', 'Gemini CLI': 'httpUrl' }[name] ?? 'url'], endpoint);
       const type = { 'VS Code': 'http', OpenCode: 'remote', Cline: 'streamableHttp' }[name];
       if (type) assert.equal(entry.type, type);
     } else if (language === 'sh') {
-      assert.match(snippet, / mcp add /);
+      assert.equal(snippet, name === 'Claude Code'
+        ? `claude mcp add --transport http --scope user ${client} ${endpoint}`
+        : `codex mcp add ${client} --url ${endpoint}`);
+    } else if (language === 'yaml') {
+      assert.equal(name, 'Goose');
+      assert.equal(snippet, `extensions:
+  ${client}:
+    name: ${client}
+    type: streamable_http
+    uri: ${endpoint}
+    timeout: 300
+    enabled: true
+    description: Read-only infrastructure research`);
     } else {
       assert.match(snippet, /Authentication: None/);
     }
@@ -263,16 +280,90 @@ test('setup Markdown and HTML carry the same ten client configurations, rule and
   ].join('\n')));
 });
 
-test('the only install links decode to the Cursor and VS Code HTTP configurations', () => {
-  const html = built('mcp/index.html').replaceAll('&#38;', '&').replaceAll('&amp;', '&');
-  const links = [...html.matchAll(/href="([^"]+)"[^>]*>Install in /g)].map(match => match[1]);
-  assert.equal(links.length, 2);
-  const cursor = new URL(links.find(link => link.startsWith('cursor:')));
-  assert.equal(cursor.host + cursor.pathname, 'anysphere.cursor-deeplink/mcp/install');
-  assert.equal(cursor.searchParams.get('name'), client);
-  assert.deepEqual(JSON.parse(Buffer.from(cursor.searchParams.get('config'), 'base64').toString()), { url: endpoint });
-  const vscode = links.find(link => link.startsWith('vscode:mcp/install?'));
-  assert.deepEqual(JSON.parse(decodeURIComponent(vscode.split('?')[1])), { name: client, type: 'http', url: endpoint });
+test('all install buttons decode to the same named HTTP server and survive export where supported', () => {
+  const targets = ['Cursor', 'VS Code', 'VS Code Insiders', 'LM Studio', 'Goose'];
+  const pages = ['', ...clientPages, 'pricing/', ...['agent-email-inboxes', 'browser-agent-blocks',
+    'claude-agent-guardrails', 'mcp-servers', 'sandbox-router', 'sandbox-secrets', 'shared-agent-memory'
+  ].map(guide => 'guides/' + guide + '/')];
+  const setup = built('get-started.md');
+  for (const page of pages) {
+    const html = built(page + 'index.html').replaceAll('&#38;', '&').replaceAll('&amp;', '&');
+    const markdown = built(page + 'index.md');
+    const links = [...html.matchAll(/<a [^>]*href="([^"]+)"[^>]*>Install in ([^<]+)<\/a>/g)];
+    assert.deepEqual(links.map(([, , name]) => name), targets, page);
+    for (const [, href, name] of links) {
+      const url = new URL(href);
+      const params = url.searchParams;
+      assert.ok(setup.includes(`[Install in ${name}](${href})`));
+      if (name === 'Goose') {
+        assert.equal(url.protocol, 'goose:');
+        assert.equal(url.host, 'extension');
+        assert.deepEqual(Object.fromEntries(params), {
+          url: endpoint, type: 'streamable_http', timeout: '300', id: client, name: client,
+          description: 'Read-only infrastructure research',
+        });
+        continue;
+      }
+      assert.ok(markdown.includes(`[Install in ${name}](${href})`), page + name);
+      if (name === 'VS Code Insiders') {
+        assert.equal(url.origin + url.pathname, 'https://vscode.dev/redirect');
+        const redirect = new URL(params.get('url'));
+        assert.equal(redirect.protocol + redirect.pathname, 'vscode-insiders:mcp/install');
+        assert.deepEqual(JSON.parse(decodeURIComponent(redirect.search.slice(1))), { name: client, type: 'http', url: endpoint });
+        continue;
+      }
+      assert.equal(params.get('name'), client);
+      if (name === 'VS Code') {
+        assert.equal(url.origin + url.pathname, 'https://vscode.dev/redirect/mcp/install');
+        assert.deepEqual(JSON.parse(params.get('config')), { type: 'http', url: endpoint });
+      } else {
+        assert.equal(url.origin + url.pathname, name === 'Cursor'
+          ? 'https://cursor.com/en/install-mcp' : 'https://lmstudio.ai/install-mcp');
+        assert.deepEqual(JSON.parse(Buffer.from(params.get('config'), 'base64').toString()), { url: endpoint });
+      }
+    }
+  }
+});
+
+test('agent reference publishes the exact tools/list schemas and JSON response excerpts', async () => {
+  const markdown = built('docs/agents/index.md');
+  const sections = [...markdown.matchAll(/^`([^`]+)`(?: · 404)?\n\n```\n([\s\S]*?)\n```/gm)];
+  const listed = (await rpc('tools/list', {})).tools;
+  const examples = JSON.parse(read('site/src/data/agent-api-examples.json'));
+  assert.deepEqual(sections.map(([, label, json]) => [label, JSON.parse(json)]), [
+    ...listed.map(({ name, inputSchema }) => [name, inputSchema]), ...Object.entries(examples),
+  ]);
+  for (const file of ['llms.txt', 'llms-full.txt', 'agents.md', 'sitemap.xml']) {
+    assert.ok(built(file).includes(site + '/docs/agents/'), file);
+  }
+});
+
+test('both docs pages negotiate their built Markdown and link to each other', async () => {
+  const negotiate = createMiddleware(JSON.parse(read('site/src/data/markdown.generated.json')));
+  for (const page of ['docs/', 'docs/agents/']) {
+    const html = built(page + 'index.html');
+    assert.match(html, /href="\/docs\/agents\/">For agents</);
+    for (const nav of ['desktop-nav', 'mobile-nav', 'Footer navigation']) {
+      const links = html.slice(html.indexOf(nav)).split('</nav>')[0];
+      assert.match(links, /href="\/docs\/"[^>]*>\s*Docs\s*</);
+    }
+    const other = page === 'docs/' ? 'docs/agents/' : 'docs/';
+    assert.ok(built(page + 'index.md').includes('](' + site + '/' + other + ')'));
+    for (const accept of ['text/html', 'text/markdown', 'application/xml']) {
+      const response = await negotiate({
+        request: new Request(site + '/' + page, { headers: { Accept: accept } }),
+        next: () => new Response(html, { headers: { 'Content-Type': 'text/html' } }),
+      });
+      assert.equal(response.status, accept === 'application/xml' ? 406 : 200);
+      if (response.ok) assert.equal(await response.text(), accept === 'text/html' ? html : built(page + 'index.md'));
+    }
+  }
+  const missing = await negotiate({
+    request: new Request(site + '/missing/', { headers: { Accept: 'text/markdown' } }),
+    next: () => new Response('', { status: 404, headers: { 'Content-Type': 'text/html' } }),
+  });
+  assert.equal(missing.status, 404);
+  assert.ok((await missing.text()).includes(site + '/docs/agents/'));
 });
 
 test('prompt and rule buttons target exact selectable text and announce success', () => {

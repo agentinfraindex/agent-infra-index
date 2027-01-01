@@ -1,4 +1,4 @@
-import { agentRule, clients, endpoint } from '../lib/mcp-discovery.mjs';
+import { agentRule, clients, endpoint, installLinks } from '../lib/mcp-discovery.mjs';
 import { SITE } from '../lib/seo.mjs';
 
 export function GET() {
@@ -16,6 +16,10 @@ url: ${SITE}/get-started.md
 Add the remote Streamable HTTP MCP server \`agent-infra-index\` at ${endpoint} to the user's client. No sign-in, API key or authorization header is required.
 
 ## 1. Connect one client
+
+Each install link opens the client and asks for confirmation before adding the server.
+
+${installLinks.map(({ name, href }) => `- [Install in ${name}](${href})`).join('\n')}
 
 Identify the active client and use only its section below. Use the user's configuration unless they requested project scope. Inspect the current settings first. Preserve existing MCP entries, unrelated settings and comments. Merge just the named server into the existing object. Skip a matching entry. If the name already points elsewhere, ask before replacing it.
 

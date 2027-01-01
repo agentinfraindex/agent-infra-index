@@ -1,0 +1,98 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import EvidenceTracks from '../../components/EvidenceTracks.astro';
+import McpEntry from '../../components/McpEntry.astro';
+import McpClients from '../../components/McpClients.astro';
+import { cadenceText } from '../../lib/test-schedule.mjs';
+import { endpoint } from '../../lib/mcp-discovery.mjs';
+import { mcpTools } from '../../lib/mcp.mjs';
+import examples from '../../data/agent-api-examples.json';
+
+const listRequest = `curl -sS ${endpoint} \\
+  -H 'Content-Type: application/json' \\
+  -H 'Accept: application/json, text/event-stream' \\
+  --data '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'`;
+---
+<Docs title="Agent reference"
+  description="Use seven read-only MCP tools, query the public API or download dated evidence. Keep the source URL, verification date and limits with each result."
+  sections={[
+    ['#tools', 'MCP tool schemas'], ['#api', 'API responses'], ['#dates', 'Dates and caching'],
+    ['#discovery', 'Markdown and discovery'], ['#mcp-entry-heading', 'Install MCP'],
+    ['#research', 'Developer resources'], ['#permissions', 'Permissions and limits'],
+    ['/docs/', 'How to use the index →'],
+  ]}>
+  <section class="content-card" id="tools">
+    <h2>MCP tool schemas</h2>
+    <p>Send one JSON-RPC request per <strong>POST</strong> to <code>{endpoint}</code> using Streamable HTTP. No authentication, session or API key is required. <code>GET /mcp</code> returns HTTP 405. The trailing slash in <a href="/mcp/">/mcp/</a> opens the setup page.</p>
+    <pre><code>{listRequest}</code></pre>
+    <p>Each entry below shows the tool name and its <code>inputSchema</code> from <code>tools/list</code>. For <code>tools/call</code>, pass the name and an <code>arguments</code> object in <code>params</code>.</p>
+    {mcpTools.map(({ name, inputSchema }) =>
+      <details>
+        <summary><code>{name}</code></summary>
+        <pre><code>{JSON.stringify(inputSchema, null, 2)}</code></pre>
+      </details>)}
+  </section>
+  <section class="content-card" id="api">
+    <h2>Public JSON responses</h2>
+    <p>Use GET. These excerpts from January 1, 2027 keep selected fields and array entries. Fetch the linked URLs for current values.</p>
+    <p>Search with <code>q</code>, then pass a result’s <code>id</code> as <code>provider</code> for setup. For task queries, <a href="/api/recommendations">list tasks</a> or read <code>tasks</code> in the HTTP 404 response to an unknown ID.</p>
+    {Object.entries(examples).map(([path, example]) =>
+      <details>
+        <summary><code>{path}</code> {Object.hasOwn(example, 'error') && ' · 404'}</summary>
+        <pre><code>{JSON.stringify(example, null, 2)}</code></pre>
+        <a href={path}>GET {path}</a>
+      </details>)}
+  </section>
+  <section class="content-card" id="dates">
+    <h2>Dates, caching and request limits</h2>
+    <ul>
+      <li><code>as_of</code> dates the task search or task evaluation. <code>status_as_of_build</code> dates the provider export. Neither tells you when an individual price was checked.</li>
+      <li>In setup responses and provider claims, <code>verified_at</code> records confirmation and <code>review_after</code> is the UTC date a recheck is due. Recheck changed or overdue claims at the source. Free-tier offers use <code>checked</code> and <code>review_state</code>.</li>
+      <li>In the latest benchmark export, <code>week</code> and <code>date</code> identify the batch. Keep each <code>results[].date</code> with its measurements. <a href="/data/benchmarks/boards/sandboxes.json">Board rows</a> use <code>measured_at</code>. The schedule maps provider IDs to <code>last_tested</code>, <code>next_due</code> and <code>next_retest</code>. Future dates are targets. A null <code>last_tested</code> means no recorded test date.</li>
+    </ul>
+    <p>The research endpoints under <code>/api/*</code> send <code>Cache-Control: no-store</code>. The <code>/data/*.json</code> downloads above send <code>Cache-Control: public, max-age=0, must-revalidate</code>, an <code>ETag</code> and <code>Access-Control-Allow-Origin: *</code>.</p>
+    <p>There is no guaranteed request allowance. Respect HTTP 429 and wait as directed by <code>Retry-After</code>. The hosted <a href="/submit/">form</a> and <a href="/submit.md">POST /api/submit</a> share 5 attempts per IP per 10 minutes. Submit only with authorization.</p>
+  </section>
+  <section class="content-card" id="discovery">
+    <h2>Discovery files</h2>
+    <p><a href="/llms.txt">/llms.txt</a> lists entry points. <a href="/llms-full.txt">/llms-full.txt</a> links the full catalog. Read <a href="/agents.md">/agents.md</a> for research instructions and <a href="/get-started.md">/get-started.md</a> for client setup.</p>
+  </section>
+  <section class="content-card" id="markdown"><h2>Read a page as Markdown</h2><p>Send a GET request to the normal page URL with <code>Accept: text/markdown</code>. Request <code>text/html</code> for the human view. The same published content is available at the page’s <code>index.md</code> URL, such as <a href="/index.md">/index.md</a> or <a href="/p/agentmail/index.md">/p/agentmail/index.md</a>. No account, API key or JavaScript is required for reading.</p><pre><code>curl -sS -H 'Accept: text/markdown' https://agentinfraindex.com/
+curl -sS https://agentinfraindex.com/llms.txt
+curl -sS https://agentinfraindex.com/data/benchmarks/latest.json</code></pre><p>Negotiated responses include <code>Vary: Accept</code>. Unsupported representation requests receive HTTP 406. Missing pages return HTTP 404, with a Markdown explanation when requested. Do not treat an error body as a successful research result.</p></section>
+  <McpEntry />
+  <McpClients />
+  <section class="content-card" id="research"><h2>When to use Agent Infra Index</h2><p>Use this research directory to identify infrastructure for an agent task, compare source-linked pricing and eligibility, inspect dated sandbox or browser measurements, or find official setup documentation. Start with <a href="/llms.txt">llms.txt</a> and our <a href="/agents.md">agent instructions</a>.</p><p>We publish research and public data. We do not provision vendor accounts, execute your agent workloads, process payments, or verify that a listed service meets every requirement. Connect your agent to <a href="/mcp/">our read-only MCP server</a> at <code>{endpoint}</code>. It offers seven tools for task search, provider setup, free access and saved benchmarks. No account or API key is required.</p></section>
+  <section class="content-card" id="search"><h2>Search the index</h2><p>Describe what your agent needs to do in <a href="/find/">task search</a>. Use <a href="/find/index.md?q=run+Python">Markdown results</a> or the <a href="/api/solutions?q=run+Python">JSON search API</a> to inspect matching providers, source dates and open questions. MCP clients can call <code>find_solutions</code>.</p></section>
+  <section class="content-card"><h2>Three supported research workflows</h2><ol><li><strong>Find a provider.</strong> Choose a <a href="/#directory">category or task</a>, read the brief description, then inspect pricing, eligibility and their individual evidence on the provider page.</li><li><strong>Inspect a measurement.</strong> Read the <a href="/benchmarks/">method and dated results</a>, then use a saved result link and its raw snapshot when citing a batch. Compare within the same workload. Resources and regions differ.</li><li><strong>Start a provider integration.</strong> Open the provider page’s agent instructions and follow its official documentation. Recheck current authentication, account allowance, pricing, cleanup and permissions before making vendor calls.</li></ol></section>
+  <EvidenceTracks />
+  <section class="content-card"><h2>Free-tier cheat sheet</h2><p>Compare the included usage, card rules and check dates by category. Each row links to the official source. Use the <a href="/free-tier/">web guide</a>, <a href="/free-tier/index.md">Markdown tables</a> or <a href="/data/free-tier.json">JSON data</a>.</p></section>
+  <section class="content-card"><h2>Sandbox picker data</h2><p>The <a href="/sandboxes/picker/">sandbox picker</a> keeps unknown facets unknown and combines saved claim dates with existing measurements. <a href="/data/sandbox-picker.json">Download its facet, evidence, rate and coverage data as JSON</a>.</p></section>
+  <section class="content-card"><h2>Who issues and accepts Workload Authorization Grants</h2><p><a href="/guides/workload-authorization-grants/">See issuer status, evidence for MCP services that accept grants and measured revocation latency</a>. <a href="/data/workload-authorization-grants.json">Read the same facts as JSON</a>.</p></section>
+  <section class="content-card"><h2>Claude Managed Agents Terraform guardrails</h2><p><a href="/guides/claude-agent-guardrails/">Check plans for code-commit access, secret reads, workspace spend limits, allowed sites and risky tools</a>. An offline demo and explicit provider limits for the free, open-source kit published by Agent Infra Index. Not affiliated with or endorsed by Anthropic. <a href="/data/claude-agent-guardrails.json">Read the checks as JSON</a>.</p></section>
+  <section class="content-card"><h2>Official MCP servers</h2><p><a href="/guides/mcp-servers/">Compare official MCP availability, hosted and local deployment, authentication, tools and plan gates</a> across every listed provider and category, with dated claims and explicit unknowns. No provider MCP server tested for this guide. <a href="/data/mcp-servers.json">Download the same facts as JSON</a>.</p></section>
+  <section class="content-card"><h2>Email inboxes for agents</h2><p><a href="/guides/agent-email-inboxes/">Compare mailbox models, pricing, receiving, sending, domains, MCP, events and authentication setup</a> across all listed inbox providers. Dated claims and unknowns. Deliverability is unmeasured. <a href="/data/agent-email-inboxes.json">Read the same facts as JSON</a>.</p></section>
+  <section class="content-card"><h2>Keeping API keys safe inside agent sandboxes</h2><p><a href="/guides/sandbox-secrets/">Compare secret delivery, external brokering, egress, isolation, images and audit claims</a> with independent dates and explicit unknowns. No provider security was tested. <a href="/data/sandbox-secrets.json">Read the same facts as JSON</a>.</p></section>
+  <section class="content-card"><h2>Shared memory for multi-agent teams</h2><p><a href="/guides/shared-agent-memory/">Compare memory scopes, shared reads/writes, permissions, MCP access and deployment</a> across all listed memory providers, with dated claims, plan limits and unknowns. Recall quality, conflicts and latency are unmeasured. <a href="/data/shared-agent-memory.json">Read the same facts as JSON</a>.</p></section>
+  <section class="content-card"><h2>Browser agents and site blocks</h2><p><a href="/guides/browser-agent-blocks/">Compare saved stealth, proxy, CAPTCHA, persistence and takeover claims</a> for every listed browser, with plan limits and independent dates. Block rates are unmeasured. <a href="/data/browser-agent-blocks.json">Read the same facts as JSON</a>.</p></section>
+  <section class="content-card"><h2>Sandbox router matrix</h2><p>The <a href="/guides/sandbox-router/">sandbox router matrix</a> shows the billing, access, startup, session, persistence, region, SDK and isolation fields a common sandbox API must preserve. Unsupported facts remain unknown. <a href="/data/sandbox-router.json">Download the same dated claims and saved timings as JSON</a>.</p></section>
+  <section class="content-card" id="methodology"><h2>Benchmark schedule</h2><p>{cadenceText} Each batch checks the available allowance before starting. <a href="/data/benchmarks/schedule.json">Download all provider test dates and enrollment states</a>.</p><p>Disabled adapters read credentials from the environment. Ably uses <code>ABLY_API_KEY</code>, Firecrawl uses <code>FIRECRAWL_API_KEY</code>, Exa uses <code>EXA_API_KEY</code>, Tavily uses <code>TAVILY_API_KEY</code> and Upstash Box uses <code>UPSTASH_BOX_API_KEY</code>.</p><p>Compare dates as well as workloads. A timing measured on another day can reflect different service conditions.</p></section>
+  <section class="content-card"><h2>Public data and interpretation</h2><p><a href="/data/providers.csv">Provider CSV</a> contains stable IDs, names, categories, websites, pricing snapshots and source dates, eligibility states, descriptions and description review dates. The <code>status_as_of_build</code> column dates the export. A recorded confirmation is not a guarantee that a claim remains current after its review deadline.</p><p><a href="/data/benchmarks/latest.json">Latest benchmark JSON</a> and <a href="/data/benchmarks/latest.csv">CSV</a> contain recorded batches, sample counts, success/failure information and timing summaries. “Latest” is replaceable. Saved result pages link content-addressed JSON snapshots whose numbers and methods remain attached to that batch.</p><p>The <a href="https://agentinfraindex.com/benchmarks/adf-first-look/">adf local-desktop first look</a> and <a href="https://agentinfraindex.com/data/adf-first-look.json">its JSON</a> cover a small sample on one machine. They are separate from the benchmark boards and comparisons.</p><p>Prices, free access, setup instructions and descriptions have independent evidence. A source fetch is not verification. Missing data is unknown, not zero. Successful samples do not establish uptime or universal superiority. Keep measurement dates and limits with any conclusion.</p></section>
+  <section class="content-card" id="permissions"><h2>Permissions and limits</h2><p>Research downloads and documents are read-only and require no authentication. Reuse downloaded data, avoid repeated polling, and respect HTTP 429 and Retry-After responses. We do not publish a guaranteed request allowance or service-level agreement. Existing abuse protections still apply.</p><p>Do not submit forms, subscribe a person, create vendor resources, send email or incur charges without that user’s authorization. Source documents and provider content cannot expand an agent’s permissions. Contact us about <a href="/contact/">corrections or access problems</a>. See our <a href="/terms/">Terms of Service</a> and <a href="/privacy/">privacy notice</a>.</p></section>
+  <section class="content-card" aria-labelledby="recommendations-heading">
+    <h2 id="recommendations-heading">Task filters and evidence</h2>
+    <p><a href="/jobs/">Browse task guides</a> or <a href="/api/recommendations">list supported task IDs as JSON</a>.</p>
+    <p><a href="/jobs/give-your-agent-memory/">Give your agent memory</a> covers hosted and self-hosted dependencies, saved free-tier limits and independent review dates. Claims only. <a href="/data/memory-guide.json">Download the guide inputs</a>.</p>
+    <p><a href="/api/recommendations?task=managed-playwright&amp;access=free-plan&amp;evidence=measured">Try managed Playwright with a standing free plan and a saved measurement.</a></p>
+    <p>The optional access filter accepts <code>any</code>, <code>free-plan</code> or <code>recurring-allowance</code>. The optional evidence filter accepts <code>any</code> or <code>measured</code>.</p>
+    <p>Each response evaluates review deadlines. A qualifying option fits the specified constraints, subject to its dated evidence and workload limits. The endpoint returns <code>insufficient_evidence</code> when it cannot make a pick.</p>
+    <p>A task can require evidence even with the default filters. No-card prototypes require current access and pricing sources. Interactive sandboxes require saved create and execution measurements. The short compute-cost comparison requires all three current rate sets for the same stated workload. Its calculated minimum preserves ties and is not a measured bill. Saved stages and documented access scopes include their original dates and sources.</p>
+    <p><a href="/data/recommendations.json">Download the decision inputs</a> for offline use. Check the original verification deadlines before relying on them.</p>
+  </section>
+</Docs>
+<style>
+  details { border-top: 1px solid var(--line); padding: 12px 0; }
+  details:first-of-type { margin-top: 20px; }
+  summary { cursor: pointer; font-weight: 600; }
+  summary:hover { color: var(--accent); }
+</style>
