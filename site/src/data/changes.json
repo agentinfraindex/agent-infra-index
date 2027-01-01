@@ -1,5 +1,11 @@
 [
   {
+    "date": "2027-01-01",
+    "provider": "Mnemoverse",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2027-01-01-mnemoverse"
+  },
+  {
     "id": "2026-12-31-monthly-estimates",
     "date": "2026-12-31",
     "provider": "(all)",

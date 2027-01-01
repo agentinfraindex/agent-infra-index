@@ -32,6 +32,7 @@ const setups: Record<string, [deployment: string, requirements: string | null]> 
   vespa: ['Retrieval store · hosted or self-hosted', 'Configure tensor fields for vector search. Choose Vespa Cloud or provide your own infrastructure. Cloud Startup bills allocated resources by the hour. Embedding and model requirements are unknown.'],
   txtai: ['Retrieval library · self-hosted', 'Run the Python package on your own infrastructure and configure an embeddings index. Budget for the runtime and any models or services you use. Specific model and resource requirements are unknown.'],
   sinapsi: ['Memory service · hosted MCP', 'An MCP client and a Sinapsi account for private spaces. Public wikis at https://sinapsi.wiki/mcp/hub/ can be queried without an account; private spaces at https://sinapsi.wiki/mcp/ need a token or OAuth sign-in. Sinapsi states that it does not train models on stored content. External model requirements are set by the client.'],
+  mnemoverse: ['Memory service · hosted MCP', 'An MCP client and a Mnemoverse account. The hosted remote MCP server at https://mcp.mnemoverse.com/mcp connects through OAuth sign-in or an API key; the local @mnemoverse/mcp-memory-server package and the REST API use an API key. External model requirements are set by the client.'],
 };
 
 export function memoryGuideDataset(providers: readonly GuideProvider[], queue: ReviewQueue = { items: [] }, now = new Date()) {
