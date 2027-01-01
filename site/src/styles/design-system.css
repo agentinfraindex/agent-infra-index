@@ -61,6 +61,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .footer-top nav { font-size: 14px; gap: 20px; }
 .footer-bottom { color: #737b75; border-color: #e2e5dd; line-height: 1.7; }
 @media (max-width: 1000px) { .container { width: calc(100% - 64px); } .desktop-nav { margin-right: 10px; gap: 21px; } }
+@media (min-width: 801px) and (max-width: 940px) {
+  .desktop-nav { gap: 14px; margin-right: 0; }
+  .header-inner { gap: 12px; }
+  .header-cta { padding-inline: 12px; gap: 8px; }
+}
 @media (max-width: 800px) {
   .header-inner { height: 66px; }
   .menu-toggle { border-radius: 50%; width: 44px; height: 44px; background: #fff; border-color: #e1e4db; }

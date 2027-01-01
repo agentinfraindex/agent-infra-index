@@ -1,4 +1,5 @@
 ---
+import McpInstall from '../../../components/McpInstall.astro';
 import Base from '../../../layouts/Base.astro';
 import { listed } from '../../../lib/data';
 import { agentEmailInboxesDataset } from '../../../lib/agent-email-inboxes.mjs';
@@ -59,7 +60,8 @@ const examples = [['postmark-inbound', 'receive'], ['cloudflare-email-routing-wo
       <li>Authentication: who publishes and maintains SPF, DKIM and DMARC? Documented DNS setup is not a measured deliverability result.</li>
     </ul>
     <p>The table records public documentation, not a tested integration or a reason to leave Gmail. Resolve unknowns in current official documentation and separately authorized testing before relying on a workflow.</p>
-    <p><a href="/c/inbox/">Inbox directory</a> · <a href="/jobs/agent-email-inbox/">Agent email workflow guide</a> · <a href="/docs/">Developer resources</a> · <a href="/mcp/">Query the index through MCP</a></p>
+    <p><a href="/c/inbox/">Inbox directory</a> · <a href="/jobs/agent-email-inbox/">Agent email workflow guide</a> · <a href="/docs/agents/">Agent reference</a> · <a href="/mcp/">Query the index through MCP</a></p>
+    <McpInstall />
   </section>
 </Base>
 <style>

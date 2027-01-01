@@ -91,7 +91,8 @@ def export_markdown(source, url):
     title=main.find('h1')
     freshness=title.attrs.get('data-freshness') if title else None
     text=render(main,url).strip()
-    text=re.sub(r'\n[ \t]+','\n',text)
+    # Keep indentation inside fenced examples, especially YAML configurations.
+    text=re.sub(r'^(`{3,})\n.*?^\1$|^[ \t]+',lambda m: m[0] if m[1] else '',text,flags=re.M|re.S)
     if freshness:
         text=f'{freshness}\n\n> Source: {url}\n\n'+text
     else:

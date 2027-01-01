@@ -1,0 +1,128 @@
+{
+  "/api/solutions?q=run+Python": {
+    "as_of": "2027-01-01T22:45:44.144Z",
+    "query": "run Python",
+    "status": "shortlist",
+    "total_matches": 2,
+    "results": [
+      {
+        "id": "daytona",
+        "setup_url": "/p/daytona/#agent-instructions"
+      }
+    ]
+  },
+  "/api/setup?provider=e2b": {
+    "provider": "e2b",
+    "status": "confirmed",
+    "verified_at": "2026-12-28",
+    "review_after": "2027-01-04",
+    "sources": [
+      {
+        "label": "Official documentation",
+        "url": "https://docs.e2b.dev"
+      },
+      {
+        "label": "Getting started / integration guide",
+        "url": "https://docs.e2b.dev/quickstart"
+      }
+    ]
+  },
+  "/api/recommendations?task=managed-playwright": {
+    "as_of": "2027-01-01T22:45:44.322Z",
+    "id": "managed-playwright",
+    "constraints": {
+      "access": "any",
+      "evidence": "any"
+    },
+    "status": "shortlist"
+  },
+  "/api/recommendations?task=invalid": {
+    "error": "unknown_task",
+    "tasks": [
+      "managed-playwright",
+      "short-python-sandbox",
+      "persistent-agent-memory",
+      "no-card-browser-prototype",
+      "interactive-sandbox-startup",
+      "short-sandbox-compute-cost",
+      "agent-email-inbox",
+      "agent-payments",
+      "managed-agent-runtime",
+      "browser-bot-detection"
+    ]
+  },
+  "/data/providers.json": {
+    "status_as_of_build": "2027-01-01T15:43:43.886Z",
+    "providers": [
+      {
+        "id": "e2b",
+        "claims": {
+          "pricing": {
+            "verified_at": "2026-12-28",
+            "review_after": "2027-01-04"
+          }
+        }
+      }
+    ]
+  },
+  "/data/free-tier.json": {
+    "categories": [
+      {
+        "id": "sandboxes",
+        "offers": [
+          {
+            "id": "e2b",
+            "access": "One-time credit",
+            "card_required": "unknown",
+            "checked": "2026-12-28",
+            "review_state": "Source confirmed"
+          }
+        ]
+      }
+    ]
+  },
+  "/data/benchmarks/latest.json": {
+    "week": "2026-W52",
+    "date": "2026-12-21T15:53:21.515963Z",
+    "results": [
+      {
+        "provider": "heaven",
+        "kind": "sandbox",
+        "date": "2026-12-21T15:53:21.515963Z",
+        "requested_runs": 10
+      }
+    ]
+  },
+  "/data/benchmarks/schedule.json": {
+    "e2b": {
+      "last_tested": "2026-10-20",
+      "next_due": "2027-04-01",
+      "next_retest": "Q2 2027",
+      "queue": "current",
+      "enrollment": "enrolled",
+      "first_week": null
+    }
+  },
+  "/server.json": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name": "com.agentinfraindex/agent-infra-index",
+    "version": "1.2.0",
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://agentinfraindex.com/mcp"
+      }
+    ]
+  },
+  "/.well-known/mcp/server-card.json": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+    "name": "com.agentinfraindex/agent-infra-index",
+    "version": "1.2.0",
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://agentinfraindex.com/mcp"
+      }
+    ]
+  }
+}

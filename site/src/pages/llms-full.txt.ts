@@ -29,7 +29,8 @@ Pricing, free access, descriptions and setup have separate evidence and review d
 - [MCP Registry-format metadata](https://agentinfraindex.com/server.json): publisher-hosted connection metadata, including the live server version.
 - [Provider and category JSON](https://agentinfraindex.com/data/providers.json): public claims with separate source and review dates.
 - [Agent instructions](${SITE}/agents.md): supported research tasks, GET workflows, citation rules, error recovery and permission boundaries.
-- [Developer resources](${SITE}/docs/index.md): how to read pages as Markdown and interpret public data.
+- [Agent reference](${SITE}/docs/agents/) and [Markdown reference](${SITE}/docs/agents/index.md) for MCP tool schemas, API examples and evidence dates.
+- [Docs](${SITE}/docs/) for comparisons, pricing, benchmarks and corrections.
 - [Find infrastructure](${SITE}/index.md): start with a task or category.
 
 ${vendorSection}

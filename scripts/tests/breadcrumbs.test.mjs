@@ -24,9 +24,16 @@ test('provider detail pages use catalog names and link to each real parent', () 
   assert.deepEqual(trail('/c/browser').at(-1), { label: 'Cloud browsers' });
 });
 
+test('agent and MCP references sit under Docs', () => {
+  const docs = { label: 'Docs', href: '/docs/' };
+  assert.deepEqual(trail('/docs/'), [home, { label: docs.label }]);
+  assert.deepEqual(trail('/docs/agents/'), [home, docs, { label: 'Agent reference' }]);
+  assert.deepEqual(trail('/mcp/'), [home, docs, { label: 'MCP server' }]);
+});
+
 test('guides and archives link to their published landing pages', () => {
   assert.deepEqual(trail('/guides/browser-agent-blocks/').at(-2), { label: 'Browsers', href: '/c/browser/' });
-  assert.deepEqual(trail('/guides/mcp-servers/').at(-2), { label: 'Developer resources', href: '/docs/' });
+  assert.deepEqual(trail('/guides/mcp-servers/').at(-2), { label: 'Docs', href: '/docs/' });
   assert.deepEqual(trail('/discover/weeks/2026-W49/').slice(1), [
     { label: 'Discovery', href: '/discover/' },
     { label: 'Saved weeks', href: '/discover/weeks/' },

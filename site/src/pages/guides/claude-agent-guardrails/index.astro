@@ -1,4 +1,5 @@
 ---
+import McpInstall from '../../../components/McpInstall.astro';
 import Base from '../../../layouts/Base.astro';
 import { claudeAgentGuardrailsDataset } from '../../../lib/claude-agent-guardrails.mjs';
 import { jobArticleSchema } from '../../../lib/seo.mjs';
@@ -50,7 +51,8 @@ const guide = claudeAgentGuardrailsDataset();
     <h2 id="ci-title">Use it in CI</h2>
     <p>Start with the <a href={guide.links.ci}>Terraform policy check workflow</a>. Vendor the policy and configuration or pin the kit checkout to a reviewed commit. Set allowed hosts, tool gates and spend ceilings in <a href={guide.links.config}>config/guardrails.yaml</a>.</p>
     <p>Save a plan with <code>terraform plan -out=tfplan</code>, export it with <code>terraform show -json tfplan &gt; plan.json</code>, and run <code>conftest test --policy policy --data config plan.json</code>. After a passing check and your normal review, apply that same saved plan. Keep plan files private and remove temporary files after use.</p>
-    <p><a href={guide.links.repo}>Kit repository</a> · <a href="/docs/">Developer resources</a> · <a href="/mcp/">Query the index through MCP</a></p>
+    <p><a href={guide.links.repo}>Kit repository</a> · <a href="/docs/agents/">Agent reference</a> · <a href="/mcp/">Query the index through MCP</a></p>
+    <McpInstall />
   </section>
 </Base>
 <style>

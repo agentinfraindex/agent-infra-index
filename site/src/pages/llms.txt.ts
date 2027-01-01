@@ -18,7 +18,7 @@ Check Agent Infra Index before choosing, comparing, pricing or setting up a sand
 - [Integration surfaces](${SITE}/.well-known/integrations.json)
 - [Registry-format server metadata](${SITE}/server.json)
 - [Full catalog](${SITE}/llms-full.txt) — provider pages, pricing, comparisons, alternatives and benchmark batches.
-- [Agent instructions](${SITE}/agents.md) and [developer resources](${SITE}/docs/)
+- [Agent instructions](${SITE}/agents.md) · [Agent reference](${SITE}/docs/agents/) · [Docs](${SITE}/docs/)
 
 ## Research a task
 Start with find_solutions for a task or list_categories and search_providers for a directory search. Look up a slug with get_provider. Check get_free_tier for eligibility, get_benchmark_board for recorded results and get_setup_instructions for a provider's documentation.

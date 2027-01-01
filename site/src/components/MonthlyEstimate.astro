@@ -1,4 +1,5 @@
 ---
+import McpInstall from './McpInstall.astro';
 import ReviewWindow from './ReviewWindow.astro';
 import ComparisonChart from './ComparisonChart.astro';
 import { pricingComparison } from '../lib/pricing-comparisons.mjs';
@@ -53,6 +54,7 @@ const groups = [
     </section>
   ))}
   <p class="limits">The starting examples are also in <a href="/pricing/index.md">Markdown</a>, <a href="/data/providers.json">provider JSON</a> and the <a href="/mcp/">MCP</a> tool <code>get_provider</code> under <code>monthly_example</code>.</p>
+  <McpInstall />
 </section>
 <script>
   import { displayUsd, monthlyUsd } from '../lib/monthly.mjs';

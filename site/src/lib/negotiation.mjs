@@ -35,7 +35,7 @@ export function variantHeaders(headers = new Headers()) {
   result.set('X-Content-Type-Options','nosniff');
   return result;
 }
-export const missingMarkdown = '# Page not found\n\nThis address does not identify a published Agent Infra Index page.\n\n- [Agent guidance](https://agentinfraindex.com/llms.txt)\n- [Site map](https://agentinfraindex.com/sitemap.xml)\n- [Research and data](https://agentinfraindex.com/docs/)\n';
+export const missingMarkdown = '# Page not found\n\nThis address does not identify a published Agent Infra Index page.\n\n- [Agent guidance](https://agentinfraindex.com/llms.txt)\n- [Site map](https://agentinfraindex.com/sitemap.xml)\n- [Agent reference](https://agentinfraindex.com/docs/agents/)\n- [Docs](https://agentinfraindex.com/docs/)\n';
 export function canonicalHostRedirect(request) {
   const url = new URL(request.url);
   if (url.hostname !== 'www.agentinfraindex.com') return null;

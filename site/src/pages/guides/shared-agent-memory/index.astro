@@ -1,4 +1,5 @@
 ---
+import McpInstall from '../../../components/McpInstall.astro';
 import Base from '../../../layouts/Base.astro';
 import { listed } from '../../../lib/data';
 import { sharedAgentMemoryDataset } from '../../../lib/shared-agent-memory';
@@ -51,7 +52,8 @@ const examples = [['cognee', 'sharing'], ['letta', 'sharing'], ['zep', 'permissi
     <h2>What still needs a workload test</h2>
     <p>With separately authorized access, test two agents reading and updating a small synthetic dataset. Check scope boundaries, conflicting edits, stale reads and deletion. No such workload was run for this guide; source claims do not establish recall quality or successful coordination.</p>
     <p>The <a href="https://api.github.com/repositories/1479608943/zipball/main">companion starter kit (ZIP)</a> runs a local two-agent workload against a SQLite store. It checks that a second scripted agent can continue the first agent's work, that a conflicting write is recorded, and that a deleted fact stays gone. It does not measure recall quality, latency, cost, or hosted provider behavior, and a passing local run does not establish that a listed memory product will behave the same way.</p>
-    <p><a href="/jobs/give-your-agent-memory/">Give your agent memory</a> · <a href="/free-tier/memory/">Memory free-tier terms</a> · <a href="/docs/">Developer resources</a> · <a href="/mcp/">Query the index through MCP</a></p>
+    <p><a href="/jobs/give-your-agent-memory/">Give your agent memory</a> · <a href="/free-tier/memory/">Memory free-tier terms</a> · <a href="/docs/agents/">Agent reference</a> · <a href="/mcp/">Query the index through MCP</a></p>
+    <McpInstall />
   </section>
 </Base>
 <style>

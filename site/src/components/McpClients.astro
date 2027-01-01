@@ -1,0 +1,24 @@
+---
+import McpConfig from './McpConfig.astro';
+import { clients, endpoint } from '../lib/mcp-discovery.mjs';
+---
+<section id="clients">
+  <h2>Set up a client manually</h2>
+  <p>Use Streamable HTTP at <code>{endpoint}</code> with no authentication. Merge the entry into your existing settings and keep other servers in place.</p>
+  {clients.map(({ name, steps, snippet }, i) =>
+    <details>
+      <summary>{name}</summary>
+      <p>{steps}</p>
+      <McpConfig id={`client-${i}`} title={`${name} setup`} value={snippet} label={`Copy ${name} setup`} />
+    </details>)}
+</section>
+<style>
+  section { margin: 28px 0; overflow-wrap: anywhere; }
+  h2 { font-size: 24px; letter-spacing: -.025em; }
+  p { margin: 12px 0; line-height: 1.65; }
+  details { padding: 6px 0; border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  details[open] { padding-bottom: 20px; }
+  summary { cursor: pointer; min-height: 44px; line-height: 44px; font-size: 17px; font-weight: 600; }
+  summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+</style>

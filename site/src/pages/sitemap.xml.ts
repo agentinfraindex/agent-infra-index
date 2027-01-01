@@ -23,7 +23,7 @@ export function GET() {
   const resultsPages = providerResultsPages(snapshots);
   const boards = categoryResultsBoards(snapshots);
   const weeks = [...new Set(snapshots.map(s => s.week))];
-  const paths = ['/', '/about/', '/find/', '/docs/', '/mcp/', '/contact/', '/terms/', '/privacy/', '/benchmarks/', '/changes/', '/newsletter/', '/newsletter/2026-W53/', '/newsletter/2026-W52/', '/newsletter/2026-W50/', '/subscribe/', '/submit/', '/sponsor/', ...Object.keys(CATS).map(c => `/c/${c}/`), ...all.map(p => `/p/${p.id}/`), ...weeks.map(week => `/benchmarks/weeks/${week}/`), ...snapshots.map(s => `/benchmarks/results/${snapshotSlug(s)}/`)];
+  const paths = ['/', '/about/', '/find/', '/docs/', '/docs/agents/', '/mcp/', '/contact/', '/terms/', '/privacy/', '/benchmarks/', '/changes/', '/newsletter/', '/newsletter/2026-W53/', '/newsletter/2026-W52/', '/newsletter/2026-W50/', '/subscribe/', '/submit/', '/sponsor/', ...Object.keys(CATS).map(c => `/c/${c}/`), ...all.map(p => `/p/${p.id}/`), ...weeks.map(week => `/benchmarks/weeks/${week}/`), ...snapshots.map(s => `/benchmarks/results/${snapshotSlug(s)}/`)];
   paths.push('/free-tier/', ...Object.keys(CATS).map(id => `/free-tier/${id}/`));
   paths.push(...resultsPages.map(page => page.path));
   paths.push(...boards.map(board => board.path));
@@ -91,6 +91,7 @@ export function GET() {
   for (const path of [claudeAgentGuardrails.url, '/docs/', '/mcp/', '/changes/']) updates.set(path, claudeAgentGuardrails.updated);
   for (const path of [workloadAuthorizationGrants.url, mcpServers.url, '/docs/', '/changes/']) updates.set(path, workloadAuthorizationGrants.updated);
   for (const path of ['/', '/mcp/', '/guides/', '/changes/']) updates.set(path, '2026-12-26');
+  for (const path of ['/', '/docs/', '/docs/agents/', '/mcp/', '/changes/']) updates.set(path, '2027-01-01');
   // Price checks do not change the editorial dates of linked task guides.
   for (const provider of listed) {
     const checked = [provider.claims.pricing.reviewed_at, provider.claims.free_access.reviewed_at].filter(Boolean).sort().at(-1);

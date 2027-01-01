@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { withOutboundUtm, addOutboundUtmToHtml } from '../../site/src/lib/outbound-utm.mjs';
+import { installLinks } from '../../site/src/lib/mcp-discovery.mjs';
 import { execFileSync } from 'node:child_process';
 
 test('withOutboundUtm adds utm_source to outbound http(s) links and keeps query and hash', () => {
@@ -76,6 +77,8 @@ test('built HTML pages tag outbound vendor links and keep other outputs clean', 
     const html = fs.readFileSync(path.join(dist, page), 'utf8');
     const links = [...html.matchAll(/<a\b[^>]*?href="(https?:\/\/[^"]*)"/g)].map(m => m[1].replace(/&amp;/g, '&'));
     const outbound = links.filter(href => {
+      // Client installation URLs must match the payloads in the setup guide byte for byte.
+      if (installLinks.some(link => link.href === href)) return false;
       const url = new URL(href);
       const host = url.hostname.replace(/^www\./, '');
       return !(host === 'agentinfraindex.com' || host.endsWith('.agentinfraindex.com'))

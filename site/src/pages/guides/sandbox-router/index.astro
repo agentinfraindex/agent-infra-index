@@ -1,4 +1,5 @@
 ---
+import McpInstall from '../../../components/McpInstall.astro';
 import Base from '../../../layouts/Base.astro';
 import RouterFact from '../../../components/RouterFact.astro';
 import { listed } from '../../../lib/data';
@@ -61,7 +62,8 @@ const counts = field => guide.coverage[field];
       <li>Attach the original claim or batch date, source, sample count and limits to each routing decision.</li>
     </ol>
     <p>{guide.limits}</p>
-    <p><a href="/jobs/short-python-sandbox/">Run code in a sandbox guide</a> · <a href="/docs/">Developer resources</a> · <a href="/mcp/">Query the index through MCP</a></p>
+    <p><a href="/jobs/short-python-sandbox/">Run code in a sandbox guide</a> · <a href="/docs/agents/">Agent reference</a> · <a href="/mcp/">Query the index through MCP</a></p>
+    <McpInstall />
   </section>
 </Base>
 <style>

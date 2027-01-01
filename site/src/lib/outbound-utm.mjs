@@ -47,6 +47,8 @@ const encode = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 export function addOutboundUtmToHtml(html) {
   let changed = 0;
   const out = html.replace(/<a\b[^>]*>/gi, tag => tag.replace(/(\shref\s*=\s*)(?:"([^"]*)"|'([^']*)')/i, (match, prefix, dq, sq) => {
+    // Preserve client installation payloads exactly as published in Markdown.
+    if (/\sdata-mcp-install\b/i.test(tag)) return match;
     const raw = dq ?? sq;
     const next = withOutboundUtm(decode(raw));
     if (next === decode(raw)) return match;

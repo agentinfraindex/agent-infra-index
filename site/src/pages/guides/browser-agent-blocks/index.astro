@@ -1,4 +1,5 @@
 ---
+import McpInstall from '../../../components/McpInstall.astro';
 import Base from '../../../layouts/Base.astro';
 import { listed } from '../../../lib/data';
 import { browserAgentBlocksDataset } from '../../../lib/browser-agent-blocks.mjs';
@@ -47,7 +48,8 @@ const examples = [['browserbase', 'stealth'], ['steel', 'captcha'], ['solari', '
   <section class="content-card answer">
     <h2>When access stays blocked</h2>
     <p>For an authorized workflow, inspect the specific documented feature, plan and billing scope before choosing a setup. Keep retries and waiting bounded; stop or hand control to a person if access remains blocked. The claims above do not establish permission from a target site or guarantee access.</p>
-    <p><a href="/jobs/browser-bot-detection/">Read the browser-access setup guide</a> · <a href="/jobs/managed-playwright/">Ordinary Playwright navigation and screenshots</a> · <a href="/docs/">Developer resources</a> · <a href="/mcp/">Query the index through MCP</a></p>
+    <p><a href="/jobs/browser-bot-detection/">Read the browser-access setup guide</a> · <a href="/jobs/managed-playwright/">Ordinary Playwright navigation and screenshots</a> · <a href="/docs/agents/">Agent reference</a> · <a href="/mcp/">Query the index through MCP</a></p>
+    <McpInstall />
   </section>
 </Base>
 <style>
