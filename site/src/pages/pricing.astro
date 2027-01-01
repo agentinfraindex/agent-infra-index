@@ -16,6 +16,7 @@ import SandboxHour from "../components/SandboxHour.astro";
 import BrowserHour from "../components/BrowserHour.astro";
 import Base from '../layouts/Base.astro';
 import JobLinks from '../components/JobLinks.astro';
+import ReviewWindow from '../components/ReviewWindow.astro';
 import ClaimStatus from '../components/ClaimStatus.astro';
 import { listed, CATS } from '../lib/data';
 import { ACCESS, formatDay } from '../lib/claims.mjs';
@@ -30,6 +31,7 @@ const definitions = accessDefinitions(listed);
     <h1>{PRICING_HUB_TITLE}</h1>
     <p class="lead">Explore saved free plans, allowances, starter credits and trials for your agent workflow.</p>
     <p class="intro">{PRICING_NOTICE} Listings appear alphabetically within each category, including paid access and unresolved eligibility. Published plan terms do not establish a remaining account balance or permission to spend.</p>
+    <p class="intro">Software and protocol licenses have a 30-day review window. Plans, promotions, trials, credits and mixed offers have 7 days. Each window starts on the verification date. A change to any cited source triggers an immediate review.</p>
   </div>
   <nav class="category-links" aria-label="Pricing categories">{groups.map(group => <a href={`#${listId(group.id)}`}>{group.short}</a>)}</nav>
   <p><a href="#monthly-estimate">Monthly estimate</a> · <a href="#sandbox-hour">One sandbox hour</a> · <a href="#browser-hour">One browser hour</a> · <a href="#memory">Memory</a> · <a href="#web-data">Web data &amp; search</a> · <a href="#observability-evals">Observability &amp; evals</a> · <a href="#tools-mcp">Tools &amp; MCP</a> · <a href="#voice-agents">Voice agents</a> · <a href="#inbox">Email &amp; inboxes</a> · <a href="#durable-workflows">Durable workflows</a> · <a href="#agent-file-storage">Agent file storage</a> · <a href="#llm-gateways">LLM gateways</a> · <a href="#real-time-messaging">Real-time messaging</a> · <a href="#agent-ops">Agent ops &amp; guardrails</a> · <a href="#a2a-hosting-payments">Hosting, A2A &amp; payments</a></p>
@@ -62,6 +64,7 @@ const definitions = accessDefinitions(listed);
       <div>
         <p data-free-value>{ACCESS[p.claims.free_access.value].label} <code>({p.claims.free_access.value})</code></p>
         <ClaimStatus claim={p.claims.free_access} context={p.freshness.contexts.free_access} />
+        <ReviewWindow claim={p.claims.free_access} changed={p.freshness.contexts.free_access.pending} />
         <p class="muted">{p.claims.free_access.verified_at ? <>Free access verified <time datetime={p.claims.free_access.verified_at}>{formatDay(p.claims.free_access.verified_at)}</time>.</> : 'Free access has no confirmed verification date.'} <a href={pricingUrl(p.id)}>Scope, pricing & sources</a></p>
       </div>
     </li>)}</ul>

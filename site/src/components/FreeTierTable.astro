@@ -8,7 +8,7 @@ const { sheet } = Astro.props;
     <tbody>{sheet.offers.map(row => <tr>
       <th scope="row"><a href={`/p/${row.id}/pricing/`}>{row.name}</a></th>
       <td data-label="Offer">{row.access}</td><td data-label="Card required?">{row.card_required}</td><td class="included">{row.included}</td>
-      <td class="source"><a href={row.source}>Official source</a><br/><time>{row.checked}</time><small>{row.review_state}</small></td>
+      <td class="source"><a href={row.source}>Official source</a><br/><time>{row.checked}</time><small>{row.review_state}</small><small>{row.review_window}</small></td>
     </tr>)}</tbody>
   </table>
 </div>

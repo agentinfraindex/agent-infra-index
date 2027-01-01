@@ -1,4 +1,5 @@
 ---
+import ReviewWindow from './ReviewWindow.astro';
 import './hour-table.css';
 import { formatDay } from '../lib/claims.mjs';
 const { rows, category, showDetails = false } = Astro.props;
@@ -16,11 +17,13 @@ const { rows, category, showDetails = false } = Astro.props;
         <time datetime={pricing.reviewed_at}>{formatDay(pricing.reviewed_at)}</time>
         {pricing.verified_at && pricing.verified_at !== pricing.reviewed_at &&
           <small>Last verified <time datetime={pricing.verified_at}>{formatDay(pricing.verified_at)}</time></small>}
+        <ReviewWindow claim={pricing} changed={freshness.contexts.pricing.pending} />
         {pricing.evidence.sources?.map(source => <small><a href={source.url}>{source.label}</a></small>)}
         {!freshness.pricing.current && <small>Pricing · {freshness.pricing.label}</small>}
         {!freshness.free.current && <small>Free access · {freshness.free.label}</small>}
       </th>
       <td data-label="Free">{free_access.scope.included ?? 'Unknown'}
+        <ReviewWindow claim={free_access} changed={freshness.contexts.free_access.pending} />
         {showDetails && free_access.scope.limits && <small>{free_access.scope.limits}</small>}
       </td>
       <td class="cost" data-label="Entry plan">{pricing.scope.entry_plan ?? 'Unknown'}</td>

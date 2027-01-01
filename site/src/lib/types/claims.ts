@@ -24,6 +24,7 @@ export interface Claim<Value = string | null, Card extends CardRequired = boolea
   scope: Record<string, string | undefined>;
   evidence: Evidence;
   origin?: string;
+  review_basis?: 'software' | 'protocol';
   reviewed_at?: string | null;
   review_note?: string;
   card_required?: Card | null;

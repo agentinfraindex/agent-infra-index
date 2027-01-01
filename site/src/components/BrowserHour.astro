@@ -1,4 +1,5 @@
 ---
+import ReviewWindow from './ReviewWindow.astro';
 import './hour-table.css';
 import { listed } from '../lib/data';
 import { formatDay } from '../lib/claims.mjs';
@@ -21,6 +22,7 @@ const example = priced.find(row => row.id === 'browser-use-cloud');
         <th scope="row">
           <a href={claim.evidence.url}>{name}</a>
           <time datetime={claim.verified_at}>{formatDay(claim.verified_at)}</time>
+          <ReviewWindow claim={claim} changed={status.state === 'needs_review'} />
           {!status.current && <small>{status.label}</small>}
         </th>
         <td class="cost">{claim.scope.browser_hour}</td>

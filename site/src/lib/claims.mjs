@@ -1,4 +1,5 @@
 // @ts-check
+import { pricingDeadline } from './pricing-review.mjs';
 // Shared by builds, scheduled audits, and the browser. No network or model calls.
 /** @import { ClaimContext, ClaimKey, ClaimOptions, ClaimPresentation, ClaimReviewState, ClaimWindow, DateInput, FreeAccessValue, ProviderFreshness, ReviewQueue } from './types/claims.ts' */
 /** @import { Provider, ProviderInput, ProviderList } from './types/provider.ts' */
@@ -74,6 +75,13 @@ export function validateProviders(providers, now = new Date()) {
       if (field === 'pricing' && !(c.value === null || (typeof c.value === 'string' && c.value.trim()))) throw new Error(`Invalid pricing value: ${p.id}`);
       if ((c.verified_at !== null && !day(c.verified_at)) || (c.review_after !== null && !day(c.review_after))) throw new Error(`Invalid claim date: ${p.id}.${field}`);
       if ((c.status === 'confirmed' && (!day(c.verified_at) || !day(c.review_after) || c.value === null || (field === 'free_access' && c.value === 'unknown'))) || (c.review_after && (!c.verified_at || c.review_after <= c.verified_at))) throw new Error(`Invalid verification window: ${p.id}.${field}`);
+      if (c.review_basis !== undefined) {
+        if (!['pricing', 'free_access'].includes(field) || !['software', 'protocol'].includes(c.review_basis)
+            || (field === 'free_access' && c.value !== 'free_software')
+            || (c.status === 'confirmed' && c.review_after !== pricingDeadline(c))) {
+          throw new Error(`Invalid pricing review basis or deadline: ${p.id}.${field}`);
+        }
+      }
       if (c.verified_at && c.verified_at > utcDay(now)) throw new Error(`Future verification date: ${p.id}.${field}`);
     }
   }
@@ -139,14 +147,16 @@ export function reconcileClaimReviews(providers, queue, now = new Date()) {
   const timestamp = new Date(now).toISOString();
   const byId = new Map(queue.items.map(item => [item.id, item]));
   for (const p of providers) {
+    const contexts = sourceContext(p, queue);
     for (const field of CLAIM_FIELDS) {
       const c = p.claims[field];
-      // Source alerts have their own durable items; this item tracks substantive verification only.
-      const state = claimState(c, { now });
+      // Keep pricing reviews open while primary or supporting evidence has changed.
+      const pending = (field === 'pricing' || field === 'free_access') && contexts[field].pending;
+      const state = claimState(c, { now, pending });
       const id = `${p.id}:${field}:verification`;
       const previous = byId.get(id);
       if (state !== 'confirmed') byId.set(id, { ...previous, id, kind: 'claim_review', provider_id: p.id, provider: p.name, field, url: c.evidence.url, status: 'open', reason: state, first_seen: previous?.first_seen ?? timestamp, last_seen: timestamp, resolved_at: null });
-      else if (previous?.status === 'open') byId.set(id, { ...previous, status: 'resolved', resolved_at: timestamp, resolution: 'Claim evidence and verification window updated.' });
+      else if (previous?.status === 'open') byId.set(id, { ...previous, status: 'resolved', resolved_at: timestamp, resolution: 'Claim is within its verification window.' });
     }
   }
   return { schema_version: 1, items: [...byId.values()].sort((a, b) => a.id.localeCompare(b.id)) };
