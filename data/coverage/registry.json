@@ -1274,6 +1274,14 @@
       ],
       "state": "active",
       "source_refresh_days": 7
+    },
+    {
+      "provider_id": "mnemoverse",
+      "categories": [
+        "memory"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
     }
   ]
 }
