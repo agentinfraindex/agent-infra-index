@@ -8,7 +8,7 @@ const { onMcpPage = false } = Astro.props;
   <p class="eyebrow">READ-ONLY MCP</p>
   <h2 id="mcp-entry-heading">Connect your agent</h2>
   <McpInstall />
-  <p>Or paste this setup prompt into your agent. No API key or sign-in.</p>
+  <p>Paste this setup prompt into your agent. No API key or sign-in.</p>
   <McpConfig id="setup-prompt" title="Setup prompt" value={setupPrompt} label="Copy prompt" copied="Copied prompt" primary>
     {onMcpPage ? <a href="/get-started.md">Read setup guide →</a> : <a href="/mcp/">Client setup →</a>}
   </McpConfig>
