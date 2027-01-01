@@ -1,5 +1,11 @@
 [
   {
+    "date": "2027-01-01",
+    "provider": "Cloudflare Computer",
+    "change": "Added to the directory with source-linked documentation and underlying Cloudflare Workers, Durable Objects, Dynamic Workers, and Containers pricing.",
+    "id": "2027-01-01-cloudflare-computer"
+  },
+  {
     "id": "2027-01-01-pricing-review-windows",
     "date": "2027-01-01",
     "provider": "(all)",

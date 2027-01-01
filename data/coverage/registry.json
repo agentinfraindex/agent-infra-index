@@ -1282,6 +1282,14 @@
       ],
       "state": "active",
       "source_refresh_days": 7
+    },
+    {
+      "provider_id": "cloudflare-computer",
+      "categories": [
+        "sandboxes"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
     }
   ]
 }
