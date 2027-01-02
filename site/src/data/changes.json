@@ -1591,5 +1591,11 @@
     "title": "Connection options for four agent apps",
     "url": "/docs/#agent-apps",
     "change": "The docs and agent reference include a JSON API request for Meta Muse, an MCP setup message for Grok Bot, steps to check plugin availability in OpenAI Dots and a connector link for Claude Duet. A separate Grok Bot button links to the public Agent Infra Index bot template."
+  },
+  {
+    "date": "2027-01-01",
+    "provider": "DataRoute",
+    "change": "Added to the directory with source-linked documentation. Pricing and eligibility retain their own review states.",
+    "id": "2027-01-01-dataroute"
   }
 ]

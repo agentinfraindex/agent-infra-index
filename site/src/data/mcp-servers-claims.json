@@ -26461,6 +26461,154 @@
         }
       ],
       "review_method": "Official public documentation reviewed December 30, 2026. No live MCP connection tested."
+    },
+    {
+      "provider": "dataroute",
+      "field": "official",
+      "display": "DataRoute documents an official MCP server for its public data API.",
+      "value": "yes",
+      "status": "confirmed",
+      "verified_at": "2027-01-01",
+      "review_after": "2027-01-29",
+      "source_url": "https://dataroute.dev/mcp-docs",
+      "sources": [
+        {
+          "label": "MCP server card",
+          "url": "https://dataroute.dev/.well-known/mcp/server-card.json"
+        }
+      ],
+      "review_method": "Reviewed public DataRoute documentation on January 1, 2027. No live MCP connection or tool calls."
+    },
+    {
+      "provider": "dataroute",
+      "field": "deployment",
+      "display": "DataRoute hosts the server at https://dataroute.dev/mcp.",
+      "value": [
+        "hosted"
+      ],
+      "status": "confirmed",
+      "verified_at": "2027-01-01",
+      "review_after": "2027-01-29",
+      "source_url": "https://dataroute.dev/mcp-docs",
+      "sources": [
+        {
+          "label": "MCP server card",
+          "url": "https://dataroute.dev/.well-known/mcp/server-card.json"
+        }
+      ],
+      "review_method": "Reviewed public DataRoute documentation on January 1, 2027. No live MCP connection or tool calls."
+    },
+    {
+      "provider": "dataroute",
+      "field": "transport",
+      "display": "The server uses Streamable HTTP with JSON-RPC 2.0.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2027-01-01",
+      "review_after": "2027-01-29",
+      "source_url": "https://dataroute.dev/mcp-docs",
+      "sources": [],
+      "review_method": "Reviewed public DataRoute documentation on January 1, 2027. No live MCP connection or tool calls."
+    },
+    {
+      "provider": "dataroute",
+      "field": "auth",
+      "display": "Initialization and tools/list are keyless. The server requires a bearer API key for tools/call.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2027-01-01",
+      "review_after": "2027-01-29",
+      "source_url": "https://dataroute.dev/docs/api-contract",
+      "sources": [
+        {
+          "label": "MCP server card",
+          "url": "https://dataroute.dev/.well-known/mcp/server-card.json"
+        }
+      ],
+      "review_method": "Reviewed public DataRoute documentation on January 1, 2027. No live MCP connection or tool calls."
+    },
+    {
+      "provider": "dataroute",
+      "field": "tools",
+      "display": "The default profile exposes 15 route tools and account_balance. Explicit route selection allows up to 24 routes plus account_balance. The discovery profile covers all 26 routes with four tools.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2027-01-01",
+      "review_after": "2027-01-29",
+      "source_url": "https://dataroute.dev/.well-known/mcp/server-card.json",
+      "sources": [
+        {
+          "label": "Agent documentation index",
+          "url": "https://dataroute.dev/llms.txt"
+        }
+      ],
+      "review_method": "Reviewed public DataRoute documentation on January 1, 2027. No live MCP connection or tool calls."
+    },
+    {
+      "provider": "dataroute",
+      "field": "spend",
+      "display": "MCP and REST share a prepaid balance. Route calls incur charges for schema-validated HTTP 200 responses. The account_balance tool is free.",
+      "value": "metered",
+      "status": "confirmed",
+      "verified_at": "2027-01-01",
+      "review_after": "2027-01-08",
+      "source_url": "https://dataroute.dev/pricing",
+      "sources": [
+        {
+          "label": "MCP server card",
+          "url": "https://dataroute.dev/.well-known/mcp/server-card.json"
+        },
+        {
+          "label": "API contract",
+          "url": "https://dataroute.dev/docs/api-contract"
+        }
+      ],
+      "review_method": "Reviewed public DataRoute documentation on January 1, 2027. No live MCP connection or tool calls."
+    },
+    {
+      "provider": "dataroute",
+      "field": "plan",
+      "display": "Eligible verified signups receive $0.10 without a card for search_suggest, site_profile and site_ranks only. A prepaid pack starting at $10 unlocks all routes, including web_to_markdown.",
+      "value": "documented",
+      "status": "confirmed",
+      "verified_at": "2027-01-01",
+      "review_after": "2027-01-08",
+      "source_url": "https://dataroute.dev/pricing",
+      "sources": [
+        {
+          "label": "Route catalog",
+          "url": "https://dataroute.dev/v1/catalog"
+        },
+        {
+          "label": "Agent documentation index",
+          "url": "https://dataroute.dev/llms.txt"
+        }
+      ],
+      "review_method": "Reviewed public DataRoute documentation on January 1, 2027. No live MCP connection or tool calls."
+    },
+    {
+      "provider": "dataroute",
+      "field": "prompts",
+      "display": "The server card marks MCP prompts as disabled.",
+      "value": "no",
+      "status": "confirmed",
+      "verified_at": "2027-01-01",
+      "review_after": "2027-01-29",
+      "source_url": "https://dataroute.dev/.well-known/mcp/server-card.json",
+      "sources": [],
+      "review_method": "Reviewed public DataRoute documentation on January 1, 2027. No live MCP connection or tool calls."
+    },
+    {
+      "provider": "dataroute",
+      "field": "resources",
+      "display": "The server card marks MCP resources as disabled.",
+      "value": "no",
+      "status": "confirmed",
+      "verified_at": "2027-01-01",
+      "review_after": "2027-01-29",
+      "source_url": "https://dataroute.dev/.well-known/mcp/server-card.json",
+      "sources": [],
+      "review_method": "Reviewed public DataRoute documentation on January 1, 2027. No live MCP connection or tool calls."
     }
   ]
 }

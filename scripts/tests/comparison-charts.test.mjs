@@ -25,7 +25,7 @@ const latency = (week, batches = snapshots) => browserLatency(week, batches, pro
 const [w43] = latency('2026-W43');
 
 test('all four pricing datasets include every listing, dated evidence and explicit exclusions', () => {
-  const counts = { 'web-data': [11, 6], 'memory-entry': [20, 9], 'browser-monthly': [20, 11], 'sandbox-monthly': [39, 23] };
+  const counts = { 'web-data': [12, 6], 'memory-entry': [20, 9], 'browser-monthly': [20, 11], 'sandbox-monthly': [39, 23] };
   assert.deepEqual([...pricingDatasets].sort(), Object.keys(counts).sort());
   for (const id of pricingDatasets) {
     const dataset = pricing(id);
@@ -73,6 +73,17 @@ test('search keeps discrete modes, disjoint ranges, open bounds and conditional 
     assert.match(series('parallel'), /from \$1/);
     assert.match(series('firecrawl'), /<circle[^>]+fill="white".*\$10/);
   }
+});
+
+test('DataRoute plots only the paid organic search rate on its review date', () => {
+  const provider = structuredClone(catalogProviders.find(p => p.id === 'dataroute'));
+  const comparison = () => pricingComparison('web-data', [provider], '2027-01-01').rows[0];
+  const rate = comparison();
+  assert.equal(rate.results_per_request, 10);
+  assert.deepEqual(rate.prices.map(p => [p.mode, p.usd]), [['search_serp', 8]]);
+  assert.equal(row(pricing('web-data'), 'dataroute').exclusion_reason, 'unverified');
+  provider.claims.pricing.scope.usage_rate = 'Web-to-Markdown costs $1.50 per 1,000 calls.';
+  assert.equal(comparison().exclusion_reason, 'evidence_changed');
 });
 
 test('memory distinguishes zero fixed fees, subscriptions, minimums, GBP and unknown costs', () => {

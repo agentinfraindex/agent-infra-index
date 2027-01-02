@@ -6,7 +6,8 @@ import {mcpServers, mcpServersDataset, mcpServersRecords, mcpServersFields} from
 import {findSolutions} from '../../site/src/lib/solutions.mjs';
 import {callTool} from '../../site/src/lib/mcp.mjs';
 const providers=readCatalog(JSON.parse(fs.readFileSync(new URL('../../providers.json',import.meta.url)))).providers;
-const now=new Date('2026-12-31T15:00:00Z');
+const now=new Date('2027-01-01T15:00:00Z');
+const futureDate='2027-01-02';
 const data=mcpServersDataset(providers,{items:[]},now);
 const rows=Object.fromEntries(data.rows.map(r=>[r.id,r]));
 
@@ -84,7 +85,7 @@ test('changed saved evidence withdraws its availability, mode or capability and 
    const p=structuredClone(providers.find(p=>p.id===record.provider));const c=p.claims[ref.field];
    if(change==='text'){const keys=ref.path.split('.');keys.slice(0,-1).reduce((v,k)=>v[k],c)[keys.at(-1)]='Changed evidence';}
    if(change==='status')c.status='needs_review';
-   if(change==='date')c.verified_at='2027-01-01';
+   if(change==='date')c.verified_at=futureDate;
    if(change==='url')c.evidence.url='javascript:invalid';
    const result=mcpServersDataset([p],{items:[]},now);const f=result.rows[0].facts[record.field];
    assert.equal(f.state,'unknown',`${record.provider}.${record.field}/${change}`);assert.equal(f.value,'unknown');assert.deepEqual(f.evidence,[]);
@@ -95,7 +96,7 @@ test('changed saved evidence withdraws its availability, mode or capability and 
 
 test('independent reviews validate dates and copied reviews retain source binding',()=>{
  const record=mcpServersRecords.find(r=>r.provider==='browserbase'&&r.field==='official');
- for(const patch of [{status:'needs_review'},{verified_at:null},{verified_at:'2027-01-01'},{review_after:null},{review_after:'2026-11-01'},{source_url:'http://example.com'}]){
+ for(const patch of [{status:'needs_review'},{verified_at:null},{verified_at:futureDate},{review_after:null},{review_after:'2026-11-01'},{source_url:'http://example.com'}]){
   assert.equal(mcpServersDataset(providers,{items:[]},now,[{...record,...patch}]).rows.find(r=>r.id==='browserbase').facts.official.state,'unknown');
  }
  const copied=mcpServersRecords.find(r=>r.review_ref);
@@ -177,7 +178,7 @@ test('dated inconclusive reviews retain checked pages without becoming yes or no
   // An inconclusive review cannot accidentally qualify through a stale value.
   const guarded=mcpServersDataset(providers,{items:[]},now,[{...record,value:'yes'}]);
   assert.equal(guarded.rows.find(r=>r.id===id).facts.official.value,'unknown');
-  for(const patch of [{verified_at:'2027-01-01'},{status:'needs_review'},{source_url:'javascript:invalid'}]){
+  for(const patch of [{verified_at:futureDate},{status:'needs_review'},{source_url:'javascript:invalid'}]){
    const invalid=mcpServersDataset(providers,{items:[]},now,[{...record,...patch}]).rows.find(r=>r.id===id).facts.official;
    assert.equal(invalid.value,'unknown');assert.deepEqual(invalid.evidence,[]);
   }

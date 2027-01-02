@@ -31,11 +31,17 @@ const shareCard = socialCards.find(card => card.key === `provider-${p.slug}`);
 const badges = [resultBadge(p.slug, loadSnapshots()), listedBadge(p.slug)].filter(Boolean);
 const fields = [{ key: 'description', title: 'What it does' }, { key: 'pricing', title: 'Starting plan' }, { key: 'free_access', title: 'Free access' }];
 const related = relatedLink(p, all);
+const socialDataIds = ['dataroute', 'dataxapi', 'social-fetch'];
+const socialDataPeers = socialDataIds.includes(p.id)
+  ? all.filter(peer => socialDataIds.includes(peer.id) && peer.id !== p.id && !peer.coverage.archived)
+  : [];
 ---
 <Base newsletterInPage title={`${p.name} pricing & benchmarks | Agent Infra Index`} description={p.claims.description.value} structuredData={providerSchema(p)}>
   <div class="page-heading">
     <div class="provider-title"><h1 data-freshness={providerFreshness(p, testSchedule[p.id])}>{p.name}</h1><FeaturedBadge provider={p} /></div>
     <p class="lead">{p.claims.description.value}</p>
+    {socialDataPeers.length > 0 && <p>Other public social data APIs include {socialDataPeers.map((peer, i) =>
+      <>{i > 0 && ' and '}<a href={`/p/${peer.id}/`}>{peer.name}</a></>)}.</p>}
     {p.id === 'cloudflare-browser-rendering' && <p>Browser Run also offers <a href="/p/kitesurf/">Cloudflare Kitesurf</a>, an experimental engine with separate pricing.</p>}
     {p.id === 'kitesurf' && <p>For headless Chrome on Browser Run, see <a href="/p/cloudflare-browser-rendering/">Cloudflare Browser Rendering</a>.</p>}
     {p.id === 'cloudflare-sandbox' && <p>For a Durable Object SQLite filesystem with pluggable isolate shell, codemode, and experimental container backends, see <a href="/p/cloudflare-computer/">Cloudflare Computer</a>.</p>}

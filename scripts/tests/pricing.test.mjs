@@ -122,6 +122,16 @@ test('the Cloudflare browser listings link to each other beside their descriptio
     }
   });
 
+test('public social data listings link to each other beside their descriptions',
+  { skip: !fs.existsSync(builtProviders) && 'Build the site first' }, () => {
+    const ids = ['dataroute', 'dataxapi', 'social-fetch'];
+    for (const from of ids) {
+      const html = fs.readFileSync(new URL(from + '/index.html', builtProviders), 'utf8');
+      const heading = html.split('class="page-heading"')[1].split('<nav')[0];
+      for (const to of ids) assert.equal(heading.includes(`href="/p/${to}/"`), to !== from);
+    }
+  });
+
 test('browser hours distinguish metered time, prepaid credits, overages and unknowns', () => {
   const reviewed = providers.map(p => ({ ...p, freshness: providerClaims(p, { items: [] }, '2026-12-16') }));
   const rows = browserHours(reviewed);
