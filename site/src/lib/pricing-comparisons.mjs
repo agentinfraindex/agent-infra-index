@@ -22,6 +22,11 @@ const range = (mode, min, max) => ({
 
 // Match the reviewed operation and denominator as well as the price.
 const search = {
+  dataroute: {
+    evidence: ['Prepaid packs start at $10', 'USD per call, with a fixed price for each route.', 'Google organic search costs $0.008 per call ($8 per 1,000) for up to 10 results.'],
+    plan: 'Prepaid', results_per_request: 10, assumptions: 'Google organic search only, up to 10 results per call. Requires a prepaid pack.',
+    prices: [point('search_serp', 8)],
+  },
   exa: {
     evidence: ['Developer is pay as you go', 'Search request with up to 10 results', 'Per 1,000 searches, Lite costs $4, Auto $7 and Deep $12.'],
     plan: 'Developer', results_per_request: 10, assumptions: 'Up to 10 results per request.',

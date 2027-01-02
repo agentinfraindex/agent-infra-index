@@ -1290,6 +1290,14 @@
       ],
       "state": "active",
       "source_refresh_days": 7
+    },
+    {
+      "provider_id": "dataroute",
+      "categories": [
+        "web-data"
+      ],
+      "state": "active",
+      "source_refresh_days": 7
     }
   ]
 }

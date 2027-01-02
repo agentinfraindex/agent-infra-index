@@ -15374,5 +15374,144 @@
         "reviewed_at": "2027-01-01"
       }
     }
+  },
+  {
+    "id": "dataroute",
+    "category": "web-data",
+    "name": "DataRoute",
+    "homepage": "https://dataroute.dev/",
+    "pricing_url": "https://dataroute.dev/pricing",
+    "claims": {
+      "pricing": {
+        "value": "Web-to-Markdown costs $0.0015 per call ($1.50 per 1,000). Web capture requires a prepaid pack starting at $10. Credits never expire.",
+        "status": "confirmed",
+        "verified_at": "2027-01-01",
+        "review_after": "2027-01-08",
+        "scope": {
+          "entry_plan": "Prepaid packs start at $10 and unlock all 26 routes. There is no subscription.",
+          "billing_unit": "USD per call, with a fixed price for each route.",
+          "usage_rate": "Google organic search costs $0.008 per call ($8 per 1,000) for up to 10 results. Web-to-Markdown costs $0.0015 per call ($1.50 per 1,000).",
+          "web_capture": "Screenshots cost $0.003 per call, structured extraction $0.0045 and a four-page site dossier $0.016. All web capture routes require a paid pack.",
+          "search": "Autocomplete costs $0.0005 per call. Google search with Markdown extraction from up to five pages costs $0.015 per call.",
+          "packs": "One-time packs cost $10, $25, $50, $100, $250 or $500. Each dollar buys one dollar of non-expiring credit shared by REST and MCP. Unused packs qualify for a full refund within seven calendar days of purchase.",
+          "metering": "Rates range from $0.0002 to $0.016 per call. DataRoute charges for HTTP 200 responses that pass schema validation. Confirmed failures cost $0. An HTTP 503 marked uncertain leaves the charge pending until reconciliation.",
+          "rate_limits": "Each lifetime top-up threshold sets limits for requests per second, burst size and concurrent requests, in that order. The tiers are $10 (2 / 4 / 3), $25 (4 / 8 / 6), $50 (8 / 16 / 10), $100 (12 / 24 / 16), $250 (20 / 40 / 24) and $500 (30 / 60 / 32)."
+        },
+        "evidence": {
+          "url": "https://dataroute.dev/pricing",
+          "note": "Reviewed January 1, 2027. The rate card and catalog list prices by route. The API contract describes throughput and pending charges. The terms cover credit expiry and refunds.",
+          "sources": [
+            {
+              "label": "Route catalog",
+              "url": "https://dataroute.dev/v1/catalog"
+            },
+            {
+              "label": "Search API",
+              "url": "https://dataroute.dev/apis/search"
+            },
+            {
+              "label": "API contract",
+              "url": "https://dataroute.dev/docs/api-contract"
+            },
+            {
+              "label": "Terms of service",
+              "url": "https://dataroute.dev/terms"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2027-01-01"
+      },
+      "free_access": {
+        "value": "intro_credit",
+        "status": "confirmed",
+        "verified_at": "2027-01-01",
+        "review_after": "2027-01-08",
+        "scope": {
+          "included": "Eligible verified new accounts receive a one-time $0.10 credit without a card. It covers only search_suggest, site_profile and site_ranks. Web capture requires a paid pack.",
+          "conditions": "Each eligible route costs $0.0005 per call, so the credit covers up to 200 calls in total. The trial allows 1 request per second, a burst of 2 requests and 1 request in flight.",
+          "boundary": "Google organic search, search with extraction and all social data routes also require a paid pack."
+        },
+        "evidence": {
+          "url": "https://dataroute.dev/pricing",
+          "note": "Reviewed January 1, 2027. The pricing FAQ limits starter credit to eligible verified signups. The catalog marks three routes as trial eligible. The API contract lists trial limits.",
+          "sources": [
+            {
+              "label": "Route catalog",
+              "url": "https://dataroute.dev/v1/catalog"
+            },
+            {
+              "label": "API contract",
+              "url": "https://dataroute.dev/docs/api-contract"
+            },
+            {
+              "label": "Search API",
+              "url": "https://dataroute.dev/apis/search"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2027-01-01",
+        "card_required": "no"
+      },
+      "agent_instructions": {
+        "value": "## DataRoute public documentation\n- API contract https://dataroute.dev/docs/api-contract\n- Agent documentation index https://dataroute.dev/llms.txt\n- OpenAPI specification https://dataroute.dev/openapi.json\n- Route catalog https://dataroute.dev/v1/catalog\n- Hosted MCP https://dataroute.dev/mcp-docs\n- Pricing https://dataroute.dev/pricing\n- Terms https://dataroute.dev/terms\n\nGET /v1/catalog lists each REST path, MCP tool name, unit price and trial eligibility without a key. Paid REST requests and MCP tools/call use a bearer API key in the Authorization header. The X-Max-Charge-Micro-Usd header sets a per-request price ceiling in microdollars.\n\nThe hosted MCP endpoint is https://dataroute.dev/mcp over Streamable HTTP. The default profile exposes 15 route tools and account_balance. The discovery profile at https://dataroute.dev/mcp?profile=discover covers all 26 routes through catalog_search, catalog_describe, route_call and account_balance. The API contract lists initialize and tools/list as free and keyless.\n\nPOST /v1/web/markdown maps to web_to_markdown. It requires a paid pack. Starter credit covers only search_suggest, site_profile and site_ranks. REST and MCP share the same prepaid balance.",
+        "status": "confirmed",
+        "verified_at": "2027-01-01",
+        "review_after": "2027-01-15",
+        "scope": {
+          "coverage": "Public documentation for REST, hosted MCP profiles, authentication, billing and trial access."
+        },
+        "evidence": {
+          "url": "https://dataroute.dev/docs/api-contract",
+          "note": "Reviewed January 1, 2027. The contract and MCP documentation describe authentication, request controls and tool profiles. No account or live MCP connection was used.",
+          "sources": [
+            {
+              "label": "API contract",
+              "url": "https://dataroute.dev/docs/api-contract"
+            },
+            {
+              "label": "MCP documentation",
+              "url": "https://dataroute.dev/mcp-docs"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2027-01-01"
+      },
+      "description": {
+        "value": "DataRoute provides 26 routes for public social media data, domain profiles and rankings, web capture and search through REST and a hosted MCP server.",
+        "status": "confirmed",
+        "verified_at": "2027-01-01",
+        "review_after": "2027-01-29",
+        "scope": {
+          "limits": "The terms prohibit collecting private or login-gated data and bypassing access controls. Customers are responsible for complying with applicable laws and source policies. Data accuracy and availability were not tested."
+        },
+        "evidence": {
+          "url": "https://dataroute.dev/",
+          "note": "Reviewed January 1, 2027. The homepage, catalog and MCP documentation describe the routes and interfaces. The about page and terms describe the public data restrictions.",
+          "sources": [
+            {
+              "label": "Route catalog",
+              "url": "https://dataroute.dev/v1/catalog"
+            },
+            {
+              "label": "MCP documentation",
+              "url": "https://dataroute.dev/mcp-docs"
+            },
+            {
+              "label": "About DataRoute",
+              "url": "https://dataroute.dev/about"
+            },
+            {
+              "label": "Terms of service",
+              "url": "https://dataroute.dev/terms"
+            }
+          ]
+        },
+        "origin": "primary_source_review",
+        "reviewed_at": "2027-01-01"
+      }
+    }
   }
 ]
